@@ -563,3 +563,34 @@ chant-relay montage over the breakdown).
 | S22 | Inv. The Encore Bow | A deep theatrical bow on "one more time", rising grinning |
 | S23 | Inv. The Last Stitch | Tilly pins the final stitch on Ranch's cuff; a wink on the last word |
 | S24 | Inv. The Hat on the Peg | Stetson hung back on its peg by the door, tipped once to camera; held final frame (bookend) |
+
+## MV-26 — "Gotta Poop" (built 2026-11-20)
+One escalating city dash: a grown office worker (Danny — early thirties,
+rumpled pale-blue shirt, loosened striped tie, khakis) sprints through a new
+location every scene hunting for a bathroom; nothing graphic, all SFW
+desperation comedy. All 13 events invented for this build (none of
+MV-22/23/25's reused). Recurring spine THE DASH, declared in prepro, with a
+distinct motion pattern per slot (sprint / door-dance / fold / trapped /
+slalom / vault / squeeze / charge / plea / stride / slide + 2 donor rides).
+Zero generator refusals. Three takes rejected and restaged: S05 t1 (apparent
+infant in a stroller — cast-axis reroll, shipped minor-free), S09 t1+t2
+(repeated line sung once; t1 also carried a legible OCCUPIED door sign —
+staging-axis reroll t3 sings both performances), S02 t1 (partial lyric —
+front-loaded performance reroll). The 42s chant is natural-speed onset
+sub-cuts across six donor stagings, not per-word generation (intake ruling).
+
+| Slot | Event | Staging note |
+|---|---|---|
+| S01 | Inv. The Corridor Ignition | Slow-mo sprint ignition down the office corridor straight into the first line; eyes-darting platform close-up insert before word 1 |
+| S02 | Inv. The Locked-Door Dance | Handle yanked twice, door banged, knees-together bouncing dance at the locked door; janitor watches with his mop |
+| S03 | Inv. The Stairwell Fold | Doubles over clutching his stomach on a concrete stairwell landing for the "Stomach hurts" ad-lib |
+| S04 | Inv. The Wrong-Way Elevator | Button mashed; doors open on a car packed with staring grown adults; trapped slump as they close |
+| S05 | Inv. The Mall Slalom | Weaving a crowded mall at speed past senior shoppers and bag stalls, chanting (chant block) |
+| S06 | Inv. The Bench Vault | One-handed vault over a plaza railing and bench, lands running (chant block) |
+| S07 | Inv. The Wedding Squeeze | Sideways squeeze between seated wedding guests and their banquet tables (chant block) |
+| S08 | Inv. The Distant Throne | Full-tilt charge across a park lawn at one lone blue porta-potty; arrives as the chant ends (chant block) |
+| S09 | Inv. The Porta-Potty Plea | Knocks on the blank door (red dot only), spins to camera to sing the plea twice, drops to his knees; attendant shrugs |
+| S10 | Inv. The Second Door | Long stride across a commuter plaza to a plain wooden door, backs-to-camera approach (instrumental cutaway) |
+| S11 | Inv. The Slam & Slide | Bursts through the door, slides down the wall in relief, thumbs-up to camera on the final shouted "Poop!" |
+| S13 | Inv. The Platform Dodge | Ducking and weaving through grown-adult platform commuters (chant donor) |
+| S14 | Inv. The Walkway Ride | Straddling the airport moving-walkway handrails, riding and chanting at camera (chant donor) |
