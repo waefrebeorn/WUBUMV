@@ -445,3 +445,45 @@ FAILED / restaged during this build:
 - S07 mid-span (2.8–5.0s) suspect cuff shapes banned; S11 ships only its fog head (lit skip spans grew foot-forms).
 - G7-adapted hand-check overrides logged in GATE_LOG (whisper hallucinations on ambient take audio; all take audio dropped).
 - Zero 429s, zero generator refusals; 19 video + 8 image fires total.
+## MV-25 — "Turkey's Not the Only One" (built 2026-11-20)
+One world (a cozy house, kitchen + dining room) held for the whole song; events
+change inside it. Family Thanksgiving; adult cast of five locked characters.
+Six hook windows ship as wordless event covers (generator refused the sung
+hook lyric three times — see the project's GATE_LOG).
+
+| Slot | Event | Staging note |
+|---|---|---|
+| S01 | Inv. The Grand Entrance | Door already swinging open at frame 0; singer strides in with grocery bags, presents wife with a platter |
+| S02 | 5.5 They Build It Themselves | The table sets itself: plates, glasses, napkins slide into place |
+| S03 | 4.4 Cast Assembly | Guests arrive one by one behind the singer, each carrying a dish |
+| S04 | 11.1 Named Object Acts | The turkey lands centre-table exactly on its lyric |
+| S05 | Inv. The Gravy Pour | unbroken gravy pour, cutaway (not mouth-sung) |
+| S06 | 5.3 Appliance Choreography | Wife cooks at the stove; kitchen machines pulse around the singer |
+| S07 | 9.1 The Freeze | Family posed/frozen, only the singer moves |
+| S08 | Inv. The Wife's Triumph | Family applauds as she sets down the stuffing (wordless cover) |
+| S09 | 10.4 The Unstoppable Walk | Wife's turkey procession; husband sings walking backward |
+| S10 | 5.2 Prop Cascade | Dishes pass hand-to-hand at tabletop level (wordless cover) |
+| S11 | 3.6 The Impossible Object | Cranberry sauce mold wobbles endlessly beside the singer |
+| S12 | 9.4 Join-In Wave | A toast circles the whole table |
+| S13 | Inv. The Serving | Husband carves the turkey and serves his wife first |
+| S14 | 8.1 Pose-Strike Chain | Each family member strikes a proud pose in turn |
+| S15 | Inv. The Happily Stuffed Table | Guests slumped full, wife surveys, husband thumbs-up (wordless cover) |
+| S16 | 9.2 Scatter & Reform | Family scatters and reforms around the arriving desserts/pies |
+| S17 | 6.5 Chaos Behind, Calm In Front | Husband calm in foreground, plate-tower kitchen chaos behind (wordless cover) |
+| S18 | Inv. The Roll Call | Whip-pan montage: table wide / serving / turkey ECU / stuffing ECU on the chant onsets |
+| S19 | Inv. The Group Swell | Whole family gathers in behind the singing couple |
+| S20 | 9.5 The Parting | Crowd parts down the middle; wife revealed holding the pie |
+| S21 | Inv. The Trophy Lift | Wife hoists the turkey overhead like a trophy (wordless cover) |
+| S22 | 4.2 The Swarm | Napkins tossed up and raining down over the table |
+| S23 | Inv. The Feast Peak | Whole table erupts, leaves falling, peak on the song's loudest window (wordless cover) |
+| S24 | 7.3 Day–Night Flip (leg) | Candlelit conquered table, picked-clean turkey, wife asleep on his shoulder |
+| S25 | Inv. The Quiet Button | Two-shot: head on shoulder, held smile into the outro |
+
+FAILED / restaged during this build:
+- S08 singing vehicle REFUSED twice and S10 singing vehicle REFUSED once by the
+  generator — common element: the sung hook lyric itself. Ruling: all six hook
+  windows (S08/S10/S15/S17/S21/S23) are wordless event covers, disclosed.
+- t1 takes of S10/S16/S18/S20/S21/S22 contained apparent minors (generator kept
+  inserting children into "family" stagings despite adult cast locks); all six
+  re-fired on the cast axis with every guest explicitly a named grown adult;
+  t2 takes verified adults-only and shipped.
