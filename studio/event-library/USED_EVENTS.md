@@ -487,3 +487,39 @@ FAILED / restaged during this build:
   inserting children into "family" stagings despite adult cast locks); all six
   re-fired on the cast axis with every guest explicitly a named grown adult;
   t2 takes verified adults-only and shipped.
+
+## MV-22 — "I Love Spaghetti" (built 2026-11-20)
+One world (a cozy Italian trattoria, open kitchen + dining room) held for the
+whole song; events change inside it. Adult cast locked: Marco the chef-singer,
+Rosa, three named adult guests. All 25 events invented for this build (no
+numbered library events used). Recurring motif THE TWIRL exactly 3x
+(S06 demo -> S13 service -> S23 synchronized peak); lid-lift bookends S01/S25.
+Zero generator refusals; zero wordless lyric covers needed.
+
+| Slot | Event | Staging note |
+|---|---|---|
+| S01 | Inv. The Lid Lift | Steam burst as the lid comes off the giant pot; bookend opener |
+| S02 | Inv. The Pasta Machine | Marco cranks the pasta machine, fresh sheets rolling out |
+| S03 | Inv. The First Plate | First plate twirled and presented at the pass |
+| S04 | Inv. The Sauce Ladle | Sauce ladled in a long ribbon over the plate |
+| S05 | Inv. The Steam Blessing | Marco waves steam toward camera like a blessing |
+| S06 | Inv. The Forkable Demo (TWIRL #1) | The perfect fork twirl demonstrated at the counter |
+| S07 | Inv. The Standing Ovation | Whole dining room rises clapping on the chorus hook |
+| S08 | Inv. Forks & Spoons Up | Guests raise cutlery in unison on the hook repeat |
+| S09 | Inv. The Meatball Catch | Meatball tossed and caught on the plate |
+| S10 | Inv. The Fresh Batch | Colander of fresh pasta lifted steaming from the pot |
+| S11 | Inv. The Gentle Portion | A careful small portion served to the elderly guest |
+| S12 | Inv. The Side Parade | Side dishes parade down the counter hand to hand |
+| S13 | Inv. The Service Twirl (TWIRL #2) | Twirl repeated at the table in service |
+| S14 | Inv. The Encore Bow | Marco bows to applause between courses |
+| S15 | Inv. The Pasta Pull | Long strand pulled high between two forks |
+| S16 | Inv. The Final Garnish | Basil and parmesan snowed over the plates |
+| S17 | Inv. The Chant Relay | Montage sub-cuts relaying the "pasta" chant around the room |
+| S18 | Inv. The Long Strand | One endless strand slurped/twirled across the table |
+| S19 | Inv. The Candle Pass | A candle passed hand to hand as the light warms down |
+| S20 | Inv. The Full House | Wide shot: every seat full, room at full song |
+| S21 | Inv. The Double Plate | Two plates served at once, one in each hand |
+| S22 | Inv. The Meatball Crown | Meatball placed like a crown on the pasta mound |
+| S23 | Inv. The Great Twirl (TWIRL #3) | Whole room twirls in sync on the song's loudest window (~150s) |
+| S24 | Inv. The Candlelight Verse | Candlelit verse, room leaned in close |
+| S25 | Inv. The Last Lid | Lid set back on the pot; held smile into the outro (bookend) |
