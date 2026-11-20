@@ -523,3 +523,43 @@ Zero generator refusals; zero wordless lyric covers needed.
 | S23 | Inv. The Great Twirl (TWIRL #3) | Whole room twirls in sync on the song's loudest window (~150s) |
 | S24 | Inv. The Candlelight Verse | Candlelit verse, room leaned in close |
 | S25 | Inv. The Last Lid | Lid set back on the pot; held smile into the outro (bookend) |
+
+## MV-23 — "Call Me Ranch" (built 2026-11-20)
+One world (a sunlit vintage western tailor shop — boardwalk + swing doors,
+red carpet runner, three-panel mirror wall, hat racks, boot shelves, fitting
+platform, staircase to a mezzanine balcony) held for the whole song; events
+change inside it. Adult cast locked: Ranch the singer, Tilly the seamstress,
+Hank, Pearl, Cole — every guest a named grown adult. All 24 events invented
+for this build (no numbered library events used; none of MV-22's or MV-25's
+events reused). Recurring motif THE STRUT exactly 3x, escalating (S08 solo ->
+S15 duo in fresh outfits -> S21 whole shop in line); hat bookends S01/S24.
+Two generator refusals (both on the S11 plain-suit reroll; S11 t1 shipped
+with its embroidered suit disclosed); one wordless scene by design (S18
+chant-relay montage over the breakdown).
+
+| Slot | Event | Staging note |
+|---|---|---|
+| S01 | Inv. The Hat-Tip Entrance | Already mid-stride down the runner at frame 0, Stetson tipped to camera; bookend opener |
+| S02 | Inv. The Triple Mirror Check | Three mirror panels in turn — bolo straightened, cuff flicked, wordless preen tail |
+| S03 | Inv. The Tape Measure Flourish | Tilly stretches the tape across Ranch's chest; it snaps taut on the boast |
+| S04 | Inv. The Ribbon Pin | One more blue ribbon pinned to a wall of ribbons, patted flat |
+| S05 | Inv. The Register Pop | Register drawer pops with a ring; a fan of bills tucked away |
+| S06 | Inv. The Calendar Flip | Wall calendar flipped forward, page after page of gold stars |
+| S07 | Inv. The Hat-Toss Challenge | Hank and Cole miss the rack; Ranch lands his Stetson on the top peg without looking |
+| S08 | Inv. The First Strut (STRUT #1) | Solo strut down the full runner, shop clapping along (chorus-hook test scene) |
+| S09 | Inv. The Boot-Shine Pop | Seated like a king while Cole buffs his boots to a gleam |
+| S10 | Inv. The Jacket Flip | Fringed jacket whipped off one shoulder and back on in one spin |
+| S11 | Inv. The Doorway Entrance | Through the saloon swing doors mid-line; every head in the shop turns |
+| S12 | Inv. The Bottle Spin | Glass bottle spun flat on the counter like a trick shot, caught upright |
+| S13 | Inv. The Cufflink Snap | Both cufflinks snapped shut in rhythm, bolo straightened, mirror check |
+| S14 | Inv. The Staircase Rise | Climbs to the mezzanine line by line, ends looking down over the rail |
+| S15 | Inv. The Double Strut (STRUT #2) | Pearl and Cole strut in new outfits; Ranch sings from the balcony |
+| S16 | Inv. The Fringe Shake | Dancing in place, fringe shimmering, one spin on the repeat |
+| S17 | Inv. The Pose Chain | The shop strikes proud poses one after another; Ranch last and biggest |
+| S18 | Inv. The Dressin' Relay | Chant-onset sub-cuts: hat lands, bolo tightens, boots stomp, mirror wink, jacket on, buckle flash, grin |
+| S19 | Inv. The Golden Window | Peak hook sung in flooded golden window light; turn reveals the dressed-up shop |
+| S20 | Inv. The Hat Rain | Guests toss their hats high; Ranch catches his own Stetson out of the air |
+| S21 | Inv. The Final Strut (STRUT #3) | The whole shop struts the runner in a line, Ranch at its head |
+| S22 | Inv. The Encore Bow | A deep theatrical bow on "one more time", rising grinning |
+| S23 | Inv. The Last Stitch | Tilly pins the final stitch on Ranch's cuff; a wink on the last word |
+| S24 | Inv. The Hat on the Peg | Stetson hung back on its peg by the door, tipped once to camera; held final frame (bookend) |
