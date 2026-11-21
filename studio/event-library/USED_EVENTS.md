@@ -671,3 +671,34 @@ slot); tower bookends S01/S23 (lights cascade ON at night / OFF at dawn).
 | S21 | Inv. The Skyline Chorus A | Hundreds of lit windows, crowds on every rooftop chanting; camera sweeps as each district joins |
 | S22 | Inv. The Loudest Window | Every rooftop erupts with raised light wands and sparklers on the loudest window of the song (232s) |
 | S23 | Inv. The Dawn Salute | Dawn over the tower (bookend): lights switch off as the sun rises; host waves once, windows blink back |
+
+## MV-28 — "Pull Me Into Your Orbit" (plan locked 2026-11-20, coordinator)
+
+World: THE ORBIT ROOM — a domed planetarium ballroom; one couple's
+closing orbit around a great brass orrery across one night to dawn.
+Motif: THE CLOSING ORBIT (each chorus one ring closer; bridge = the
+one reversal).
+
+- The Orrery Awakens — the keeper winds the great orrery; planets begin circling the sun-lamp
+- The Long Way Round — she enters and circles the room's whole edge to her table
+- The Glass Beside the Phone — she sings at the table where his glass sits beside a dark blank phone
+- The Eyebrow Across the Planets — a brass planet passes between the two of them mid-glance
+- The Room Turns — the rotating ring floor carries them toward each other
+- The First Close Pass — circling orbits bring them shoulder to shoulder, sparks off the sun-lamp
+- The Held Revolution — one full revolution holding the gaze while the room's couples circle
+- The Star Wheel — the dome's star field wheels overhead above the turning couples
+- The Lipstick on the Porcelain — she lifts the cup bearing her lipstick mark, his jacket on her chair
+- The Lost Place — he tells a story with his hands, loses his place, gets caught looking
+- The Second Turning — the ring counter-rotates, ending one ring closer
+- The Sparks at Perihelion — the closest pass; doors swing wide, night air rushes in
+- The Morning Vow Ring — the room's couples join hands in one ring around the orrery
+- The Gearheart — inside the orrery, great brass gears turning
+- The Distant Dance — the couple slow-dances small and far across the moonlit hall
+- The Moon Crossing — the moon crosses the dome panel by panel
+- The Step Back — she steps out of his orbit and the ring carries her away
+- The Long Way Round Again — her return arc around the orrery lands her back before him
+- The Merged Orbit — the couple dances at the centre while the planets circle them
+- The Vow at Closest Point — foreheads nearly touching, hands held, slow sway
+- The First Light — dawn brightening through the dome as she sings the outro
+- The Held-On Orbit — holding on, circling slowly in the growing light for the final hook
+- The Empty Dome at Dawn — the empty room, orrery still turning, two glasses on the table
