@@ -594,3 +594,42 @@ sub-cuts across six donor stagings, not per-word generation (intake ruling).
 | S11 | Inv. The Slam & Slide | Bursts through the door, slides down the wall in relief, thumbs-up to camera on the final shouted "Poop!" |
 | S13 | Inv. The Platform Dodge | Ducking and weaving through grown-adult platform commuters (chant donor) |
 | S14 | Inv. The Walkway Ride | Straddling the airport moving-walkway handrails, riding and chanting at camera (chant donor) |
+
+## MV-24 — "The Jelqer" (plan locked 2026-11-20, in production)
+One coherent elsewhere held for the whole song: DUSTWATER, a dusty frontier
+town (one main street + desert flats + mesa rim), light arc golden hour →
+dusk → lantern night → dawn → midday → sunset. The crude sheet ships as a
+clean comedy western: an old storyteller (Old Eli) sings the tale from the
+saloon porch while the Drifter — a charming rogue — acts it out in wordless
+covers. The crudest lines are covered, never depicted (L03/L16 rope +
+neckerchief rhymes, L11 firework pun, L12 boot-polish pun). All 23 events
+invented for this build; none of MV-22/23/25/26's reused (MV-23's tailor
+shop western stagings — hat-tip entrance, strut, mirror check, swing-door
+entrance, hat toss — are NOT repeated; S04 here is an ejection OUT of the
+doors). Declared bookend rhyme: S01 head-on charge → S23 away-gallop.
+
+| Slot | Event | Staging note |
+|---|---|---|
+| S01 | Inv. The Dustwall Arrival | Frame 0 mid-gallop straight at camera across desert flats, dust wall behind; thunders past, dust swallows frame |
+| S02 | Inv. The Wrong-Way Posse | Posse gallops along the mesa rim the wrong way; the Drifter pops up from behind a foreground rock, grins, ducks |
+| S03 | Inv. The Main-Street Scatter | Ride down main street at a retreating camera; grown townsfolk dive into barrels / under porches; hat tipped to each |
+| S04 | Inv. The Swing-Door Ejection | Backs OUT of the saloon doors hands up, barkeep shaking a fist; mock bow to the applauding crowd on the patter beat |
+| S05 | Inv. The Poster-Wall Peek | Slides in behind a barrel stack, peers at a wall of BLANK weathered posters, pulls his hat lower, slides out |
+| S06 | Inv. The Porch Gathering | Dusk: grown townsfolk settle around Old Eli on the saloon porch; push-in as he opens his mouth into the first line |
+| S07 | Inv. The Tale Opens | Eli sings L01+L02 from the porch, leaning in hard on "wanted man" (hook test scene) |
+| S08 | Inv. The Lariat Twist | Wordless cover for L03: the Drifter idly twists a lariat loop in both hands at a hitching post |
+| S09 | Inv. The Story Promise | Eli sings L04+L05, guitar neck pointed at the crowd on "tell you" |
+| S10 | Inv. The Ridge Silhouette | Night: rider silhouette crosses the ridge under a huge moon, horse rears mid-crossing |
+| S11 | Inv. The Warning Verse | Lantern-lit Eli sings L06+L07, playful fist-shake on "fight"; grown crowd mock-gasps |
+| S12 | Inv. The Hush Verse | Eli near-whispers L08+L09; grown crowd (40s–60s) exchanges worried looks; no young person anywhere |
+| S13 | Inv. The Dawn Posse | First light: Sheriff + four grown deputies saddle up, mount in sequence, ride out single file |
+| S14 | Inv. The Hay-Cart Hide | Posse thunders past foreground; the Drifter burrows into a hay cart, hat + eyes above the hay, then sinks |
+| S15 | Inv. The Rooftop Creep | Wordless cover for L10: tiptoe along a rooftop ridge, one blink-freeze at a rooster's crow; townsfolk point up |
+| S16 | Inv. The Firework Supernova | Wordless cover for L11: a firework rocket bursts into a huge star over the town |
+| S17 | Inv. The Boot Polish & The Empty Cell | Wordless covers for L12+L13 in one wide shot: boot polished foreground; Sheriff stares into the EMPTY jail cell, head-shake at the sky |
+| S18 | Inv. The Tumbleweed Verdict | A lone tumbleweed snags on the jail steps; the Drifter pops up, snatches his forgotten hat, gone |
+| S19 | Inv. The Tale Retold | Midday porch, bigger crowd swaying (mouths closed); Eli sings the L14+L15 repeat |
+| S20 | Inv. The Neckerchief Wring | Wordless cover for L16: he wrings out his wet red neckerchief over a trough, snaps it straight |
+| S21 | Inv. The Tell-Ya Lean | Eli leans further at camera on each of the four "I tell ya"s, arm sweep on "A story 'bout the Jelqer" |
+| S22 | Inv. The Final Accusation | Eli stands, points straight at camera on the last line; crowd rises behind him |
+| S23 | Inv. The Sunset Ride-Off | Gallops away into a huge sunset; half-turns in the saddle, tips his hat back at town (bookend of S01) |
