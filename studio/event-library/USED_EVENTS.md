@@ -633,3 +633,41 @@ doors). Declared bookend rhyme: S01 head-on charge → S23 away-gallop.
 | S21 | Inv. The Tell-Ya Lean | Eli leans further at camera on each of the four "I tell ya"s, arm sweep on "A story 'bout the Jelqer" |
 | S22 | Inv. The Final Accusation | Eli stands, points straight at camera on the last line; crowd rises behind him |
 | S23 | Inv. The Sunset Ride-Off | Gallops away into a huge sunset; half-turns in the saddle, tips his hat back at town (bookend of S01) |
+
+## MV-27 — "WuBu" (plan locked 2026-11-20, in production)
+
+One coherent elsewhere: the network's own broadcast city at night — a
+rooftop antenna tower over neon streets, warehouse studio, control room.
+The HOST (grown man, mid-30s, navy broadcast jacket with gold trim, gold
+broadcast microphone) works the night shift; verses are the grind,
+choruses are the city chanting his name back, escalating street → crane →
+balcony relay → whole skyline → dawn. All 23 events invented for this
+build (none of MV-22/23/24/25/26's reused). Declared recurring motif THE
+ANSWERING CITY (escalation of answering scale, distinct motion motif per
+slot); tower bookends S01/S23 (lights cascade ON at night / OFF at dawn).
+
+| Slot | Event | Staging |
+|---|---|---|
+| S01 | Inv. The Signal Ignition | Frame 0 mid-leap: host slams the tower master switch, skyline lights cascade on; lands, grabs gold mic, shouts "Let's go" |
+| S02 | Inv. The Name Wave | Ripple wave of raised hands passes row by row through the street crowd as the chant travels; host leads from a rolling platform |
+| S03 | Inv. The Billboard Bloom | Blank billboards bloom with pure light one after another on "more and more"; confetti cannons on "never stop" |
+| S04 | Inv. The Drone Relay | Camera drones swoop in formation passing a glowing baton; final dive to the control-room door for the crew's "Let's go" |
+| S05 | Inv. The Night-Shift Desk | Host sings at the control-room desk under a lamp, moon rising in the window behind him |
+| S06 | Inv. The Two-Days Chair Glide | Kicks off from the desk and glides across the studio in his chair, singing the whole ride |
+| S07 | Inv. The Drawer Dream | Opens the desk drawer: a miniature glowing stage with a tiny cheering crowd inside; blank bills beside it |
+| S08 | Inv. The Switchboard Answer | Call lights blink faster; Mara plugs glowing cables into the vintage switchboard; host answers on the headset, singing |
+| S09 | Inv. The Crane Chant | Host on a rising camera crane over the street crowd, chanting the name lines down at them |
+| S10 | Inv. The Rooftop Echo | He shouts across the skyline; windows light up in answering rows on each call |
+| S11 | Inv. The Growing Light Rig | Crew strings festoon lights across the rooftop; every "keep it growing" adds another glowing strand |
+| S12 | Inv. The Warehouse Load-In | Host sings while pushing a rolling road case through the warehouse load-in |
+| S13 | Inv. The Tape Box Treasure | Opens a box of old tapes, threads a reel-to-reel; spinning reels throw light patterns over the backroom-glow lines |
+| S14 | Inv. The Fader Fire | Dex rides the mixing-desk faders like keeping a fire lit; host sings the pre-chorus over his shoulder |
+| S15 | Inv. The Balcony Chant Relay | The chant passes balcony to balcony down the street, each adult group throwing one line to the next |
+| S16 | Inv. The Count-In Stomp | Crew stomps the count-in on a metal stairwell; each going/growing call answered by stomping boots + a light tier switching on |
+| S17 | Inv. The Breakdown Circle | Tight circle of adult fans around the host, call-and-response face to face, stepping one pace closer per call |
+| S18 | Inv. The Frozen Street Breath | Street frozen mid-motion while the camera dollies through; on "Say the name" everything bursts back into motion |
+| S19 | Inv. The Chant Crescendo | The circle widens ring by ring as the host conducts with the gold mic; every call doubles the voices |
+| S20 | Inv. The One-More-Time Leap | Leaps from the crane platform, lands centre of the rooftop stage on "One more time", sings the lead lines at camera |
+| S21 | Inv. The Skyline Chorus A | Hundreds of lit windows, crowds on every rooftop chanting; camera sweeps as each district joins |
+| S22 | Inv. The Loudest Window | Every rooftop erupts with raised light wands and sparklers on the loudest window of the song (232s) |
+| S23 | Inv. The Dawn Salute | Dawn over the tower (bookend): lights switch off as the sun rises; host waves once, windows blink back |
