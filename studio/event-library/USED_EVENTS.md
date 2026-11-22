@@ -702,3 +702,37 @@ one reversal).
 - The First Light — dawn brightening through the dome as she sings the outro
 - The Held-On Orbit — holding on, circling slowly in the growing light for the final hook
 - The Empty Dome at Dawn — the empty room, orrery still turning, two glasses on the table
+
+## MV-29 — "Dario Belongs in the Rubber Room" (plan locked 2026-11-21, parent brief)
+
+World: THE PADDING SPREADS — a white padded cell invades every
+location panel by panel (AI-lab office, keynote stage, bell floor,
+boardroom, war room, chip-fab); final chorus + outro live entirely
+inside the rubber room. Cast: cosplay Dario (singer) + cosplay
+Huang (departing foil, never sings).
+
+- 10.1 The Signature Move — unveils the Rubber Bounce off the padded wall
+- 6.2 The Set Rebuilds — one wall panel assembles into padding behind him
+- 8.5 The Prop Swap — podium mic swapped for a cash briefcase
+- 9.5 The Parting — traders part to reveal him at the bell (ships as caption-carried cover; generation blocked x2)
+- 1.4 The Prop Comes Alive — the one padded panel bulges like it breathes; staff recoil
+- 10.4 The Unstoppable Walk — walks out on the old team; desks empty behind him
+- 5.2 Prop Cascade — white-collar staff topple like dominoes; Huang points, mouth closed
+- 5.4 The Runaway Object — a golden chip escapes; he sprints after it singing (L14 ships as beat-cut montage cover, structural pacing)
+- 8.1 Pose-Strike Chain — each hook pose snaps another chair/wall padded
+- 5.1 The Chain Reaction — tabletop chain ends with the cash case popping open
+- 11.5 The Door Reveal — the door is now padded; Huang steps through and is gone
+- 8.3 Palette Snap — warm palette snaps cold blue; frost creeps over the table
+- 9.2 Scatter & Reform — staff scatter as Huang's chair sinks, swivel back in unison
+- 3.3 Reverse-Time Rebuild — papers and chips fly back together in reverse around him
+- 5.5 They Build It Themselves — padding panels bloom onto corridor walls toward camera
+- 9.4 Join-In Wave — traders join his bounce one by one (hook-2 "belong" stumble beat-cut per bad-word rule)
+- 2.3 The Wrong-Size Prop — a door-sized banknote is hauled to him on "takes the cash"
+- 4.2 The Swarm — paper tickets swarm and form a bell shape over the hook
+- 2.4 The Room Shrinks — walls slowly close in; Huang's silhouette passes the door window
+- 3.6 The Impossible Object — a cash bill hangs mid-air in impossible slow motion; flash pops
+- 9.1 The Freeze — orderlies freeze, he weaves through singing (event-read shortfall: freeze landed inverted; shipped disclosed)
+- 1.3 Costume-Peel Escalation — peels the hoodie to reveal a white padded vest beneath
+- 4.4 Object Handoff Relay — the cash briefcase is relayed hand to hand around the room
+- 7.5 The Impact Frame — bounce impact freezes a beat, then releases into the grin
+- 12.7 The Loop Close — gentle unison swaying in dawn light; final frame rhymes frame 0
