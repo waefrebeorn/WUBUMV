@@ -1,0 +1,68 @@
+# heartbeat-ledger — the GitHub leg of WuBu's external dead man's switch
+# (anti-stall design packet 2026-11-27; user approved the build).
+#
+# The WuBu VM pushes a beat timestamp to the `heartbeat-ledger` branch
+# every ~15 minutes (beat_push.sh, run by the token-free code layer).
+# This workflow checks the beat's age on a schedule and appends an
+# OK/MISS line to ledger.md on that branch — a durable off-box record
+# of every silence, and repo activity that keeps GitHub from
+# auto-disabling scheduled workflows after 60 days.
+# A MISS also opens one GitHub issue (deduped) so the gap is visible.
+# The fast pager is healthchecks.io; this leg is the ledger.
+name: heartbeat-ledger
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the heartbeat-ledger branch
+        uses: actions/checkout@v4
+        with:
+          ref: heartbeat-ledger
+          path: hb
+
+      - name: Read the beat and append the ledger line
+        id: beat
+        run: |
+          cd hb
+          NOW=$(date -u +%s)
+          NOWISO=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+          BEAT=$(sed -n 's/^last_beat_utc=//p' beat.txt | head -1)
+          BEATEPOCH=$(date -u -d "$BEAT" +%s)
+          AGE=$(( NOW - BEATEPOCH ))
+          echo "age=$AGE" >> "$GITHUB_OUTPUT"
+          if [ "$AGE" -le 2700 ]; then
+            echo "- OK $NOWISO age=${AGE}s" >> ledger.md
+            echo "result=OK age=${AGE}s" >> "$GITHUB_OUTPUT"
+          else
+            echo "- MISS $NOWISO age=${AGE}s — no VM beat for ${AGE}s (threshold 2700s)" >> ledger.md
+            echo "result=MISS age=${AGE}s" >> "$GITHUB_OUTPUT"
+          fi
+          git config user.name "WuBu heartbeat ledger"
+          git config user.email "wubu@waefrebeorn"
+          git add ledger.md
+          git commit -m "ledger: $(sed -n 's/^result=//p' "$GITHUB_OUTPUT" | tail -1) $NOWISO" || echo "nothing to commit"
+          git push origin HEAD:heartbeat-ledger
+
+      - name: Open an issue on MISS (deduped)
+        if: startsWith(steps.beat.outputs.result, 'MISS')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OPEN=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "heartbeat MISS in:title" --json number --jq 'length')
+          if [ "$OPEN" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "WuBu heartbeat MISS $(date -u '+%Y-%m-%d %H:%M UTC')" \
+              --body "The heartbeat-ledger workflow recorded a MISS: no VM beat inside the 2700s threshold (age=${{ steps.beat.outputs.age }}s). The VM may be down or token-collared. See ledger.md on the heartbeat-ledger branch. healthchecks.io is the fast pager; this issue is the durable record."
+          else
+            echo "MISS issue already open — not duplicating."
+          fi
