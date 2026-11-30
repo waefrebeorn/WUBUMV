@@ -41,3 +41,8 @@ tools/c11_flow/c11_flow
 tools/c11_flow/test_expand
 tools/c11_voice/c11_voice
 tools/c11_voice/c11_voice_asan
+
+# build artifacts: compiled binaries are not source
+tools/c11_*/*/c11_superflux
+tools/c11_*/*/c11_flow
+tools/c11_*/*/c11_tsm
