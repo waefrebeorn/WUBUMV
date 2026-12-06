@@ -19,3 +19,4 @@ genesis
 - OK 2026-12-05T18:53:16Z age=563s
 - OK 2026-12-06T00:50:17Z age=23s
 - MISS 2026-12-06T08:39:39Z age=16751s — no VM beat for 16751s (threshold 2700s)
+- MISS 2026-12-06T17:44:12Z age=49424s — no VM beat for 49424s (threshold 2700s)
