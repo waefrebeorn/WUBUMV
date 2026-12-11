@@ -151,6 +151,20 @@ whole pack.
   MV-36 (the Loremotion productions) already live. The pack's natural
   home in this project is the workstation line, not this machine.
 
+## Addendum — the deep research round (2026-12-11, later the same day)
+
+The user ordered the deep version: actually read the sources and
+actually make the improvements, on the grounds that **WUBUMV is the
+Slop Cannon bootleg**. Done in `DEEP_STUDY.md` in this folder: the
+official skill, the complete never-again list, the guide, the
+cinematography brief, and the quickstart playbook's pitch/plan
+sections, read in full and distilled. The improvements were applied
+to `THE_WUBU_MV_PLAYBOOK.md` — plan shape (§4), reference craft (§5),
+prompt discipline (§6), take gates (§8), the Whisper corroboration
+(§3), and a new §16, the bootleg map. The reading queue below is
+mostly closed by that round; what remains is the two case studies as
+full standalone studies.
+
 ## Open threads (the reading queue)
 
 1. The quickstart repo's docs set in full — guide, mistakes,

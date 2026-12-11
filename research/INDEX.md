@@ -54,7 +54,9 @@ media lives in the Hugging Face dataset.
 - `home-slopcannon/` — the Home Slop Cannon pastes the user gave his
   other agents (2026-12-11), kept verbatim, with WuBu's study notes
   (agreements and disagreements with this project's own record) and a
-  full annotated link registry. Start at `home-slopcannon/STUDY_NOTES.md`.
+  full annotated link registry. Start at `home-slopcannon/STUDY_NOTES.md`;
+  the deep-research round and the playbook amendments it produced are in
+  `home-slopcannon/DEEP_STUDY.md`.
   1,600+ notes behind the corpus — brainrot soap and Cantina studies,
   coal-mine meme research, dynamic graphics method, five-shows craft,
   devil's-advocate passes, fix-all research waves.

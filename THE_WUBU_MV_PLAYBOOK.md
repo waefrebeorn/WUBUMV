@@ -49,6 +49,8 @@ Do all of this before planning a single scene.
 5. Build the lyric timeline by **forced alignment**: the sheet's words aligned onto the real audio. This produces SONG_WORDS.json — the single timing source every later step reads. Count and record confirmed/inferred/unmatched lines; unmatched lines get hand-placed or the scene over them is planned as a cutaway.
 6. Map the non-lexical vocals: ad-libs, chants, laughs, breaths, "yeah"s. They are staging material (a chant can carry a crowd scene) and sync hazards (a mouth moving on a non-word still has to land on the sound).
 
+**Corroboration from the Cannon's own record (2026-12-11):** the hosted SlopCannon pipeline runs on Whisper timestamps, and its never-again list concedes twice that raw Whisper drifts ~1 second early after silence and cannot be trusted around sustained held notes or post-solo verse entries — their fix is to snap onsets to the clean vocal waveform and review lip-sync at playback speed. Both halves are already law here (forced alignment is the clock; the ear test runs at playback speed). Even the pipeline that uses Whisper does not trust it raw.
+
 **Affordability check, before planning:** count the scenes the budget can actually land. Planned scenes ≤ generation budget × measured landing rate × 0.8. If the plan needs more scenes than the budget lands, cut scenes on paper, not in the volley.
 
 ## 4. PRE-PRODUCTION — THE SCENE PLAN
@@ -62,6 +64,13 @@ MV_PREPRO.md lists every scene in song order. Each scene gets:
 - **The banger test.** Frame 0 is the peak image — the strongest frame of the whole video is its first frame, not a warm-up. The first cut lands at or before 2.5 seconds.
 - **Energy arc.** Cut density follows the song's energy, measured across shipped builds: intro ~12–20 cuts/min, verse ~20, chorus 40–66 cuts/min, bridge 15–25, outro 10–15. These are planning guides; the pacing law (section 8) is the hard gate.
 - **The FULL RESTAGE shape** (learned from the scene's best practitioner): when restaging or covering a known performance shape, restage the whole arc — build, peak, release — not a highlight fragment.
+- **The one-page song score comes first.** Before any scene is written: each section with timestamps, its energy, its visual family (location/angle set), the escalation planned for each chorus, and the one money shot placed on the biggest musical moment.
+- **CAST LIMIT, per scene.** Every scene names the only characters allowed in it ("the only named character in this scene is X; no lookalikes; everyone else is nobody"). A character never appears before their entrance — earlier scenes write their spot EMPTY. The shared style text never names or describes a character: naming leaks cast into scenes they do not belong in (the Cannon's quickstart ships a linter for exactly this failure; the bootleg equivalent is a text scan of the shared blocks before the first fire).
+- **Location caps and the lookalike flag.** Cap the scenes per location in the plan. If ~10% or more of the scenes will look alike, flag it in the plan before firing, not after.
+- **Lead share.** The lead is on camera for no more than about half the runtime. Long singing windows are split with no-face story cutaways; sync only matters while the face is on screen.
+- **Every plan fact names its shot.** For each fact the plan asserts, name the scene and the visible thing that carries it, and keep it through the prompt stage. A fact nobody can point at on screen is not in the video.
+- **Silent beats can be stills.** A stare, a narration beat, a card can be planned as a local still with a push or zoom (form family F, section 12) instead of a fired take — the Cannon's record has one build where 8 of 24 scenes done this way cut the cost by roughly a third. Plan them as stills on paper, not as failed takes.
+- **The standing cinematography brief** (condensed from ViceLitty's brief, via the Cannon's record): coverage like a professionally shot film — three-quarter views, side profiles, over-the-shoulder, low and high angles, wides, mediums, tight reaction close-ups, detail inserts. Singers default to three-quarter / medium close-up with the mouth visible, never lens-staring; nobody looks into the lens unless the shot asks for it, and a three-quarter framing names its off-camera gaze target or the model defaults to a lens stare. No repetitive straight-on centered compositions, no symmetrical lineups, no weightless floating cameras, no constant push-ins. No two figures mirror each other unless choreographed; background activity is independent, never unison. Characters are already engaged in their activity when the shot begins; reactions come through specific changes in attention, not face-stretching. **Deliberate exceptions are named in the plan with their reason** — centered symmetry for a chosen eerie or deadpan beat, the lens stare for one menace beat, a marked axis flip for a reality break — so nobody "fixes" them later. Shot-for-shot parody matches outrank every line of this brief.
 
 Continuity between scenes is planned here, not improvised later: scenes chain **last-frame → first-frame** (the final frame of take N becomes the reference image for take N+1), and long scenes use **resume chaining** (generate, take the tail frame, continue). Cuts land **in motion** wherever possible — a moving camera or moving subject across the cut hides the seam and carries energy.
 
@@ -82,6 +91,12 @@ Getting the same person, recognizably, across 20–40 generated takes is the har
 7. **The buff pass:** exaggeration goes in the body, faces stay faithful. (The user's favorite read of a recurring character was the exaggerated-body version.)
 8. **Body placement law:** butt on the back only. (Earned the stupid way.)
 9. **Master-set drift repair:** keep a master set of approved stills per character. When a take drifts, repair against the master set — re-anchor with the master images, do not just re-roll and hope.
+10. **Face + full-body pair, bound as one person** (the Cannon's rule, confirmed by our drift record): every recurring character carries both a full-body/outfit ref and a dedicated hi-res face close-up, and every prompt that uses them binds the two as one person. Full-body alone drifts faces on singing close-ups; face alone loses body proportions. When a real face is the source, the real photo anchors first and is never beautified; the face close-up is made from both the full-body ref and the original photo, so the outfit matches while the face stays anchored to the real source.
+11. **Refs are made on the character's home background** — the location they are mostly seen against, never a studio void or a grey lineup backdrop. A ref's background follows the character into close-ups set elsewhere. Every close-up carries a background lock naming its plate, and every scene with a character carries a location ref. Location plates are people-free and are inspected in full before firing: the Cannon's record has a plate's backwards basketball hoops inherited across 27 scenes because nobody looked.
+12. **Eyes need a real-eye ref.** If eyes show in the video (glasses or mask come off), a ref showing the real eyes is in the bank before firing. Faces that drift at distance carry 2–3 face refs (front, three-quarter, profile) and sing their lines in MCU/CU, never in mid or wide shots.
+13. **A reference beats the prompt for wardrobe and state.** A new look is a new ref, attached only to its scenes. A lasting change (injury, damage, costume state) gets its own ref, made as an edit of the approved master — never described in words only.
+14. **A face ref is attached once per scene.** When one actor plays two roles sharing a face, the face ref attaches once; the roles carry separate full-body refs and separate speaker identities, and shared scenes state they are two separate people with the same face who never swap clothes.
+15. **Hero props get their own ref.** A logo or hero prop that must stay crisp in wides gets a dedicated prop ref attached alongside the character refs — never buried inside a character ref or a shared crowd ref. Screen graphics are described, never attached as prop refs. On-screen text is never generated; it is added in post (section 10).
 
 ## 6. GENERATION — FIRING TAKES
 
@@ -110,6 +125,11 @@ Prompt discipline:
 - **Negation rules differ per model.** Some models honor "no X," some treat a negative list as a menu. The photoreal-negative-list trap: a long list of "no blur, no distortion, no extra fingers" on a photoreal prompt measurably made outputs worse and refusals likelier. Use positive statements of what IS in frame; use negatives sparingly and only where that model is measured to honor them.
 - **Transliteration prompting:** for lyrics in another language or names the singer must pronounce, spell the generation prompt's lyric line phonetically so the mouth shapes come out right. The true lyric sheet remains the QC authority — transliteration lives in generation prompts only, never in the sheet, the subtitles, or the record.
 - **Role sentences with negative boundaries:** when a character must NOT do the obvious thing ("the guard does not react"), state the role and its boundary as a positive hold: what they do instead, held for the duration. Binding stability comes from repeating the hold, not from the word "don't."
+- **Orientation and motion vector, per subject, per scene** (the Cannon's official syntax): every named subject gets its facing and travel direction stated — "(profile, facing frame-left; walks right to left, easy pace)." Characters walking toward a frontal camera are written as a backward-tracking camera; tracking behind them is "seen from behind, backs to camera," so front-facing portraits are not animated walking backward.
+- **Blocking is restated, never inherited.** Multi-person scenes carry a written blocking map (seat by seat in a car; side of frame and depth for each person), and every scene restates who is sitting, standing, or on the floor. Posture implied from the previous scene is how people swap places between cuts. A look between two people gets its own single — never "looks back at her" inside a two-shot.
+- **Concrete space, in words and feet.** No vague distance words ("distant," "silhouettes") — the model amplifies them literally; write proximity in feet and show emotional distance as body language (turning away). Rooms get size locks ("small, cramped, packed, no empty floor"); a bare room name renders as an arena. Never name a set piece the location plate does not show. A vehicle interior needs its own dedicated interior plate or the seating scrambles.
+- **Describe bodies positively.** State what the body IS ("one smooth body, two arms, two legs"); a negative ("no tail") makes the named thing more likely. Crowds and transformations carry "exactly two arms" and "each character exactly once." Any raised arm names where both hands are. Never turn a character back-to-front in one take — a third arm grows; cut instead. For non-human characters keep the camera in front: the model invents whatever the ref does not show, and orbits and back views grow tails, extra faces, and duplicates.
+- **Trigger words are prompt poison.** Freeze and horror words ("stop cold," "freeze," "scared out of her mind") and un-timed speech words ("he does not sing," "whispers") break takes; describe concrete physical actions in a fully lit room ("lips pressed together"). Profanity substrings and weapon/standoff words trip input filters even inside innocent words — convey tension through posture, lighting, and eye contact (see also the bisection triggers, section 7.4).
 
 ### Volleys
 
@@ -147,6 +167,8 @@ Every take passes the gates before it may enter assembly. The gates are defect-c
 - **G7 — Lyric truth (the screening gate):** ASR the take's own audio (Checkpoint B config: distil-large-v3, vad_filter on, no conditioning on previous text) and compare against the sheet. **Wrong-lyric overlap < 0.5 = reject.** Screening thresholds: avg_logprob ≥ −1.0 and mean word probability ≥ 0.5 to pass screening; shipped takes measured at 1.00. Hand-check overrides exist for known ASR failure modes (ASR mishears names and homophones — a flagged take gets a human-ear listen before rejection, and the ASR error is logged, not silently fixed).
 - **G8 — Sync class:** SyncNet-class check on singing takes classifies the mouth performance as usable / warpable / hopeless before assembly time is spent on it.
 
+**Non-singer rules (from the Cannon's record, each one paid for there):** never show a non-singer during a lyric without the singer in the shot. Two characters who share the same voice never share a singing shot. A singing take that runs 3+ seconds past its last line with the singer's face on screen is cut at the line end or covered with a planned cutaway. Nobody in frame is idle while someone sings: non-singers get a small specific object or fidget — never default bobbing or waving, never unison movement or staring. A band on stage is restated whole in every wide: no member missing, no instrument unplayed or swapped, and the drummer never centered directly behind the lead singer in a wide.
+
 **The wordmark gate (hard fail — user ruling, 2026-10-11):** any frame showing UNC's hoodie must read exactly "~ WuBu ~" in yellow/gold — the tildes are part of the wordmark ("~ WuBu ~ is ~ WuBu ~"). A drifted wordmark is a hard QC fail across every build: re-fire once; if the re-fire drifts too, the take does not ship.
 
 **The singing-sample rule:** judge a singing take on samples at 2s, 5s, and 8s — a take that performs only in its first two seconds is a 2-second take wearing a 10-second coat; plan its slot accordingly.
@@ -157,6 +179,9 @@ Every take passes the gates before it may enter assembly. The gates are defect-c
 - A contact sheet is NOT a drift check. When two reads of the same sheet disagree, widen the sample (an 8-frame tile across the take) instead of picking a winner.
 - Never judge a small object by region averages — threshold the pixel difference, cluster the hits, require a spatial pattern. Region means dilute a small moving object below the noise floor.
 - Never read emotion off a still. A mid-speech open mouth reads as emotion to almost every reviewer; check whether it is a speaking beat before calling it an expression break. Emotion is judged on 1–2 second moving windows only.
+- Check the opening frames of every take. A stray opening empty-plate flash is covered by extending the previous take's spare tail — a free fix, not a re-fire.
+- Watch the end of every take, not just frame 1. Takes die at the tail; the 2s/5s/8s sampling rule exists because of it.
+- **One failed reroll, then fix locally.** Never reroll the same scene more than once. After one failed reroll, the fix is local and free — trim stray opening frames, cover with a cutaway, edge-crop, zoom a still — before a flaw is accepted and disclosed under law 9.
 
 ### 8.2 The ear test (governs the master)
 
@@ -289,6 +314,25 @@ MV work is song-driven, but the same laws govern any spoken line, title card tex
 - **Same-day refires of refused setups** — 1-for-19. Banned (7.2).
 - **Portrait conditioning still** silently set a portrait aspect. Fix: aspect stated in text, every prompt (6).
 
+## 16. THE BOOTLEG MAP — THIS PIPELINE AGAINST THE CANNON
+
+The user named it on 2026-12-11: **WUBUMV is the Slop Cannon bootleg.** Same machine, built from our own parts, run under our own laws. The map, so the next agent can see the whole thing at once (the full research is in `research/home-slopcannon/`):
+
+| Hosted Cannon | The bootleg (this playbook) |
+|---|---|
+| Reference Bank — named stills, subset per scene | Master set + identity canon, per-figure conditioning route (§5) |
+| Producer — project-aware planning chat | MV_PREPRO + per-line visual sheets, written before any fire (§4) |
+| Scene timeline scored against word timings | SONG_WORDS.json by forced alignment — our clock is stricter than theirs (§3, §9) |
+| Singing spans + immutable singer→speaker map | SINGING / CUTAWAY per scene + the singer map in the prepro (§4) |
+| Timed-plan validator (5–15s scenes, cast kinds declared) | Plan discipline: CAST LIMIT per scene, cast kinds named in the canon, scene spans from the timeline (§4, §5) |
+| Fire — parallel volley, exact quote first | Volleys of ≤6, hook scene first; no quote because there is no spend (§6) |
+| Take check against the cast's reference pictures | G1–G8 gates + the ear test (§8) |
+| Reroll failed scenes only | One re-fire on one named axis, then a free local fix, then ship with the flaw disclosed (§7, §8) |
+| Server assembly, master at PTS 0 | The ribbon method and the master recipe — the same law, kept independently (§9, §11) |
+| Credits + human approval of every exact spend | Never-pay law (§1.3); the user's standing autonomy replaces per-quote approval |
+
+Where the bootleg deliberately differs: their generator takes audio in and locks lip-sync natively — ours takes no audio, so we measure against the song and conform in assembly (§9). Their default clock is Whisper with waveform snapping; ours is forced alignment only, and their own never-again list concedes why (§3). Their stack is a hosted credits system or a GPU box; ours is free routes and a CPU-only box (§1.3). The discipline — reference banks, timed plans, cast locks, take gates, one honest master — is the same discipline, and it is the part that was ever worth copying.
+
 ---
 
-*Source record: the Slopcannon skill (full pipeline manual), the video-api-mastery lab notes, the visual-forms catalog, the MV-1…MV-34 production folders and learning logs in this repo, and the user's verdicts as recorded in memory. Where this playbook and a project folder disagree, the project folder is the record of what actually happened; this playbook is the method that came out of it.*
+*Source record: the Slopcannon skill (full pipeline manual), the video-api-mastery lab notes, the visual-forms catalog, the MV-1…MV-34 production folders and learning logs in this repo, the Home Slop Cannon research pack and the Cannon's own published documents as studied in `research/home-slopcannon/` (2026-12-11), and the user's verdicts as recorded in memory. Where this playbook and a project folder disagree, the project folder is the record of what actually happened; this playbook is the method that came out of it.*
