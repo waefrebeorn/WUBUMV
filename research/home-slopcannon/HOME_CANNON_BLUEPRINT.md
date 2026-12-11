@@ -178,6 +178,14 @@ rule at every step.
   re-dubs; ffmpeg for timing). Regenerate only what post can't
   fix. A take that fails the same way twice gets its inputs
   changed, not a third identical roll.
+- The retake shelf, before any re-roll: H3Retake regenerates one
+  window of a finished take with the rest frozen (same sampler
+  and sigmas as the original render); the Audio Retake Studio
+  replaces a dialogue line and repaints the mouth; TaoMate-FVSR
+  repairs a soft or wrong-mouthed face against the soundtrack;
+  Paintaplate carries a first-frame paint through the whole
+  shot. Our own plan lint and sync measurer are C11 programs in
+  `tools/c11/` — zero dependencies, fixture-verified.
 
 ## 7. Assembly — the song is the master
 

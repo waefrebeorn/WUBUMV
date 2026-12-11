@@ -107,20 +107,26 @@ official turnaround template.
 | InstantCharacter README (Tencent Hunyuan) | READ — 28 steps / guidance 3.5, <22 GB offload build |
 | Hosted API + company-integration references | SKIMMED — hosted-service surface; structure noted, not applicable locally |
 
-## Ring 4 — found while chasing the above, queued
+## Round 5 (2026-12-11) — read/studied, written up in SAUCE_ROUND_5.md
 
-- InfiniteYou and InstantCharacter primary repos (workflow detail).
+| Source | Status |
+| --- | --- |
+| H3Retake + Retake Stitch (ComfyUI-H3-Multishot / Director pack) | STUDIED — window regeneration with frozen latents; same-sampler rule; grid snapping |
+| H3 Audio Retake Studio (+ its Motion-Context-MultiRef and FaceRefine dependencies) | STUDIED — dialogue-line repair, joint retake, tracks mode |
+| H3 Audio Smear / Audio Recover (the de-roping hold-map chain) | READ — audio retimed with the video's own hold map; presence-band cost measured |
+| TaoMate-FVSR + TaoMate-RefVSR (TaoLive AIGC) | STUDIED — audio-driven face repair (LPIPS 0.0793 / Sync-C 7.413, with the PSNR caveat); RefVSR as a third finish |
+| NKD Event Curve (NKD Basic Tools) | READ — drawn event-timing curves for H3 |
+| Ainvfx Paintaplate | READ — first-frame paint carried through the shot, untouched pixels identical |
+| InfiniteYou + InstantCharacter repos | READ in round 4 (see table above) |
+
+## Ring 4 — still queued
+
 - FLUX.2 klein multi-reference guide (docs.comfy.org).
-- TaoMate-FVSR (audio-driven face restoration, ComfyUI, Nov 2026).
-- H3 Audio Retake Studio (change a line in a finished clip, repair
-  sync, local H3).
-- NKD Event Curve (drawn event-timing curves for H3).
 - Qwen-Image-Edit "1 Click Multiple Character Angles" and "Multiple
   Angles with 3D Camera Node" (comfy.org catalog).
 - LTX-2.3 IC-LoRA Reference Sheet Control (comfy.org catalog).
 - Wan2.2 Animate / Wan Animate 2 (motion transfer, character
   replacement); Wan2.1 InfiniteTalk (singing characters).
-- Ainvfx Paintaplate (paint one frame to fix a whole shot).
 - ComfyUI-call-sheet (Krea 2 shot builder).
 - FL Audio Music Video Sequencer, Fill-Nodes (beat-pattern shot
   plans — READ via its comfy.icu page this round).
