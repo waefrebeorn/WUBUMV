@@ -22,11 +22,27 @@ lives here.
 - One 16:9 master only per MV; the song is the tempo gospel.
 - SLERM: everything here is rebuilt from scratch, not forked.
 
-## What stays in wubutv-network (for now)
+## The project archive (complete as of 2026-12-11)
 
-The MV project histories (MV-2…MV-14 ledgers, plans, QC) and the episode
-factory. They move only once the live pipeline is quiet, so nothing breaks
-mid-build.
+All 34 MV project histories live here now, under [`projects/`](projects/):
+every project's intake sheet, audio analysis, lyric timeline, scene plan,
+take history, cutlist, QC record, and completion record — plus a
+`PROJECT.md` dossier in each folder that tells the story of how that video
+was made: the plan, the generation fights, the rejections and re-fires, the
+versions, and where it shipped. Start with
+[`projects/README.md`](projects/README.md) for the full index.
+
+The method itself is written down in full:
+
+- [`THE_WUBU_MV_PLAYBOOK.md`](THE_WUBU_MV_PLAYBOOK.md) — the complete
+  method: intake, measurement, scene planning, casting and likeness,
+  firing takes, refusal doctrine, the QC gates, assembly and word-sync,
+  subtitles, master spec and delivery, and the failure museum.
+- [`THE_SINGING_TAKE_GUIDE.md`](THE_SINGING_TAKE_GUIDE.md) — how singing
+  takes are prompted, screened, and synced.
+- [`skills/slopcannon/`](skills/slopcannon/) — the pipeline manual in
+  stage-by-stage references (intake, direct, timeline, fire, QC,
+  assemble).
 ## Learn the system
 
 Start at [`docs/README.md`](docs/README.md) — architecture, getting-started,
