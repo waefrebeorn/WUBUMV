@@ -45,8 +45,8 @@ tried are named), **QUEUED** (located, not yet read).
 | AGENTS.md (kit house rules) | STUDIED (round 3) |
 | tools/lint_cast.py (full source) | STUDIED (round 3) |
 | examples/ (real planning conversations, incl. pyramids) | QUEUED — folder not enumerated (GitHub API rate limit hit during this round); the pyramids conversation's moves are summarized inside glass-bead-game.md |
-| Ironic case-study post (x.com/AirBuddDwyer/status/2074545129844281742) | GONE — FxTwitter API and vxTwitter both return NOT_FOUND (tried 2026-12-11); the guide's own summary (22 scenes / 13 stills / 0 rerolls) is captured |
-| SexyBack case-study post (x.com/AirBuddDwyer/status/2083744915277226406) | GONE — same routes, same result; guide summary captured (29 scenes / 26 stills / 3 rerolls); its contact-sheet image URL survives in the guide |
+| Ironic case-study post (x.com/AirBuddDwyer/status/2125693905689825491 → article 2125690148205821952) | STUDIED — CORRECTED 2026-12-11 (link audit): the post is an X Article and its full text rides in the FxTwitter status response's article field. The IDs tried earlier (2074545129844281742) are dead but were never the case-study post. Full text read; findings in research/link-audit-20261211/MISSED_SAUCE.md §1 |
+| SexyBack case-study post (x.com/AirBuddDwyer/status/2126696198840992074 → article 2126694966713827328) | STUDIED — same correction; full text read (lead-only stem rule, crowd sheets, grey-dissolve mechanism) |
 | Ironic 13-refs contact sheet (image) | NOTED — image artifact, not text; existence and role recorded |
 
 ## Local pipeline repos (Batch 2 + Paste 01)
@@ -57,8 +57,8 @@ tried are named), **QUEUED** (located, not yet read).
 | Tap-to-Screen, Civitai 3011810 | READ (full model page) |
 | MiniMax H3 Contex-Loop chains (Paste 01 mention) | COVERED BY FUNCTION — no single repo located; the mechanism (context-window chaining) is documented in Tap-to-Screen's One-take mode and the H3 Toolkit's long-form nodes |
 | VisualFrisson/ComfyUI-OneShotMV (paste said "bradsec") | READ via primary coverage (aifilmhq entry + repo located); README QUEUED |
-| SingSync (paste said "bradsec/SingSync") | NOT LOCATED — cited owner 404s; no repo found under that name this round |
-| ComfyUI-AudioLoopHelper (paste said "bradsec") | NOT LOCATED — same |
+| SingSync (real repo: SasanSeyedi/singsync; paste 01 said "bradsec") | STUDIED — CORRECTED 2026-12-11 (link audit): README read in full; its per-clip retime system is written up in research/link-audit-20261211/MISSED_SAUCE.md §1 |
+| ComfyUI-AudioLoopHelper (real repo: fblissjr/ComfyUI-AudioLoopHelper) | READ — CORRECTED 2026-12-11 (link audit): README read in full (frozen audio, keyframe re-anchoring, retake workflow, audio-only IC-LoRAs) |
 | HumanjavaEnterprises/comfyui-lsdub (the real LSDub) | READ (site, changelog, registry, coverage) |
 | lsdub.vidbnch.app / lsdub.sndbnch.app | READ |
 | Ckuf111/LilyCut | READ via primary coverage (three independent write-ups agree); README QUEUED |
@@ -72,10 +72,10 @@ tried are named), **QUEUED** (located, not yet read).
 | LyAhn/VidBoard | READ (README in full) |
 | ddeeezzz/music_video_pipeline | READ (README, design principles + module map) |
 | music-generation-mcp (PyPI) | READ (full PyPI page) |
-| emperiusm slopcannon-music-video skill (skillsdirectory) | NOT FOUND at the cited path (404); it is a wrapper listing for the same workflow — no unique content identified |
+| emperiusm skill (skillsdirectory) | CORRECTED 2026-12-11 (link audit): the real listing is skillsdirectory.com/skills/emperiusm-comfyui-video-builder-agent-music-video (returns 200; the slug tried in round 3 was guessed and wrong). A ComfyUI Video Builder MCP skill with frame review, ≤3 rerolls — wrapper, no unique craft identified |
 | igorls/comfyui-h3-editor | READ (README in full) |
 | vincitamore/hermes-slopcannon | READ (refresh; studied originally 2026-11-02) |
-| Yvann-nodes | NOTED — node pack family (ComfyUI-Yvann / Audio Reactive etc.); no MV-specific doc located this round |
+| Yvann-nodes (yvann-ba/ComfyUI_Yvann-Nodes) | READ — CORRECTED 2026-12-11 (link audit): audio-reactivity node pack (AnimateDiff/IPAdapter era); reference for audio-reactive non-singing layers |
 | SteamTrain Civitai 3065350 | WRONG ID — resolves to an unrelated novelty GTA workflow; the Suno→LTX workflow described in the paste was not found at that ID |
 | comfy.org Max Lip Sync workflow page | PARTIAL — the URL resolves to the workflow catalog (the specific workflow's detail did not render); catalog surfaced ring-4 neighbours (below) |
 | docs.comfy.org MiniMax H3 guide (overview) | STUDIED (round 3) |

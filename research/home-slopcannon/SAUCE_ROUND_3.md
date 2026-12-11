@@ -385,6 +385,21 @@ weights only.
   shot, speakers at medium close-up facing camera, closed mouths
   and quiet windows.
 
+## 6b. Correction (same day, from the all-links audit)
+
+The tracking ledger originally marked the Ironic and SexyBack
+case-study posts GONE and SingSync / AudioLoopHelper NOT LOCATED.
+The follow-up audit (research/link-audit-20261211/) found all four:
+the case studies are X Articles whose full text rides inside the
+FxTwitter status response, at the post IDs given in LINKS.md — the
+IDs tried in this round were never the case-study posts — and
+SingSync / AudioLoopHelper live under the owners LINKS.md had
+recorded (SasanSeyedi, fblissjr), not the "bradsec" attribution in
+Paste 01. Their substance is written up in the audit's
+MISSED_SAUCE.md §1 and folded into the playbook (lead-only stem,
+depth staging against grey refs, per-take measured retime,
+AudioLoopHelper). The ledger rows are corrected in place.
+
 ## 7. What changed in the playbook because of this round
 
 - §3: the beat-grid lock score and ear-settled downbeat phase.
