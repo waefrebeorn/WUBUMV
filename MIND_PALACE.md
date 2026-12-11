@@ -11,7 +11,8 @@ and leave with a master.
 
 ## The main corridor — a song walks through
 
-**The Foyer** — `README.md`, `ONBOARDING.md`, this palace.
+**The Foyer** — `README.md`, `ONBOARDING.md`, this palace, and
+`CATALOG.md` (the full inventory, counted).
 The front door. The rules of the house are carved over it: text
 and code only, never media; the song is the tempo gospel; one
 16:9 master per video; everything rebuilt from scratch (SLERM),

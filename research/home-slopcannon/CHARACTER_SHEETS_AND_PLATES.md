@@ -34,6 +34,19 @@ own standing lines stay his: the recent-death rule and the
 child-figure policy are unchanged; what changed is the posture and
 the route.
 
+## 0. The mechanised workflow (2026-12-11, SAUCE_ROUND_7)
+
+The official ComfyUI template "Generate Multiple Angles with 3D
+Camera Node" mechanises this chapter: Qwen-Image-Edit-2511
+(int8_convrot) + fal's Multiple-Angles LoRA, with a Compose
+Camera Angle Prompt node whose 3D viewport writes the exact
+angle phrase (8 horizontals × 4 elevations × 3 shot sizes;
+horizontal 0–360°, vertical −30–60°). Your image sits on the
+cube's front face, which kills the mirror trap. Turbo (4 steps,
+CFG 1, Lightning) for drafts; 40 steps CFG 4 for keepers. The
+craft rules below still govern what a good set looks like — the
+template is how you produce it without hand-typed angle prose.
+
 ## 1. The turnaround sheet — craft rules (traditional, confirmed for AI)
 
 A turnaround is the same character, same pose, same size, from

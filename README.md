@@ -9,7 +9,8 @@ provider moderation layer.
 **New here?** Read [`ONBOARDING.md`](ONBOARDING.md), then take
 the tour in [`MIND_PALACE.md`](MIND_PALACE.md) — the repo laid
 out as a building, rooms in pipeline order. Ten minutes in the
-palace and you will never have to search this repo again.
+palace and you will never have to search this repo again. The
+full inventory is [`CATALOG.md`](CATALOG.md).
 
 ## The canon
 

@@ -125,6 +125,17 @@ official turnaround template.
 | --- | --- |
 | FLUX.2 klein guide (docs.comfy.org) + guide ecosystem | STUDIED — 4B Apache 2.0 vs 9B non-commercial; ReferenceLatent editing; 2–4 refs; the ladder's fast edit rung |
 
+## Round 7 (2026-12-11) — ring 4 closed, written up in SAUCE_ROUND_7.md
+
+| Source | Status |
+| --- | --- |
+| Wan2.2 Animate + Wan2.1 InfiniteTalk (+ UNI3C, SCAIL-2) | STUDIED — the performance-transfer route for the remake lane |
+| Qwen-Image-Edit-2511 Multiple Angles + 3D Camera template (docs.comfy.org) | STUDIED — the mechanised turnaround workflow |
+| LTX-2.3 IC-LoRA Reference Sheet Control (Ingredients) | STUDIED — the trained-sheet spec; refines the panel-sheet rule into three regimes |
+| Open Source Higgsfield index (jutsuhq) | CATALOGUED — 138 projects, 16 winners, licence counts, machine-readable data |
+| ComfyUI-call-sheet (Krea 2 shot builder) | NOT LOCATED under that name — stated gap |
+| SteamTrain workflow / tv.slop.cc | UNCHANGED GAPS — wrong Civitai ID; HTTP 451 (see round 3/5) |
+
 ## Ring 4 — still queued
 
 - Qwen-Image-Edit "1 Click Multiple Character Angles" and "Multiple
