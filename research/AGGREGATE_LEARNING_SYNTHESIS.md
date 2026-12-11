@@ -1,6 +1,6 @@
 # AGGREGATE LEARNING SYNTHESIS — what the best factories actually do
 
-_Living document. WuBu's research role (user decree 2026-12-03, clarified 2026-12-04): every link the user sends is broken down for its WRITING and STYLE, and the findings accumulate here as one aggregate learning process — the raw material for creating better media. Per-post evidence lives in the SOURCES ledger (`musicvideo/visual-forms/SOURCES.md`, #1–#664) and the study folders under `research/lilypads/`. This file is the distillation: only patterns that appear in the evidence, each with its source posts. Updated as every study wave lands. (Distillation current through #654; #655–#664 were registered 2026-12-11 and their findings are written up in the link audit and the home-cannon study rounds, pending the next distill pass.)_
+_Living document. WuBu's research role (user decree 2026-12-03, clarified 2026-12-04): every link the user sends is broken down for its WRITING and STYLE, and the findings accumulate here as one aggregate learning process — the raw material for creating better media. Per-post evidence lives in the SOURCES ledger (`musicvideo/visual-forms/SOURCES.md`, #1–#664) and the study folders under `research/lilypads/`. This file is the distillation: only patterns that appear in the evidence, each with its source posts. Updated as every study wave lands. (Distillation current through #664 — §68–73, added 2026-12-11, distill #655–#664.)_
 
 _The user's framing (2026-12-04): "everyone keeps making the bland and we need to make the best." The bland is a diagnosable failure mode (§9); everything above it in this file is the measured opposite._
 
@@ -838,6 +838,81 @@ input, not a failure.**
   on 3.0; the 3.0 guide does not say (#574). Per-model filter verdicts are
   explicitly subject to change without notice (#562).
 
+## 68. The premise gag, the unshown discovery, the looping end card (#655)
+
+A 68-second app-made comedy skit runs on three devices worth taking.
+One visual gag states the whole premise before the plot starts: a
+man inflates a doll girlfriend with a bicycle pump, and no further
+exposition is needed. The discovery at the end is reacted to but
+never shown — the reaction carries it, and the withheld picture is
+the joke's engine. And the end card restates the opening shot, so
+the clip loops. The same study repeats the corpus's standing
+measurement warning: the shot detector reported 17 shots; frame
+verification found a missed cut, so the true count is at least 18.
+
+## 69. The matched pair moves to the face; the soft ending (#656)
+
+The MrSagor factory's engine is a matched pair — one gold tool, one
+plain tool, the verdict delivered by touch. In the golden-mask
+episode the engine moves from the hand to the face: the mask
+decides what the touch does. The ending is the factory's softest —
+instead of being destroyed, the greedy monkey takes the mask off
+himself and walks away bare-faced. A factory's signature engine
+survives being relocated to a new body part, and a familiar story
+can end on renunciation instead of punishment. Wordless throughout.
+(Detector claimed 4 shots; frames found about 15 setups.)
+
+## 70. Injury as the visible score (#657)
+
+In the Orange Cat zebra-pelt episode, a stolen skin circulates from
+wearer to wearer while bandages accumulate on every character in
+turn — injury is the running score, worn on the body, readable in
+any single frame — and the last frame puts the aggressor on
+crutches with an IV drip. The study also banks a provenance method:
+this copy carries no watermark in any sampled frame, so attribution
+rests on the identical character design, the shared cast bench, and
+the factory's story grammar — a factory can be recognised by cast
+and grammar when its mark is missing.
+
+## 71. Provenance ranks: author mark, brand bug, tool bug (#658)
+
+The TrendStory film is the tool's own advertisement: the creator
+business plan is stated as dialogue inside the story, the closing
+line pitches the tool's site, and "comment part two" is spoken as
+dialogue rather than written as a caption — the sequel hook works
+harder inside the fiction than on it. The hop that found it yields
+a ranking for provenance work: a maker's own channel mark outranks
+a brand watermark, which outranks a tool bug, because a tool bug
+names a product, not a person. The tool's template also cuts about
+twice as fast as the factories studied beside it — tool-made work
+has a measurable tempo signature.
+
+## 72. The second-checkpoint rule for measurement tools (#659–#661)
+
+Rumble-2-Flash is a 0.5B speech model matching a 30B model on real
+call-centre audio (7.86% vs 7.78% WER) at over 7,000× realtime —
+a small specialist beats giant generalists on the distribution it
+was built for. It earned its place here as the independent second
+ASR checkpoint: on a delivered master it read 13/13 lines
+word-exact and caught an unscripted fragment the first checker
+missed. The rule: any measurement the ship decision rests on gets
+a second, independent measurer. Tiny-voca makes the companion
+point — a 4.5M-parameter CPU speech model trained without ever
+hearing a real voice was good enough to narrate a delivered piece
+the day it arrived. Judge a tool by the work it survives, not its
+size.
+
+## 73. Studied is not banked (#659–#664)
+
+The 2026-12-11 all-links audit found the failure mode behind this
+whole section: two of these tools were *used in production* and
+two more posts were *studied the day they arrived*, and none of
+the six was registered — the knowledge lived in chat logs and
+daily notes, invisible to any other agent. A study that isn't
+registered and aggregated doesn't exist for the network. The fix
+is procedural, and it is the audit's whole lesson: registration is
+part of the study, not paperwork after it.
+
 ---
 
 _Synthesis v5 — 2026-12-05, covering SOURCES #1–#654: the banked corpus #1–#151,
@@ -847,4 +922,8 @@ with the evidence), and the 146 read-and-distill links (#500–#654; a few are
 documented retrieval failures or partial captures — #529, #550, #594, #653 —
 rather than distills). Sections 1–34 distill the intake through #322; §35–45 the
 redo's first half; §46–55 the redo's second half; §56–67 the distill half. The
-redo queue is complete; this file keeps updating as new studies land._
+redo queue is complete; this file keeps updating as new studies land.
+Addendum 2026-12-11: §68–73 distill SOURCES #655–#664 (the final Kevin
+Bacon round, the two production tools the audit recovered, and the
+registration lesson itself), bringing the distillation current with
+the registry._

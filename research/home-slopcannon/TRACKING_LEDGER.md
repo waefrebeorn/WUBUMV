@@ -119,9 +119,14 @@ official turnaround template.
 | Ainvfx Paintaplate | READ — first-frame paint carried through the shot, untouched pixels identical |
 | InfiniteYou + InstantCharacter repos | READ in round 4 (see table above) |
 
+## Round 6 (2026-12-11) — written up in SAUCE_ROUND_6.md
+
+| Source | Status |
+| --- | --- |
+| FLUX.2 klein guide (docs.comfy.org) + guide ecosystem | STUDIED — 4B Apache 2.0 vs 9B non-commercial; ReferenceLatent editing; 2–4 refs; the ladder's fast edit rung |
+
 ## Ring 4 — still queued
 
-- FLUX.2 klein multi-reference guide (docs.comfy.org).
 - Qwen-Image-Edit "1 Click Multiple Character Angles" and "Multiple
   Angles with 3D Camera Node" (comfy.org catalog).
 - LTX-2.3 IC-LoRA Reference Sheet Control (comfy.org catalog).
