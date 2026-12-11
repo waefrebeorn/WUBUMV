@@ -1,7 +1,7 @@
 # Catalog — everything in the repo, counted
 
 Generated 2026-12-11 by direct count; purposes from the wing
-indexes. Totals: **12,296 files**, text and code only. The map is
+indexes. Totals: **12,298 files**, text and code only. The map is
 `MIND_PALACE.md`; this is the inventory that stands behind it.
 
 ## Root (the canon and the doors)
@@ -24,7 +24,7 @@ trail plus a `PROJECT.md` dossier, and
 `MV-35-36_WORKSTATION_NOTE.md` for the two workstation
 productions. Index: `projects/README.md`.
 
-## research/ — 2,610 files
+## research/ — 2,612 files
 
 Reading core at the root: `AGGREGATE_LEARNING_SYNTHESIS.md`
 (distilled through SOURCES #664), `SESSION_LESSONS.md`,
@@ -34,13 +34,13 @@ Reading core at the root: `AGGREGATE_LEARNING_SYNTHESIS.md`
 | Folder | Files | Contents |
 | --- | ---: | --- |
 | `session-notes/` | 1,617 | Raw session store: notes and verbatim captures (the `raw/` subfolders are evidence, kept as captured) |
-| `lilypads/` | 673 | Maker studies, one folder per creator |
+| `lilypads/` | 674 | Maker studies, one folder per creator |
 | `detection-research/` | 26 | Motion/sync detection research |
 | `visual-forms/` | 23 | The visual-forms library + SOURCES ledger copy |
 | `video-api-lab/` | 16 | Measured generator behaviour |
 | `methods-2026/` | 15 | The Oct–Nov 2026 standalone method files |
 | `slopcannon-improvement-loop/` | 15 | Per-project Cannon learning loops |
-| `home-slopcannon/` | 15 | The home-cannon deep study: blueprint, sheets & plates, rounds 1–7, ledger, pastes |
+| `home-slopcannon/` | 16 | The home-cannon deep study: blueprint, sheets & plates, rounds 1–8, ledger, pastes |
 | `slopcannon-learning/` | 14 | Cannon learning line |
 | `motion-moment-detection-20261115/` | 10 | Motion-moment detection study |
 | `hermes-fallback/` | 9 | Fallback-agent research (its own home) |

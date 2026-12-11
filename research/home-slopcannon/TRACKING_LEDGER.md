@@ -149,3 +149,18 @@ official turnaround template.
 - Open Source Higgsfield list (129 ComfyUI projects; the index at
   jutsuhq/open-source-higgsfield) — the local-tooling census this
   ecosystem came from; LSDub and OneShot MV are both entries.
+
+## Round 8 (2026-12-11) — the loop pass, written up in SAUCE_ROUND_8.md
+
+| Source | Status |
+| --- | --- |
+| Adi_8xx tung-tung post (#664) | FULLY STUDIED (was registration-only) — lilypads/adi_8xx-20261125/TUNG_TUNG_STUDY_2026-12-11.md |
+| Pyramids project plan (948 lines) | READ IN FULL — treatment fields folded into playbook §4 |
+| Wiki: Phonemes and visemes / Continuity Editing / Camera Movement Prompts / 180-Degree Rule | READ — folded into playbook §6/§8 |
+| H3 Song Segments node (@rasmont) / LongForge v8 / awesome-minimax-h3 | FOUND + NOTED in SAUCE_ROUND_8 |
+| SteamTrain | CLOSED — dead citation; two search rounds, nothing resolves |
+| ComfyUI-call-sheet | CLOSED — not located under that name |
+| tv.slop.cc | GAP STANDS — last verified HTTP 451; substance covered by Batch 2 notes |
+
+The ledger is now closed: every source is studied, catalogued, or
+carries a stated final status.
