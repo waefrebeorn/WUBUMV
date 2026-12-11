@@ -51,6 +51,10 @@ media lives in the Hugging Face dataset.
 - `kevin-bacon/` — the lilypad recursion: follow-graph expansion of the
   study set.
 - `session-notes/` — the raw working papers from the session store:
+- `home-slopcannon/` — the Home Slop Cannon pastes the user gave his
+  other agents (2026-12-11), kept verbatim, with WuBu's study notes
+  (agreements and disagreements with this project's own record) and a
+  full annotated link registry. Start at `home-slopcannon/STUDY_NOTES.md`.
   1,600+ notes behind the corpus — brainrot soap and Cantina studies,
   coal-mine meme research, dynamic graphics method, five-shows craft,
   devil's-advocate passes, fix-all research waves.
