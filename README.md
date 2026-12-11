@@ -20,6 +20,10 @@ full inventory is [`CATALOG.md`](CATALOG.md).
   subtitles, master spec, delivery, and the failure museum.
 - [`THE_SINGING_TAKE_GUIDE.md`](THE_SINGING_TAKE_GUIDE.md) — how
   singing takes are prompted, screened, and synced.
+- [`WUBU3D_ANIMATION_CANNON.md`](WUBU3D_ANIMATION_CANNON.md) —
+  the lore and the full story canon (every story is a story),
+  plus the 3D animation line's method, written for the agent
+  who will run it.
 - [`research/home-slopcannon/HOME_CANNON_BLUEPRINT.md`](research/home-slopcannon/HOME_CANNON_BLUEPRINT.md)
   — the home cannon: the whole pipeline on local open models,
   phase by phase, with the measured settings canon.

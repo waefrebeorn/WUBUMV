@@ -149,6 +149,7 @@ through.
 | --- | --- |
 | The complete method | `THE_WUBU_MV_PLAYBOOK.md` |
 | Singing-take craft | `THE_SINGING_TAKE_GUIDE.md` |
+| The lore + story canon + 3D line | `WUBU3D_ANIMATION_CANNON.md` |
 | The local (home) cannon | `research/home-slopcannon/HOME_CANNON_BLUEPRINT.md` |
 | Character sheets & plates | `research/home-slopcannon/CHARACTER_SHEETS_AND_PLATES.md` |
 | What every study taught, distilled | `research/AGGREGATE_LEARNING_SYNTHESIS.md` |
