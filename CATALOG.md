@@ -15,6 +15,7 @@ indexes. Totals: **12,298 files**, text and code only. The map is
 | `THE_WUBU_MV_PLAYBOOK.md` | The complete method |
 | `THE_SINGING_TAKE_GUIDE.md` | Singing-take craft |
 | `WUBU3D_ANIMATION_CANNON.md` | The lore, the full story canon, the 3D line's method |
+| `WUBU3D_REBUFFED_STORIES.md` | The house stories rebuilt on the sent stories' grammar |
 | `MIGRATION.md` | Founding record (historical) |
 | `LICENSE` | The house licence |
 

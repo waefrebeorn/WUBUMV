@@ -196,6 +196,13 @@ first.
 
 ## Part II — The story canon
 
+> The stories below are catalogued as written. Their reworked
+> forms — diagnosed against the corpus and rebuilt on its
+> grammar, per law one — live in
+> `WUBU3D_REBUFFED_STORIES.md`, which is the story record for
+> production. Read the two together: this Part is what the
+> stories were; the rebuff is what gets made.
+
 Every entry below is canon (law zero). Production state is
 noted where the record carries it; a story's canonicity does
 not depend on its state.
