@@ -1,7 +1,7 @@
 # Catalog — everything in the repo, counted
 
 Generated 2026-12-11 by direct count; purposes from the wing
-indexes. Totals: **12,295 files**, text and code only. The map is
+indexes. Totals: **12,296 files**, text and code only. The map is
 `MIND_PALACE.md`; this is the inventory that stands behind it.
 
 ## Root (the canon and the doors)
@@ -40,7 +40,7 @@ Reading core at the root: `AGGREGATE_LEARNING_SYNTHESIS.md`
 | `video-api-lab/` | 16 | Measured generator behaviour |
 | `methods-2026/` | 15 | The Oct–Nov 2026 standalone method files |
 | `slopcannon-improvement-loop/` | 15 | Per-project Cannon learning loops |
-| `home-slopcannon/` | 14 | The home-cannon deep study: blueprint, sheets & plates, rounds 1–7, ledger, pastes |
+| `home-slopcannon/` | 15 | The home-cannon deep study: blueprint, sheets & plates, rounds 1–7, ledger, pastes |
 | `slopcannon-learning/` | 14 | Cannon learning line |
 | `motion-moment-detection-20261115/` | 10 | Motion-moment detection study |
 | `hermes-fallback/` | 9 | Fallback-agent research (its own home) |
