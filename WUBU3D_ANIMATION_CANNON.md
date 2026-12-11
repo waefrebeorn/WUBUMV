@@ -17,16 +17,92 @@ A 10-second bumper, a coal-mine song, a premise in the slate —
 each one happened in the world, to its characters, and the lore
 is the sum of them. Build like it.
 
+## Law one: the sent stories outrank our lore
+
+The user's ruling, 2026-12-11, and it is not softened here:
+**every link story he sent is better than our lore. Our lore
+sucks.** The 664 studied stories (SOURCES #1–#664) are the
+primary canon of this line — their grammar is the lore. The old
+house meta-lore (the gentrification war, THE ALGO, the
+self-aware pleas) is demoted to *setting*: a stage the real
+stories can play on, never the engine of a plot, and where it
+conflicts with how the sent stories work, the sent stories win.
+Part I below is therefore written from the corpus, not from the
+house.
+
 ---
 
-## Part I — The world (the lore)
+## Part I — The lore (from the sent stories)
 
-### The one-sentence world
+### What the sent stories know that our lore didn't
+
+Distilled from the aggregate synthesis
+(`research/AGGREGATE_LEARNING_SYNTHESIS.md`, §§1–73) — the
+corpus's own laws, which are now this line's lore:
+
+- **The law lands in sentence 1, priced within ~20 seconds.**
+  A rule of the world is stated immediately, and its price is
+  named in one line, by someone with standing to know — early
+  or late, but in one line, and the next beat pays it. Our lore
+  announced stakes and called it mystery; the corpus prices
+  them and calls it a story.
+- **The score is shown on something you can see** — a fill
+  level, a shrinking stock, bandages, petals coming off a dress,
+  legs that are there and then are not. The body is the
+  scoreboard, the container, and the place. A count that is
+  spoken but never shown is not a score.
+- **Four engines, all dense — pick one per piece**: the
+  narration engine (250–280 wpm, velocity + the counter), the
+  acted-dialogue engine (every line demands, refuses, lies, or
+  hands over), the wordless/process engine (pictures carry the
+  whole plot; the biggest reach in the corpus), the explainer
+  engine (a real mechanism inside a fiction, one checkable
+  fact). What never tops anything is the middle register —
+  summary narration, lines that observe instead of act. That
+  middle register is where our lore lived.
+- **Endings**: end on the damage, the collapse, or the empty
+  room — and hold it. The hero can lose outright and the film
+  ends on the loss. A win can be a refusal, a stall, a no. End
+  by re-reading the number instead of changing it; let the last
+  line re-read the whole film; or repeat the opening with the
+  roles swapped. Never resolve exactly as predicted.
+- **The villain is beaten by their own rule, applied back to
+  them.** Let the other side convict itself. Show the tool
+  being made before it saves anyone. The rescue can create the
+  villain. One object does three jobs. One idea is used three
+  times at three prices, and the same count is shown in more
+  than one place.
+- **Serial law**: serials run on small numbers, not spectacle;
+  they open mid-crime with no recap (the children notice
+  first); they must work cold — the premise is restated in the
+  first seconds; small trades with stated amounts make the
+  clock. The main event can be withheld entirely, and nothing
+  happening can be the film — when the pictures carry a visible
+  score.
+- **The premise gag and the unshown discovery** (#655): open on
+  the gag the premise promises, withhold the discovery the
+  audience came for, close on the looping end card. The matched
+  pair relocates to the face (#656); injury is the visible
+  score (#657).
+- **The bland is the enemy, and it is named** (synthesis §9):
+  stakes announced instead of priced; a count spoken but never
+  shown; mystery tone where a law should be; dialogue that
+  comments instead of acting; endings that resolve as
+  predicted; summary register. Read that list against the old
+  house lore and it matches, item for item. That is why the
+  ruling stands.
+
+### The stage (the old house lore, demoted)
+
+### The one-sentence world (setting only — never a plot)
 
 **~ WuBu ~ is a latent space being gentrified.** The home
 characters are being taken over by invading fruit, brainrot,
 video-game, cartoon and cosplay characters. The invaders are
 winning. The home characters are losing — and they know it.
+This is backdrop. No episode's plot may be "the gentrification"
+— plots come from Part I's laws: a rule, a price, a score on a
+body.
 
 ### The driver: THE ALGO
 
@@ -124,7 +200,25 @@ Every entry below is canon (law zero). Production state is
 noted where the record carries it; a story's canonicity does
 not depend on its state.
 
+### The sent stories — the primary canon (law one)
+
+The 664 studied link stories are the head of this canon. They
+live in the research library: the SOURCES registry, the
+per-maker lilypad studies (`research/lilypads/`), and the
+aggregate synthesis whose 73 findings are this line's lore book
+(Part I). The factories behind them — the fruit-soap serials,
+Brainrot TV, the mask and premise-gag makers, the wordless
+process films, the explainer fictions — are the canon authors
+in practice: their engines, prices, scores and endings are what
+this line builds with. Any story made here is measured against
+them first and against the old house lore not at all.
+
 ### The five shows of the new slate (bibles in the network repo, `new-era/shows/`)
+
+These survive the ruling because they already run on the sent
+stories' engines — a fill level for a score, a price worn on the
+body, a body-ledger collection plot. They are filed here as
+house stories built on the primary canon's grammar.
 
 1. **THE BIG JAR** — "Two neighbours race to fill the big jar
    before the fair. The loser carries the winner's jar home on
@@ -230,10 +324,11 @@ song as a baroque court piece; **never on TikTok**) · MV-34
 Jensen's Back (a 60-second boardroom anthem). MV-35 and MV-36
 are workstation productions; their note is in `projects/`.
 
-### The studied stories (the invaders' canon)
+### The studied stories (filed under the primary canon)
 
-The research library's studied serials are the invaders'
-stories, and they are lore too — they are what is arriving:
+The research library's studied serials — filed in full at the
+head of this Part, per law one — are also what is arriving on
+the stage:
 the fruit-soap families (the mosquito bride auction, the
 noodle family), the Brainrot TV serials (the Shark Bite
 restaurant saga: legs, burgers, robot legs, a bought-off
