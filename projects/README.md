@@ -73,6 +73,14 @@ text only.
 | MV-33 | Glue Your Shit Smooth On | The coal-mine song as a baroque court piece. The hook doublet was refused in every spelling, so those spans ship as assembly covers by ruling. **Never on TikTok** (same rule as MV-30). |
 | MV-34 | Jensen's Back | A 60-second boardroom anthem — the catalogue's shortest. The render performs only 25 of the sheet's 60 lines, so the plan restaged just the performed structure. Photoreal stills were refused 6/6; description-only went 10/10. Not TikTok-banned — the song is the boardroom song; the mine connection is only the other projects' staging. |
 
+## Beyond the archive
+
+MV-35 and MV-36 were built later, on the workstation, under the
+Loremotion pipeline — their project folders are not on this machine.
+[`MV-35-36_WORKSTATION_NOTE.md`](MV-35-36_WORKSTATION_NOTE.md) records
+what this repo knows about them (MV-36 "On My Way" is also tracked live
+in `docs/mv36-state.md`) instead of leaving the gap silent.
+
 ## Standing rules visible in these records
 
 - The song is never cut or re-timed; all timing truth is forced alignment of the real audio against the true lyric sheet.
