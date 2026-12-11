@@ -1,0 +1,109 @@
+{
+ "seg": 31,
+ "scene": "S20",
+ "kind": "WARP",
+ "take": "mv33_s20_t1.mp4",
+ "take_span": [
+  0.0,
+  8.44
+ ],
+ "song_span": [
+  130.70833333333334,
+  137.125
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  0.658,
+  0.468,
+  1.059,
+  0.609,
+  0.615,
+  0.5,
+  1.136,
+  0.871
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.1351
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 16.1
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "on,",
+  "song_onset": 131.34,
+  "take_onset": 0.8,
+  "carried": false,
+  "drift_ms": -101.6
+ },
+ "word_drifts": [
+  {
+   "word": "Smooth",
+   "song_onset": 130.70833333333334,
+   "take_onset": 0.0,
+   "carried": false,
+   "drift_ms": 0.0
+  },
+  {
+   "word": "on,",
+   "song_onset": 131.34,
+   "take_onset": 0.8,
+   "carried": false,
+   "drift_ms": -101.6
+  },
+  {
+   "word": "smooth",
+   "song_onset": 131.8,
+   "take_onset": 1.66,
+   "carried": false,
+   "drift_ms": -14.5
+  },
+  {
+   "word": "on,",
+   "song_onset": 132.24,
+   "take_onset": 2.6,
+   "carried": false,
+   "drift_ms": 16.1
+  },
+  {
+   "word": "do",
+   "song_onset": 132.96,
+   "take_onset": 3.28,
+   "carried": false,
+   "drift_ms": 3.4
+  },
+  {
+   "word": "your",
+   "song_onset": 133.24,
+   "take_onset": 3.74,
+   "carried": false,
+   "drift_ms": 0.9
+  },
+  {
+   "word": "shit,",
+   "song_onset": 133.56,
+   "take_onset": 4.26,
+   "carried": false,
+   "drift_ms": -0.9
+  },
+  {
+   "word": "smooth",
+   "song_onset": 133.82,
+   "take_onset": 4.78,
+   "carried": false,
+   "drift_ms": 1.2
+  },
+  {
+   "word": "on,",
+   "song_onset": 134.32,
+   "take_onset": 5.22,
+   "carried": false,
+   "drift_ms": 0.4
+  }
+ ]
+}

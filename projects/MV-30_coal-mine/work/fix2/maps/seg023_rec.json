@@ -1,0 +1,109 @@
+{
+ "seg": 23,
+ "scene": 19,
+ "take": "mv30_s19_t1",
+ "hero_chorus": false,
+ "take_span_plan": [
+  0.0,
+  9.48
+ ],
+ "take_span_used": [
+  0.0,
+  8.9
+ ],
+ "song_span": [
+  125.0,
+  133.0
+ ],
+ "frames": 192,
+ "method": "both",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 9.48,
+   "to": 8.9,
+   "tail_k_before": 0.384
+  }
+ ],
+ "chunk_ratios": [
+  0.512,
+  0.493,
+  1.2,
+  0.639,
+  1.143,
+  2.833,
+  1.971,
+  0.5
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.0,
+  "ratio_max": 3.2779,
+  "perceived_fast_max": null,
+  "perceived_slow_min": 0.305
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 2.0
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 303.3
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 318.0
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 324.2
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 326.0
+  }
+ ],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "off",
+  "drift_ms": 326.0
+ },
+ "word_drifts": [
+  {
+   "word": "Smooth",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "off",
+   "drift_ms": -5.0
+  },
+  {
+   "word": "Judged",
+   "drift_ms": 5.0
+  },
+  {
+   "word": "forever",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "Smooth",
+   "drift_ms": 2.3
+  },
+  {
+   "word": "off",
+   "drift_ms": 326.0
+  },
+  {
+   "word": "Smooth",
+   "drift_ms": -174.0
+  },
+  {
+   "word": "off",
+   "drift_ms": -154.0
+  }
+ ]
+}

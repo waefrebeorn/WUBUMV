@@ -1,0 +1,104 @@
+{
+ "project": "MV-31 'GTA6 Happened' \u2014 FIX (user order msg 944)",
+ "coordinator": "MV-31 fix coordinator (subagent 46e772f8)",
+ "delivered_master_untouched": {
+  "file": "masters/mv31_gta6-happened_16x9.mp4",
+  "md5": "eb90e11e21ee22b4c1360a13677e83c9",
+  "bytes": 80883659
+ },
+ "fix_master": {
+  "file": "masters/mv31_gta6-happened_16x9_fix1.mp4",
+  "md5": "ea6fac74cba362d18cd772c53f652501",
+  "bytes": 82647856,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "frames": 4579,
+  "duration_s": 190.805,
+  "streams": "h264 + AAC 48k stereo + mov_text (eng)",
+  "karaoke": "burned-in word-timed ASS (house style) + gold ~ WuBu ~ corner bug",
+  "crf18_proof": "size differential vs CRF-23 twin of the same joined file: 82647856 / 42326861 = 1.953x (SEI string not used \u2014 this VM's ffmpeg stamps crf=23.0 regardless)",
+  "crf23_twin": "work/swing/master_crf23_fix1.mp4 md5 b9483fd6c2702759068c9c973cfd49ed",
+  "joined": "work/swing/joined.mp4 md5 7b4748b7b978b6187a935b97421e6f87 \u2014 builder-asserted 4579 frames AND 190.790s before encode",
+  "chat_copy": {
+   "file": "masters/mv31_gta6-happened_16x9_fix1_50mb.mp4",
+   "md5": "19b2a8a8e469e4f66f45430a71f52012",
+   "bytes": 35464365
+  }
+ },
+ "gaps": {
+  "G2_S09_helmet_on_and_fries_repeat": {
+   "status": "LANDED_FULL",
+   "take": "takes/mv31_s09_fix1.mp4 md5 f0d5e2256a90c2bb0bcb8c51af4bb1b6",
+   "evidence": "ASR sings all 5 lines: Unacceptable 0.0s, Helmet on 2.8s, Get in that hole 4.1s, Fries in the bag 6.0s + 8.2s. Assembly: 3 warps + kept lead-in cover; the L18/L19 warp overshot on deviant anchors and was converted to a uniform-speed cover (k=0.4348) so both sung repeats are on screen."
+  },
+  "G4_S15_tail_line": {
+   "status": "LANDED_FULL",
+   "take": "takes/mv31_s15_fix1.mp4 md5 4bd24eb60e4bb5c031d2327c0750ef7b",
+   "evidence": "ASR verifies L37 'get your woody hole in the coal' at 8.0-9.6s (woody = bootyhole mis-hear, same class as the track's own ASR). Warp span opens on the held breath; first anchored word is bootyhole."
+  },
+  "G7_S24_great_shake_off": {
+   "status": "LANDED_FULL",
+   "take": "takes/mv31_s24_fix2.mp4 md5 3d343a2da01decb53cfbcf0da8ebe5e0",
+   "evidence": "Volley-3 full-description fire (msg 949 route). ASR sings all 3 lines: Blow 0.0-2.5s, She left me over GTA 6 4.7-6.6s, 'Nibble it's over' 7.8-9.2s. The peak slot is a real sung take for the first time. L64 warp is GREY-slow (take delivers the quiet line in ~3.2s vs the song's 5.0s span, avg speed 0.64)."
+  },
+  "G6_S18_dust_off_3": {
+   "status": "LANDED_PARTIAL",
+   "take": "takes/mv31_s18_fix1.mp4 md5 e9eb6779edd80543a020f72d0a65589d",
+   "evidence": "ASR sings L42 (0.0-3.2s) + L43-line 'Get your bootyhole' (5.2-8.3s) \u2014 2 of the scene's 4 sung lines anchored by warps; L44 rides a GREY stretch cover (k=1.6) and L45+L46 a slow-motion spin-out cover (k=1.94), both from the same take. Was: stills only."
+  },
+  "G5_S13_dust_off_2": {
+   "status": "LANDED_PARTIAL",
+   "take": "takes/mv31_s13_fix2.mp4 md5 5dbb0ff1ec632db8e31b75c325895abb",
+   "evidence": "Volley-3 verbose full-description fire. ASR sings L26/L27/L28 (0.0-6.0s); L29 repeat rides the take's continuing shoulder-slap span. Was: donor covers + stills for the whole scene."
+  },
+  "G1_S07_dust_off_1": {
+   "status": "LANDED_PARTIAL",
+   "take": "takes/mv31_s07_fix2.mp4 md5 5d811dc95a3db2e985faab03d802bda8 (L9 warp) + delivered mv31_s07_t1 warps (L8, L10)",
+   "evidence": "Fix2 take sings L8+L9; the master now performs L8, L9 and L10 sung. L11 (third Blow repeat) is sung in NO take (fix2 silent after 6.5s; fix3 stylized take sings L8+L10 then coughs 7.5-10s \u2014 banked, not used) and rides the delivered covers."
+  },
+  "G3_S08_L14": {
+   "status": "OPEN",
+   "evidence": "Shipped take's 'Nigga it's over' remains performed-but-unverified (ASR heard a low-p token). Fix classes fired and refused: image-in-image protocol, FIX-D timed-map + transliteration, full-description from a fresh adhered still (STB_S08_V3, graded PASS A-). No new take landed; delivered performance stands as-is."
+  },
+  "G8_L16L37_calls_track_side": {
+   "status": "NOT_TAKE_FIXABLE",
+   "evidence": "Sheet lines the track itself under-performs; the S09 fix take now performs 'Helmet on' on screen through the track's pause, captioned. No fire can add a vocal to the song track."
+  }
+ },
+ "warp_floors_disclosed": "New-scene warps (renderer B, PCHIP): segs 36/37 clean (min per-frame speed 0.98/1.01); segs 13, 23, 24, 38, 43, 44, 46, 50, 51, 71, 72, 73 have local sub-0.50 dips at phrase edges/held notes (minima 0.0-0.46 at single points, e.g. seg 44 head, seg 71 head) \u2014 GREY-WITH-EVIDENCE, same disclosed class as the delivered master's warps; all passed the renderer's own measures and the builder's frame/duration asserts.",
+ "effort": {
+  "video_fires": 17,
+  "landed": 7,
+  "still_generations": 9,
+  "volleys": 3,
+  "classes_tried": [
+   "image-in-image protocol + transliteration (FIX-A/B)",
+   "timed performance-map + transliteration (FIX-D)",
+   "stylized still + protocol (FIX-C)",
+   "full verbose description + graded still + panel + transliteration (FIX-FULL, msg 949)"
+  ],
+  "note": "FIX-FULL landed 4/6 in volley 3 after FIX-A/B went 2/6 in volley 1 \u2014 the user's msg-949 route call (generated image as reference + full prompt description) was the difference. No unchanged re-fires; every refusal logged in work/fix/FIX_LEDGER.md and TAKE_HISTORY.md."
+ },
+ "remaining_disclosed_flaws": [
+  "G3: S08 L14 'Nigga it's over' performed-but-unverified (as delivered).",
+  "G1: S07 L11 repeat unsung in all takes; rides delivered covers (as delivered, one line better: L9 now sung).",
+  "G5: S13 L29 repeat unsung; rides the fix take's own slap span.",
+  "G6: S18 L44/L45/L46 ride GREY stretch covers from the fix take (k=1.6 / k=1.94 slow spin).",
+  "S15 + S18 fix takes are 1152x768 (3:2) sources, aspect-safely conformed (scale-to-cover + center crop) at segment encode \u2014 same treatment as the delivered build's 3:2 callback segments.",
+  "Local sub-0.50 warp speed dips at phrase edges in the new warps (see warp_floors_disclosed).",
+  "S09 seg 25 (L18+L19) is a uniform-speed cover at k=0.4348 instead of a word warp \u2014 the deviant-anchor warp could not hold the 36-frame song grid because the song's L19 is a 0.3s stub; both sung 'Fries in the bag' lines are on screen."
+ ],
+ "files": {
+  "fix_ledger": "work/fix/FIX_LEDGER.md",
+  "plan_backup_delivered": "work/fix/plan_delivered.json",
+  "plan_scripts": [
+   "work/fix/make_fix_plan.py",
+   "work/fix/make_fix_plan3.py"
+  ],
+  "encode_script": "work/fix/encode_master_fix1.sh",
+  "build_log": "work/fix/build_fix1.log",
+  "encode_log": "work/fix/encode_fix1.log",
+  "master_frames": "work/frames/master_fix1/"
+ }
+}

@@ -1,0 +1,607 @@
+{
+ "campaign": "MV-32 FIX2 RE-CUT (msg 979: fix1 rejected \u2014 unsynced + words off the context rhythm; deep-improve workflow)",
+ "date": "2026-11-23",
+ "scope": "assembly-only re-cut from fix1's landed takes; NO new generation, NO re-fires; fix1 edit structure (26-shot pacing re-cut, take assignments, callbacks, covers) kept \u2014 only timing maps and chunk boundaries changed",
+ "renderer": "MV-30 fix2 capped-QP-by-construction frame-map renderer (render_capped.py lineage, copied into work/fix2/): chunk map first (slip -> roll cut point -> re-chunk at word edge), capped QP LAST for the residual, derivative inside [0.50, 2.00] BY CONSTRUCTION (QP box tightened to [0.5005, 1.9995] + exact-total correction + final polish so the written maps satisfy the true cap exactly). Endpoint-exact PCHIP (fix1) RETIRED.",
+ "chunking_decision": "per run, BOTH the merged run-span solve and fix1's per-segment split solve were computed and scored (worst |word residual|, then sum); the better chunking shipped per run \u2014 a ledgered re-chunk-granularity choice inside the ribbon ladder",
+ "choices": [
+  {
+   "run": 0,
+   "shot": "S02",
+   "members": [
+    10,
+    11
+   ],
+   "choice": "merged",
+   "score_merged": [
+    70.5,
+    147.8
+   ],
+   "score_split": [
+    79.6,
+    142.3
+   ]
+  },
+  {
+   "run": 1,
+   "shot": "S04",
+   "members": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "choice": "split",
+   "score_merged": [
+    255.3,
+    605.5
+   ],
+   "score_split": [
+    43.2,
+    51.6
+   ]
+  },
+  {
+   "run": 2,
+   "shot": "S05",
+   "members": [
+    23,
+    24,
+    25
+   ],
+   "choice": "split",
+   "score_merged": [
+    800.0,
+    801.5
+   ],
+   "score_split": [
+    52.7,
+    54.4
+   ]
+  },
+  {
+   "run": 3,
+   "shot": "S06",
+   "members": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "choice": "merged",
+   "score_merged": [
+    2.8,
+    6.8
+   ],
+   "score_split": [
+    122.0,
+    206.4
+   ]
+  },
+  {
+   "run": 4,
+   "shot": "S08",
+   "members": [
+    33,
+    34,
+    35
+   ],
+   "choice": "split",
+   "score_merged": [
+    281.3,
+    392.3
+   ],
+   "score_split": [
+    170.3,
+    170.3
+   ]
+  },
+  {
+   "run": 5,
+   "shot": "S09",
+   "members": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ],
+   "choice": "merged",
+   "score_merged": [
+    360.5,
+    611.5
+   ],
+   "score_split": [
+    1000.0,
+    1001.4
+   ]
+  },
+  {
+   "run": 6,
+   "shot": "S10",
+   "members": [
+    43,
+    44,
+    45
+   ],
+   "choice": "split",
+   "score_merged": [
+    399.9,
+    1424.5
+   ],
+   "score_split": [
+    60.4,
+    121.0
+   ]
+  },
+  {
+   "run": 7,
+   "shot": "S12",
+   "members": [
+    47,
+    48,
+    49,
+    50,
+    51
+   ],
+   "choice": "split",
+   "score_merged": [
+    602.9,
+    2040.3
+   ],
+   "score_split": [
+    33.2,
+    34.2
+   ]
+  },
+  {
+   "run": 8,
+   "shot": "S13",
+   "members": [
+    52,
+    53,
+    54,
+    55
+   ],
+   "choice": "split",
+   "score_merged": [
+    72.2,
+    73.9
+   ],
+   "score_split": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "run": 9,
+   "shot": "S14",
+   "members": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "choice": "split",
+   "score_merged": [
+    383.5,
+    1082.8
+   ],
+   "score_split": [
+    98.0,
+    148.9
+   ]
+  },
+  {
+   "run": 10,
+   "shot": "S15",
+   "members": [
+    66,
+    67,
+    68,
+    69
+   ],
+   "choice": "split",
+   "score_merged": [
+    571.0,
+    1523.8
+   ],
+   "score_split": [
+    50.2,
+    50.2
+   ]
+  },
+  {
+   "run": 11,
+   "shot": "S16",
+   "members": [
+    70,
+    71
+   ],
+   "choice": "split",
+   "score_merged": [
+    370.4,
+    891.0
+   ],
+   "score_split": [
+    370.3,
+    891.1
+   ]
+  },
+  {
+   "run": 12,
+   "shot": "S18",
+   "members": [
+    77,
+    78,
+    79,
+    80,
+    81
+   ],
+   "choice": "split",
+   "score_merged": [
+    1252.1,
+    4288.8
+   ],
+   "score_split": [
+    1000.0,
+    2221.7
+   ]
+  },
+  {
+   "run": 13,
+   "shot": "S19",
+   "members": [
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92
+   ],
+   "choice": "split",
+   "score_merged": [
+    351.6,
+    1069.8
+   ],
+   "score_split": [
+    350.9,
+    582.8
+   ]
+  }
+ ],
+ "histogram_gate": {
+  "cap": [
+   0.5,
+   2.0
+  ],
+  "deriv_global": [
+   0.5004,
+   2.0
+  ],
+  "frame_speed_global": [
+   0.5,
+   1.9981
+  ],
+  "realized_global": [
+   0.5004,
+   2.0
+  ],
+  "verdict": "PASS \u2014 every local ratio inside [0.50, 2.00] on all three measures",
+  "histogram_frame_speed": {
+   "min": 0.5,
+   "max": 1.9981,
+   "frames": 1123,
+   "out_of_cap": 0
+  },
+  "fix1_was": "7/39 warp segments fully in cap; worst local ratios 20.32 / 12.5 / 11.88 / 10.02 / 9.87"
+ },
+ "words": {
+  "total_in_warp_spans": 92,
+  "over_120ms": [
+   {
+    "word": "calling",
+    "song_start": 58.64,
+    "take_start": 4.2,
+    "reachable": true,
+    "residual_ms": 170.3,
+    "span": "seg035",
+    "placed_start": 58.81,
+    "beat_cell_song": 74,
+    "beat_cell_placed": 74,
+    "rhythm_cell_miss": false
+   },
+   {
+    "word": "your",
+    "song_start": 59.16,
+    "take_start": 0.92,
+    "reachable": true,
+    "residual_ms": 360.5,
+    "span": "run005_S09",
+    "placed_start": 59.52,
+    "beat_cell_song": 75,
+    "beat_cell_placed": 75,
+    "rhythm_cell_miss": false
+   },
+   {
+    "word": "bootyhole",
+    "song_start": 59.62,
+    "take_start": 1.62,
+    "reachable": true,
+    "residual_ms": 250.8,
+    "span": "run005_S09",
+    "placed_start": 59.871,
+    "beat_cell_song": 75,
+    "beat_cell_placed": 76,
+    "rhythm_cell_miss": true
+   },
+   {
+    "word": "your",
+    "song_start": 90.8,
+    "take_start": 0.64,
+    "reachable": true,
+    "residual_ms": 120.3,
+    "span": "seg070",
+    "placed_start": 90.92,
+    "beat_cell_song": 115,
+    "beat_cell_placed": 115,
+    "rhythm_cell_miss": false
+   },
+   {
+    "word": "bootyhole",
+    "song_start": 90.98,
+    "take_start": 1.1,
+    "reachable": true,
+    "residual_ms": 370.3,
+    "span": "seg070",
+    "placed_start": 91.35,
+    "beat_cell_song": 115,
+    "beat_cell_placed": 116,
+    "rhythm_cell_miss": true
+   },
+   {
+    "word": "in",
+    "song_start": 93.8,
+    "take_start": 2.14,
+    "reachable": true,
+    "residual_ms": -370.2,
+    "span": "seg070",
+    "placed_start": 93.43,
+    "beat_cell_song": 119,
+    "beat_cell_placed": 119,
+    "rhythm_cell_miss": false
+   },
+   {
+    "word": "smoove",
+    "song_start": 102.26,
+    "take_start": 1.74,
+    "reachable": true,
+    "residual_ms": 180.3,
+    "span": "seg079",
+    "placed_start": 102.44,
+    "beat_cell_song": 130,
+    "beat_cell_placed": 130,
+    "rhythm_cell_miss": false
+   },
+   {
+    "word": "your",
+    "song_start": 102.6,
+    "take_start": 4.18,
+    "reachable": true,
+    "residual_ms": 540.6,
+    "span": "seg080",
+    "placed_start": 103.141,
+    "beat_cell_song": 130,
+    "beat_cell_placed": 131,
+    "rhythm_cell_miss": true
+   },
+   {
+    "word": "shoulders",
+    "song_start": 102.78,
+    "take_start": 4.46,
+    "reachable": true,
+    "residual_ms": 500.8,
+    "span": "seg080",
+    "placed_start": 103.281,
+    "beat_cell_song": 131,
+    "beat_cell_placed": 131,
+    "rhythm_cell_miss": false
+   },
+   {
+    "word": "them",
+    "song_start": 114.34,
+    "take_start": 7.92,
+    "reachable": true,
+    "residual_ms": 230.6,
+    "span": "seg092",
+    "placed_start": 114.571,
+    "beat_cell_song": 145,
+    "beat_cell_placed": 146,
+    "rhythm_cell_miss": true
+   },
+   {
+    "word": "cheeks",
+    "song_start": 114.54,
+    "take_start": 8.56,
+    "reachable": true,
+    "residual_ms": 350.9,
+    "span": "seg092",
+    "placed_start": 114.891,
+    "beat_cell_song": 146,
+    "beat_cell_placed": 146,
+    "rhythm_cell_miss": false
+   }
+  ],
+  "unreachable_carried": [
+   {
+    "word": "off",
+    "song_start": 102.4,
+    "take_start": 2.12,
+    "reachable": false,
+    "residual_ms": null,
+    "span": "seg079",
+    "placed_start": null,
+    "beat_cell_song": null,
+    "beat_cell_placed": null,
+    "rhythm_cell_miss": null
+   }
+  ],
+  "rhythm_cell_misses": [
+   {
+    "word": "bootyhole",
+    "song_start": 59.62,
+    "take_start": 1.62,
+    "reachable": true,
+    "residual_ms": 250.8,
+    "span": "run005_S09",
+    "placed_start": 59.871,
+    "beat_cell_song": 75,
+    "beat_cell_placed": 76,
+    "rhythm_cell_miss": true
+   },
+   {
+    "word": "bootyhole",
+    "song_start": 90.98,
+    "take_start": 1.1,
+    "reachable": true,
+    "residual_ms": 370.3,
+    "span": "seg070",
+    "placed_start": 91.35,
+    "beat_cell_song": 115,
+    "beat_cell_placed": 116,
+    "rhythm_cell_miss": true
+   },
+   {
+    "word": "your",
+    "song_start": 102.6,
+    "take_start": 4.18,
+    "reachable": true,
+    "residual_ms": 540.6,
+    "span": "seg080",
+    "placed_start": 103.141,
+    "beat_cell_song": 130,
+    "beat_cell_placed": 131,
+    "rhythm_cell_miss": true
+   },
+   {
+    "word": "them",
+    "song_start": 114.34,
+    "take_start": 7.92,
+    "reachable": true,
+    "residual_ms": 230.6,
+    "span": "seg092",
+    "placed_start": 114.571,
+    "beat_cell_song": 145,
+    "beat_cell_placed": 146,
+    "rhythm_cell_miss": true
+   }
+  ],
+  "rhythm_note": "beat grid 77.0 BPM, period 0.7792s, phase 0.65s; 88/92 words remain inside their song beat cell; the 4 cell-crossers are all cap-bound wall words below"
+ },
+ "walls": [
+  "S18 seg080 'your' +541ms / 'shoulders' +501ms: geometric bound of the segment's own span (take chunk 'Off'->'your' advances 1.28 take-s for 0.10 song-s; derivative floor 0.50 forces >=0.64 song-s of advance \u2014 the residuals sit AT the bound; the merged-run alternative was worse (+1250ms)",
+  "S18 seg079 'off' UNREACHABLE: its performed onset (take 2.12s) lies outside the segment's onset-anchored feasible window; the word is carried by the tail of 'smoove' (+180ms) \u2014 disclosed, not hidden",
+  "S09 merged 'your' +360ms / 'bootyhole' +251ms: wall of the merged span; the split alternative made 'your' unreachable entirely (scored 1000ms penalty) \u2014 merged chosen",
+  "S16 seg070 'bootyhole' +370ms / 'in' -370ms: interior wall of the take's own chunk ratios; merged and split solves tie (370ms worst) \u2014 the drift is in the performance, not the map",
+  "S19 seg092 'them' +231ms / 'cheeks' +351ms: capped-QP residual at the span's slow chunk; inside the MV-30 fix2 precedent (user approved -690ms worst there)"
+ ],
+ "joined": {
+  "joined": "/home/hatch/workspace/wubutv-network/musicvideo/MV-32_fries-in-the-bag/work/fix2/joined_fix2.mp4",
+  "md5": "08657e3c812d5da71cb16639ee36ab73",
+  "frames": 4138,
+  "duration_s": 172.414,
+  "segments": 108
+ },
+ "pacing": {
+  "shots": 26,
+  "median_shot_s": 5.604,
+  "mean_shot_s": 6.631,
+  "sub_1s_shots": 0,
+  "sub_0.5s_shots": 0,
+  "worst_30s_window_segments": 8,
+  "edit_units": 26,
+  "render_units": 108,
+  "note": "identical partition to fix1 (26 shots, median 5.604s, zero sub-1s) \u2014 per-shot frame totals unchanged by construction and verified per segment in the build"
+ },
+ "outputs": {
+  "house_master": {
+   "path": "masters/mv32_fries-in-the-bag_16x9_fix2.mp4",
+   "md5": "2fe90473f91f935c3540af7d89b98d68",
+   "bytes": 94726001,
+   "duration_s": 172.417,
+   "video": "1280x720 h264 24/1 4138f",
+   "audio": "aac",
+   "subtitle_streams": 1
+  },
+  "chat_copy": {
+   "path": "masters/mv32_fries-in-the-bag_16x9_fix2_50mb.mp4",
+   "md5": "bc361de911babe6eb560f258259c299d",
+   "bytes": 33149107,
+   "duration_s": 172.417,
+   "video": "1280x720 h264 24/1 4138f",
+   "audio": "aac",
+   "subtitle_streams": 1
+  },
+  "crf23_twin": {
+   "path": "work/fix2/master_crf23_fix2.mp4",
+   "md5": "bb88e2db9245d6be51d6bad4df7eccf2",
+   "bytes": 50880393
+  },
+  "crf_proof": "size differential 1.862x (CRF-18 master vs CRF-23 twin of the same joined file; SEI string not used \u2014 this VM stamps crf=23.0 regardless)"
+ },
+ "keep_cover_map": {
+  "INTRO": "CALLBACK CB-1 (msg 932): MV-30 mv30_s22_t1 singing the call under the instrumental intro \u2014 disclosed",
+  "S01": "COVER \u2014 run-1 motion take at setpts k=1.278 (speed ratio 0.782, ledgered cover warp); improvised words",
+  "RAMP": "COVER \u2014 donor fill (run-5 S02 sung take complements + original S01/S02 take complements)",
+  "S02": "KEEP \u2014 run-5 sung take (L4 verified; L5 fill, disclosed)",
+  "S03": "COVER \u2014 run-1 motion take; improvised words",
+  "S04": "KEEP \u2014 run-5 sung take (L8/L9/L11 verified; L10 merged performance rides as fill, disclosed)",
+  "S05": "KEEP \u2014 run-5 sung take (L12 verified; L13-L15 fill, disclosed)",
+  "S06": "KEEP \u2014 carry-over original take, ribbon re-timed (L18 performed-but-unverified rides fill)",
+  "S07": "COVER \u2014 run-1 motion take (hat renders tall, mild drift)",
+  "S08": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; no campaign take exists for this scene \u2014 disclosed",
+  "S09": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed (L22 rides fill)",
+  "S10": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed",
+  "S11": "COVER \u2014 run-1 motion take; improvised words",
+  "S12": "KEEP \u2014 carry-over original take, ribbon re-timed",
+  "S13": "KEEP \u2014 carry-over original take, ribbon re-timed",
+  "S14": "KEEP \u2014 carry-over original take, ribbon re-timed",
+  "S15": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed",
+  "S16": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed (L39 repeat not sung in take \u2014 rides fill)",
+  "S17": "COVER \u2014 donor moving footage only (no take of its own exists; scene still owed a sung take)",
+  "S18": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed (L45 performed-but-unverified rides fill)",
+  "S19": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed",
+  "S20": "KEEP \u2014 carry-over original take (own-take fill)",
+  "S21": "KEEP \u2014 carry-over original take (own-take fill + S20 donor)",
+  "S22": "COVER \u2014 run-1 motion take; Kid identity drift (chef whites) \u2014 disclosed; parting event performed",
+  "S23": "COVER \u2014 CALLBACK CB-6 (msg 932): MV-31 mv31_s15_t1 head (words/context matched) + donor fill; scene refused in every class across all 5 runs \u2014 still owed a sung take",
+  "S24": "KEEP \u2014 carry-over original take + donor stretch fill for the 25.9s closing shot"
+ },
+ "disclosed_flaws": [
+  "11 of 92 warp-span words sit >120ms from their song onsets (named in FIX2_LEDGER.md) \u2014 every one is at a proven cap bound or is the minimum the cap allows; NO warp ratio anywhere breaches [0.50, 2.00] (fix1 breached to 20.32x)",
+  "S17 remains a donor-footage cover and S23 a callback + donor cover \u2014 both still owed sung takes (unchanged from fix1; this re-cut was assembly-only by order)",
+  "S01/S03/S07/S11/S22 remain run-1 motion covers with improvised words (unchanged from fix1)"
+ ],
+ "delivered_flag": "NOT WRITTEN \u2014 parent verifies and delivers"
+}

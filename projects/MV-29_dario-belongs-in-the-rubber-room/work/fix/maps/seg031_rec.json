@@ -1,0 +1,157 @@
+{
+ "label": "seg031_s12_L21",
+ "take": "mv29_s12_fix1.mp4",
+ "take_span_plan": [
+  0.0,
+  3.54
+ ],
+ "take_span_used": [
+  0.0,
+  3.54
+ ],
+ "song_span": [
+  82.41666666666667,
+  84.29166666666667
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.502,
+  0.389,
+  0.556,
+  0.545,
+  0.455,
+  0.735
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.6845
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 37.6
+  }
+ ],
+ "penalty_extra_words": 1,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 82.41666666666667,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.56,
+   "song_time": 83.2,
+   "kind": "deviant_word",
+   "word": "and",
+   "deviant_frames": 1.03
+  },
+  {
+   "take_time": 1.92,
+   "song_time": 83.34,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 2.25
+  },
+  {
+   "take_time": 2.1,
+   "song_time": 83.44,
+   "kind": "deviant_word",
+   "word": "deal",
+   "deviant_frames": 2.13
+  },
+  {
+   "take_time": 2.54,
+   "song_time": 83.68,
+   "kind": "deviant_word",
+   "word": "went",
+   "deviant_frames": 1.97
+  },
+  {
+   "take_time": 2.98,
+   "song_time": 83.88,
+   "kind": "deviant_word",
+   "word": "cold",
+   "deviant_frames": 2.76
+  },
+  {
+   "take_time": 3.54,
+   "song_time": 84.29166666666667,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Pentagon",
+   "song_start": 82.42,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": -3.3,
+   "beat_offset_song_ms": -175.7,
+   "beat_offset_realized_ms": -179.0
+  },
+  {
+   "word": "call",
+   "song_start": 82.78,
+   "take_start": 0.72,
+   "reachable": true,
+   "residual_ms": -3.0,
+   "beat_offset_song_ms": 184.3,
+   "beat_offset_realized_ms": 181.3
+  },
+  {
+   "word": "and",
+   "song_start": 83.2,
+   "take_start": 1.56,
+   "reachable": true,
+   "residual_ms": -2.6,
+   "beat_offset_song_ms": 114.5,
+   "beat_offset_realized_ms": 111.9
+  },
+  {
+   "word": "the",
+   "song_start": 83.34,
+   "take_start": 1.92,
+   "reachable": true,
+   "residual_ms": 37.6,
+   "beat_offset_song_ms": -235.3,
+   "beat_offset_realized_ms": -197.7
+  },
+  {
+   "word": "deal",
+   "song_start": 83.44,
+   "take_start": 2.1,
+   "reachable": true,
+   "residual_ms": 27.7,
+   "beat_offset_song_ms": -135.3,
+   "beat_offset_realized_ms": -107.6
+  },
+  {
+   "word": "went",
+   "song_start": 83.68,
+   "take_start": 2.54,
+   "reachable": true,
+   "residual_ms": 7.9,
+   "beat_offset_song_ms": 104.7,
+   "beat_offset_realized_ms": 112.6
+  },
+  {
+   "word": "cold",
+   "song_start": 83.88,
+   "take_start": 2.98,
+   "reachable": true,
+   "residual_ms": 28.5,
+   "beat_offset_song_ms": -185.1,
+   "beat_offset_realized_ms": -156.6
+  }
+ ],
+ "idx": 31,
+ "scene": 12,
+ "line": "L21",
+ "pairing": "positional (count-verified)"
+}

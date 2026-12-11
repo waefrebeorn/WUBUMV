@@ -10,6 +10,7 @@ sings, GIRL on bike. v4 master is the delivered base — never overwrite it.
 |---|---|---|
 | mv5_easy_now_easy_now_16x9_v4.mp4 (v4) | ea70bb8da8cba66f5062ab09cee8758b | DELIVERED (flag `MV5_V4_DELIVERED.flag` at project root) — base for the lyrics redo, never overwrite |
 | mv5_easy_now_easy_now_16x9_lyrics.mp4 (lyrics redo) | a3e659220dd2870ab57c20cad198567e | built 2026-11-12, ALL GATES PASS — awaiting parent gate + delivery (no delivered flag written) |
+| mv5_easy_now_easy_now_16x9_v6.mp4 (v6 FULL REBUILD) | 2071388f3fb5672849e29462cb3f2b64 | built 2026-11-13, ALL HOUSE GATES PASS — awaiting parent gate + delivery (no delivered flag written). Chat copy mv5_easy_now_easy_now_16x9_v6_chat.mp4 md5 2e2688bd592821e0a4c6ab3ab5f4657b, 46.1 MB |
 
 ## Delivery flag — lyrics redo (defined 2026-11-12, lyrics-redo run)
 
@@ -100,3 +101,16 @@ sings, GIRL on bike. v4 master is the delivered base — never overwrite it.
   landed 0-byte and were re-run); VM reboot ~22:42 UTC after the Final span
   finished (no loss); gate regression units bug (fixed); assembly PROJ path
   bug (fixed).
+
+## v6 FULL REBUILD (2026-11-13, user order 04:44 + 04:50 EST)
+
+- Total refire under the lyric look lock (GIRL blue shirt / RED bicycle —
+  v1–v5 inverted both). Zero footage reuse; grid + captions reused as-is.
+- Singers re-derived in-build (stem + F0): L12/L41/L55/L109 = CAT,
+  L16 = GIRL sung, bridge opens CAT-first (old ear record corrected).
+- v5 (395c3140) and the lyrics master (a3e65922) are SUPERSEDED by v6 —
+  never deliver them as the current MV-5.
+- Fit 0 errors / 4954f; gates in work/rebuild-v6/qc/ (GATE_LOG_V6.md,
+  VISUAL_GATE_V6.md, GATE_V6.json). One QC reject (s25_cat v1, identity
+  intrusion) and three generator refusals (p1, p3, s09_duet) on record.
+- Flag file for v6 delivery is the parent's to write after delivery.

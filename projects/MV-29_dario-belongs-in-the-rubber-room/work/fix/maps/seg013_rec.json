@@ -1,0 +1,182 @@
+{
+ "label": "seg013_s06_L09",
+ "take": "mv29_s06_fix1.mp4",
+ "take_span_plan": [
+  0.0,
+  3.48
+ ],
+ "take_span_used": [
+  0.0,
+  3.48
+ ],
+ "song_span": [
+  32.791666666666664,
+  36.583333333333336
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  2.377,
+  0.933,
+  0.654,
+  1.095,
+  1.333,
+  1.1,
+  0.815,
+  0.981
+ ],
+ "capped": {
+  "ratio_min": 0.7111,
+  "ratio_max": 1.9995
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 128.5
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 32.791666666666664,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.34,
+   "song_time": 33.6,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 10.51
+  },
+  {
+   "take_time": 0.64,
+   "song_time": 33.88,
+   "kind": "deviant_word",
+   "word": "old",
+   "deviant_frames": 9.38
+  },
+  {
+   "take_time": 1.16,
+   "song_time": 34.22,
+   "kind": "deviant_word",
+   "word": "team",
+   "deviant_frames": 3.95
+  },
+  {
+   "take_time": 1.58,
+   "song_time": 34.68,
+   "kind": "deviant_word",
+   "word": "for",
+   "deviant_frames": 4.0
+  },
+  {
+   "take_time": 1.88,
+   "song_time": 35.08,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 5.76
+  },
+  {
+   "take_time": 2.08,
+   "song_time": 35.3,
+   "kind": "deviant_word",
+   "word": "safety",
+   "deviant_frames": 5.81
+  },
+  {
+   "take_time": 2.62,
+   "song_time": 35.74,
+   "kind": "deviant_word",
+   "word": "line",
+   "deviant_frames": 2.25
+  },
+  {
+   "take_time": 3.48,
+   "song_time": 36.583333333333336,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Left",
+   "song_start": 32.8,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": -8.3,
+   "beat_offset_song_ms": 163.5,
+   "beat_offset_realized_ms": 155.2
+  },
+  {
+   "word": "the",
+   "song_start": 33.6,
+   "take_start": 0.34,
+   "reachable": true,
+   "residual_ms": -128.5,
+   "beat_offset_song_ms": -16.1,
+   "beat_offset_realized_ms": -144.6
+  },
+  {
+   "word": "old",
+   "song_start": 33.88,
+   "take_start": 0.64,
+   "reachable": true,
+   "residual_ms": -54.2,
+   "beat_offset_song_ms": -225.9,
+   "beat_offset_realized_ms": 209.7
+  },
+  {
+   "word": "team",
+   "song_start": 34.22,
+   "take_start": 1.16,
+   "reachable": true,
+   "residual_ms": -14.9,
+   "beat_offset_song_ms": 114.1,
+   "beat_offset_realized_ms": 99.2
+  },
+  {
+   "word": "for",
+   "song_start": 34.68,
+   "take_start": 1.58,
+   "reachable": true,
+   "residual_ms": -5.0,
+   "beat_offset_song_ms": 84.3,
+   "beat_offset_realized_ms": 79.3
+  },
+  {
+   "word": "the",
+   "song_start": 35.08,
+   "take_start": 1.88,
+   "reachable": true,
+   "residual_ms": -1.8,
+   "beat_offset_song_ms": -5.5,
+   "beat_offset_realized_ms": -7.3
+  },
+  {
+   "word": "safety",
+   "song_start": 35.3,
+   "take_start": 2.08,
+   "reachable": true,
+   "residual_ms": -1.3,
+   "beat_offset_song_ms": 214.5,
+   "beat_offset_realized_ms": 213.2
+  },
+  {
+   "word": "line",
+   "song_start": 35.74,
+   "take_start": 2.62,
+   "reachable": true,
+   "residual_ms": -0.3,
+   "beat_offset_song_ms": 164.7,
+   "beat_offset_realized_ms": 164.4
+  }
+ ],
+ "idx": 13,
+ "scene": 6,
+ "line": "L09",
+ "pairing": "positional (count-verified)"
+}

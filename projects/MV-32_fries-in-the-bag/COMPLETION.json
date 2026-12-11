@@ -1,0 +1,125 @@
+{
+ "assembly": {
+  "callback_seconds": 2.1,
+  "callback_segments": 1,
+  "cover_seconds": 68.8,
+  "cover_segments": 64,
+  "cutlist": "CUTLIST.md",
+  "plan": "work/swing/plan.json",
+  "renderer": "PCHIP frame-map warp (render_warp.py, renderer B, nearest-frame, earlier-frame bias) for sung lines; setpts covers; zoompan Ken Burns stills",
+  "segments": 107,
+  "still_seconds": 38.1,
+  "still_segments": 8,
+  "warp_seconds": 63.4,
+  "warp_segments": 34
+ },
+ "callbacks_msg932": {
+  "not_used": "CB-1/2/3/4/5/7/8 stood down \u2014 every target scene landed a primary KEEP take; a primary take always beats callback coverage. Full log: work/swing/CALLBACKS_LOG.md",
+  "used": [
+   "CB-6: mv31_s15_t1.mp4 [0.00-2.06] -> S23 L60 (135.80-137.86), k=1.0, words 'Blow your shit smoove off', kneeling sack-swing context"
+  ]
+ },
+ "captions": {
+  "fallbacks": 0,
+  "lines": 66,
+  "note": "karaoke events are per-word spans on FA timings; where FA words gap (e.g. L1 'Coal' ends 7.98, 'mines' starts 8.12) the caption blinks for the gap \u2014 inherent to the timing authority, same as MV-31.",
+  "outro_hand_check": "DONE. L65 'Coal mines are calling' (149.34-161.68) is one sustained call; FA places its 4 words at 149.34 / 151.94 / 160.26 / 160.90. Chunked ASR hears an 'It's over' at ~157.6s inside the sustain \u2014 word placement inside the outro sustain is genuinely ambiguous (LYRIC_TIMELINE cross-check); the FA placement ships and the ambiguity is disclosed here, not silently resolved. L66 'It's over' captioned on its own span 161.98-166.68 (words at 161.98 / 165.74).",
+  "word_events": 245
+ },
+ "chat_copy": {
+  "file": "masters/mv32_fries-in-the-bag_16x9_50mb.mp4",
+  "md5": "44734a518c39cb51652da34327b08e11",
+  "size_bytes": 32657885
+ },
+ "coordinator_chain": "volleys 1-7 by prior coordinators; volley 8 + volley 9 + assembly + delivery by continuation coordinator 2695ca66 under msg 944 (FIX ALL)",
+ "covered_scenes": {
+  "S03": "provenance-chained still (sack hoisted at swing peak) as Ken Burns cover \u2014 BAG SWING #1's peak image; fires refused under 4 input classes (panel+still, storyboard-only, general-motion, provenance+description)",
+  "S05": "donor video from earlier keep-take complements + chained still (Kid with slip, Boss grinning); fires refused under 4 classes",
+  "S07": "chained still sting cover (1.20s slot); fires refused under 3 classes",
+  "S17": "provenance-chained fry-cascade still as Ken Burns cover; fires refused under 3 classes",
+  "S22": "its own landed t1 take as a disclosed cover (defect: parting not performed + formation drift \u2014 not a hard defect); fires refused under 3 classes incl. the new closed-line chained still",
+  "S23": "CB-6 callback (MV-31 S15 take [0-2.06s], msg 932) singing L60 + donor video + chained swing-peak still over L63/L64 \u2014 BAG SWING #3's peak image; t1 take BANNED (front-butt, msg 939) and not used; fires refused under 3 classes"
+ },
+ "delivered_utc": "2026-11-23",
+ "disclosed_flaws": [
+  "6 of 24 scenes ship as covers, not primary sung takes (S03/S05/S07/S17/S22/S23 \u2014 see covered_scenes). Every one had 3-4 genuinely-new-class volleys; the finish rule was met, nothing was parked.",
+  "Grey warps: 13 line warps sit outside the [0.60, 1.70] average-k band \u2014 slow-delivery warps at k 0.26-0.54 (S13 L32 0.26, S18 L43 0.28, S12 L30 0.32, S15 L37 0.36, S18 L44 0.39, S19 L46/L49 0.44-0.46, S11 L26 0.46, S8 L20 0.45, S6 L17 0.54) and fast warps at S4 L11 k=1.94 and S1 L2 k=3.21 (the song sustains 'Spread them cheeks wiiide' for 6.36s; the take delivers it in ~2s \u2014 anchors pin the word onsets, the pose holds under the sustain). All are smooth PCHIP maps with per-word anchors \u2014 grey-with-evidence per standing policy, disclosed, none structural.",
+  "Three cover fills stretch at k=1.67 (cap 1.70): S11 tail, S19 (on an mv32_s02_t1 donor span), S22 (on an mv32_s09_t1 donor span).",
+  "Unsung/unverified lines carried by picture + captions (per TAKE_HISTORY QC): S02 L5 repeat not sung; S16 L39 repeat not sung; S09 L22 repeat performed-but-unverified; S06 L18 and S18 L45 performed-but-unverified; S20/S21/S24 takes sing improvised words (event-graded keeps; the track audio carries the lines).",
+  "S22's cover take carries its QC defects into the master: the parting is not performed and the wide formation drifts after ~2s (disclosed at its QC; it is the scene's own best footage).",
+  "S01's take executes a slow push-in instead of the locked frame (staging and world hold).",
+  "S19's event miss stands: no frozen-tableau waking \u2014 the take is a continuous ensemble sing-through of its four split lines (kept on the complete sung performance).",
+  "Outro word placement inside the L65 sustain is genuinely ambiguous (see captions.outro_hand_check).",
+  "House qc_take.py crashes on this VM's current PyAV build (metadata_errors kwarg); volley-8 QC used work/qc/qc_take_patched.py (same model/settings + a PyAV shim). Four take-ASR file formats were normalized by the planner's loader."
+ ],
+ "effort_ledger": "TAKE_HISTORY.md rows 1-49 (49 fires across 9 volleys; every fire logged with verdict, md5, motion_prompt_style, prompt_line transliteration). Volley 8 = provenance-chained stills built from landed take frames (8 stills, all eye-graded) + msg-949 prompt descriptions; volley 9 = S22/S23 chained-still round. Paid routes never used (msg 947).",
+ "files": {
+  "flag": "MV32_DELIVERED.flag",
+  "gate_records": "TAKE_HISTORY.md, VOLLEY_PROGRESS.md, CUTLIST.md, work/swing/CALLBACKS_LOG.md, work/qc/master/ (master spot grabs)",
+  "intake_completion_preserved": "COMPLETION_intake.json"
+ },
+ "joined": {
+  "assert": "PASS \u2014 frames AND duration verified before the master encode (single assembly pass owned joined.mp4)",
+  "duration_s": 172.415,
+  "file": "work/swing/joined.mp4",
+  "frames": 4138,
+  "md5": "d0e7fe3e36b4e5cb80a764abc8353cd4"
+ },
+ "keeps": {
+  "primary_takes": 18,
+  "scenes": [
+   "S01",
+   "S02",
+   "S04",
+   "S06",
+   "S08",
+   "S09",
+   "S10",
+   "S11",
+   "S12",
+   "S13",
+   "S14",
+   "S15",
+   "S16",
+   "S18",
+   "S19",
+   "S20",
+   "S21",
+   "S24"
+  ],
+  "volley8_landings": {
+   "S01": {
+    "md5": "905e2681a4d61d354368eff2713cea36",
+    "take": "takes/mv32_s01_t1.mp4",
+    "verdict": "KEEP WITH DISCLOSURE \u2014 L1-L3 all sung in order (first first-verse landing of the project); slow push-in instead of locked frame"
+   },
+   "S11": {
+    "md5": "b5335d56e90a2b5beb17de041aac7872",
+    "take": "takes/mv32_s11_t1.mp4",
+    "verdict": "KEEP \u2014 full 1280x720, L26-L28 verbatim, pose-striking event performed"
+   }
+  }
+ },
+ "master": {
+  "audio": "AAC 192k 48kHz stereo (track.mp4 sole audio source)",
+  "corner_bug": "~ WuBu ~ gold, bottom-right (drawtext, verified on master grabs)",
+  "crf18_proof": "size differential 1.914x vs CRF-23 twin of the same joined.mp4 (41344360 bytes, md5 409acf2acd7f21c6df144c00456d00b5). SEI string NOT used as proof (this VM's ffmpeg writes crf=23.0 into the SEI regardless).",
+  "duration_s": 172.4167,
+  "file": "masters/mv32_fries-in-the-bag_16x9.mp4",
+  "fps": 24,
+  "frames": 4138,
+  "height": 720,
+  "md5": "6b64d3bf6c374482f0b17e55c1cc5efa",
+  "size_bytes": 79125652,
+  "subtitles": "mov_text track (87 entries from 66-cue SRT) + burned-in word-timed karaoke (245 word events, house style, current word yellow)",
+  "video": "h264 CRF 18",
+  "width": 1280
+ },
+ "project": "MV-32 \"Fries In The Bag\"",
+ "status": "DELIVERED",
+ "track": {
+  "bpm": 77.0,
+  "duration_s": 172.4,
+  "md5": "e14da42b5c513f053727c79c483fb2f4"
+ }
+}

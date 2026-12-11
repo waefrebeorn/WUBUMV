@@ -1,0 +1,88 @@
+{
+ "seg": 14,
+ "scene": 10,
+ "take": "mv30_s10_fix2",
+ "hero_chorus": true,
+ "take_span_plan": [
+  2.48,
+  7.46
+ ],
+ "take_span_used": [
+  3.52,
+  7.46
+ ],
+ "song_span": [
+  68.4,
+  71.6
+ ],
+ "frames": 77,
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t0",
+   "from": 2.48,
+   "to": 3.52,
+   "head_k_before": 0.245
+  }
+ ],
+ "chunk_ratios": [
+  0.5,
+  0.529,
+  0.783,
+  1.0,
+  1.435,
+  1.125,
+  0.667,
+  0.964
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.0014,
+  "ratio_max": 1.5498,
+  "perceived_fast_max": 714.0,
+  "perceived_slow_min": 0.645
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.4348
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "in",
+  "drift_ms": 1.1
+ },
+ "word_drifts": [
+  {
+   "word": "get",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "your",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "booty",
+   "drift_ms": 0.2
+  },
+  {
+   "word": "hole",
+   "drift_ms": 0.3
+  },
+  {
+   "word": "in",
+   "drift_ms": 1.1
+  },
+  {
+   "word": "the",
+   "drift_ms": -0.5
+  },
+  {
+   "word": "coal",
+   "drift_ms": -0.7
+  },
+  {
+   "word": "mine",
+   "drift_ms": 0.4
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "label": "seg019_s08_L14",
+ "take": "mv29_s08_fix1.mp4",
+ "take_span_plan": [
+  4.12,
+  6.6
+ ],
+ "take_span_used": [
+  4.12,
+  6.6
+ ],
+ "song_span": [
+  52.25,
+  54.541666666666664
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.3,
+  1.727,
+  1.437,
+  1.0,
+  1.264
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 1.3814
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 220.6
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 4.12,
+   "song_time": 52.25,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 5.22,
+   "song_time": 52.58,
+   "kind": "deviant_word",
+   "word": "chips",
+   "deviant_frames": 16.48
+  },
+  {
+   "take_time": 5.66,
+   "song_time": 53.34,
+   "kind": "deviant_word",
+   "word": "and",
+   "deviant_frames": 7.99
+  },
+  {
+   "take_time": 5.98,
+   "song_time": 53.8,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 4.05
+  },
+  {
+   "take_time": 6.14,
+   "song_time": 53.96,
+   "kind": "deviant_word",
+   "word": "nuclear",
+   "deviant_frames": 3.76
+  },
+  {
+   "take_time": 6.6,
+   "song_time": 54.541666666666664,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "China",
+   "song_start": 52.24,
+   "take_start": 4.12,
+   "reachable": true,
+   "residual_ms": 10.0,
+   "beat_offset_song_ms": 11.6,
+   "beat_offset_realized_ms": 21.6
+  },
+  {
+   "word": "chips",
+   "song_start": 52.58,
+   "take_start": 5.22,
+   "reachable": true,
+   "residual_ms": 220.6,
+   "beat_offset_song_ms": -138.2,
+   "beat_offset_realized_ms": 82.4
+  },
+  {
+   "word": "and",
+   "song_start": 53.34,
+   "take_start": 5.66,
+   "reachable": true,
+   "residual_ms": 67.7,
+   "beat_offset_song_ms": 132.0,
+   "beat_offset_realized_ms": 199.7
+  },
+  {
+   "word": "the",
+   "song_start": 53.8,
+   "take_start": 5.98,
+   "reachable": true,
+   "residual_ms": 22.9,
+   "beat_offset_song_ms": 102.2,
+   "beat_offset_realized_ms": 125.1
+  },
+  {
+   "word": "nuclear",
+   "song_start": 53.96,
+   "take_start": 6.14,
+   "reachable": true,
+   "residual_ms": 12.5,
+   "beat_offset_song_ms": -227.6,
+   "beat_offset_realized_ms": -215.1
+  }
+ ],
+ "idx": 19,
+ "scene": 8,
+ "line": "L14",
+ "pairing": "positional (count-verified); final word carried by the following cover piece"
+}

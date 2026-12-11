@@ -1,0 +1,62 @@
+{
+ "seg": 30,
+ "scene": "S19b",
+ "kind": "WARP",
+ "take": "mv33_s19_t1.mp4",
+ "take_span": [
+  6.18,
+  8.587
+ ],
+ "song_span": [
+  129.0,
+  130.70833333333334
+ ],
+ "method": "chunk (already in cap)",
+ "chunk_ratios": [
+  0.514,
+  0.981
+ ],
+ "capped": {
+  "ratio_min": 0.5143,
+  "ratio_max": 0.9815
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "is",
+  "song_onset": 129.36,
+  "take_onset": 7.3,
+  "carried": true,
+  "drift_ms": 216.0
+ },
+ "word_drifts": [
+  {
+   "word": "it",
+   "song_onset": 129.02,
+   "take_onset": 6.22,
+   "carried": false,
+   "drift_ms": 0.6
+  },
+  {
+   "word": "is",
+   "song_onset": 129.36,
+   "take_onset": 7.3,
+   "carried": true,
+   "drift_ms": 216.0
+  },
+  {
+   "word": "not",
+   "song_onset": 129.72,
+   "take_onset": 7.58,
+   "carried": false,
+   "drift_ms": 0.3
+  },
+  {
+   "word": "over.",
+   "song_onset": 130.2,
+   "take_onset": 7.92,
+   "carried": false,
+   "drift_ms": -146.3
+  }
+ ]
+}

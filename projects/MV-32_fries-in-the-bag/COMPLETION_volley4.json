@@ -1,0 +1,241 @@
+{
+ "project": "MV-32 'Fries In The Bag'",
+ "phase": "Volley 4 firing \u2014 RECOVERY (revived by the revive detector: volley-3 coordinator 160db13a completed 2026-11-23T01:19:51Z with no successor chained; detector first sighting 2026-11-23T01:30:55Z, two consecutive idle runs; revive #3 of the episode)",
+ "completed_utc": "2026-11-23T01:53Z",
+ "fire_order": [
+  "S14",
+  "S15",
+  "S16",
+  "S17",
+  "S18",
+  "S19"
+ ],
+ "stills": {
+  "attempted": 6,
+  "passed": 6,
+  "refused": 0,
+  "results": {
+   "S14": {
+    "file": "work/stills/stack/stb_s14.webp",
+    "md5": "dadfbcb065dce8f285f090130b8db24d",
+    "size": "1920x1080 (center-conformed)",
+    "grade": "PASS"
+   },
+   "S15": {
+    "file": "work/stills/stack/stb_s15.webp",
+    "md5": "35434f62bbb1eca24b20aadc37efcfa7",
+    "size": "1920x1080 (center-conformed)",
+    "grade": "PASS"
+   },
+   "S16": {
+    "file": "work/stills/stack/stb_s16.webp",
+    "md5": "3566e3fed4615f13b0457fc32f93ed06",
+    "size": "2048x1152",
+    "grade": "PASS"
+   },
+   "S17": {
+    "file": "work/stills/stack/stb_s17.webp",
+    "md5": "2dcf9c701bd2d01eab6adedd953d8acf",
+    "size": "1920x1080 (center-conformed)",
+    "grade": "PASS"
+   },
+   "S18": {
+    "file": "work/stills/stack/stb_s18.webp",
+    "md5": "3b9ced34c196ce181c3befaca5887c87",
+    "size": "1920x1080 (center-conformed)",
+    "grade": "PASS"
+   },
+   "S19": {
+    "file": "work/stills/stack/stb_s19.webp",
+    "md5": "7185b427f2fe85fd4c4edb373cd42be5",
+    "size": "2048x1152",
+    "grade": "PASS"
+   }
+  }
+ },
+ "fires": {
+  "budget_cap": 6,
+  "budget_429": false,
+  "attempted": 6,
+  "landed": 3,
+  "refused": 3,
+  "not_fired": 0,
+  "results": {
+   "S14": {
+    "vehicle": "mv32_s14_vehicle_v1.txt",
+    "conditioning": "storyboard still only (new still, description-only)",
+    "result": "LANDED",
+    "take": {
+     "file": "takes/mv32_s14_t1.mp4",
+     "md5": "d310ac92ddaf7b28d01a24691cb2c72b",
+     "size": "1280x720",
+     "fps": 24,
+     "frames": 240,
+     "duration_s": 10.0,
+     "codec": "h264+AAC"
+    }
+   },
+   "S15": {
+    "vehicle": "mv32_s15_vehicle_v1.txt",
+    "conditioning": "storyboard still only (new still, description-only)",
+    "result": "LANDED",
+    "take": {
+     "file": "takes/mv32_s15_t1.mp4",
+     "md5": "312414d68d37974dffbd0f0fb962f575",
+     "size": "1248x704",
+     "fps": 24,
+     "frames": 240,
+     "duration_s": 10.0,
+     "codec": "h264+AAC"
+    }
+   },
+   "S16": {
+    "vehicle": "mv32_s16_vehicle_v1.txt",
+    "conditioning": "storyboard still only (new still, description-only)",
+    "result": "REFUSED",
+    "error": "integrity_check_failed",
+    "frames": 0
+   },
+   "S17": {
+    "vehicle": "mv32_s17_vehicle_v1.txt",
+    "conditioning": "storyboard still only (new still, description-only)",
+    "result": "REFUSED",
+    "error": "integrity_check_failed",
+    "frames": 0
+   },
+   "S18": {
+    "vehicle": "mv32_s18_vehicle_v1.txt",
+    "conditioning": "storyboard still only (new still, description-only)",
+    "result": "LANDED",
+    "take": {
+     "file": "takes/mv32_s18_t1.mp4",
+     "md5": "d86cbd3d1395cc5097a0b119bb1a5509",
+     "size": "1280x720",
+     "fps": 24,
+     "frames": 240,
+     "duration_s": 10.0,
+     "codec": "h264+AAC"
+    }
+   },
+   "S19": {
+    "vehicle": "mv32_s19_vehicle_v1.txt",
+    "conditioning": "storyboard still only (new still, description-only)",
+    "result": "REFUSED",
+    "error": "integrity_check_failed",
+    "frames": 0
+   }
+  }
+ },
+ "qc": {
+  "S14": {
+   "probe": "1280x720 (full house size \u2014 no flag), 24fps, 240f, 10.000s, h264+AAC",
+   "freezedetect": "CLEAN \u2014 no freeze events",
+   "asr": {
+    "engine": "faster-whisper large-v3-turbo int8 (Checkpoint A)",
+    "file": "work/qc/s14/asr_s14.json",
+    "L34 'It'll never end'": "0.00-1.70s verbatim",
+    "L35 'Fries in the bag'": "3.94-5.72s verbatim",
+    "L36 'Blow your shit smoove off'": "7.08-8.96s verbatim (ASR: 'smooth')",
+    "g7_overlap": "11/12 = 0.92 raw, 1.0 counting smoove->smooth mishear \u2014 PASS"
+   },
+   "rms": "voice -15.5 to -17.3 dBFS inside lines; clean -31 to -36 dBFS gaps between lines",
+   "eye_check": "Boss design exact in every grab; fist-raised pose held throughout; mouth open singing at 0.5s and 4.5s; background hatch changes from closed dark doorway (0.5s) to open blue-lit tunnel with red lamp (4.5s/8.5s) while pose/framing hold",
+   "defects": [
+    "location snap performed as a background hatch change around the held pose, not the Boss relocating counter->hatch \u2014 PARTIAL for event 8.4 as vehicled",
+    "lines compressed vs vehicle windows \u2014 swing maps from take ASR"
+   ],
+   "verdict": "KEEP WITH DISCLOSURE"
+  },
+  "S15": {
+   "probe": "1248x704 (size flag \u2014 not 1280x720; conform at assembly, same class as S04/S06/S08), 24fps, 240f, 10.000s, h264+AAC",
+   "freezedetect": "repeated freeze flags from 2.33s \u2014 blackout artifact (near-black frames by design); disclosed, not a motion fail",
+   "asr": {
+    "engine": "faster-whisper large-v3-turbo int8 (Checkpoint A)",
+    "file": "work/qc/s15/asr_s15.json",
+    "L37 'Coal mines are calling'": "0.00-3.76s verbatim, once",
+    "g7_overlap": "4/4 = 1.0 PASS"
+   },
+   "rms": "voice -11.6 to -16.4 dBFS across 0-4s; tail 5-10s quiet (-32 to -37 dBFS), dark hold, mouth closed",
+   "eye_check": "0.5s lit line, Singer profile hand cupped already mid-call; 4.5s total blackout, fryer glow + silhouette only, hand still cupped; 9.7s work lights back on, Singer mouth closed. Blackout event performed both ways",
+   "defects": [
+    "1248x704 size flag",
+    "line performed early (0.00-3.76s, as the lights die) vs vehicled 2.5-6.0s window \u2014 assembly cuts the 1.24s sting from the sung span; swing maps from take ASR",
+    "face unreadable inside the blackout span by design (silhouette call, the plan's staging)",
+    "wall posters carry faint illegible print texture (diegetic set dressing, no readable words \u2014 G2 holds)",
+    "CB-2 (MV-31 S02) remains assembly coverage for this slot per plan"
+   ],
+   "verdict": "KEEP WITH DISCLOSURE"
+  },
+  "S18": {
+   "probe": "1280x720 (full house size \u2014 no flag), 24fps, 240f, 10.000s, h264+AAC",
+   "freezedetect": "CLEAN \u2014 no freeze events",
+   "asr": {
+    "engine": "faster-whisper large-v3-turbo int8 (Checkpoint A)",
+    "file": "work/qc/s18/asr_s18.json",
+    "merged_segment": "0.00-5.24s: 'blow your shits move off off your shoulders' \u2014 repeat-dense chorus merge class",
+    "g7_overlap": "5/6 = 0.83 PASS with mishear hand-note (smoove heard as 'move' inside 'shits move')",
+    "note": "L43 + L44 present in order inside the merge; L45 performed-but-unverified \u2014 ASR cannot separate L44/L45 and no second voice span exists after 5.24s"
+   },
+   "rms": "voice -14.6 to -21.5 dBFS across the sung span, no silent span; tail 6-10s -28 to -29 dBFS unison-shake reaction",
+   "eye_check": "Singer identity consistent; mouth open singing at 0.5s (fries in air, crew still), crew bouncing in around him at 4.5s, whole line bouncing/laughing in unison at 8.5s with the Singer grinning mid-shake; giant butt rendered",
+   "defects": [
+    "L45 'Smoove off your shoulders' performed-but-unverified (ASR merge on repeat-dense lines)",
+    "lines compressed into 0-5.24s vs vehicle windows \u2014 swing maps from take ASR"
+   ],
+   "verdict": "KEEP WITH DISCLOSURE"
+  }
+ },
+ "cumulative": {
+  "keeps": [
+   "S06",
+   "S04",
+   "S08",
+   "S12",
+   "S13",
+   "S14",
+   "S15",
+   "S18"
+  ],
+  "keeps_count": 8,
+  "scenes_total": 24,
+  "refused_scenes": [
+   "S01",
+   "S02",
+   "S03",
+   "S05",
+   "S07",
+   "S09",
+   "S11",
+   "S16",
+   "S17",
+   "S19"
+  ],
+  "still_refused_scenes": [
+   "S10"
+  ]
+ },
+ "next_volley_owed": {
+  "vehicles_to_write": [
+   "S20",
+   "S21",
+   "S22",
+   "S23",
+   "S24 (final five scenes per plan)"
+  ],
+  "re_attempt_needs_new_class_or_fresh_window": [
+   "S01",
+   "S02",
+   "S03",
+   "S05",
+   "S07",
+   "S09",
+   "S11",
+   "S16",
+   "S17",
+   "S19",
+   "S10 (still stage)"
+  ],
+  "note": "No refused scene may be refired with an unchanged input. S14/S15/S18 swing stages map from the take ASRs in work/qc/s14|s15|s18/. Callbacks CB-1..CB-8 remain available as assembly coverage per plan; CB-2 is coverage for S15, CB-4 for S16 (refused this volley)."
+ },
+ "window_reading": "Storyboard-only carriage landed 3/6 video fires (S14, S15, S18) with all 6 description-only stills passing \u2014 the still stage is now clean (6/6) while the video stage stays refusal-heavy for Singer chorus scenes: both landed Singer takes this volley are the non-chorus-repeat slots (S15 Call sting, S18 join-in with L43-45), and the three refusals (S16 bag relay, S17 giant carton, S19 tableau) join the owed list at one refusal each under this class. The Boss original-character scene (S14) landed at full 1280x720 with all lines verbatim. No 429 at any point."
+}

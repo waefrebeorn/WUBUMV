@@ -1,0 +1,162 @@
+{
+ "seg": 10,
+ "scene": "S06",
+ "kind": "WARP",
+ "take": "mv33_s06_t2.mp4",
+ "take_span": [
+  0.17,
+  9.591
+ ],
+ "song_span": [
+  42.75,
+  47.916666666666664
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  0.583,
+  0.556,
+  0.615,
+  0.609,
+  0.533,
+  0.252,
+  0.593,
+  0.481,
+  1.0,
+  1.087,
+  0.611
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.0418
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 282.5
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 287.8
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 288.0
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 287.8
+  }
+ ],
+ "penalty_extra_words": 4,
+ "worst_word_drift": {
+  "word": "coal",
+  "song_onset": 45.48,
+  "take_onset": 6.11,
+  "carried": false,
+  "drift_ms": 287.8
+ },
+ "word_drifts": [
+  {
+   "word": "Kindly",
+   "song_onset": 42.76,
+   "take_onset": 0.21,
+   "carried": false,
+   "drift_ms": 11.3
+  },
+  {
+   "word": "place",
+   "song_onset": 43.32,
+   "take_onset": 1.15,
+   "carried": false,
+   "drift_ms": -45.6
+  },
+  {
+   "word": "your",
+   "song_onset": 43.66,
+   "take_onset": 1.73,
+   "carried": false,
+   "drift_ms": -82.2
+  },
+  {
+   "word": "booty",
+   "song_onset": 43.86,
+   "take_onset": 2.09,
+   "carried": false,
+   "drift_ms": -102.2
+  },
+  {
+   "word": "hole",
+   "song_onset": 44.18,
+   "take_onset": 2.61,
+   "carried": false,
+   "drift_ms": -162.2
+  },
+  {
+   "word": "in",
+   "song_onset": 44.46,
+   "take_onset": 3.07,
+   "carried": false,
+   "drift_ms": -212.2
+  },
+  {
+   "word": "the",
+   "song_onset": 44.7,
+   "take_onset": 3.77,
+   "carried": false,
+   "drift_ms": -102.2
+  },
+  {
+   "word": "coal,",
+   "song_onset": 44.94,
+   "take_onset": 3.97,
+   "carried": false,
+   "drift_ms": -242.2
+  },
+  {
+   "word": "this",
+   "song_onset": 45.3,
+   "take_onset": 4.77,
+   "carried": false,
+   "drift_ms": -202.2
+  },
+  {
+   "word": "coal",
+   "song_onset": 45.48,
+   "take_onset": 6.11,
+   "carried": false,
+   "drift_ms": 287.8
+  },
+  {
+   "word": "shall",
+   "song_onset": 45.8,
+   "take_onset": 6.65,
+   "carried": false,
+   "drift_ms": 237.8
+  },
+  {
+   "word": "not",
+   "song_onset": 46.06,
+   "take_onset": 7.19,
+   "carried": false,
+   "drift_ms": 247.8
+  },
+  {
+   "word": "mine",
+   "song_onset": 46.5,
+   "take_onset": 7.63,
+   "carried": false,
+   "drift_ms": 27.8
+  },
+  {
+   "word": "itself",
+   "song_onset": 47.0,
+   "take_onset": 8.09,
+   "carried": false,
+   "drift_ms": 0.3
+  }
+ ]
+}

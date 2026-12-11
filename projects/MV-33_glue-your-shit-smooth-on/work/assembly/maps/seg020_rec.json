@@ -1,0 +1,148 @@
+{
+ "seg": 20,
+ "scene": "S14",
+ "kind": "WARP",
+ "take": "mv33_s14_t2.mp4",
+ "take_span": [
+  0.0,
+  10.0
+ ],
+ "song_span": [
+  86.625,
+  95.25
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  2.99,
+  0.529,
+  0.359,
+  0.609,
+  0.531,
+  1.739,
+  1.158,
+  1.063,
+  1.667,
+  3.286,
+  1.203
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 2.0
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 476.0
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 475.7
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 475.0
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 475.0
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "advised",
+  "song_onset": 88.06,
+  "take_onset": 0.48,
+  "carried": false,
+  "drift_ms": -475.0
+ },
+ "word_drifts": [
+  {
+   "word": "They",
+   "song_onset": 86.625,
+   "take_onset": 0.0,
+   "carried": false,
+   "drift_ms": 0.0
+  },
+  {
+   "word": "advised",
+   "song_onset": 88.06,
+   "take_onset": 0.48,
+   "carried": false,
+   "drift_ms": -475.0
+  },
+  {
+   "word": "me",
+   "song_onset": 88.8,
+   "take_onset": 1.88,
+   "carried": false,
+   "drift_ms": -207.0
+  },
+  {
+   "word": "to",
+   "song_onset": 89.36,
+   "take_onset": 3.14,
+   "carried": false,
+   "drift_ms": -137.0
+  },
+  {
+   "word": "go",
+   "song_onset": 89.72,
+   "take_onset": 4.44,
+   "carried": false,
+   "drift_ms": 153.0
+  },
+  {
+   "word": "home,",
+   "song_onset": 90.28,
+   "take_onset": 5.36,
+   "carried": false,
+   "drift_ms": 53.0
+  },
+  {
+   "word": "I",
+   "song_onset": 91.48,
+   "take_onset": 7.62,
+   "carried": false,
+   "drift_ms": 0.2
+  },
+  {
+   "word": "glued",
+   "song_onset": 92.28,
+   "take_onset": 8.08,
+   "carried": false,
+   "drift_ms": -0.1
+  },
+  {
+   "word": "that",
+   "song_onset": 92.72,
+   "take_onset": 8.46,
+   "carried": false,
+   "drift_ms": 0.7
+  },
+  {
+   "word": "shit",
+   "song_onset": 93.06,
+   "take_onset": 8.78,
+   "carried": false,
+   "drift_ms": 53.6
+  },
+  {
+   "word": "Smooth",
+   "song_onset": 93.56,
+   "take_onset": 9.08,
+   "carried": false,
+   "drift_ms": 153.6
+  },
+  {
+   "word": "on,",
+   "song_onset": 94.48,
+   "take_onset": 9.36,
+   "carried": false,
+   "drift_ms": -206.4
+  }
+ ]
+}

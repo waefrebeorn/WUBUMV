@@ -1,0 +1,182 @@
+{
+ "label": "seg006_s03_L05",
+ "take": "mv29_s03_fix1.mp4",
+ "take_span_plan": [
+  0.0,
+  3.7
+ ],
+ "take_span_used": [
+  0.0,
+  3.7
+ ],
+ "song_span": [
+  10.083333333333334,
+  13.291666666666666
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.957,
+  0.312,
+  0.457,
+  1.471,
+  0.611,
+  0.758,
+  0.917,
+  1.54
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 1.5387
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 49.3
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 10.083333333333334,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.54,
+   "song_time": 10.6,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 1.16
+  },
+  {
+   "take_time": 0.86,
+   "song_time": 10.7,
+   "kind": "deviant_word",
+   "word": "doom",
+   "deviant_frames": 3.1
+  },
+  {
+   "take_time": 1.56,
+   "song_time": 11.02,
+   "kind": "deviant_word",
+   "word": "and",
+   "deviant_frames": 9.98
+  },
+  {
+   "take_time": 1.9,
+   "song_time": 11.52,
+   "kind": "deviant_word",
+   "word": "he",
+   "deviant_frames": 5.06
+  },
+  {
+   "take_time": 2.26,
+   "song_time": 11.74,
+   "kind": "deviant_word",
+   "word": "takes",
+   "deviant_frames": 7.27
+  },
+  {
+   "take_time": 2.92,
+   "song_time": 12.24,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 9.01
+  },
+  {
+   "take_time": 3.16,
+   "song_time": 12.46,
+   "kind": "deviant_word",
+   "word": "cash",
+   "deviant_frames": 8.72
+  },
+  {
+   "take_time": 3.7,
+   "song_time": 13.291666666666666,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Talks",
+   "song_start": 10.08,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 3.3,
+   "beat_offset_song_ms": -25.9,
+   "beat_offset_realized_ms": -22.6
+  },
+  {
+   "word": "the",
+   "song_start": 10.6,
+   "take_start": 0.54,
+   "reachable": true,
+   "residual_ms": -49.3,
+   "beat_offset_song_ms": 4.3,
+   "beat_offset_realized_ms": -45.0
+  },
+  {
+   "word": "doom",
+   "song_start": 10.7,
+   "take_start": 0.86,
+   "reachable": true,
+   "residual_ms": 11.0,
+   "beat_offset_song_ms": 104.3,
+   "beat_offset_realized_ms": 115.3
+  },
+  {
+   "word": "And",
+   "song_start": 11.02,
+   "take_start": 1.56,
+   "reachable": true,
+   "residual_ms": 42.3,
+   "beat_offset_song_ms": -65.5,
+   "beat_offset_realized_ms": -23.2
+  },
+  {
+   "word": "he",
+   "song_start": 11.52,
+   "take_start": 1.9,
+   "reachable": true,
+   "residual_ms": 15.5,
+   "beat_offset_song_ms": -55.3,
+   "beat_offset_realized_ms": -39.8
+  },
+  {
+   "word": "takes",
+   "song_start": 11.74,
+   "take_start": 2.26,
+   "reachable": true,
+   "residual_ms": 7.0,
+   "beat_offset_song_ms": 164.7,
+   "beat_offset_realized_ms": 171.7
+  },
+  {
+   "word": "the",
+   "song_start": 12.24,
+   "take_start": 2.92,
+   "reachable": true,
+   "residual_ms": 1.5,
+   "beat_offset_song_ms": 174.9,
+   "beat_offset_realized_ms": 176.4
+  },
+  {
+   "word": "cash",
+   "song_start": 12.46,
+   "take_start": 3.16,
+   "reachable": true,
+   "residual_ms": 0.8,
+   "beat_offset_song_ms": -94.9,
+   "beat_offset_realized_ms": -94.1
+  }
+ ],
+ "idx": 6,
+ "scene": 3,
+ "line": "L05",
+ "pairing": "positional (count-verified)"
+}

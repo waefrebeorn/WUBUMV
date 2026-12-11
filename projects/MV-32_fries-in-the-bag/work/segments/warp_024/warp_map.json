@@ -1,0 +1,48 @@
+{
+ "take_span": [
+  2.02,
+  4.74
+ ],
+ "song_span": [
+  52.96,
+  54.42
+ ],
+ "anchors": [
+  {
+   "take_time": 2.02,
+   "song_time": 52.96,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 3.84,
+   "song_time": 53.16,
+   "kind": "deviant_word",
+   "word": "hired",
+   "deviant_frames": 18.65
+  },
+  {
+   "take_time": 4.2,
+   "song_time": 53.72,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 9.84
+  },
+  {
+   "take_time": 4.36,
+   "song_time": 53.9,
+   "kind": "deviant_word",
+   "word": "kid",
+   "deviant_frames": 7.58
+  },
+  {
+   "take_time": 4.74,
+   "song_time": 54.42,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 35,
+ "mode": "nearest"
+}

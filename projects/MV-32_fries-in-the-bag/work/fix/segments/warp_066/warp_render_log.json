@@ -1,0 +1,143 @@
+{
+ "segment": {
+  "take_span": [
+   0.0,
+   1.9
+  ],
+  "song_span": [
+   89.0,
+   89.38
+  ],
+  "n_out_frames": 9
+ },
+ "anchors_used": [
+  {
+   "take_time": 0.0,
+   "song_time": 89.0,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.9,
+   "song_time": 89.38,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "cap_violations_pre_render": [
+  {
+   "type": "local_speed_below_slow_floor",
+   "floor": 0.5,
+   "take_time_range": [
+    0.0,
+    1.9
+   ],
+   "min_speed": 0.2,
+   "note": "PCHIP map demands sub-floor local speed; shipped constant-k hid this. Structural finding per L12/L15 \u2014 rendered anyway for prototype measurement."
+  }
+ ],
+ "per_frame_speed_min": 0.2,
+ "per_frame_speed_max": 0.2,
+ "slope_steps_over_0.25": [],
+ "per_word_realized_onset_error": [
+  {
+   "word": "Coal",
+   "song_onset_frame_exact": 0.0,
+   "realized_out_frame": 0,
+   "error_frames": 0.0
+  }
+ ],
+ "rife_jobs": [],
+ "frames": [
+  {
+   "out_frame": 0,
+   "song_time": 89.0,
+   "src_time": 0.0,
+   "src_pos_frames": 0.0,
+   "src_frame": 0,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  },
+  {
+   "out_frame": 1,
+   "song_time": 89.0417,
+   "src_time": 0.2083,
+   "src_pos_frames": 5.0,
+   "src_frame": 5,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  },
+  {
+   "out_frame": 2,
+   "song_time": 89.0833,
+   "src_time": 0.4167,
+   "src_pos_frames": 10.0,
+   "src_frame": 10,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  },
+  {
+   "out_frame": 3,
+   "song_time": 89.125,
+   "src_time": 0.625,
+   "src_pos_frames": 15.0,
+   "src_frame": 15,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  },
+  {
+   "out_frame": 4,
+   "song_time": 89.1667,
+   "src_time": 0.8333,
+   "src_pos_frames": 20.0,
+   "src_frame": 20,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  },
+  {
+   "out_frame": 5,
+   "song_time": 89.2083,
+   "src_time": 1.0417,
+   "src_pos_frames": 25.0,
+   "src_frame": 25,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  },
+  {
+   "out_frame": 6,
+   "song_time": 89.25,
+   "src_time": 1.25,
+   "src_pos_frames": 30.0,
+   "src_frame": 30,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  },
+  {
+   "out_frame": 7,
+   "song_time": 89.2917,
+   "src_time": 1.4583,
+   "src_pos_frames": 35.0,
+   "src_frame": 35,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  },
+  {
+   "out_frame": 8,
+   "song_time": 89.3333,
+   "src_time": 1.6667,
+   "src_pos_frames": 40.0,
+   "src_frame": 40,
+   "rule": "nearest",
+   "local_speed": 0.2,
+   "synthesized": false
+  }
+ ]
+}

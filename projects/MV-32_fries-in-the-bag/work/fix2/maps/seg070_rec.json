@@ -1,0 +1,159 @@
+{
+ "label": "seg070",
+ "take": "mv32_s16_t1.mp4",
+ "hero": true,
+ "take_span_plan": [
+  0.0,
+  3.54
+ ],
+ "take_span_used": [
+  0.0,
+  2.96
+ ],
+ "song_span": [
+  90.6,
+  94.06
+ ],
+ "method": "both",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 3.54,
+   "to": 2.96,
+   "tail_k_before": 0.108
+  }
+ ],
+ "trims": [],
+ "chunk_ratios": [
+  0.313,
+  0.391,
+  2.712,
+  0.25,
+  0.333,
+  0.5
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 1.9995
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 1500.0,
+   "worst_anchor_drift_ms": 375.1
+  },
+  {
+   "round": 1,
+   "weight": 6000.0,
+   "worst_anchor_drift_ms": 371.5
+  },
+  {
+   "round": 2,
+   "weight": 24000.0,
+   "worst_anchor_drift_ms": 370.6
+  },
+  {
+   "round": 3,
+   "weight": 96000.0,
+   "worst_anchor_drift_ms": 370.3
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 90.6,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.64,
+   "song_time": 90.8,
+   "kind": "deviant_word",
+   "word": "your",
+   "deviant_frames": 13.15
+  },
+  {
+   "take_time": 1.1,
+   "song_time": 90.98,
+   "kind": "deviant_word",
+   "word": "bootyhole",
+   "deviant_frames": 21.74
+  },
+  {
+   "take_time": 2.14,
+   "song_time": 93.8,
+   "kind": "deviant_word",
+   "word": "in",
+   "deviant_frames": 16.76
+  },
+  {
+   "take_time": 2.62,
+   "song_time": 93.92,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 6.18
+  },
+  {
+   "take_time": 2.8,
+   "song_time": 93.98,
+   "kind": "deviant_word",
+   "word": "coal",
+   "deviant_frames": 2.57
+  },
+  {
+   "take_time": 2.9599999999999964,
+   "song_time": 94.06,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Get",
+   "song_start": 90.6,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "your",
+   "song_start": 90.8,
+   "take_start": 0.64,
+   "reachable": true,
+   "residual_ms": 120.3
+  },
+  {
+   "word": "bootyhole",
+   "song_start": 90.98,
+   "take_start": 1.1,
+   "reachable": true,
+   "residual_ms": 370.3
+  },
+  {
+   "word": "in",
+   "song_start": 93.8,
+   "take_start": 2.14,
+   "reachable": true,
+   "residual_ms": -370.2
+  },
+  {
+   "word": "the",
+   "song_start": 93.92,
+   "take_start": 2.62,
+   "reachable": true,
+   "residual_ms": -30.2
+  },
+  {
+   "word": "coal",
+   "song_start": 93.98,
+   "take_start": 2.8,
+   "reachable": true,
+   "residual_ms": -0.1
+  }
+ ],
+ "members": [
+  70
+ ],
+ "fix1_worst_ratio": 12.5
+}

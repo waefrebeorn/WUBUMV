@@ -1,0 +1,70 @@
+{
+ "label": "seg078",
+ "take": "mv32_s18_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  0.7,
+  1.14
+ ],
+ "take_span_used": [
+  0.7,
+  1.02
+ ],
+ "song_span": [
+  101.98,
+  102.14
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 1.14,
+   "to": 1.02,
+   "tail_k_before": 0.364
+  }
+ ],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 1.02,
+   "to": 1.02,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.501
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.7,
+   "song_time": 101.98,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.0196803196803128,
+   "song_time": 102.14,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "your",
+   "song_start": 101.98,
+   "take_start": 0.7,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  78
+ ],
+ "fix1_worst_ratio": 2.75
+}

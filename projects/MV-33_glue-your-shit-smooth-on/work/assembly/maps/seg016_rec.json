@@ -1,0 +1,109 @@
+{
+ "seg": 16,
+ "scene": "S11",
+ "kind": "WARP",
+ "take": "mv33_s11_t1.mp4",
+ "take_span": [
+  1.81,
+  6.22
+ ],
+ "song_span": [
+  71.95833333333333,
+  74.16666666666667
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  2.722,
+  0.5,
+  0.636,
+  0.5,
+  0.266,
+  0.588,
+  1.217
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 0.5084
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 316.7
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 313.3
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 313.3
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 313.3
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "the",
+  "song_onset": 73.48,
+  "take_onset": 5.48,
+  "carried": false,
+  "drift_ms": 313.3
+ },
+ "word_drifts": [
+  {
+   "word": "Get",
+   "song_onset": 72.04,
+   "take_onset": 1.84,
+   "carried": false,
+   "drift_ms": -66.7
+  },
+  {
+   "word": "your",
+   "song_onset": 72.36,
+   "take_onset": 2.48,
+   "carried": false,
+   "drift_ms": -66.7
+  },
+  {
+   "word": "booty",
+   "song_onset": 72.64,
+   "take_onset": 2.92,
+   "carried": false,
+   "drift_ms": -126.7
+  },
+  {
+   "word": "hole",
+   "song_onset": 72.98,
+   "take_onset": 3.6,
+   "carried": false,
+   "drift_ms": -126.7
+  },
+  {
+   "word": "in",
+   "song_onset": 73.22,
+   "take_onset": 4.34,
+   "carried": false,
+   "drift_ms": 3.3
+  },
+  {
+   "word": "the",
+   "song_onset": 73.48,
+   "take_onset": 5.48,
+   "carried": false,
+   "drift_ms": 313.3
+  },
+  {
+   "word": "cold",
+   "song_onset": 73.68,
+   "take_onset": 5.82,
+   "carried": false,
+   "drift_ms": 283.3
+  }
+ ]
+}

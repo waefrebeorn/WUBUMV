@@ -1,0 +1,70 @@
+{
+ "label": "seg056",
+ "take": "mv32_s14_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  0.0,
+  0.7
+ ],
+ "take_span_used": [
+  0.0,
+  0.679
+ ],
+ "song_span": [
+  84.24,
+  84.58
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 0.7,
+   "to": 0.68,
+   "tail_k_before": 0.486
+  }
+ ],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 0.68,
+   "to": 0.679,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.5
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 84.24,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.6793206793206862,
+   "song_time": 84.58,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "It'll",
+   "song_start": 84.24,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  56
+ ],
+ "fix1_worst_ratio": 2.388
+}

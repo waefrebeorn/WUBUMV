@@ -1,0 +1,184 @@
+{
+ "project": "MV-31 'GTA6 Happened'",
+ "status": "DELIVERED",
+ "date": "2026-11-22",
+ "assembly_coordinator": "8ebf30a0",
+ "track": {
+  "md5": "31a54874f340bc34979ea3cd9c669d49",
+  "duration_s": 190.8,
+  "grid_bpm_measured": 75.5
+ },
+ "master": {
+  "path": "masters/mv31_gta6-happened_16x9.mp4",
+  "md5": "eb90e11e21ee22b4c1360a13677e83c9",
+  "size_bytes": 80883659,
+  "frames": 4579,
+  "duration_s_container": 190.805,
+  "duration_s_video": 190.792,
+  "spec": "1280x720 24fps CRF 18 (preset medium), AAC 192k 48kHz stereo, faststart, burned-in word-timed karaoke ASS (current word yellow) + mov_text track from lyrics.srt, ~ WuBu ~ gold corner bug; audio = track.mp4 AAC re-encoded to 192k"
+ },
+ "crf_proof": {
+  "method": "SIZE DIFFERENTIAL vs a CRF-23 encode of the same joined.mp4 with the same VF (this VM's ffmpeg writes crf=23.0 into the x264 SEI regardless, so the SEI string is NOT proof)",
+  "crf23_path": "work/swing/master_crf23.mp4",
+  "crf23_md5": "45fbf245795ce5e9e0e12929fcc88e72",
+  "crf23_size_bytes": 41326266,
+  "differential": "1.957x"
+ },
+ "chat_copy": {
+  "path": "masters/mv31_gta6-happened_16x9_50mb.mp4",
+  "md5": "0e272fcb6b11aac244ec3e8d137ae007",
+  "size_bytes": 35398988,
+  "note": "bitrate-capped delivery encode (1350k video, maxrate 1500k), audio + mov_text copied from the house master; 35.4 MB <= 50 MB"
+ },
+ "joined": {
+  "path": "work/swing/joined.mp4",
+  "md5": "17b72c4e34dd6fa68440e658b8d7e989",
+  "frames": 4579,
+  "duration_s": 190.79,
+  "assert": "JOINED ASSERT PASS (frames AND duration) before the master encode"
+ },
+ "plan": {
+  "segments": 76,
+  "warp": 21,
+  "cover": 32,
+  "still": 18,
+  "callback": 5,
+  "frames": 4579,
+  "cutlist": "CUTLIST.md",
+  "planner": "work/swing/plan_build_mv31.py",
+  "plan_log": "work/swing/plan_build.log"
+ },
+ "keeps": [
+  "S01",
+  "S02",
+  "S03",
+  "S07",
+  "S08",
+  "S09",
+  "S10",
+  "S12",
+  "S15",
+  "S17",
+  "S20",
+  "S25"
+ ],
+ "cover_scenes": [
+  "S04",
+  "S05",
+  "S06",
+  "S11",
+  "S13",
+  "S14",
+  "S16",
+  "S18",
+  "S19",
+  "S21",
+  "S22",
+  "S23",
+  "S24"
+ ],
+ "cover_method": "keep-take complement spans at k=1.0 (donors restricted to earlier scenes) + Ken Burns stills-in-motion (zoompan) from PASS-graded storyboard stills + msg-932 callbacks; stretches >1.45 grey, hard cap 1.70",
+ "callbacks_msg932": [
+  {
+   "id": "CB-1",
+   "target": "S07 tail 43.40-45.40 (wordless dust-settling)",
+   "source": "mv30_s05_t1 [7.36-9.36]",
+   "words": "(wordless, ASR silent)",
+   "context": "hero grin + confetti/dust burst after 2nd Smoove pop",
+   "clearance_30s": "118.8s from CB-3 (same take)"
+  },
+  {
+   "id": "CB-2",
+   "target": "S11 L22 head 65.30-68.36",
+   "source": "mv30_s04_t1 [3.46-6.52]",
+   "words": "get your booty",
+   "context": "hero mid-swing, pickaxe on shoulder, profile",
+   "clearance_30s": "94.4s from CB-4 (same take)"
+  },
+  {
+   "id": "CB-3",
+   "target": "S23 L60 head 162.20-164.90",
+   "source": "mv30_s05_t1 [0.00-2.70]",
+   "words": "Blow your shit smoove off",
+   "context": "hero centre, balloon-pop gag",
+   "clearance_30s": "118.8s from CB-1 (same take)"
+  },
+  {
+   "id": "CB-4",
+   "target": "S23 L59 159.70-162.20",
+   "source": "mv30_s04_t1 [6.52-9.02]",
+   "words": "hole in the coal mine",
+   "context": "hero mid-swing, pickaxe on shoulder, profile",
+   "clearance_30s": "94.4s from CB-2 (same take)"
+  },
+  {
+   "id": "CB-5",
+   "target": "S23 L61 166.20-168.90",
+   "source": "mv30_s11_t1 [5.60-8.30]",
+   "words": "Blow your shit smoove off",
+   "context": "confetti rain, balloon pop #2",
+   "clearance_30s": "only use of this take"
+  }
+ ],
+ "callback_log": "work/swing/CALLBACKS_LOG.md",
+ "ear_handcheck": {
+  "L21_call": "NOT performed (gap 63.3-65.3 at -21.4 dBFS, colder than instrumental joints; zero song-ASR words) \u2014 captioned only, covered by the S10 take's listening hold",
+  "L38_call": "NOT performed (gap 104.0-107.1 at -19.1 dBFS; zero song-ASR words) \u2014 captioned only, S16 own still",
+  "L50_smoove_off": "PERFORMED as a held tail inside L49's delivery (139.0-140.1 at -17.5 dBFS) \u2014 no separate warp; L49's warp covers it"
+ },
+ "captions": {
+  "builder": "work/swing/build_captions_mv31.py",
+  "ass": "work/swing/captions_karaoke.ass",
+  "srt": "work/swing/lyrics.srt",
+  "lines": 67,
+  "word_events": 301,
+  "srt_cues": 67,
+  "header": "verbatim from MV-28's shipped captions_karaoke.ass (Events Format includes Layer)",
+  "syllable_split_fallbacks": [
+   "L19 (ASR truncates to a single 'Fry')",
+   "L21 (call not performed)",
+   "L38 (call not performed)"
+  ],
+  "notes": "L50 segmented via the (on,off,smoove) context rule + 1 target skip; target-skip rule (max 2/line) preserves real timings for ASR-elided words (L30/L48/L65 'it's', L34 'off', L6 'itself', L17 'in')"
+ },
+ "warps": {
+  "count": 21,
+  "renderer": "render_warp.py renderer B (PCHIP frame-map, nearest-frame, earlier-frame bias), full-take 240-frame PNG extraction per take",
+  "cap_violations_sub_0.50_local_speed": 8,
+  "worst_word_onset_error_frames": -5.24,
+  "worst_segment": "seg 44 (S15 L35 \u2014 take's 'blow off your shoulders' lead-in compresses the map; 'off' realized 5.24f early)",
+  "disposition": "GREY-WITH-EVIDENCE per standing policy (smooth monotone maps; every render passed frame/duration asserts)"
+ },
+ "planner_bug_fixed": {
+  "bug": "fill()'s try_stretch set the stretched segment's out end to the fill's end (o1) even when a still had been placed after the video segment, silently swallowing the still's span (S18: the 5.0s STB_S17 still was overlapped, then merged away by the frame partition; the segment's implied take span ran to 12.54s in a 10.0s take and its encode failed at 179/228 frames)",
+  "fix": "try_stretch now (a) only stretches when the video segment sits exactly at the fill's write position, and (b) sets out[1] = out[0] + new_out. Two planner audits added: no out-span overlaps in the final plan; every C/B implied take span <= 10.02s and every W take_span within [0,10]",
+  "caught_by": "the builder's per-segment frame-count assert, before any master encode; segments 0-50 were unaffected and reused from the ledger; S18 rebuilt as [s17 C][s15 C k=1.0][STB_S17 still pan-left][STB_S20 still push-in]"
+ },
+ "disclosed_flaws": [
+  "S07 L9/L11 repeats NOT sung by the take (audio silent 6-10s) \u2014 covered by the take's own dust-off complement spans; S07 wears long jeans (not frayed cutoffs); backs-only design drifts to profile edge at the blow",
+  "S09 'Helmet on' + fries repeat not sung (action performed on screen) \u2014 covered",
+  "S08 L14 performed-but-unverified \u2014 warped from the Sigh token span (linear map)",
+  "S15 L37 performed-but-unverified; a warp would breach k=2.0 \u2014 covered at k=1.0 by the take's real performance span + tail fill",
+  "S20 L52: the take's 1.6s internal pause cannot warp into the song's 0.8s tag without a sub-floor map (local speed 0.19) \u2014 covered by the take's deadpan hold (mouth closed)",
+  "Grey cover stretches at the 1.67 hard cap are confined to <=9-frame tail fragments (S07, S11, S23); the bulk of all covers are k=1.0",
+  "8 of 21 PCHIP warp maps dip below the 0.50 local-speed floor where a take's internal pause is absorbed (worst S15 L35 and S20 L51) \u2014 grey-with-evidence, disclosed above",
+  "S25 take: duplicate second figure at 0.5s excluded (used span starts 1.0s); frozen tail from 8.58s unused",
+  "S01 take is 1248x704 (all other keeps 1280x720) \u2014 conformed at segment encode (aspect-safe scale+crop); S01's plate tear at 1.0-1.5s sits inside its span (disclosed at QC)",
+  "Take-level nits carried from QC: S10/S15 jeans flicker; S20 framing tightens; S08 background sack is illegible texture (no readable words)",
+  "S24 (the visual-peak slot) ships as a cover (stills + keep-world spans) \u2014 no take ever landed for it in any input class",
+  "All 5 callback sources are 1152x768 (3:2) \u2014 conformed to 16:9 by aspect-safe scale + center crop (no distortion; top/bottom cropped)",
+  "Caption syllable-split fallbacks L19/L21/L38 (sheet wording shown; timings are syllable-weighted, not ASR); L49/L50 captions overlap on screen 138.96-140.14 because L50 rides inside L49's held tail (sheet structure)",
+  "Master container duration 190.805s vs video 190.792s (the track audio's 8ms tail; video is exactly 4579 frames)"
+ ],
+ "build": {
+  "builder": "work/swing/build_master_mv31.py",
+  "build_logs": [
+   "work/swing/build_master.log (first run, died at seg 51 on the planner bug)",
+   "work/swing/build_master_fixed.log (resumed, JOINED ASSERT PASS)"
+  ],
+  "encode_script": "work/swing/encode_master_mv31.sh",
+  "encode_log": "work/swing/encode_master.log",
+  "execution": "build + encode each ran as a single transient systemd unit (runtime reaps exec-backgrounded processes in ~10-20 min); segment ledger made the build resumable across the planner fix"
+ },
+ "generation": "none \u2014 no video generation of any kind in assembly (firing was already complete; the refusal wall held)"
+}

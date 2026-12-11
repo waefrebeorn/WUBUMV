@@ -1,0 +1,82 @@
+{
+ "segment": {
+  "take_span": [
+   4.06,
+   4.38
+  ],
+  "song_span": [
+   37.3,
+   37.46
+  ],
+  "n_out_frames": 4
+ },
+ "anchors_used": [
+  {
+   "take_time": 4.06,
+   "song_time": 37.3,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 4.38,
+   "song_time": 37.46,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "cap_violations_pre_render": [],
+ "per_frame_speed_min": 0.5,
+ "per_frame_speed_max": 0.5,
+ "slope_steps_over_0.25": [],
+ "per_word_realized_onset_error": [
+  {
+   "word": "your",
+   "song_onset_frame_exact": 0.0,
+   "realized_out_frame": 0,
+   "error_frames": 0.0
+  }
+ ],
+ "rife_jobs": [],
+ "frames": [
+  {
+   "out_frame": 0,
+   "song_time": 37.3,
+   "src_time": 4.06,
+   "src_pos_frames": 97.44,
+   "src_frame": 97,
+   "rule": "nearest",
+   "local_speed": 0.5,
+   "synthesized": false
+  },
+  {
+   "out_frame": 1,
+   "song_time": 37.3417,
+   "src_time": 4.1433,
+   "src_pos_frames": 99.44,
+   "src_frame": 99,
+   "rule": "nearest",
+   "local_speed": 0.5,
+   "synthesized": false
+  },
+  {
+   "out_frame": 2,
+   "song_time": 37.3833,
+   "src_time": 4.2267,
+   "src_pos_frames": 101.44,
+   "src_frame": 101,
+   "rule": "nearest",
+   "local_speed": 0.5,
+   "synthesized": false
+  },
+  {
+   "out_frame": 3,
+   "song_time": 37.425,
+   "src_time": 4.31,
+   "src_pos_frames": 103.44,
+   "src_frame": 103,
+   "rule": "nearest",
+   "local_speed": 0.5,
+   "synthesized": false
+  }
+ ]
+}

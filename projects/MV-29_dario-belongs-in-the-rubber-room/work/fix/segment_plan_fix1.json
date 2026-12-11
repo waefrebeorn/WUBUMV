@@ -1,0 +1,1118 @@
+[
+ {
+  "idx": 0,
+  "scene": 1,
+  "kind": "W",
+  "label": "L01",
+  "take": "mv29_s01_fix2.mp4",
+  "take_dir": "fix",
+  "frames": [
+   0,
+   56
+  ],
+  "map": "seg000_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   0.0,
+   2.5
+  ]
+ },
+ {
+  "idx": 1,
+  "scene": 1,
+  "kind": "W",
+  "label": "L02",
+  "take": "mv29_s01_fix2.mp4",
+  "take_dir": "fix",
+  "frames": [
+   56,
+   70
+  ],
+  "map": "seg001_capped.json",
+  "method": "chunk-slip",
+  "take_span_used": [
+   5.52,
+   6.686
+  ]
+ },
+ {
+  "idx": 2,
+  "scene": 1,
+  "kind": "C",
+  "label": "tail",
+  "take": "mv29_s01_fix2.mp4",
+  "take_dir": "fix",
+  "frames": [
+   70,
+   84
+  ],
+  "map": "seg002_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   7.27,
+   7.87
+  ]
+ },
+ {
+  "idx": 3,
+  "scene": 2,
+  "kind": "W",
+  "label": "L03",
+  "take": "mv29_s02_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   84,
+   151
+  ],
+  "map": "seg003_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   3.94
+  ]
+ },
+ {
+  "idx": 4,
+  "scene": 2,
+  "kind": "C",
+  "label": "gap",
+  "take": "mv29_s02_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   151,
+   177
+  ],
+  "map": "seg004_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   7.9,
+   8.983333333333334
+  ]
+ },
+ {
+  "idx": 5,
+  "scene": 2,
+  "kind": "W",
+  "label": "L04",
+  "take": "mv29_s02_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   177,
+   242
+  ],
+  "map": "seg005_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   4.16,
+   7.9
+  ]
+ },
+ {
+  "idx": 6,
+  "scene": 3,
+  "kind": "W",
+  "label": "L05",
+  "take": "mv29_s03_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   242,
+   319
+  ],
+  "map": "seg006_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   3.7
+  ]
+ },
+ {
+  "idx": 7,
+  "scene": 3,
+  "kind": "W",
+  "label": "L06",
+  "take": "mv29_s03_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   319,
+   408
+  ],
+  "map": "seg007_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   5.38,
+   9.12
+  ]
+ },
+ {
+  "idx": 8,
+  "scene": 4,
+  "kind": "W",
+  "label": "L07",
+  "take": "mv29_s04_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   408,
+   501
+  ],
+  "map": "seg008_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   4.18
+  ]
+ },
+ {
+  "idx": 9,
+  "scene": 4,
+  "kind": "C",
+  "label": "gap",
+  "take": "mv29_s04_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   501,
+   519
+  ],
+  "map": "seg009_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   4.18,
+   4.86
+  ]
+ },
+ {
+  "idx": 10,
+  "scene": 4,
+  "kind": "W",
+  "label": "L08",
+  "take": "mv29_s04_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   519,
+   595
+  ],
+  "map": "seg010_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   4.86,
+   8.98
+  ]
+ },
+ {
+  "idx": 11,
+  "scene": 4,
+  "kind": "C",
+  "label": "tail",
+  "take": "mv29_s04_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   595,
+   607
+  ],
+  "map": "seg011_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   8.98,
+   9.48
+  ]
+ },
+ {
+  "idx": 12,
+  "scene": 5,
+  "kind": "C",
+  "label": "carried-s05_t1",
+  "take": "mv29_s05_t1.mp4",
+  "take_dir": "ship",
+  "frames": [
+   607,
+   787
+  ],
+  "map": "seg012_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   0.0,
+   7.5
+  ]
+ },
+ {
+  "idx": 13,
+  "scene": 6,
+  "kind": "W",
+  "label": "L09",
+  "take": "mv29_s06_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   787,
+   878
+  ],
+  "map": "seg013_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   3.48
+  ]
+ },
+ {
+  "idx": 14,
+  "scene": 6,
+  "kind": "W",
+  "label": "L10",
+  "take": "mv29_s06_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   878,
+   972
+  ],
+  "map": "seg014_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   4.41,
+   8.5
+  ]
+ },
+ {
+  "idx": 15,
+  "scene": 7,
+  "kind": "W",
+  "label": "L11",
+  "take": "mv29_s07_fix2.mp4",
+  "take_dir": "fix",
+  "frames": [
+   972,
+   1066
+  ],
+  "map": "seg015_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   3.78
+  ]
+ },
+ {
+  "idx": 16,
+  "scene": 7,
+  "kind": "W",
+  "label": "L12",
+  "take": "mv29_s07_fix2.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1066,
+   1148
+  ],
+  "map": "seg016_capped.json",
+  "method": "chunk-slip",
+  "take_span_used": [
+   4.9,
+   8.727
+  ]
+ },
+ {
+  "idx": 17,
+  "scene": 8,
+  "kind": "W",
+  "label": "L13",
+  "take": "mv29_s08_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1148,
+   1234
+  ],
+  "map": "seg017_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   4.12
+  ]
+ },
+ {
+  "idx": 18,
+  "scene": 8,
+  "kind": "C",
+  "label": "gap",
+  "take": "mv29_s08_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1234,
+   1254
+  ],
+  "map": "seg018_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   7.08,
+   7.913333333333333
+  ]
+ },
+ {
+  "idx": 19,
+  "scene": 8,
+  "kind": "W",
+  "label": "L14",
+  "take": "mv29_s08_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1254,
+   1309
+  ],
+  "map": "seg019_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   4.12,
+   6.6
+  ]
+ },
+ {
+  "idx": 20,
+  "scene": 8,
+  "kind": "C",
+  "label": "L14-talk",
+  "take": "mv29_s08_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1309,
+   1321
+  ],
+  "map": "seg020_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   6.6,
+   7.08
+  ]
+ },
+ {
+  "idx": 21,
+  "scene": 8,
+  "kind": "C",
+  "label": "L14-hold",
+  "take": "mv29_s08_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1321,
+   1377
+  ],
+  "map": "seg021_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   7.92,
+   10.0
+  ]
+ },
+ {
+  "idx": 22,
+  "scene": 9,
+  "kind": "C",
+  "label": "head-a",
+  "take": "mv29_s09_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1377,
+   1401
+  ],
+  "map": "seg022_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   9.26,
+   10.0
+  ]
+ },
+ {
+  "idx": 23,
+  "scene": 9,
+  "kind": "C",
+  "label": "head-b",
+  "take": "mv29_s09_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1401,
+   1410
+  ],
+  "map": "seg023_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   4.76,
+   5.04
+  ]
+ },
+ {
+  "idx": 24,
+  "scene": 9,
+  "kind": "W",
+  "label": "L15",
+  "take": "mv29_s09_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1410,
+   1491
+  ],
+  "map": "seg024_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   4.76
+  ]
+ },
+ {
+  "idx": 25,
+  "scene": 9,
+  "kind": "W",
+  "label": "L16",
+  "take": "mv29_s09_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1491,
+   1584
+  ],
+  "map": "seg025_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   5.04,
+   9.26
+  ]
+ },
+ {
+  "idx": 26,
+  "scene": 10,
+  "kind": "W",
+  "label": "L17",
+  "take": "mv29_s10_fix2.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1584,
+   1688
+  ],
+  "map": "seg026_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   3.6
+  ]
+ },
+ {
+  "idx": 27,
+  "scene": 10,
+  "kind": "W",
+  "label": "L18",
+  "take": "mv29_s10_fix2.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1688,
+   1773
+  ],
+  "map": "seg027_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   4.8,
+   8.06
+  ]
+ },
+ {
+  "idx": 28,
+  "scene": 11,
+  "kind": "W",
+  "label": "L19",
+  "take": "mv29_s11_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1773,
+   1870
+  ],
+  "map": "seg028_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   3.84
+  ]
+ },
+ {
+  "idx": 29,
+  "scene": 11,
+  "kind": "W",
+  "label": "L20",
+  "take": "mv29_s11_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1870,
+   1964
+  ],
+  "map": "seg029_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   4.5,
+   8.4
+  ]
+ },
+ {
+  "idx": 30,
+  "scene": 11,
+  "kind": "C",
+  "label": "tail",
+  "take": "mv29_s11_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1964,
+   1978
+  ],
+  "map": "seg030_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   8.4,
+   8.983333333333334
+  ]
+ },
+ {
+  "idx": 31,
+  "scene": 12,
+  "kind": "W",
+  "label": "L21",
+  "take": "mv29_s12_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   1978,
+   2023
+  ],
+  "map": "seg031_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   3.54
+  ]
+ },
+ {
+  "idx": 32,
+  "scene": 12,
+  "kind": "W",
+  "label": "L22",
+  "take": "mv29_s12_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2023,
+   2067
+  ],
+  "map": "seg032_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   4.2,
+   7.68
+  ]
+ },
+ {
+  "idx": 33,
+  "scene": 13,
+  "kind": "W",
+  "label": "L23",
+  "take": "mv29_s13_fix4.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2067,
+   2116
+  ],
+  "map": "seg033_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   3.64
+  ]
+ },
+ {
+  "idx": 34,
+  "scene": 13,
+  "kind": "W",
+  "label": "L24",
+  "take": "mv29_s13_fix4.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2116,
+   2160
+  ],
+  "map": "seg034_capped.json",
+  "method": "both",
+  "take_span_used": [
+   4.34,
+   7.58
+  ]
+ },
+ {
+  "idx": 35,
+  "scene": 14,
+  "kind": "W",
+  "label": "L25",
+  "take": "mv29_s14_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2160,
+   2240
+  ],
+  "map": "seg035_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   0.0,
+   4.02
+  ]
+ },
+ {
+  "idx": 36,
+  "scene": 14,
+  "kind": "W",
+  "label": "L26",
+  "take": "mv29_s14_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2240,
+   2320
+  ],
+  "map": "seg036_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   5.24,
+   8.16
+  ]
+ },
+ {
+  "idx": 37,
+  "scene": 15,
+  "kind": "C",
+  "label": "carried-s15_t1",
+  "take": "mv29_s15_t1.mp4",
+  "take_dir": "ship",
+  "frames": [
+   2320,
+   2450
+  ],
+  "map": "seg037_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   4.58,
+   9.996666666666666
+  ]
+ },
+ {
+  "idx": 38,
+  "scene": 16,
+  "kind": "W",
+  "label": "L27",
+  "take": "mv29_s16_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2450,
+   2525
+  ],
+  "map": "seg038_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   6.0
+  ]
+ },
+ {
+  "idx": 39,
+  "scene": 16,
+  "kind": "W",
+  "label": "L28",
+  "take": "mv29_s16_fix2.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2525,
+   2620
+  ],
+  "map": "seg039_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   5.5
+  ]
+ },
+ {
+  "idx": 40,
+  "scene": 17,
+  "kind": "W",
+  "label": "L29",
+  "take": "mv29_s17_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2620,
+   2719
+  ],
+  "map": "seg040_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   0.0,
+   3.92
+  ]
+ },
+ {
+  "idx": 41,
+  "scene": 17,
+  "kind": "C",
+  "label": "gap",
+  "take": "mv29_s17_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2719,
+   2738
+  ],
+  "map": "seg041_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   3.92,
+   4.711666666666667
+  ]
+ },
+ {
+  "idx": 42,
+  "scene": 17,
+  "kind": "W",
+  "label": "L30",
+  "take": "mv29_s17_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2738,
+   2808
+  ],
+  "map": "seg042_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   5.78,
+   8.74
+  ]
+ },
+ {
+  "idx": 43,
+  "scene": 18,
+  "kind": "W",
+  "label": "L31",
+  "take": "mv29_s18_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2808,
+   2908
+  ],
+  "map": "seg043_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   4.48
+  ]
+ },
+ {
+  "idx": 44,
+  "scene": 18,
+  "kind": "C",
+  "label": "gap-a",
+  "take": "mv29_s18_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2908,
+   2935
+  ],
+  "map": "seg044_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   4.48,
+   5.58
+  ]
+ },
+ {
+  "idx": 45,
+  "scene": 18,
+  "kind": "C",
+  "label": "gap-b",
+  "take": "mv29_s18_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2935,
+   2962
+  ],
+  "map": "seg045_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   8.46,
+   9.6
+  ]
+ },
+ {
+  "idx": 46,
+  "scene": 18,
+  "kind": "W",
+  "label": "L32",
+  "take": "mv29_s18_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   2962,
+   3057
+  ],
+  "map": "seg046_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   5.58,
+   8.46
+  ]
+ },
+ {
+  "idx": 47,
+  "scene": 19,
+  "kind": "C",
+  "label": "carried-s19_t1",
+  "take": "mv29_s19_t1.mp4",
+  "take_dir": "ship",
+  "frames": [
+   3057,
+   3240
+  ],
+  "map": "seg047_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   2.36,
+   9.985
+  ]
+ },
+ {
+  "idx": 48,
+  "scene": 20,
+  "kind": "C",
+  "label": "carried-s20_t1",
+  "take": "mv29_s20_t1.mp4",
+  "take_dir": "ship",
+  "frames": [
+   3240,
+   3429
+  ],
+  "map": "seg048_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   2.14,
+   10.015
+  ]
+ },
+ {
+  "idx": 49,
+  "scene": 21,
+  "kind": "W",
+  "label": "L39",
+  "take": "mv29_s21_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3429,
+   3512
+  ],
+  "map": "seg049_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   0.0,
+   3.86
+  ]
+ },
+ {
+  "idx": 50,
+  "scene": 21,
+  "kind": "C",
+  "label": "L39-hold",
+  "take": "mv29_s21_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3512,
+   3528
+  ],
+  "map": "seg050_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   8.3,
+   9.3
+  ]
+ },
+ {
+  "idx": 51,
+  "scene": 21,
+  "kind": "W",
+  "label": "L40",
+  "take": "mv29_s21_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3528,
+   3614
+  ],
+  "map": "seg051_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   3.86,
+   8.3
+  ]
+ },
+ {
+  "idx": 52,
+  "scene": 22,
+  "kind": "W",
+  "label": "L41",
+  "take": "mv29_s22_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3614,
+   3710
+  ],
+  "map": "seg052_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   0.0,
+   3.48
+  ]
+ },
+ {
+  "idx": 53,
+  "scene": 22,
+  "kind": "W",
+  "label": "L42",
+  "take": "mv29_s22_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3710,
+   3797
+  ],
+  "map": "seg053_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   5.5,
+   8.84
+  ]
+ },
+ {
+  "idx": 54,
+  "scene": 23,
+  "kind": "W",
+  "label": "L43",
+  "take": "mv29_s23_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3797,
+   3892
+  ],
+  "map": "seg054_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "idx": 55,
+  "scene": 23,
+  "kind": "C",
+  "label": "gap-a",
+  "take": "mv29_s23_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3892,
+   3905
+  ],
+  "map": "seg055_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   4.0,
+   4.46
+  ]
+ },
+ {
+  "idx": 56,
+  "scene": 23,
+  "kind": "C",
+  "label": "gap-b",
+  "take": "mv29_s23_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3905,
+   3953
+  ],
+  "map": "seg056_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   8.34,
+   10.0
+  ]
+ },
+ {
+  "idx": 57,
+  "scene": 23,
+  "kind": "W",
+  "label": "L44",
+  "take": "mv29_s23_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   3953,
+   4045
+  ],
+  "map": "seg057_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   4.46,
+   8.34
+  ]
+ },
+ {
+  "idx": 58,
+  "scene": 24,
+  "kind": "W",
+  "label": "L45",
+  "take": "mv29_s24_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   4045,
+   4065
+  ],
+  "map": "seg058_capped.json",
+  "method": "chunk (already in cap)",
+  "take_span_used": [
+   0.0,
+   0.82
+  ]
+ },
+ {
+  "idx": 59,
+  "scene": 24,
+  "kind": "W",
+  "label": "L46",
+  "take": "mv29_s24_fix1.mp4",
+  "take_dir": "fix",
+  "frames": [
+   4065,
+   4150
+  ],
+  "map": "seg059_capped.json",
+  "method": "capped warp",
+  "take_span_used": [
+   3.38,
+   5.6
+  ]
+ },
+ {
+  "idx": 60,
+  "scene": 25,
+  "kind": "C",
+  "label": "carried-s25_tb",
+  "take": "mv29_s25_tb.mp4",
+  "take_dir": "ship",
+  "frames": [
+   4150,
+   4205
+  ],
+  "map": "seg060_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   0.0,
+   2.2916666666666665
+  ]
+ },
+ {
+  "idx": 61,
+  "scene": 25,
+  "kind": "C",
+  "label": "carried-s25_ta",
+  "take": "mv29_s25_ta.mp4",
+  "take_dir": "ship",
+  "frames": [
+   4205,
+   4445
+  ],
+  "map": "seg061_capped.json",
+  "method": "linear (cover/carried)",
+  "take_span_used": [
+   0.0,
+   10.0
+  ]
+ }
+]

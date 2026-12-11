@@ -1,0 +1,395 @@
+{
+ "assembled_date": "2026-11-23",
+ "assembly": {
+  "cover_scenes": {
+   "S02L2": "S02 t1 held grave-pose tail (take 3.5-9.7, k=1.0)",
+   "S03": "composite: S05 tail + STB_S05_BALLOON zoom + S11 tail + S23 tail + S04 tail",
+   "S08": "STB_S08_CAGE + STB_S02_VETERAN still zoompans",
+   "S09": "S24/S20/S16 take tails + S18 tail sliver",
+   "S10": "MV-31 S12 callback (L17) + S19 tail + STB_S16_BEND still",
+   "S14": "MV-31 S02 callback (L25) + REF_GROUP_REAR_DANCE still",
+   "S15": "STB_S18_WIRECHANT + REF_HEADPOP_MOUSE + REF_HERO_SING stills",
+   "S21": "STB_S19_VETO + REF_BOSS_AND_HERO_REAR + REF_BARREL_BOSS stills",
+   "S26": "S01 tail + STB_S01_CAGE + REF_HERO_PICKAXE + MV-31 S25 callback (L57) + REF_BOSS_SHOUT + REF_HERO_CLOSEUP + REF_MOUSE_CROP"
+  },
+  "keeps": [
+   "S01",
+   "S04",
+   "S05",
+   "S06",
+   "S07",
+   "S11",
+   "S12",
+   "S13",
+   "S16",
+   "S17",
+   "S18",
+   "S19",
+   "S20",
+   "S22",
+   "S23",
+   "S24",
+   "S25"
+  ],
+  "partial_keep": "S02 line 1 (warp); line 2 is a cover",
+  "plan": "work/swing/plan.json + CUTLIST.md (frame-exact partition of 4676 frames)",
+  "segments": 50,
+  "swing": "PCHIP frame-map warp (render_warp.py, renderer B, nearest frame, earlier-frame bias) to the 77.0 BPM grid; per-word anchors from take ASR aligned to song ASR by normalized difflib matching"
+ },
+ "callbacks_msg932": {
+  "applied": [
+   {
+    "match": "words verbatim (G7 PASS overlap 1.0) + same Singer/world (tunnel holler MCU)",
+    "source": "MV-31_gta6-happened/takes/mv31_s02_t1.mp4 take 0.0-2.7",
+    "target": "MV-30 S14, L25 'Coal mines are calling', song 92.3-95.01"
+   },
+   {
+    "match": "words verbatim (G7 PASS overlap 1.0) + same Singer/world (cart ride at the face)",
+    "source": "MV-31_gta6-happened/takes/mv31_s12_t1.mp4 take 0.0-3.17",
+    "target": "MV-30 S10, L17 'The coal ain't gonna mine itself', song 65.2-68.37"
+   },
+   {
+    "match": "words verbatim (G7 PASS overlap 1.0) + outro walk-away staging matches the outro call",
+    "source": "MV-31_gta6-happened/takes/mv31_s25_t1.mp4 take 1.8-4.88",
+    "target": "MV-30 S26, L57 'Coal mines are calling', song 182.43-185.52"
+   }
+  ],
+  "limits_check": "each clip reused exactly once in MV-30; coverage only (no primary KEEP replaced); no new volleys fired",
+  "log": "CALLBACKS_932.md"
+ },
+ "chat_copy": {
+  "bytes": 45508218,
+  "md5": "80074c300a790f21f1d1b7a37bb4ff6e",
+  "note": "bitrate-capped delivery encode from the master (video 1800k ABR/maxrate), audio COPIED from the master, mov_text copied; 45.5 MB <= 50 MB cap",
+  "path": "masters/mv30_coal-mine-songs_16x9_50mb.mp4"
+ },
+ "disclosed_flaws": [
+  "S23: loaded cart reads PARKED, not rolling (shipped as-is per brief).",
+  "S25: closing 'Yeah' (170.5-172.1) is danced, not sung; the take's end frame drifts to a frontal grin; S25's warp map flattens (min local speed 0.0) across the danced tail.",
+  "S02 line 1: disclosed grey warp (take-level k=1.33; warp min local speed 0.352).",
+  "ALL 17 warps dip below the 0.50 local-speed floor somewhere (held-note/gap compression: the take holds longer than the song at those spots). Deepest: S19 and S25 min 0.0 (momentary map flats), S23 0.03, S04 0.072, S12 0.079, S24 0.082, S05 0.088, S11 0.090. GREY-WITH-EVIDENCE: word onsets still land (see warp_report) \u2014 worst genuine per-word onset error is 4.64f (S05 final word, mouth closes ~0.19s early); S07 'the' +4.6f and 'why' +2.28f; S20 'keeps' -3.16f; S11 'shits' +2.44f; S23 'get' +2.4f / 'in' +2.28f. Two larger readings are measurement artifacts, not sync failures: S05 'blow' -12.48f and S13 'upload' -4.8f (take word stamped 0.000s makes the realized-onset frame degenerate; the mid-word mouth shape is correct at the song onset).",
+  "S16 head: the opening 'the' plays in slow motion (~17 frames, map speed up to 7.5) because the take sings 'the coal' 0.12s apart while the song spaces them 0.72s; all S16 word onsets land within 2f.",
+  "S19: 'Unacceptable' is not ASR-verified in the take (the shout is visible at take 4.0s; the track carries the line).",
+  "S18: middle chant hits are under-delivered in the take (slurred fusion; the take repeats 'in the wire' where the song sings it once \u2014 alignment anchored the second rendition).",
+  "S16: an extra 'mine' echo in the take was dropped at alignment.",
+  "S12: the Judge is not visible in the take's framing (the pages carry his half of the call-and-response).",
+  "Aspect: older keeps at 1152x768 (S01/S04/S05/S11/S18/S25) and 1248x704 (S02/S12/S13/S19) were conformed to 1280x720 at assembly (scale-to-cover + center crop).",
+  "S17 burned-in caption: covered by the opaque band described in s17_caption_cover (visible as a larger subtitle backing for one line).",
+  "MV-31 S12 callback trim cuts the final 0.07s (2 frames) of the word 'itself' (mouth essentially closed; negligible).",
+  "REF_MOUSE_CROP still is 640x720 (2x upscale + center crop) in S26's cover.",
+  "Karaoke: 4 sheet tokens have no ASR timing match (see karaoke.padded_tokens_no_asr_match)."
+ ],
+ "flag_note": "MV30_DELIVERED.flag NOT placed. The brief's premise (video budget 40/40 SPENT) was voided mid-assembly by user msg 931 (the 40 figure was the parent's invention; the only hard stop is the tool's own 429). Per the brief's hard rule this assembly fired nothing and finished with covers. The 9 cover scenes are fireable if the parent wants a volley 6 to replace covers with sung takes before delivery; the deliver/flag call is the parent's.",
+ "flag_placed": false,
+ "karaoke": {
+  "ass": "work/swing/captions_karaoke.ass (315 word events)",
+  "note": "padded tokens highlight at the previous word's end (no invented timing)",
+  "padded_tokens_no_asr_match": [
+   "L09 'four' @41.08",
+   "L34 'Smoov' @119.98",
+   "L34 'off' @119.98",
+   "L35 'four' @121.82"
+  ],
+  "srt": "work/swing/lyrics.srt (58 entries, also the mov_text source)"
+ },
+ "master": {
+  "audio": "AAC 192k 48kHz stereo \u2014 the Suno track; all take audio dropped at assembly",
+  "bug": "~ WuBu ~ gold, bottom-right",
+  "bytes": 110084060,
+  "crf18_proof": {
+   "crf23_bytes": 60047620,
+   "crf23_path": "work/swing/master_crf23.mp4",
+   "method": "size differential vs a CRF-23 encode of the same joined.mp4 through the same filter chain (this VM's ffmpeg writes crf=23.0 into the x264 SEI regardless of rate control, so the SEI string is not proof)",
+   "ratio": 1.833
+  },
+  "duration_s": 194.833,
+  "encode_history": "joined.mp4 written exactly once (concat of 50 segments, verified 4676 f / 194.833 s before any encode). Encode v1 was killed by a runtime service restart after the concat; its master had no moov and was discarded. v2 added the S17 caption band at black@0.92 (leaked ~8% ghost). v3 (this master) uses the opaque band; joined.mp4 was never rewritten.",
+  "faststart": true,
+  "fps": 24,
+  "frames": 4676,
+  "md5": "3b4c9b8cd1ac770998da17839e44d60a",
+  "path": "masters/mv30_coal-mine-songs_16x9.mp4",
+  "resolution": "1280x720",
+  "subtitles": "burned-in word-timed karaoke (house style: bottom-center bold white on semi-transparent black bar, current word gold) + mov_text track (58 entries)",
+  "video": "h264 CRF 18 preset medium yuv420p"
+ },
+ "project": "MV-30_coal-mine",
+ "s17_caption_cover": {
+  "decision": "karaoke-bar cover was insufficient (the burned caption is wider than the house bar; ghost letters peeked on both sides in v1, and leaked ~8% through a black@0.92 band in v2). Final: opaque black backing band x390 y612 w500 h100 under the ASS render, enabled only for song 111.3-114.5 (encode_master_v3.sh). QC stills f_112.5_v3.png confirm the burned text is fully hidden; the band reads as a larger subtitle backing for that one line.",
+  "defect": "S17 take has a caption burned into the picture over line 1 only (song 111.5-114.5)"
+ },
+ "status": "ASSEMBLED",
+ "title": "Coal Mine Songs",
+ "track": {
+  "bpm_measured": 77.0,
+  "duration_s": 194.816,
+  "md5": "6ef7a21e0b2cc68bfab173cc6899b07e",
+  "text_authority": "user lyric sheet (2026-11-22 send)",
+  "timing_authority": "ASR faster-whisper large-v3-turbo, 30s-chunked run (335 raw words)"
+ },
+ "warp_report": {
+  "s02": {
+   "cap_min": 0.3521,
+   "cap_range": [
+    2.96,
+    3.02
+   ],
+   "slope_steps": 0,
+   "speed": [
+    0.3521,
+    2.4312
+   ],
+   "word_err_gt2f": []
+  },
+  "s04": {
+   "cap_min": 0.0721,
+   "cap_range": [
+    3.392,
+    7.059
+   ],
+   "slope_steps": 8,
+   "speed": [
+    0.0721,
+    2.9337
+   ],
+   "word_err_gt2f": []
+  },
+  "s05": {
+   "cap_min": 0.0877,
+   "cap_range": [
+    2.028,
+    4.637
+   ],
+   "slope_steps": 2,
+   "speed": [
+    0.0877,
+    1.9514
+   ],
+   "word_err_gt2f": [
+    [
+     "blow",
+     -12.48
+    ],
+    [
+     "all",
+     -4.64
+    ]
+   ]
+  },
+  "s06": {
+   "cap_min": 0.3286,
+   "cap_range": [
+    3.62,
+    6.047
+   ],
+   "slope_steps": 3,
+   "speed": [
+    0.3286,
+    1.4326
+   ],
+   "word_err_gt2f": []
+  },
+  "s07": {
+   "cap_min": 0.4087,
+   "cap_range": [
+    2.234,
+    2.929
+   ],
+   "slope_steps": 1,
+   "speed": [
+    0.4087,
+    1.9969
+   ],
+   "word_err_gt2f": [
+    [
+     "the",
+     4.6
+    ],
+    [
+     "why",
+     2.28
+    ]
+   ]
+  },
+  "s11": {
+   "cap_min": 0.0896,
+   "cap_range": [
+    2.473,
+    8.74
+   ],
+   "slope_steps": 3,
+   "speed": [
+    0.0896,
+    2.244
+   ],
+   "word_err_gt2f": [
+    [
+     "shits,",
+     2.44
+    ]
+   ]
+  },
+  "s12": {
+   "cap_min": 0.0789,
+   "cap_range": [
+    3.911,
+    8.96
+   ],
+   "slope_steps": 2,
+   "speed": [
+    0.0789,
+    1.3671
+   ],
+   "word_err_gt2f": []
+  },
+  "s13": {
+   "cap_min": 0.2122,
+   "cap_range": [
+    1.11,
+    4.98
+   ],
+   "slope_steps": 4,
+   "speed": [
+    0.2122,
+    2.2169
+   ],
+   "word_err_gt2f": [
+    [
+     "upload",
+     -4.8
+    ]
+   ]
+  },
+  "s16": {
+   "cap_min": 0.1867,
+   "cap_range": [
+    2.669,
+    5.123
+   ],
+   "slope_steps": 9,
+   "speed": [
+    0.1867,
+    7.5018
+   ],
+   "word_err_gt2f": []
+  },
+  "s17": {
+   "cap_min": 0.2622,
+   "cap_range": [
+    1.734,
+    6.159
+   ],
+   "slope_steps": 6,
+   "speed": [
+    0.2622,
+    2.6953
+   ],
+   "word_err_gt2f": []
+  },
+  "s18": {
+   "cap_min": 0.273,
+   "cap_range": [
+    0.0,
+    4.69
+   ],
+   "slope_steps": 0,
+   "speed": [
+    0.273,
+    1.8981
+   ],
+   "word_err_gt2f": []
+  },
+  "s19": {
+   "cap_min": 0.0,
+   "cap_range": [
+    1.612,
+    9.48
+   ],
+   "slope_steps": 1,
+   "speed": [
+    0.0,
+    3.2779
+   ],
+   "word_err_gt2f": []
+  },
+  "s20": {
+   "cap_min": 0.168,
+   "cap_range": [
+    1.396,
+    7.56
+   ],
+   "slope_steps": 3,
+   "speed": [
+    0.168,
+    2.2774
+   ],
+   "word_err_gt2f": [
+    [
+     "keeps",
+     -3.16
+    ]
+   ]
+  },
+  "s22": {
+   "cap_min": 0.179,
+   "cap_range": [
+    0.0,
+    6.873
+   ],
+   "slope_steps": 1,
+   "speed": [
+    0.179,
+    1.858
+   ],
+   "word_err_gt2f": []
+  },
+  "s23": {
+   "cap_min": 0.03,
+   "cap_range": [
+    0.0,
+    5.81
+   ],
+   "slope_steps": 7,
+   "speed": [
+    0.03,
+    1.7998
+   ],
+   "word_err_gt2f": [
+    [
+     "get",
+     2.4
+    ],
+    [
+     "in",
+     2.28
+    ]
+   ]
+  },
+  "s24": {
+   "cap_min": 0.0815,
+   "cap_range": [
+    3.064,
+    4.785
+   ],
+   "slope_steps": 3,
+   "speed": [
+    0.0815,
+    2.4758
+   ],
+   "word_err_gt2f": []
+  },
+  "s25": {
+   "cap_min": 0.0,
+   "cap_range": [
+    5.46,
+    10.0
+   ],
+   "slope_steps": 0,
+   "speed": [
+    0.0,
+    1.6263
+   ],
+   "word_err_gt2f": []
+  }
+ }
+}

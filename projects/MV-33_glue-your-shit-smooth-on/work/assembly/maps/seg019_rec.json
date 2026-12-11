@@ -1,0 +1,125 @@
+{
+ "seg": 19,
+ "scene": "S13",
+ "kind": "WARP",
+ "take": "mv33_s13_t1.mp4",
+ "take_span": [
+  0.0,
+  7.11
+ ],
+ "song_span": [
+  79.875,
+  86.625
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  0.703,
+  1.2,
+  1.5,
+  0.833,
+  0.565,
+  1.895,
+  0.422,
+  1.143,
+  1.722,
+  1.135
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.8336
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 72.7
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "shift",
+  "song_onset": 85.94,
+  "take_onset": 6.4,
+  "carried": false,
+  "drift_ms": -105.4
+ },
+ "word_drifts": [
+  {
+   "word": "Fries",
+   "song_onset": 79.875,
+   "take_onset": 0.0,
+   "carried": false,
+   "drift_ms": 0.0
+  },
+  {
+   "word": "in",
+   "song_onset": 80.62,
+   "take_onset": 1.06,
+   "carried": false,
+   "drift_ms": 0.4
+  },
+  {
+   "word": "the",
+   "song_onset": 80.86,
+   "take_onset": 1.26,
+   "carried": false,
+   "drift_ms": 0.0
+  },
+  {
+   "word": "bag",
+   "song_onset": 81.1,
+   "take_onset": 1.42,
+   "carried": false,
+   "drift_ms": -2.5
+  },
+  {
+   "word": "as",
+   "song_onset": 81.6,
+   "take_onset": 2.02,
+   "carried": false,
+   "drift_ms": -6.3
+  },
+  {
+   "word": "before",
+   "song_onset": 81.86,
+   "take_onset": 2.48,
+   "carried": false,
+   "drift_ms": -14.8
+  },
+  {
+   "word": "The",
+   "song_onset": 83.3,
+   "take_onset": 3.24,
+   "carried": false,
+   "drift_ms": -72.7
+  },
+  {
+   "word": "same",
+   "song_onset": 84.06,
+   "take_onset": 5.04,
+   "carried": false,
+   "drift_ms": 68.1
+  },
+  {
+   "word": "as",
+   "song_onset": 84.7,
+   "take_onset": 5.6,
+   "carried": false,
+   "drift_ms": 19.5
+  },
+  {
+   "word": "every",
+   "song_onset": 85.32,
+   "take_onset": 5.96,
+   "carried": false,
+   "drift_ms": 10.0
+  },
+  {
+   "word": "shift",
+   "song_onset": 85.94,
+   "take_onset": 6.4,
+   "carried": false,
+   "drift_ms": -105.4
+  }
+ ]
+}

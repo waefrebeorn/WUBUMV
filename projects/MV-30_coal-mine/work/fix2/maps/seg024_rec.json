@@ -1,0 +1,126 @@
+{
+ "seg": 24,
+ "scene": 20,
+ "take": "mv30_s20_fix1",
+ "hero_chorus": false,
+ "take_span_plan": [
+  0.0,
+  9.07
+ ],
+ "take_span_used": [
+  0.0,
+  9.07
+ ],
+ "song_span": [
+  133.0,
+  139.8
+ ],
+ "frames": 163,
+ "method": "capped warp",
+ "cut_moves": [],
+ "chunk_ratios": [
+  1.864,
+  1.188,
+  0.493,
+  1.6,
+  0.636,
+  0.833,
+  0.867,
+  0.655,
+  0.2,
+  1.042,
+  0.919,
+  0.524,
+  0.818,
+  0.87,
+  1.059
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.1224,
+  "ratio_max": 2.1391,
+  "perceived_fast_max": 8.17,
+  "perceived_slow_min": 0.467
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.8615
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 236.0
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "machine",
+  "drift_ms": 236.0
+ },
+ "word_drifts": [
+  {
+   "word": "No",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "coal",
+   "drift_ms": -2.8
+  },
+  {
+   "word": "found,",
+   "drift_ms": -9.7
+  },
+  {
+   "word": "that",
+   "drift_ms": 4.9
+  },
+  {
+   "word": "is",
+   "drift_ms": -4.8
+  },
+  {
+   "word": "what",
+   "drift_ms": -13.9
+  },
+  {
+   "word": "they",
+   "drift_ms": -35.1
+  },
+  {
+   "word": "say",
+   "drift_ms": -94.0
+  },
+  {
+   "word": "The",
+   "drift_ms": -184.0
+  },
+  {
+   "word": "machine",
+   "drift_ms": 236.0
+  },
+  {
+   "word": "keeps",
+   "drift_ms": 79.5
+  },
+  {
+   "word": "judging",
+   "drift_ms": 22.8
+  },
+  {
+   "word": "while",
+   "drift_ms": 13.6
+  },
+  {
+   "word": "the",
+   "drift_ms": 4.6
+  },
+  {
+   "word": "people",
+   "drift_ms": 1.8
+  },
+  {
+   "word": "stay",
+   "drift_ms": 0.5
+  }
+ ]
+}

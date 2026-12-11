@@ -1,0 +1,41 @@
+{
+ "take_span": [
+  4.74,
+  6.3
+ ],
+ "song_span": [
+  84.9,
+  86.2
+ ],
+ "anchors": [
+  {
+   "take_time": 4.74,
+   "song_time": 84.9,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 5.8,
+   "song_time": 85.42,
+   "kind": "deviant_word",
+   "word": "your",
+   "deviant_frames": 8.72
+  },
+  {
+   "take_time": 6.02,
+   "song_time": 85.62,
+   "kind": "deviant_word",
+   "word": "shoulders,",
+   "deviant_frames": 8.32
+  },
+  {
+   "take_time": 6.3,
+   "song_time": 86.2,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 31,
+ "mode": "nearest"
+}

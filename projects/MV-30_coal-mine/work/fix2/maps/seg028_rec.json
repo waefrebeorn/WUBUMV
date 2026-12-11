@@ -1,0 +1,131 @@
+{
+ "seg": 28,
+ "scene": 24,
+ "take": "mv30_s24_fix1",
+ "hero_chorus": true,
+ "take_span_plan": [
+  0.0,
+  7.13
+ ],
+ "take_span_used": [
+  0.0,
+  7.13
+ ],
+ "song_span": [
+  159.1,
+  165.4
+ ],
+ "frames": 151,
+ "method": "capped warp",
+ "cut_moves": [],
+ "chunk_ratios": [
+  1.882,
+  0.706,
+  0.841,
+  1.034,
+  0.5,
+  0.152,
+  0.615,
+  0.895,
+  1.437,
+  3.875,
+  1.8,
+  1.385,
+  1.543
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.1062,
+  "ratio_max": 4.6631,
+  "perceived_fast_max": 9.42,
+  "perceived_slow_min": 0.214
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 2.0
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 1500.0,
+   "worst_anchor_drift_ms": 189.2
+  },
+  {
+   "round": 1,
+   "weight": 6000.0,
+   "worst_anchor_drift_ms": 191.2
+  },
+  {
+   "round": 2,
+   "weight": 24000.0,
+   "worst_anchor_drift_ms": 190.2
+  },
+  {
+   "round": 3,
+   "weight": 96000.0,
+   "worst_anchor_drift_ms": 190.1
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "in",
+  "drift_ms": 190.1
+ },
+ "word_drifts": [
+  {
+   "word": "The",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "coal",
+   "drift_ms": -0.0
+  },
+  {
+   "word": "ain't",
+   "drift_ms": -0.0
+  },
+  {
+   "word": "gonna",
+   "drift_ms": 8.9
+  },
+  {
+   "word": "mine",
+   "drift_ms": -0.2
+  },
+  {
+   "word": "itself,",
+   "drift_ms": -107.5
+  },
+  {
+   "word": "get",
+   "drift_ms": -107.5
+  },
+  {
+   "word": "your",
+   "drift_ms": 122.5
+  },
+  {
+   "word": "booty",
+   "drift_ms": 92.5
+  },
+  {
+   "word": "hole",
+   "drift_ms": 10.1
+  },
+  {
+   "word": "in",
+   "drift_ms": 190.1
+  },
+  {
+   "word": "the",
+   "drift_ms": -109.9
+  },
+  {
+   "word": "coal",
+   "drift_ms": -89.9
+  },
+  {
+   "word": "mine",
+   "drift_ms": -0.3
+  }
+ ]
+}

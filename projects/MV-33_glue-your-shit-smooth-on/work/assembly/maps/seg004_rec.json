@@ -1,0 +1,140 @@
+{
+ "seg": 4,
+ "scene": "S02",
+ "kind": "WARP",
+ "take": "mv33_s02_t1.mp4",
+ "take_span": [
+  0.0,
+  9.599
+ ],
+ "song_span": [
+  12.625,
+  21.708333333333332
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  3.172,
+  1.136,
+  0.667,
+  0.324,
+  0.481,
+  1.648,
+  0.481,
+  0.611,
+  1.2,
+  1.113
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 2.0
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 375.0
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 375.0
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 375.0
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 375.0
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "coal",
+  "song_onset": 13.64,
+  "take_onset": 0.32,
+  "carried": false,
+  "drift_ms": -375.0
+ },
+ "word_drifts": [
+  {
+   "word": "The",
+   "song_onset": 12.64,
+   "take_onset": 0.0,
+   "carried": false,
+   "drift_ms": -15.0
+  },
+  {
+   "word": "coal",
+   "song_onset": 13.64,
+   "take_onset": 0.32,
+   "carried": false,
+   "drift_ms": -375.0
+  },
+  {
+   "word": "mines",
+   "song_onset": 14.14,
+   "take_onset": 0.76,
+   "carried": false,
+   "drift_ms": -4.9
+  },
+  {
+   "word": "are",
+   "song_onset": 14.58,
+   "take_onset": 1.42,
+   "carried": false,
+   "drift_ms": -93.2
+  },
+  {
+   "word": "calling",
+   "song_onset": 14.82,
+   "take_onset": 2.16,
+   "carried": false,
+   "drift_ms": 36.8
+  },
+  {
+   "word": "good,",
+   "song_onset": 15.34,
+   "take_onset": 3.24,
+   "carried": false,
+   "drift_ms": 56.8
+  },
+  {
+   "word": "sir",
+   "song_onset": 16.02,
+   "take_onset": 3.6,
+   "carried": false,
+   "drift_ms": -51.0
+  },
+  {
+   "word": "It",
+   "song_onset": 17.68,
+   "take_onset": 4.66,
+   "carried": false,
+   "drift_ms": -20.0
+  },
+  {
+   "word": "is",
+   "song_onset": 18.68,
+   "take_onset": 6.74,
+   "carried": false,
+   "drift_ms": 20.0
+  },
+  {
+   "word": "not",
+   "song_onset": 18.9,
+   "take_onset": 7.1,
+   "carried": false,
+   "drift_ms": 0.3
+  },
+  {
+   "word": "over",
+   "song_onset": 19.26,
+   "take_onset": 7.4,
+   "carried": false,
+   "drift_ms": 0.0
+  }
+ ]
+}

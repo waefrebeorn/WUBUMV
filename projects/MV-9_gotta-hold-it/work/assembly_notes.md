@@ -202,3 +202,52 @@ on the warped render; motion audit on the final cut. `work/gate_master.py`.
 - 2026-11-09 ~13:28 EST: MOTION AUDIT (master, 1fps frame-diff) PASS — 184 frames, mean diff 37.57, min 4.89, median 35.52; NO frozen runs >=1s. Lowest-diff second 4.89 at 57s (instrumental gap — slow but moving).
 - 2026-11-09 ~13:30 EST: CHAT COPY made (house 147.7 MB > 50 MB): masters/mv9_gotta_hold_it_16x9_50mb.mp4 — 44,234,154 B, md5 4119ea79c08f57b7831f6899b5b960b5, bitrate-capped 1750k video, AAC copied untouched. VERIFIED: 4416f, h264 1280x720 24fps, 184.000s, AAC 48k stereo, faststart moov@36, audio-stream md5 2c6c7cbc7519a74055fac77b46cabcd4 IDENTICAL to the house master.
 - 2026-11-09 ~13:31 EST: ASSEMBLY COMPLETE. House master md5 7eee36c4a381c3a86f9c2fa8ea430108 (147,677,665 B, 4416f, 184.000s). All gates PASS. Disclosed flaws in final report. NO commit, NO delivered flag (parent writes them).
+
+## Q7 FIX BUILD (2026-11-13) — v2 master
+
+Ships as `masters/mv9_gotta_hold_it_16x9_v2.mp4` (md5
+345e658bea3c72dbcd6f89675c1390b4, 4416f) + chat copy
+`mv9_gotta_hold_it_16x9_v2_chat.mp4` (md5 887c36a748d3d8cd19b55f4d330cbb1e,
+43.2 MB, AAC copied — audio stream md5 identical to the house master).
+The APPROVED v1 master is untouched; v2 awaits the user's verdict.
+Builder: work/q7/assembly_build_v2.py (segments S04/S08/S11/S12 rebuilt;
+the other 11 segments are byte-identical copies of v1's, md5-verified).
+Kinetic: work/q7/build_kinetic_v2.py → work/q7/assembly/mv9_kinetic_v2.ass.
+Full record: work/q7/GATE_LOG_Q7.md + VISUAL_GATE_Q7.md + Q7_PROGRESS.md.
+
+Changes vs v1 (everything else identical):
+- **S08b re-warp** (4 fires for a pacing replacement all failed QC —
+  ledger above): pieces take 0–2.42 → f1876–1959 (0.700; festival
+  onset lands 81.62 exact), take 2.42–3.40 → f1959–2006 (speed
+  0.5004 — festival held at the 2.0x cap edge, 1.96s), take 3.40–4.70
+  → f2006–2047 (0.761; **Box onset lands 83.58, −0.38s** vs v1's
+  −1.60s; box end 85.28 exact), take 4.70–6.20 → f2047–2083 (1.000).
+- **S11a replaced** with s11a-q7t2 (fountain erupts UP out of the
+  basin; window 1.00–6.375 @1.00x). Nit: thin tap trickles run down.
+- **S12a per-pair re-warp**: take 0–1.84 → f2901–2948 (0.940),
+  1.84–3.70 → f2948–3036 (0.507), 3.70–5.20 → f3036–3106 (0.514).
+  Pair onsets on the render: 120.86 exact / 122.91 (+0.09, was
+  +1.13) / 126.58 (+0.08, was +0.50).
+- **S12b kinetic rebuilt on MDX-stem word times**: the song sings
+  nothing resolvable 134.42–141.56 (stem RMS ≈0 at 137.00–141.75;
+  mix ASR silent) — v1's 3 take-timed "Need to go" caption pairs
+  removed. New L16: "Porta potty line" 141.56–143.40 + "Need to go"
+  ×2 (143.40, 144.38; pair 2 timed from the mix — the stem partially
+  ate it, provenance in the gate log). Side effect disclosed: L15's
+  held "Need" caption now ends 134.87 (was capped 134.40).
+  DISCLOSED: the S12b take still chants visually through the
+  song's vocal-silent break — a future visual re-fire candidate.
+- **S04b chant-tail re-cut**: phrase 2 take 5.38–8.06 → f975–1043
+  (gotta exact 40.62; pair 2 lands 42.25 vs song pair C 42.44; ends
+  exactly at pair C's "it," end 43.46 — v1 ended ~1 word out of
+  phase) + 11f cutaway from the take's unused tail (8.10–8.56 →
+  f1043–1054). The take sings only 2 pairs vs the song's 4
+  (full-tail ASR: no more pairs exist) — count mismatch stands
+  disclosed; phase error eliminated.
+- NOT DONE: S06 doubling/tilt take, S15 door-swing take (volley cap
+  spent on the priority fixes). S12a/S12b span warps unchanged
+  (1.64x/1.61x overall, audit ACCEPT).
+Gates: house gate ALL PASS (audio agreement min 0.9974 @175s —
+identical to v1, same encode path; reported exactly). Motion audit
+mean 42.51 / min 3.79, no frozen seconds; festival-span and cutaway
+fine probes clean.

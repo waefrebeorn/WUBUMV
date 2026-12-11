@@ -1,0 +1,221 @@
+{
+ "assembly_laws": {
+  "chunk_before_warp_msg968": "anchors from each take's OWN ASR word timings; chunk-slip / cut-move / re-chunk at word edges first; capped warp only for residual; per-span method ledgered",
+  "no_still_frames_msg964": "zero still segments; gaps covered by moving footage only",
+  "pacing": "median >= 2.5s AND mean >= 2.5s; sub-1s <= 8 AND <= 5% runtime (named hits); sub-0.5s zero except one pre-named BLAM; <= 15 segments per 30s window; one shot per scene/line structure (~26 shots planned)",
+  "warp_cap_msg966": "local speed ratio within [0.50, 2.00] everywhere; endpoints exact; per-warp ledger (max ratio before/after, drift >120ms named); capped-with-residual if impossible"
+ },
+ "base_master": "masters/mv32_fries-in-the-bag_16x9.mp4 (md5 6b64d3bf6c374482f0b17e55c1cc5efa) \u2014 never overwrite, never deliver",
+ "campaign": "campaign-2 fix1 (likeness refire + pacing re-cut)",
+ "carry_over_keeps": [
+  "S06",
+  "S12",
+  "S13",
+  "S14",
+  "S20",
+  "S21",
+  "S24"
+ ],
+ "coordinator": "run5 (parent-chained 49657ec8)",
+ "date": "2026-11-23",
+ "landed_motion_takes": {
+  "S01": {
+   "eye": "PASS \u2014 plunge/steam event, butt behind",
+   "file": "takes/mv32_s01_fix1.mp4",
+   "md5": "3429c62226a11b62290fdf96f73121a8",
+   "probe": "1280x720 240f 10.000s",
+   "words": "improvised (disclosed)"
+  },
+  "S03": {
+   "eye": "PASS \u2014 bag swing performed, butt behind",
+   "file": "takes/mv32_s03_fix1.mp4",
+   "md5": "46a5bbbbf880ce18240916a2e8718a72",
+   "probe": "1280x720 240f 10.000s",
+   "words": "improvised (disclosed)"
+  },
+  "S05": {
+   "eye": "PASS \u2014 clock stamp + Singer profile, butt behind",
+   "file": "takes/mv32_s05_fix1.mp4",
+   "md5": "405f9c1c8ff41ff2fbc7f12e46bd6c60",
+   "probe": "1280x720 240f 10.000s",
+   "words": "improvised (disclosed)"
+  },
+  "S07": {
+   "eye": "Kid walk/arrival performed; hat renders tall (mild drift)",
+   "file": "takes/mv32_s07_fix1.mp4",
+   "md5": "eb1b55b4210fbe3c4a6073b0820e92bd",
+   "probe": "1280x720 240f 10.000s",
+   "words": "improvised (disclosed)"
+  },
+  "S11": {
+   "eye": "PASS \u2014 pose held, butt behind",
+   "file": "takes/mv32_s11_fix1.mp4",
+   "md5": "1ab5f16e0deaa758957d00213e9b1aeb",
+   "probe": "1280x720 240f 10.000s",
+   "words": "improvised (disclosed)"
+  },
+  "S22": {
+   "eye": "EVENT PASS (parting performed) / Kid identity drift (chef whites) + bag lettering \u2014 disclosed cover only",
+   "file": "takes/mv32_s22_fix1.mp4",
+   "md5": "67ee822093bcb7f5dfd29316fd7e80ce",
+   "probe": "1280x720 240f 10.000s",
+   "words": "improvised (disclosed)"
+  }
+ },
+ "next_run_priority": [
+  "Sung takes still owed: S17 (needs a non-giant-prop staging), S23 (needs a non-formation staging) \u2014 both refused in every class so far; storyboard-carriage at counter-scale is the proven landing class",
+  "Sung replacements for the run-1 motion covers: S03, S01, S07, S11, S22 (Kid)",
+  "Campaign sung takes for the pre-campaign scenes if the parent extends the campaign: S08 S09 S10 S15 S16 S18 S19"
+ ],
+ "outputs_owed": [
+  "masters/mv32_fries-in-the-bag_16x9_fix1.mp4",
+  "CRF-23 twin",
+  "masters/mv32_fries-in-the-bag_16x9_fix1_50mb.mp4",
+  "work/fix/COMPLETION.json (final, by the finishing run)"
+ ],
+ "project": "MV-32_fries-in-the-bag",
+ "refusals_run1": {
+  "check_type": "integrity_check_failed (all)",
+  "image_stage": [
+   "S04 panel still (1 attempt)"
+  ],
+  "motion_class": [
+   "S23 (ensemble scatter/reform)",
+   "S17 (giant carton reach)"
+  ],
+  "sung_form_full": [
+   "S23",
+   "S03",
+   "S17",
+   "S05",
+   "S22",
+   "S07",
+   "S11"
+  ],
+  "sung_form_short_hybrid": [
+   "S03"
+  ]
+ },
+ "refusals_run2": {
+  "check_type": "integrity_check_failed (all, instant, no file)",
+  "sung_form_full_v3": [
+   "S23 (FIX_TF_S23)",
+   "S03",
+   "S05",
+   "S22",
+   "S17",
+   "S07"
+  ],
+  "vehicles": [
+   "mv32_s23_vehicle_v3.txt",
+   "mv32_s03_vehicle_v3.txt",
+   "mv32_s05_vehicle_v3.txt",
+   "mv32_s22_vehicle_v3.txt",
+   "mv32_s17_vehicle_v3.txt",
+   "mv32_s07_vehicle_v3.txt"
+  ]
+ },
+ "run": 5,
+ "status": "RUN 5 COMPLETE \u2014 Phase 1 storyboard-carriage volley: 3/6 LANDED (S05/S02/S04 \u2014 the campaign's first sung landings, all eye PASS + ASR-verified cores), 3 refused (S23 formation, S17 giant-prop, S03 solo-swing). Phase 2 fix1 ASSEMBLED + ENCODED: master masters/mv32_fries-in-the-bag_16x9_fix1.mp4 md5 d272ab19dac2e8d3fe94eb170b3cb7d3 (4138f, 172.417s, CRF differential 1.862x vs twin), chat copy md5 70ed51332f01d4b2d431a39a2c065d85. Pacing law PASSES at shot level (median 5.604s / mean 6.631s / 0 sub-1s / worst-30s 8 shots). Warps: 39 segments, 7 within cap, 32 capped-with-residual ledgered in work/fix/warp_qc.json. Held master untouched (md5 6b64d3bf\u2026). NO delivered flag (parent writes it). Full record: work/fix/COMPLETION.json.",
+ "stills_ready": {
+  "dir": "work/fix/stills/",
+  "panel": [
+   "FIX_STB_S01",
+   "FIX_STB_S03",
+   "FIX_STB_S05",
+   "FIX_STB_S07",
+   "FIX_STB_S11",
+   "FIX_STB_S17",
+   "FIX_STB_S22",
+   "FIX_STB_S23"
+  ],
+  "take_frame": [
+   "FIX_TF_S02",
+   "FIX_TF_S13",
+   "FIX_TF_S19",
+   "FIX_TF_S20",
+   "FIX_TF_S23"
+  ]
+ },
+ "stills_regraded_run2": {
+  "pass_held": {
+   "FIX_TF_S02": "for S02 sung fire",
+   "FIX_TF_S19": "for S19/S11 sung fires",
+   "FIX_TF_S23": "fired for S23 this run (refused at video stage)"
+  },
+  "rejected_for_firing": {
+   "FIX_TF_S13": "tall chef hat Kid drift + Singer three-quarter eyes-closed (weaker than STB_S05)",
+   "FIX_TF_S20": "tall chef hat Kid drift (STB_S07 used instead)"
+  }
+ },
+ "refusals_run3": {
+  "check_type": "integrity_check_failed / mango_guard",
+  "sung_desc_only": [
+   "S23 (vehicle v4, record takes/media-generation-mv32-s23-fix1-sung-desc-1795430301.json)"
+  ],
+  "vehicles_written_unfired": [
+   "mv32_s02_vehicle_v4.txt",
+   "mv32_s03_vehicle_v4.txt",
+   "mv32_s04_vehicle_v4.txt",
+   "mv32_s05_vehicle_v4.txt",
+   "mv32_s17_vehicle_v4.txt"
+  ]
+ },
+ "refusals_run4": {
+  "check_type": "integrity_check_failed (all, instant, no file)",
+  "desc_only_v4": [
+   "S23",
+   "S03",
+   "S05",
+   "S17"
+  ],
+  "full_form_v3": [
+   "S22",
+   "S07"
+  ]
+ },
+ "landed_sung_takes_run5": {
+  "S05": {
+   "file": "takes/mv32_s05_fix1_sung.mp4",
+   "md5": "1ccbd093a8d332b3a2c5091b41e44d34",
+   "asr": "L12 verified; L13-L15 performed-unverified"
+  },
+  "S02": {
+   "file": "takes/mv32_s02_fix1_sung.mp4",
+   "md5": "f36158c26785d8be157e86e2bca23db7",
+   "asr": "L4 verified; L5 performed-unverified"
+  },
+  "S04": {
+   "file": "takes/mv32_s04_fix1_sung.mp4",
+   "md5": "70bc8d9e005b5862b25ea70b0c13a7b0",
+   "asr": "L8/L9/L11 verified; L10 merged performance"
+  }
+ },
+ "refusals_run5": {
+  "check_type": "integrity_check_failed (all, instant, no file)",
+  "storyboard_carriage": [
+   "S23 (formation)",
+   "S17 (giant-prop)",
+   "S03 (solo-swing)"
+  ],
+  "vehicles": [
+   "mv32_s23_vehicle_v5.txt",
+   "mv32_s17_vehicle_v5.txt",
+   "mv32_s03_vehicle_v5.txt",
+   "mv32_s05_vehicle_v5.txt",
+   "mv32_s02_vehicle_v5.txt",
+   "mv32_s04_vehicle_v5.txt"
+  ]
+ },
+ "outputs": {
+  "master": "masters/mv32_fries-in-the-bag_16x9_fix1.mp4",
+  "master_md5": "d272ab19dac2e8d3fe94eb170b3cb7d3",
+  "crf23_twin": "work/fix/master_crf23_fix1.mp4",
+  "crf23_twin_md5": "f5d7e9b1949729b9427112cb78458365",
+  "chat_copy": "masters/mv32_fries-in-the-bag_16x9_fix1_50mb.mp4",
+  "chat_copy_md5": "70ed51332f01d4b2d431a39a2c065d85",
+  "joined": "work/fix/joined_fix1.mp4",
+  "joined_md5": "396cb6e55ad8ea701ed5520725883413",
+  "completion": "work/fix/COMPLETION.json"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "take_span": [
+  7.7,
+  9.5
+ ],
+ "song_span": [
+  177.2,
+  178.7
+ ],
+ "anchors": [
+  {
+   "take_time": 7.7,
+   "song_time": 177.2,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 7.8,
+   "song_time": 177.24,
+   "kind": "deviant_word",
+   "word": "nigga's",
+   "deviant_frames": 1.04
+  },
+  {
+   "take_time": 9.04,
+   "song_time": 178.08,
+   "kind": "deviant_word",
+   "word": "over",
+   "deviant_frames": 5.68
+  },
+  {
+   "take_time": 9.5,
+   "song_time": 178.7,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 36,
+ "mode": "nearest"
+}

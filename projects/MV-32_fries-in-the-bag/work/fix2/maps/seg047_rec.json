@@ -1,0 +1,93 @@
+{
+ "label": "seg047",
+ "take": "mv32_s12_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  0.0,
+  2.04
+ ],
+ "take_span_used": [
+  0.0,
+  2.04
+ ],
+ "song_span": [
+  76.38,
+  78.0
+ ],
+ "method": "chunk (already in cap)",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.667,
+  1.091,
+  0.736
+ ],
+ "capped": {
+  "ratio_min": 0.6667,
+  "ratio_max": 1.0909
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 76.38,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.54,
+   "song_time": 76.74,
+   "kind": "deviant_word",
+   "word": "job",
+   "deviant_frames": 1.65
+  },
+  {
+   "take_time": 0.98,
+   "song_time": 77.22,
+   "kind": "deviant_word",
+   "word": "ain't",
+   "deviant_frames": 1.48
+  },
+  {
+   "take_time": 2.04,
+   "song_time": 78.0,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Money",
+   "song_start": 76.38,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "job",
+   "song_start": 76.74,
+   "take_start": 0.54,
+   "reachable": true,
+   "residual_ms": 0.5
+  },
+  {
+   "word": "ain't",
+   "song_start": 77.22,
+   "take_start": 0.98,
+   "reachable": true,
+   "residual_ms": -0.5
+  },
+  {
+   "word": "real",
+   "song_start": 77.54,
+   "take_start": 1.46,
+   "reachable": true,
+   "residual_ms": 33.2
+  }
+ ],
+ "members": [
+  47
+ ],
+ "fix1_worst_ratio": 2.086
+}

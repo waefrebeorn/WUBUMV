@@ -1,0 +1,191 @@
+{
+ "label": "seg014_s06_L10",
+ "take": "mv29_s06_fix1.mp4",
+ "take_span_plan": [
+  4.41,
+  8.5
+ ],
+ "take_span_used": [
+  4.41,
+  8.5
+ ],
+ "song_span": [
+  36.583333333333336,
+  40.5
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  2.236,
+  0.917,
+  0.931,
+  0.692,
+  0.759,
+  0.558,
+  1.1,
+  1.231
+ ],
+ "capped": {
+  "ratio_min": 0.5518,
+  "ratio_max": 1.9995
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 100.0
+  }
+ ],
+ "penalty_extra_words": 1,
+ "anchors": [
+  {
+   "take_time": 4.41,
+   "song_time": 36.583333333333336,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 4.82,
+   "song_time": 37.5,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 12.58
+  },
+  {
+   "take_time": 5.06,
+   "song_time": 37.72,
+   "kind": "deviant_word",
+   "word": "job's",
+   "deviant_frames": 12.34
+  },
+  {
+   "take_time": 5.64,
+   "song_time": 38.26,
+   "kind": "deviant_word",
+   "word": "gone",
+   "deviant_frames": 11.97
+  },
+  {
+   "take_time": 6.16,
+   "song_time": 38.62,
+   "kind": "deviant_word",
+   "word": "in",
+   "deviant_frames": 8.66
+  },
+  {
+   "take_time": 6.74,
+   "song_time": 39.06,
+   "kind": "deviant_word",
+   "word": "a",
+   "deviant_frames": 5.89
+  },
+  {
+   "take_time": 7.78,
+   "song_time": 39.64,
+   "kind": "deviant_word",
+   "word": "short",
+   "deviant_frames": 4.09
+  },
+  {
+   "take_time": 7.98,
+   "song_time": 39.86,
+   "kind": "deviant_word",
+   "word": "time",
+   "deviant_frames": 3.41
+  },
+  {
+   "take_time": 8.5,
+   "song_time": 40.5,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Half",
+   "song_start": 36.6,
+   "take_start": 4.41,
+   "reachable": true,
+   "residual_ms": -16.7,
+   "beat_offset_song_ms": 45.1,
+   "beat_offset_realized_ms": 28.4
+  },
+  {
+   "word": "the",
+   "song_start": 37.5,
+   "take_start": 4.82,
+   "reachable": true,
+   "residual_ms": -100.0,
+   "beat_offset_song_ms": -34.5,
+   "beat_offset_realized_ms": -134.5
+  },
+  {
+   "word": "job's",
+   "song_start": 37.72,
+   "take_start": 5.06,
+   "reachable": true,
+   "residual_ms": -48.6,
+   "beat_offset_song_ms": 185.5,
+   "beat_offset_realized_ms": 136.9
+  },
+  {
+   "word": "gone",
+   "song_start": 38.26,
+   "take_start": 5.64,
+   "reachable": true,
+   "residual_ms": -13.8,
+   "beat_offset_song_ms": 235.7,
+   "beat_offset_realized_ms": 221.9
+  },
+  {
+   "word": "in",
+   "song_start": 38.62,
+   "take_start": 6.16,
+   "reachable": true,
+   "residual_ms": -4.6,
+   "beat_offset_song_ms": 105.9,
+   "beat_offset_realized_ms": 101.3
+  },
+  {
+   "word": "a",
+   "song_start": 39.06,
+   "take_start": 6.74,
+   "reachable": true,
+   "residual_ms": -2.9,
+   "beat_offset_song_ms": 56.1,
+   "beat_offset_realized_ms": 53.2
+  },
+  {
+   "word": "short,",
+   "song_start": 39.22,
+   "take_start": 7.12,
+   "reachable": true,
+   "residual_ms": 47.1,
+   "beat_offset_song_ms": 216.1,
+   "beat_offset_realized_ms": -226.6
+  },
+  {
+   "word": "short",
+   "song_start": 39.64,
+   "take_start": 7.78,
+   "reachable": true,
+   "residual_ms": -0.7,
+   "beat_offset_song_ms": 146.3,
+   "beat_offset_realized_ms": 145.6
+  },
+  {
+   "word": "time",
+   "song_start": 39.86,
+   "take_start": 7.98,
+   "reachable": true,
+   "residual_ms": -0.8,
+   "beat_offset_song_ms": -123.5,
+   "beat_offset_realized_ms": -124.3
+  }
+ ],
+ "idx": 14,
+ "scene": 6,
+ "line": "L10",
+ "pairing": "positional (count-verified)"
+}

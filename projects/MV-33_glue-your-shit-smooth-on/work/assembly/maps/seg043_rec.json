@@ -1,0 +1,78 @@
+{
+ "seg": 43,
+ "scene": "S26a",
+ "kind": "WARP",
+ "take": "mv33_s26_t1.mp4",
+ "take_span": [
+  0.0,
+  3.704
+ ],
+ "song_span": [
+  176.29166666666666,
+  179.16666666666666
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  1.322,
+  1.0,
+  0.5,
+  0.351,
+  0.922
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.3011
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 73.7
+  }
+ ],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "calling,",
+  "song_onset": 178.02,
+  "take_onset": 2.46,
+  "carried": false,
+  "drift_ms": 73.7
+ },
+ "word_drifts": [
+  {
+   "word": "The",
+   "song_onset": 176.3,
+   "take_onset": 0.0,
+   "carried": false,
+   "drift_ms": -8.3
+  },
+  {
+   "word": "coal",
+   "song_onset": 176.9,
+   "take_onset": 0.46,
+   "carried": false,
+   "drift_ms": -10.6
+  },
+  {
+   "word": "mines",
+   "song_onset": 177.36,
+   "take_onset": 0.92,
+   "carried": false,
+   "drift_ms": -37.5
+  },
+  {
+   "word": "are",
+   "song_onset": 177.76,
+   "take_onset": 1.72,
+   "carried": false,
+   "drift_ms": -37.5
+  },
+  {
+   "word": "calling,",
+   "song_onset": 178.02,
+   "take_onset": 2.46,
+   "carried": false,
+   "drift_ms": 73.7
+  }
+ ]
+}

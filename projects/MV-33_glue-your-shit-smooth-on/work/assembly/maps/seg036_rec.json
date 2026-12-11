@@ -1,0 +1,92 @@
+{
+ "seg": 36,
+ "scene": "S23a",
+ "kind": "WARP",
+ "take": "mv33_s23_t2.mp4",
+ "take_span": [
+  0.0,
+  2.21
+ ],
+ "song_span": [
+  155.16666666666666,
+  157.125
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  2.548,
+  0.567,
+  0.628,
+  0.777
+ ],
+ "capped": {
+  "ratio_min": 0.6166,
+  "ratio_max": 2.0
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 1500.0,
+   "worst_anchor_drift_ms": 153.3
+  },
+  {
+   "round": 1,
+   "weight": 6000.0,
+   "worst_anchor_drift_ms": 153.3
+  },
+  {
+   "round": 2,
+   "weight": 24000.0,
+   "worst_anchor_drift_ms": 153.3
+  },
+  {
+   "round": 3,
+   "weight": 96000.0,
+   "worst_anchor_drift_ms": 153.3
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "your",
+  "song_onset": 155.88,
+  "take_onset": 0.28,
+  "carried": false,
+  "drift_ms": -153.3
+ },
+ "word_drifts": [
+  {
+   "word": "Glue",
+   "song_onset": 155.18,
+   "take_onset": 0.0,
+   "carried": false,
+   "drift_ms": -13.3
+  },
+  {
+   "word": "your",
+   "song_onset": 155.88,
+   "take_onset": 0.28,
+   "carried": false,
+   "drift_ms": -153.3
+  },
+  {
+   "word": "shit",
+   "song_onset": 156.22,
+   "take_onset": 0.88,
+   "carried": false,
+   "drift_ms": -0.3
+  },
+  {
+   "word": "smooth",
+   "song_onset": 156.44,
+   "take_onset": 1.44,
+   "carried": false,
+   "drift_ms": 125.4
+  },
+  {
+   "word": "on",
+   "song_onset": 156.76,
+   "take_onset": 1.74,
+   "carried": false,
+   "drift_ms": -0.0
+  }
+ ]
+}

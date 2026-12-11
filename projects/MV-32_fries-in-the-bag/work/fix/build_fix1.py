@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""MV-32 FIX1 segment builder + concat. Adapted from
+work/swing/build_master_mv32.py (same rendering machinery):
+WARP segments: full-take 240-frame PNG extraction + render_warp.py
+--mode nearest (renderer B, PCHIP frame-map, nearest-frame,
+earlier-frame bias), then PNG sequence -> segment mp4.
+COVER segments: setpts from the take.
+CALLBACK segments (kind B, msg 932): setpts from seg["src"]
+(cross-MV take file, absolute path).
+NO still segments (msg 964: refire-only; stills are inputs, never
+output). Filter order everywhere: setpts warp FIRST, then fps=24
+(MV-22 lesson). Per-segment frame-count AND duration asserts;
+joined_fix1.mp4 asserted for frame count AND duration before any
+master encode (MV-17 lesson). Target: 4138 frames / 172.417s.
+Exactly ONE assembly pass owns joined_fix1.mp4.
+Warp frame tolerance: plan micro-gap absorption may extend a warp
+segment's out span by <=0.3s past its song span; the encode's tpad
+clone-pads those <=7 frames at the joint (assert |diff| <= 8).
+Resumable: work/fix/segments/segments.json ledger; take-frame
+extractions and warp renders are cached and reused."""
+import json, os, subprocess, hashlib, sys
+
+P = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FIX = os.path.join(P, "work/fix")
+SEG = os.path.join(FIX, "segments")
+TAKES = os.path.join(P, "takes")
+RENDER_WARP = ("/home/hatch/workspace/research_notes/lipsync-fix-20261122"
+               "/prototype_warp/render_warp.py")
+os.makedirs(SEG, exist_ok=True)
+plan_doc = json.load(open(os.path.join(FIX, "plan_fix1.json")))
+plan = plan_doc["segments"]
+LIMIT = int(os.environ.get("MV32_SEG_LIMIT", "0"))
+if LIMIT:
+    plan = plan[:LIMIT]
+    print(f"LIMITED RUN: first {LIMIT} segments only (concat skipped)")
+LEDGER = os.path.join(SEG, "segments.json")
+ledger = json.load(open(LEDGER)) if os.path.exists(LEDGER) else {}
+TARGET_FRAMES = 4138
+
+def md5(path):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""): h.update(chunk)
+    return h.hexdigest()
+def run(cmd, what):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stderr[-3000:]); sys.exit(f"{what} failed")
+    return r
+def probe_frames(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+        "-count_frames", "-show_entries", "stream=nb_read_frames",
+        "-of", "csv=p=0", path], capture_output=True, text=True)
+    return int(r.stdout.strip())
+def probe_dur(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+        "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True)
+    return float(r.stdout.strip())
+def count_pngs(d):
+    return len([f for f in os.listdir(d) if f.endswith(".png")]) if os.path.isdir(d) else 0
+
+def ensure_take_frames(take_file):
+    stem = os.path.splitext(take_file)[0]
+    fdir = os.path.join(SEG, f"frames_{stem}")
+    if count_pngs(fdir) == 240:
+        return fdir
+    os.makedirs(fdir, exist_ok=True)
+    src = os.path.join(TAKES, take_file)
+    run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src,
+         "-vf", ("scale=1280:720:force_original_aspect_ratio=increase:"
+                "flags=lanczos,crop=1280:720,format=yuv420p"),
+         "-start_number", "0", "-compression_level", "1",
+         os.path.join(fdir, "src_%03d.png")],
+        f"frame extraction {take_file}")
+    n = count_pngs(fdir)
+    assert n == 240, f"{take_file}: extracted {n} frames, expected 240"
+    return fdir
+
+def seg_key(seg, n):
+    parts = [seg["kind"], seg["take"], str(seg["take_start"]), str(seg["k"]),
+             str(seg["out"][0]), str(seg["out"][1]), str(n),
+             str(seg.get("take_span", "")), str(seg.get("cb_id", ""))]
+    return "|".join(parts)
+
+built = []
+for i, seg in enumerate(plan):
+    n = seg["frames"][1] - seg["frames"][0]
+    key = seg_key(seg, n)
+    out = os.path.join(SEG, f"seg_{i:03d}_s{seg['scene']:02d}.mp4")
+    if ledger.get(key) == out and os.path.exists(out) and probe_frames(out) == n:
+        built.append(out); print(f"[{i}] cached {out}", flush=True); continue
+    kind = seg["kind"]
+    if kind == "W":
+        fdir = ensure_take_frames(seg["take"])
+        wdir = os.path.join(SEG, f"warp_{i:03d}")
+        os.makedirs(wdir, exist_ok=True)
+        sw_p = os.path.join(wdir, "song_words.json")
+        tw_p = os.path.join(wdir, "take_words.json")
+        json.dump(seg["song_words"], open(sw_p, "w"))
+        json.dump(seg["take_words"], open(tw_p, "w"))
+        t0, t1 = seg["take_span"]; s0, s1 = seg["song_span"]
+        n_warp = int(round((s1 - s0) * 24))
+        assert abs(n_warp - n) <= 8, \
+            f"segment {i}: warp frames {n_warp} vs plan {n}"
+        if count_pngs(wdir) != n_warp:
+            run(["python3", RENDER_WARP, "--mode", "nearest",
+                 "--src-frames", fdir, "--song-words", sw_p,
+                 "--take-words", tw_p,
+                 "--seg-take-span", f"{t0},{t1}",
+                 "--seg-song-span", f"{s0},{s1}",
+                 "--out-dir", wdir,
+                 "--map-out", os.path.join(wdir, "warp_map.json"),
+                 "--log-out", os.path.join(wdir, "warp_render_log.json")],
+                f"warp render segment {i}")
+            assert count_pngs(wdir) == n_warp, \
+                f"segment {i}: warp produced {count_pngs(wdir)} frames, expected {n_warp}"
+        run(["ffmpeg", "-nostdin", "-v", "error", "-y",
+             "-framerate", "24", "-i", os.path.join(wdir, "frame_%03d.png"),
+             "-vf", "format=yuv420p,tpad=stop_mode=clone:stop_duration=3",
+             "-frames:v", str(n), "-an",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", out],
+            f"warp encode segment {i}")
+    elif kind in ("C", "B"):
+        src = seg["src"] if kind == "B" else os.path.join(TAKES, seg["take"])
+        vf = (f"setpts=(PTS-STARTPTS)*{seg['k']:.5f},fps=24,"
+              "scale=1280:720:force_original_aspect_ratio=increase:"
+              "flags=lanczos,crop=1280:720,format=yuv420p,"
+              "tpad=stop_mode=clone:stop_duration=3")
+        run(["ffmpeg", "-nostdin", "-v", "error", "-y",
+             "-ss", f"{seg['take_start']:.3f}", "-i", src,
+             "-vf", vf, "-frames:v", str(n), "-an",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", out],
+            f"cover/callback encode segment {i}")
+    else:
+        sys.exit(f"segment {i}: unknown kind {kind!r}")
+    got = probe_frames(out)
+    assert got == n, f"segment {i}: {got} frames != {n}"
+    dur = probe_dur(out)
+    assert abs(dur - n / 24) < 0.05, f"segment {i}: dur {dur} != {n/24}"
+    ledger[key] = out; built.append(out)
+    json.dump(ledger, open(LEDGER, "w"), indent=1)
+    print(f"[{i}] built {out} ({n}f, {dur:.3f}s, kind {kind})", flush=True)
+
+if LIMIT:
+    print(f"LIMITED RUN done: {len(built)} segments built (concat skipped)")
+    sys.exit(0)
+lst = os.path.join(SEG, "concat.txt")
+with open(lst, "w") as f:
+    for b in built: f.write(f"file '{b}'\n")
+joined = os.path.join(FIX, "joined_fix1.mp4")
+run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat",
+     "-safe", "0", "-i", lst, "-c", "copy", joined], "concat")
+jf, jd = probe_frames(joined), probe_dur(joined)
+print(f"joined_fix1.mp4: {jf} frames, {jd:.3f}s, md5 {md5(joined)}")
+assert jf == TARGET_FRAMES, f"joined frames {jf} != {TARGET_FRAMES}"
+assert abs(jd - TARGET_FRAMES / 24) < 0.1, \
+    f"joined duration {jd} != {TARGET_FRAMES/24:.3f}"
+print(f"JOINED ASSERT PASS: {TARGET_FRAMES} frames AND duration OK — safe to encode master")

@@ -1,0 +1,165 @@
+{
+ "label": "seg008_s04_L07",
+ "take": "mv29_s04_fix1.mp4",
+ "take_span_plan": [
+  0.0,
+  4.18
+ ],
+ "take_span_used": [
+  0.0,
+  4.18
+ ],
+ "song_span": [
+  17.0,
+  20.875
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  1.487,
+  1.15,
+  0.548,
+  5.333,
+  0.769,
+  0.674,
+  0.712
+ ],
+ "capped": {
+  "ratio_min": 0.6195,
+  "ratio_max": 1.9995
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 111.5
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 17.0,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.78,
+   "song_time": 18.16,
+   "kind": "deviant_word",
+   "word": "is",
+   "deviant_frames": 10.49
+  },
+  {
+   "take_time": 1.18,
+   "song_time": 18.62,
+   "kind": "deviant_word",
+   "word": "gone",
+   "deviant_frames": 12.63
+  },
+  {
+   "take_time": 2.02,
+   "song_time": 19.08,
+   "kind": "deviant_word",
+   "word": "and",
+   "deviant_frames": 4.98
+  },
+  {
+   "take_time": 2.08,
+   "song_time": 19.4,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 11.32
+  },
+  {
+   "take_time": 2.34,
+   "song_time": 19.6,
+   "kind": "deviant_word",
+   "word": "ipo",
+   "deviant_frames": 10.34
+  },
+  {
+   "take_time": 3.26,
+   "song_time": 20.22,
+   "kind": "deviant_word",
+   "word": "flash",
+   "deviant_frames": 4.75
+  },
+  {
+   "take_time": 4.18,
+   "song_time": 20.875,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Huang",
+   "song_start": 16.98,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 20.0,
+   "beat_offset_song_ms": 16.9,
+   "beat_offset_realized_ms": 36.9
+  },
+  {
+   "word": "is",
+   "song_start": 18.16,
+   "take_start": 0.78,
+   "reachable": true,
+   "residual_ms": 8.6,
+   "beat_offset_song_ms": 217.3,
+   "beat_offset_realized_ms": 225.9
+  },
+  {
+   "word": "gone",
+   "song_start": 18.62,
+   "take_start": 1.18,
+   "reachable": true,
+   "residual_ms": 21.0,
+   "beat_offset_song_ms": 187.6,
+   "beat_offset_realized_ms": 208.6
+  },
+  {
+   "word": "and",
+   "song_start": 19.08,
+   "take_start": 2.02,
+   "reachable": true,
+   "residual_ms": 111.5,
+   "beat_offset_song_ms": 157.8,
+   "beat_offset_realized_ms": -220.5
+  },
+  {
+   "word": "the",
+   "song_start": 19.4,
+   "take_start": 2.08,
+   "reachable": true,
+   "residual_ms": -88.9,
+   "beat_offset_song_ms": -12.0,
+   "beat_offset_realized_ms": -100.9
+  },
+  {
+   "word": "IPO",
+   "song_start": 19.6,
+   "take_start": 2.34,
+   "reachable": true,
+   "residual_ms": -43.7,
+   "beat_offset_song_ms": 188.0,
+   "beat_offset_realized_ms": 144.3
+  },
+  {
+   "word": "flash",
+   "song_start": 20.22,
+   "take_start": 3.26,
+   "reachable": true,
+   "residual_ms": -8.9,
+   "beat_offset_song_ms": -171.6,
+   "beat_offset_realized_ms": -180.5
+  }
+ ],
+ "idx": 8,
+ "scene": 4,
+ "line": "L07",
+ "pairing": "positional (count-verified)"
+}

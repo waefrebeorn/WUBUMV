@@ -1,0 +1,101 @@
+{
+ "label": "seg043",
+ "take": "mv32_s10_t1.mp4",
+ "hero": true,
+ "take_span_plan": [
+  1.0,
+  3.1
+ ],
+ "take_span_used": [
+  1.0,
+  3.1
+ ],
+ "song_span": [
+  64.26,
+  65.98
+ ],
+ "method": "chunk (already in cap)",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.63,
+  0.714,
+  0.875,
+  0.95
+ ],
+ "capped": {
+  "ratio_min": 0.6296,
+  "ratio_max": 0.95
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 1.0,
+   "song_time": 64.26,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.54,
+   "song_time": 64.6,
+   "kind": "deviant_word",
+   "word": "them",
+   "deviant_frames": 2.45
+  },
+  {
+   "take_time": 1.82,
+   "song_time": 64.8,
+   "kind": "deviant_word",
+   "word": "cheeks",
+   "deviant_frames": 3.16
+  },
+  {
+   "take_time": 2.3,
+   "song_time": 65.22,
+   "kind": "deviant_word",
+   "word": "wide",
+   "deviant_frames": 2.51
+  },
+  {
+   "take_time": 3.1,
+   "song_time": 65.98,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Spread",
+   "song_start": 64.26,
+   "take_start": 1.0,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "them",
+   "song_start": 64.6,
+   "take_start": 1.54,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "cheeks",
+   "song_start": 64.8,
+   "take_start": 1.82,
+   "reachable": true,
+   "residual_ms": 0.2
+  },
+  {
+   "word": "wide",
+   "song_start": 65.22,
+   "take_start": 2.3,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  43
+ ],
+ "fix1_worst_ratio": 1.716
+}

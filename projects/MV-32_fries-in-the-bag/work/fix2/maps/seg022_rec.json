@@ -1,0 +1,101 @@
+{
+ "label": "seg022",
+ "take": "mv32_s04_fix1_sung.mp4",
+ "hero": true,
+ "take_span_plan": [
+  6.76,
+  8.58
+ ],
+ "take_span_used": [
+  6.76,
+  8.58
+ ],
+ "song_span": [
+  41.3,
+  43.98
+ ],
+ "method": "chunk (already in cap)",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  1.286,
+  1.154,
+  1.6,
+  1.885
+ ],
+ "capped": {
+  "ratio_min": 1.1538,
+  "ratio_max": 1.8846
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 6.76,
+   "song_time": 41.3,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 7.6,
+   "song_time": 42.38,
+   "kind": "deviant_word",
+   "word": "off",
+   "deviant_frames": 3.77
+  },
+  {
+   "take_time": 7.86,
+   "song_time": 42.68,
+   "kind": "deviant_word",
+   "word": "your",
+   "deviant_frames": 5.75
+  },
+  {
+   "take_time": 8.06,
+   "song_time": 43.0,
+   "kind": "deviant_word",
+   "word": "shoulders",
+   "deviant_frames": 5.14
+  },
+  {
+   "take_time": 8.58,
+   "song_time": 43.98,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Smoove",
+   "song_start": 41.3,
+   "take_start": 6.76,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "off",
+   "song_start": 42.38,
+   "take_start": 7.6,
+   "reachable": true,
+   "residual_ms": -0.2
+  },
+  {
+   "word": "your",
+   "song_start": 42.68,
+   "take_start": 7.86,
+   "reachable": true,
+   "residual_ms": 0.8
+  },
+  {
+   "word": "shoulders",
+   "song_start": 43.0,
+   "take_start": 8.06,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  22
+ ],
+ "fix1_worst_ratio": 2.057
+}

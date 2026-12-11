@@ -1,0 +1,183 @@
+{
+ "label": "seg033_s13_L23",
+ "take": "mv29_s13_fix4.mp4",
+ "take_span_plan": [
+  0.0,
+  3.64
+ ],
+ "take_span_used": [
+  0.0,
+  3.64
+ ],
+ "song_span": [
+  86.125,
+  88.16666666666667
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.338,
+  0.538,
+  0.455,
+  0.5,
+  0.75,
+  0.636,
+  0.61
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.6478
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 75.9
+  }
+ ],
+ "penalty_extra_words": 2,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 86.125,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.4,
+   "song_time": 86.26,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 2.14
+  },
+  {
+   "take_time": 0.66,
+   "song_time": 86.4,
+   "kind": "deviant_word",
+   "word": "board",
+   "deviant_frames": 2.28
+  },
+  {
+   "take_time": 1.1,
+   "song_time": 86.6,
+   "kind": "deviant_word",
+   "word": "met",
+   "deviant_frames": 3.41
+  },
+  {
+   "take_time": 1.5,
+   "song_time": 86.8,
+   "kind": "deviant_word",
+   "word": "and",
+   "deviant_frames": 3.99
+  },
+  {
+   "take_time": 1.9,
+   "song_time": 87.1,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 2.18
+  },
+  {
+   "take_time": 2.12,
+   "song_time": 87.24,
+   "kind": "deviant_word",
+   "word": "huang",
+   "deviant_frames": 1.78
+  },
+  {
+   "take_time": 3.64,
+   "song_time": 88.16666666666667,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "And",
+   "song_start": 86.12,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 5.0,
+   "beat_offset_song_ms": 95.7,
+   "beat_offset_realized_ms": 100.7
+  },
+  {
+   "word": "the",
+   "song_start": 86.26,
+   "take_start": 0.4,
+   "reachable": true,
+   "residual_ms": 65.2,
+   "beat_offset_song_ms": 235.7,
+   "beat_offset_realized_ms": -188.9
+  },
+  {
+   "word": "board",
+   "song_start": 86.4,
+   "take_start": 0.66,
+   "reachable": true,
+   "residual_ms": 55.3,
+   "beat_offset_song_ms": -114.1,
+   "beat_offset_realized_ms": -58.8
+  },
+  {
+   "word": "met",
+   "song_start": 86.6,
+   "take_start": 1.1,
+   "reachable": true,
+   "residual_ms": 75.6,
+   "beat_offset_song_ms": 85.9,
+   "beat_offset_realized_ms": 161.5
+  },
+  {
+   "word": "and",
+   "song_start": 86.8,
+   "take_start": 1.5,
+   "reachable": true,
+   "residual_ms": 75.9,
+   "beat_offset_song_ms": -203.9,
+   "beat_offset_realized_ms": -128.0
+  },
+  {
+   "word": "the",
+   "song_start": 87.1,
+   "take_start": 1.9,
+   "reachable": true,
+   "residual_ms": 25.1,
+   "beat_offset_song_ms": 96.1,
+   "beat_offset_realized_ms": 121.2
+  },
+  {
+   "word": "Huang",
+   "song_start": 87.24,
+   "take_start": 2.12,
+   "reachable": true,
+   "residual_ms": 14.8,
+   "beat_offset_song_ms": 236.1,
+   "beat_offset_realized_ms": -238.9
+  },
+  {
+   "word": "went",
+   "song_start": 87.52,
+   "take_start": 2.48,
+   "reachable": true,
+   "residual_ms": -46.3,
+   "beat_offset_song_ms": 26.3,
+   "beat_offset_realized_ms": -20.0
+  },
+  {
+   "word": "down",
+   "song_start": 87.82,
+   "take_start": 3.08,
+   "reachable": true,
+   "residual_ms": 11.3,
+   "beat_offset_song_ms": -163.5,
+   "beat_offset_realized_ms": -152.2
+  }
+ ],
+ "idx": 33,
+ "scene": 13,
+ "line": "L23",
+ "pairing": "positional (count-verified)"
+}

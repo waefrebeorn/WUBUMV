@@ -1,0 +1,100 @@
+{
+ "label": "seg045",
+ "take": "mv32_s10_t1.mp4",
+ "hero": true,
+ "take_span_plan": [
+  6.43,
+  8.52
+ ],
+ "take_span_used": [
+  6.43,
+  8.52
+ ],
+ "song_span": [
+  66.94,
+  68.68
+ ],
+ "method": "chunk (already in cap)",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.874,
+  0.906,
+  0.619
+ ],
+ "capped": {
+  "ratio_min": 0.619,
+  "ratio_max": 0.9063
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 6.43,
+   "song_time": 66.94,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 7.46,
+   "song_time": 67.84,
+   "kind": "deviant_word",
+   "word": "smoove",
+   "deviant_frames": 1.02
+  },
+  {
+   "take_time": 8.1,
+   "song_time": 68.42,
+   "kind": "deviant_word",
+   "word": "off",
+   "deviant_frames": 2.15
+  },
+  {
+   "take_time": 8.52,
+   "song_time": 68.68,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Blow",
+   "song_start": 66.94,
+   "take_start": 6.43,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "your",
+   "song_start": 67.3,
+   "take_start": 6.88,
+   "reachable": true,
+   "residual_ms": 33.2
+  },
+  {
+   "word": "shit",
+   "song_start": 67.5,
+   "take_start": 7.14,
+   "reachable": true,
+   "residual_ms": 60.4
+  },
+  {
+   "word": "smoove",
+   "song_start": 67.84,
+   "take_start": 7.46,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "off",
+   "song_start": 68.42,
+   "take_start": 8.1,
+   "reachable": true,
+   "residual_ms": -0.7
+  }
+ ],
+ "members": [
+  45
+ ],
+ "fix1_worst_ratio": 1.785
+}

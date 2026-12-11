@@ -1,0 +1,48 @@
+{
+ "take_span": [
+  2.8,
+  5.25
+ ],
+ "song_span": [
+  57.0,
+  58.5
+ ],
+ "anchors": [
+  {
+   "take_time": 2.8,
+   "song_time": 57.0,
+   "kind": "phrase_edge+word_onset",
+   "word": "on"
+  },
+  {
+   "take_time": 3.46,
+   "song_time": 57.68,
+   "kind": "deviant_word",
+   "word": "getting",
+   "deviant_frames": 6.62
+  },
+  {
+   "take_time": 4.08,
+   "song_time": 58.04,
+   "kind": "deviant_word",
+   "word": "that",
+   "deviant_frames": 6.15
+  },
+  {
+   "take_time": 4.38,
+   "song_time": 58.24,
+   "kind": "deviant_word",
+   "word": "whole",
+   "deviant_frames": 6.54
+  },
+  {
+   "take_time": 5.25,
+   "song_time": 58.5,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 36,
+ "mode": "nearest"
+}

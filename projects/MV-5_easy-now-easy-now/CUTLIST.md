@@ -167,3 +167,68 @@ in the final fit (S14 t1 tail: 29f near-dup run; S21 t3 tail end: mean 0.07).
 - S26 190.42-191.38s: mv5_s16_t4[217:240] (donor-rej-tail, md5 176a94644a7151fdbdb1037c316e17fb)
 - S26 191.38-192.06s: mv5_s16_t5[175:191] (donor-rej-tail, md5 b2aca41fc66f639d219e79e1065a9ce3)
 
+
+## v6 FULL REBUILD (2026-11-13) — CURRENT
+
+User order 2026-11-13 04:44 EST: the lyric sheet is the LOOK SPEC — Verse 1
+sings "Blue shirt, red bicycle"; v1–v5 inverted both (blue bicycle, red
+jacket). v6 is a TOTAL refire: zero footage reuse; only the lyrics-redo
+word grid (118 lines, 548 words) + captions
+(`work/lyrics-redo/mv5_kinetic_redo.ass`) carry over. Singer assignments
+RE-DERIVED in-build from the MDX vocal stem + F0 (corrections vs the old
+ear record: L12 = CAT, L41 = CAT, L55 = CAT, L109 = CAT, L16 = GIRL sung;
+bridge opens with CAT, not GIRL-first). Colour is a G1 hard gate: GIRL in
+a BLUE SHIRT, bicycle RED in every frame — zero colour rejects.
+
+Masters: `masters/mv5_easy_now_easy_now_16x9_v6.mp4` (md5
+`2071388f3fb5672849e29462cb3f2b64`, 197.2 MB) + chat copy
+`masters/mv5_easy_now_easy_now_16x9_v6_chat.mp4` (md5
+`2e2688bd592821e0a4c6ab3ab5f4657b`, 46.1 MB, crf 26, AAC copied). ONE 16:9,
+1280x720 h264 CRF 18, 24fps, exactly 4954 frames, 206.4167s, AAC 48k
+stereo, faststart, `~ WuBu ~` bug, texture pass (grain/vignette/sat 0.88)
+under the captions. Fit: `work/rebuild-v6/assembly_fit_mv5_v6.json`
+(0 errors, 29 disclosures). Gates: `work/rebuild-v6/qc/GATE_LOG_V6.md`,
+`work/rebuild-v6/qc/VISUAL_GATE_V6.md`. Assembler:
+`work/rebuild-v6/assemble_mv5_v6.py`. Takes registered in `takes/` as
+`mv5_v6_*.mp4`. Parent delivers — no delivered flag written by coordinator.
+
+| Scene | Start (s) | Pieces (take [kind, warp, out-frames]) |
+|---|---|---|
+| S01 | 0.00 | s02_ride[fill w1.79 34f]<br>s01_cat[phrase w0.93 59f]<br>s01_cat[phrase w1.30 60f]<br>s01_cat[phrase w1.29 41f]<br>s01_cat[phrase w1.15 47f] |
+| S02 | 10.04 | s02_ride[fill w4.48 13f]<br>s02_girl[phrase w1.82 51f]<br>s02_girl[span w0.76 142f] |
+| S03 | 18.62 | s03_girl[span w0.99 81f] |
+| S04 | 22.00 | s04_cat[phrase w1.11 23f]<br>s04_cat[phrase w0.54 61f]<br>s04_cat[phrase w1.53 50f]<br>s04_cat[phrase w1.10 60f]<br>s04_cat2[phrase w1.93 34f] |
+| S05 | 31.50 | s02_ride[fill w1.47 8f]<br>s05_cat[phrase w1.09 43f]<br>s05_cat[phrase w1.24 60f]<br>s05_cat[phrase w0.52 77f]<br>s01_cat[fill w0.88 27f] |
+| S06 | 40.46 | s02_ride[fill w2.21 9f]<br>s06_cat[phrase w1.14 48f]<br>s11_cat[fill w0.95 42f]<br>s06_cat[phrase w0.96 73f] |
+| S07 | 47.62 | s07_girla[phrase w1.62 24f]<br>s07_cat[phrase w1.74 63f]<br>s07_girla[phrase w1.94 37f]<br>s07_girlb[phrase w0.68 113f] |
+| S08 | 57.50 | s02_girl[fill w1.25 6f]<br>s08_duet[span w1.39 223f] |
+| S09 | 67.04 | s09b_duet[span w0.75 234f] |
+| S10 | 76.79 | pilot_p2_cat[fill 0f — dropped in layout]<br>s10_cat[phrase w0.91 41f]<br>s10_cat[phrase w0.97 104f]<br>s10_cat[phrase w0.89 56f] |
+| S11 | 85.17 | s03_girl[fill 0f — dropped in layout]<br>s11_cat[phrase w1.11 32f]<br>s11_cat[phrase w1.64 26f]<br>s11_cat[phrase w1.28 36f]<br>s11_cat[phrase w0.64 60f]<br>s11_girl[phrase w1.38 53f] |
+| S12 | 93.79 | s12_cat[phrase w1.18 40f]<br>s12_cat[phrase w1.47 32f]<br>s12_girl[phrase w1.94 40f]<br>s12_cat[phrase w0.91 88f] |
+| S13 | 102.14 | s13_cat[phrase w1.46 34f]<br>s13_girl[phrase w1.19 39f]<br>s13_cat[phrase w1.82 30f]<br>s13_cat[phrase w1.48 25f]<br>s13_boombox[fill w6.72 32f]<br>s13_girl[phrase w1.90 23f]<br>s13_spin[fill w1.03 27f]<br>s13_girl[phrase w1.95 25f] |
+| S14 | 111.92 | s15_girl[phrase w1.05 17f]<br>s15_cat2[phrase w1.37 28f]<br>s15_cat2[phrase w1.17 19f]<br>s15_girl[phrase w0.93 7f]<br>s15_cat2[phrase w1.23 26f]<br>s15_girl[phrase w1.41 76f] |
+| S15 | 119.15 | s15_girl[fill w1.07 52f] |
+| S16 | 121.29 | s16_duet[span w0.66 228f] |
+| S17 | 130.79 | s17_duet[span w1.03 233f] |
+| S18 | 140.50 | s18_girl[span w0.90 197f]<br>s18_girl[fill 0f — dropped in layout] |
+| S19 | 148.71 | s02_girl[fill w1.98 4f]<br>s19_bridge[span w1.47 164f] |
+| S20 | 155.71 | s20_bridge[phrase w1.92 31f]<br>s20_cat2[phrase w1.96 25f] |
+| S21 | 158.04 | s21_all2[phrase w1.89 28f]<br>s21_all2[phrase w0.94 25f]<br>s21_all2[phrase w0.79 29f]<br>s21_all2[phrase w1.40 24f]<br>s21_spin[fill 0f — dropped in layout]<br>s21_all2[phrase w1.11 29f]<br>s21_girl2[phrase w1.64 29f]<br>s21_all2[phrase w0.55 32f]<br>s21_walk[phrase w1.43 31f] |
+| S22 | 167.50 | s21_walk[fill w0.90 29f] (+ blackout-snap fade dip, post grade) |
+| S23 | 168.72 | s23_duet[span w1.36 176f] |
+| S24 | 176.04 | s24_duet[span w1.11 162f] |
+| S25 | 182.79 | s25_cat2[phrase w0.80 53f]<br>s25_girl[phrase w1.61 35f]<br>s25_girl[phrase w1.20 95f] |
+| S26 | 190.42 | s26_chain[fill w1.04 62f] |
+| S27 | 193.00 | s26_chain[fill w6.00 5f]<br>s27_chant[span w0.90 205f]<br>s27_cat2[phrase w1.32 50f] |
+| S28 | 203.83 | s28_cat2[phrase w1.32 62f] |
+
+Dispositions: every sung line is a measured phrase (DP-aligned to fresh
+take transcriptions) except the six duet/chant continuous-shot spans
+(S02 I08, S03, S08, S09, S16, S17, S18, S19, S23, S24, S27) whose interiors
+two-voice ASR cannot anchor — endpoints anchored, interiors disclosed in
+the fit JSON. Covers: L09 (s01_cat tail, backpack in frame), L11 (s11_cat
+vendor head), L49 (boombox plate, ADULTS), L51 (spin plate), L90 (blackout
+interlude), L103 hook (rides under L104's lead picture — layered duet).
+REJECTED: s25_cat v1 (identity intrusion at L104) — replaced by s25_cat2.
+REFUSED by generator (never retried): pilot p1, pilot p3, s09_duet.

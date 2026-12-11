@@ -1,0 +1,13 @@
+{
+ "ffprobe_master": "h264 1280x720 24fps, 4676 frames, 194.833s, AAC 192k, mov_text (58 entries) \u2014 matches fix1 spec exactly",
+ "freezedetect": "0 freeze events >= 2s at n=-60dB over the full master",
+ "spot_frames": {
+  "12.0s_S02": "Huang lantern shot, karaoke 'Coal mines are calling' w/ highlight, gold bug \u2014 PASS",
+  "28.5s_S04": "approved Von take mid-swing, exaggerated booty on the BACK, karaoke live \u2014 PASS",
+  "108.0s_S16": "Von barrel-carry (fix1 worst span, M' to 7.50), karaoke live \u2014 PASS",
+  "112.5s_S17": "black caption band present 111.3-114.5s as in fix1, balloon-pop frame \u2014 PASS",
+  "129.0s_S19": "Boss/crew dance mid-motion (fix1 flat spot M' min 0.000), karaoke 'Smoov off' \u2014 PASS"
+ },
+ "per_segment_realized_ratios": "every warp segment's render log (work/swing/warp_fix2/segNNN/warp_log_fix2.json) reports per-frame ratio inside [0.500, 2.000]",
+ "base_fix1_master_md5_verified_unchanged": "58ec875e8c67882387183a851590c783"
+}
