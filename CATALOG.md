@@ -16,6 +16,7 @@ indexes. Totals: **12,298 files**, text and code only. The map is
 | `THE_SINGING_TAKE_GUIDE.md` | Singing-take craft |
 | `WUBU3D_ANIMATION_CANNON.md` | The lore, the full story canon, the 3D line's method |
 | `WUBU3D_REBUFFED_STORIES.md` | The house stories rebuilt on the sent stories' grammar |
+| `WUBU3D_BRAINROT_SLATE.md` | The slate in the audience's register — Roblox/brainrot surface, nuance buried |
 | `MIGRATION.md` | Founding record (historical) |
 | `LICENSE` | The house licence |
 
