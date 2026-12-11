@@ -59,13 +59,10 @@ Prompting and visuals: `brainrot-prompting-20261127/`,
 `popping-visuals-mv-playbook-20261115/`,
 `panels-reference-workflows-20261115/`,
 `motion-moment-detection-20261115/`, `ALGO_MAX/`.
-Method files at this level (Nov 2026): `WRITERS_ROOM_METHOD_*`,
-`CONVERSATION_CONTINUITY_METHOD_*`, `DYNAMIC_GRAPHICS_METHOD_*`,
-`JOINT_COHESION_METHOD_*`, `FIRST_SECOND_DOCTRINE_*`,
-`FIRST3_BLAM_*`, `E3_WRITING_ADDENDUM_*`,
-`POPPING_VISUALS_TV_PLAYBOOK_*`, `CRAFT_POACH_BRIEF_*`,
-`DIALOGUE_LINES_RESEARCH_*`, `WUBU_LORE_AND_LONG_ARCS_*`,
-`SOAP_OPERA_ERA_RESEARCH_*`, `NEW_SHOW_THE_MACHINE_DRAFT_*`.
+The standalone method files of Oct–Nov 2026 live in
+`methods-2026/` (writers' room, conversation continuity, dynamic
+graphics, joint cohesion, the first-second doctrine, the lore and
+long arcs, and the rest — indexed in its README).
 
 ## The labs wing (tools and platforms, measured)
 

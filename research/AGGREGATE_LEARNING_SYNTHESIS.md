@@ -1,6 +1,6 @@
 # AGGREGATE LEARNING SYNTHESIS — what the best factories actually do
 
-_Living document. WuBu's research role (user decree 2026-12-03, clarified 2026-12-04): every link the user sends is broken down for its WRITING and STYLE, and the findings accumulate here as one aggregate learning process — the raw material for creating better media. Per-post evidence lives in the SOURCES ledger (`musicvideo/visual-forms/SOURCES.md`, #1–#654) and the study folders under `research/lilypads/`. This file is the distillation: only patterns that appear in the evidence, each with its source posts. Updated as every study wave lands._
+_Living document. WuBu's research role (user decree 2026-12-03, clarified 2026-12-04): every link the user sends is broken down for its WRITING and STYLE, and the findings accumulate here as one aggregate learning process — the raw material for creating better media. Per-post evidence lives in the SOURCES ledger (`musicvideo/visual-forms/SOURCES.md`, #1–#664) and the study folders under `research/lilypads/`. This file is the distillation: only patterns that appear in the evidence, each with its source posts. Updated as every study wave lands. (Distillation current through #654; #655–#664 were registered 2026-12-11 and their findings are written up in the link audit and the home-cannon study rounds, pending the next distill pass.)_
 
 _The user's framing (2026-12-04): "everyone keeps making the bland and we need to make the best." The bland is a diagnosable failure mode (§9); everything above it in this file is the measured opposite._
 

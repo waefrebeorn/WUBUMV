@@ -1,5 +1,11 @@
 # Operations runbooks
 
+> Scope: production-era runbooks for the workstation pipeline
+> (the MV-36 line). Kept as the operating record of that era;
+> the current method canon is `../THE_WUBU_MV_PLAYBOOK.md` and
+> the local pipeline is
+> `../research/home-slopcannon/HOME_CANNON_BLUEPRINT.md`.
+
 Tools below live in the live project: `~/wubu/loremotion/projects/MV-36_on-my-way/work/selfimprove/`
 (mirror intended for `tools/` here once the pipeline is quiet).
 

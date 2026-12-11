@@ -1,5 +1,10 @@
 # Getting started
 
+> Scope: this page describes the **user's workstation**
+> environment (Windows / Loremotion), where live production
+> folders live. The repo itself and the agent VM are separate
+> environments — do not apply these paths there.
+
 ## Environment (this workstation)
 
 - Windows 11; shell is git-bash (POSIX syntax). Native tools need `C:/...` paths.
