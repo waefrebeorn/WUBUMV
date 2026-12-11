@@ -354,3 +354,48 @@ to the room he is standing in (§47).
   law — the score on a body, the law in the first line of the
   *picture* — and MV-27's anthem and MV-32's First Shift
   already obey it.
+
+## Script fix log (2026-12-11, second pass)
+
+The rebuff above was applied to the actual writing files in the
+network repo (new-era/), not left as advice:
+
+- **PILOT-1 (THE MACHINE)** — header rebuilt (law / price / score);
+  U2's line is now the price ("It sang my name in '09, Laura.");
+  U3's sheet prints her name, half-formed; U6 ends on the cut
+  mid-sound, the printed name staying printed. Line table updated.
+- **PILOT-2 (THE TENTH SECOND)** — header rebuilt; U1's line is the
+  law ("What nobody holds, the street takes."); U6's turn added:
+  she chalks her own name on the carry list, holding herself.
+- **PILOT-3 (THE ROSTER)** — header rebuilt (law / price / the
+  red-vs-wet-ink score); U1's line is the law.
+- **PILOT-4 (THE COUNT)** — the pilot had no SCRIPT.md (it was
+  delivered from EPISODE_PLAN.md). SCRIPT.md now exists: the
+  plan's script as the script of record, format-matched. The
+  rebuff's forehead law is recorded as taking effect from E2 —
+  delivered work is not retro-fitted.
+- **PILOT-5 (THE LAST SEAT)** — header gains the applause law and
+  the costume-corridor score; U1's line is the Usher reading the
+  house card.
+- **E2_SHOW-1 (THE MACHINE E2)** — locked script; its units and
+  lines stand (they were re-read and they carry the new reading),
+  and its header is reframed: the machine is not copying UNC, it
+  is playing him — he was taken in '09.
+- **The five E1 plain story drafts** — audited. BIG JAR amended
+  in place (price painted in beat 1; both-carry ending). FACE,
+  NO TALKING, PETALS and LANDLORD E1s stand as written — they
+  were already corpus-shaped — and each now carries its SERIES
+  LAW footer (trade law; inheritance + the mother's place; the
+  daily price + the garden twist; the stamp book + page twelve).
+- **LANDLORD E2 (SCRIPT_E2.md)** — audited and stands: the
+  promise-as-payment engine and the stamp/tear rent book were
+  already the rebuff's machinery, written before the rebuff.
+- **All ten show bibles** — each now ends with a REBUFFED LAW /
+  PRICE / SCORE / ENDING block that supersedes its story shape
+  for all future writing; production facts stand.
+
+Honest summary of the audit: the scripts' craft (formats, line
+discipline, devices) was not broken. What was broken was the
+story framing the scripts were filed under — announced stakes,
+unpriced laws, unscored counts — and that is what was fixed,
+in the files, at the lines where it lived.
