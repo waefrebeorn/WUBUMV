@@ -1,8 +1,9 @@
-# WUBUMV docs — start here
+# WUBUMV docs — the ops attic
 
 This repo is the music room: code and text only (no audio/video/Suno tracks —
-those stay on user machines / HF). These docs organize what exists so a new
-reader (human or agent) can learn the system in order.
+those stay on user machines / HF). These docs are the operations layer —
+how the house itself runs. New agents start at the repo root instead:
+[`../ONBOARDING.md`](../ONBOARDING.md) and [`../MIND_PALACE.md`](../MIND_PALACE.md).
 
 ## Reading order
 
@@ -18,7 +19,8 @@ reader (human or agent) can learn the system in order.
 
 ## Where things live
 
-- `projects/` — MV-1…MV-21 shipped histories and ledgers.
+- `projects/` — MV-1…MV-34 project histories and dossiers (plus the
+  MV-35/36 workstation note).
 - `skills/` — slopcannon, video-api-mastery, visual-mv-forms (agent skills).
 - `tools/` — C11 audio core (`c11_tsm` warp, `c11_sep`, `c11_superflux`,
   `c11_voice`, `c11_vibrato`, `c11_mir`, `c11_casa`, `c11_flow`) + lyrics/tempo tools.

@@ -11,7 +11,7 @@ media lives in the Hugging Face dataset.
 ## Start here
 
 - `AGGREGATE_LEARNING_SYNTHESIS.md` — the living synthesis of the whole
-  study corpus (sources #1–#654): what was learned about making things,
+  study corpus (sources #1–#664): what was learned about making things,
   distilled across every study. This is the document the other documents
   feed.
 - `SESSION_LESSONS.md` — 26 lessons, verdicts, and rules mined from the
@@ -21,15 +21,16 @@ media lives in the Hugging Face dataset.
   project folders never held, and four named conflicts between the
   session record and the playbook (one genuinely unresolved — the
   covers-for-silence law vs refused hooks shipping as covers).
-- `NEW_AGENT_WALKWAY.md` — the copy-paste on-ramp written for a new
-  agent joining this work.
+- `NEW_AGENT_WALKWAY.md` — a pointer to the current onboarding,
+  which lives at the repo root (`../ONBOARDING.md`, with the map in
+  `../MIND_PALACE.md`).
 - `creative-library/` — the usable making material: `CHARACTER_CARDS.md`,
   `SET_DESIGNS.md`, `MOTIFS.md`.
 
 ## The evidence under the method
 
 - `visual-forms/` — the master source ledger (`SOURCES.md`, sources
-  #1–#658) and the visual-forms studies: every link studied, what form
+  #1–#664) and the visual-forms studies: every link studied, what form
   it used, what was banked from it.
 - `video-api-lab/` — the measured behavior of the generation tool:
   the audit, the image-reference playbook, the full test log. This is

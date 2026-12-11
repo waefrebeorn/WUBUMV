@@ -1,51 +1,57 @@
 # WUBUMV — the music room
 
-Everything music video and music for the WuBuTV network. The home for all
-remade tools for working with music files — to create a music video, or to
-create music. Anything that has to do with an audio file in the music sense
-lives here.
+Everything music-video for the ~ WuBu ~ network: the complete
+method, the full project archive, the study corpus behind it, and
+the tools — including a complete local "Slop Cannon at home" that
+runs on open models with no hosted service, no credits, and no
+provider moderation layer.
 
-## What lives here (moving in)
+**New here?** Read [`ONBOARDING.md`](ONBOARDING.md), then take
+the tour in [`MIND_PALACE.md`](MIND_PALACE.md) — the repo laid
+out as a building, rooms in pipeline order. Ten minutes in the
+palace and you will never have to search this repo again.
 
-- **Slopcannon** — the MV pipeline (Suno intake → timed scene plan → volleys → QC → assembly)
-- **Kinetic type** — post-rendered lyric graphics
-- **Lyrics extraction on CPU** — faster-whisper config, Demucs / RMS-VAD hybrid, forced alignment
-- **Tempo + grid measurement** — spectral-flux onset envelope, autocorrelation, phase search
-- **Detection research** — motion gates (TSM / M6), beat tracking, sync measurement
-- **C11 beat tracker** — SLERM rebuild of the madmom / BeatNet beat path (in progress)
-- **Blender impact frames** — content-aware impact-frame designs
+## The canon
 
-## Rules
+- [`THE_WUBU_MV_PLAYBOOK.md`](THE_WUBU_MV_PLAYBOOK.md) — the
+  complete method: intake, measurement, planning, casting and
+  likeness, generation, refusal doctrine, the QC gates, assembly,
+  subtitles, master spec, delivery, and the failure museum.
+- [`THE_SINGING_TAKE_GUIDE.md`](THE_SINGING_TAKE_GUIDE.md) — how
+  singing takes are prompted, screened, and synced.
+- [`research/home-slopcannon/HOME_CANNON_BLUEPRINT.md`](research/home-slopcannon/HOME_CANNON_BLUEPRINT.md)
+  — the home cannon: the whole pipeline on local open models,
+  phase by phase, with the measured settings canon.
 
-- Code and text only — no audio files, no video files, no Suno tracks.
-  Those stay on the user machines / the HF media dataset.
-- One 16:9 master only per MV; the song is the tempo gospel.
-- SLERM: everything here is rebuilt from scratch, not forked.
+## The archive
 
-## The project archive (complete as of 2026-12-11)
+- [`projects/`](projects/) — all 34 MV project histories
+  (MV-1…MV-34): intake, analysis, lyric timelines, plans, take
+  histories, cutlists, QC records, and a `PROJECT.md` making-of
+  dossier per video. Index: [`projects/README.md`](projects/README.md).
+- [`research/`](research/) — the study corpus: 664 registered
+  sources distilled into
+  [`research/AGGREGATE_LEARNING_SYNTHESIS.md`](research/AGGREGATE_LEARNING_SYNTHESIS.md),
+  plus the home-cannon studies, the lilypad maker studies, the
+  visual-forms library, and the session lessons. Index:
+  [`research/README.md`](research/README.md).
+- [`studio/`](studio/) — pose library, event library, shared cast.
+- [`tools/`](tools/) — the instruments: the C11 audio core, lyric
+  and tempo tools, the plan linter (`tools/lint_cast.py`) and the
+  C11 toolset (`tools/c11/`: `lint_cast.c`, `take_sync.c` —
+  zero-dependency, fixture-verified).
+- [`skills/`](skills/) — slopcannon, video-api-mastery,
+  visual-mv-forms.
+- [`docs/`](docs/) — how the repo itself runs: architecture,
+  getting started, operations, the failures-and-fixes ledger.
 
-All 34 MV project histories live here now, under [`projects/`](projects/):
-every project's intake sheet, audio analysis, lyric timeline, scene plan,
-take history, cutlist, QC record, and completion record — plus a
-`PROJECT.md` dossier in each folder that tells the story of how that video
-was made: the plan, the generation fights, the rejections and re-fires, the
-versions, and where it shipped. Start with
-[`projects/README.md`](projects/README.md) for the full index.
+## Rules of the house
 
-The method itself is written down in full:
-
-- [`THE_WUBU_MV_PLAYBOOK.md`](THE_WUBU_MV_PLAYBOOK.md) — the complete
-  method: intake, measurement, scene planning, casting and likeness,
-  firing takes, refusal doctrine, the QC gates, assembly and word-sync,
-  subtitles, master spec and delivery, and the failure museum.
-- [`THE_SINGING_TAKE_GUIDE.md`](THE_SINGING_TAKE_GUIDE.md) — how singing
-  takes are prompted, screened, and synced.
-- [`skills/slopcannon/`](skills/slopcannon/) — the pipeline manual in
-  stage-by-stage references (intake, direct, timeline, fire, QC,
-  assemble).
-## Learn the system
-
-Start at [`docs/README.md`](docs/README.md) — architecture, getting-started,
-operations runbooks, the failures-and-fixes ledger, and live MV state.
-Reflexion tooling lives in `tools/selfimprove/`.
-
+- **Text and code only.** No audio, no video, no Suno tracks —
+  media lives in the Hugging Face dataset
+  (`WaefreBeorn/wubutv-network-media`) and on the workstations.
+- **One 16:9 master per MV; the song is the tempo gospel.**
+- **SLERM:** everything here is our own build of an idea, made
+  from scratch — never a fork.
+- **Measure, don't vibe.** Every load-bearing claim in the canon
+  traces to a measurement or a study file in this repo.
