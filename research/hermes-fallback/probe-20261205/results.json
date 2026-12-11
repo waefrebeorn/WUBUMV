@@ -1,0 +1,1044 @@
+{
+ "started_utc": "2026-12-05T05:57:18Z",
+ "nvidia_catalog": [
+  "bigcode/starcoder2-15b",
+  "fastino/gliner2-pii",
+  "google/gemma-3-12b-it",
+  "google/gemma-3-4b-it",
+  "minimaxai/minimax-m3.1-flash",
+  "mistralai/mistral-large-4-1t-a52b",
+  "moonshotai/kimi-k3.1-pro",
+  "nvidia/ai-synthetic-video-detector",
+  "nvidia/cosmos-reason2-8b",
+  "nvidia/embed-qa-4",
+  "nvidia/ising-calibration-1.5-31b",
+  "nvidia/llama-3.1-nemoguard-8b-topic-control",
+  "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+  "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+  "nvidia/llama-3.2-nv-embedqa-1b-v1",
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "nvidia/nemotron-3-ultra-550b-a55b",
+  "nvidia/nemotron-3.5-bolt-e4b",
+  "nvidia/nemotron-3.5-content-safety",
+  "nvidia/nemotron-3.5-embed-1b",
+  "nvidia/nemotron-3.5-embed-8b",
+  "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "nvidia/nv-embedqa-mistral-7b-v2",
+  "nvidia/nvclip",
+  "nvidia/riva-translate-4b-instruct-v2",
+  "poolside/laguna-xs-2.1",
+  "snowflake/arctic-embed-l",
+  "stepfun-ai/step-5-preview",
+  "thinkingmachines/inkling-2-small",
+  "z-ai/glm-5.3-flash"
+ ],
+ "nvidia_probes": [
+  {
+   "model": "bigcode/starcoder2-15b",
+   "ts_utc": "2026-12-05T05:57:19Z",
+   "status": 404,
+   "error": "404 page not found\n",
+   "total_s": 0.56,
+   "run": 1
+  },
+  {
+   "model": "fastino/gliner2-pii",
+   "ts_utc": "2026-12-05T05:57:20Z",
+   "status": 422,
+   "error": "{\"error\":{\"message\":\"invalid extraction request; check model, messages, labels and parameters\"}}",
+   "total_s": 0.81,
+   "run": 1
+  },
+  {
+   "model": "google/gemma-3-12b-it",
+   "ts_utc": "2026-12-05T05:57:21Z",
+   "status": 404,
+   "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account 'Hd09LxJErpmdW0K_4Dg8JRGgBWPA_EfRQ7mw9epwRVg'\"}",
+   "total_s": 0.65,
+   "run": 1
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "ts_utc": "2026-12-05T05:57:21Z",
+   "status": 404,
+   "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'c322f327-55a3-4af3-a91f-c757e2b8b135': Not found for account 'Hd09LxJErpmdW0K_4Dg8JRGgBWPA_EfRQ7mw9epwRVg'\"}",
+   "total_s": 0.56,
+   "run": 1
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T05:57:22Z",
+   "status": 200,
+   "ttft_s": 3.26,
+   "total_s": 3.3,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "mistralai/mistral-large-4-1t-a52b",
+   "ts_utc": "2026-12-05T05:57:25Z",
+   "status": 200,
+   "ttft_s": 1.62,
+   "total_s": 1.62,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T05:57:27Z",
+   "status": 200,
+   "ttft_s": 19.45,
+   "total_s": 19.45,
+   "reply": "READY",
+   "finish_reason": "length",
+   "run": 1
+  },
+  {
+   "model": "nvidia/cosmos-reason2-8b",
+   "ts_utc": "2026-12-05T05:57:46Z",
+   "status": 404,
+   "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'e199b43b-6c62-4a63-9379-f60e1a953236': Not found for account 'Hd09LxJErpmdW0K_4Dg8JRGgBWPA_EfRQ7mw9epwRVg'\"}",
+   "total_s": 0.63,
+   "run": 1
+  },
+  {
+   "model": "nvidia/ising-calibration-1.5-31b",
+   "ts_utc": "2026-12-05T05:57:47Z",
+   "status": 200,
+   "ttft_s": 2.32,
+   "total_s": 2.34,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "nvidia/llama-3.1-nemoguard-8b-topic-control",
+   "ts_utc": "2026-12-05T05:57:49Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.86,
+   "reply": "",
+   "finish_reason": null,
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+   "ts_utc": "2026-12-05T05:57:50Z",
+   "status": 502,
+   "error": "{\"type\":\"about:blank\",\"title\":\"Bad Gateway\",\"status\":502,\"detail\":\"Upstream request failed.\"}\n",
+   "total_s": 0.58,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+   "ts_utc": "2026-12-05T05:57:51Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.0,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T05:57:52Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.48,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-bolt-e4b",
+   "ts_utc": "2026-12-05T05:57:53Z",
+   "status": 200,
+   "ttft_s": 0.89,
+   "total_s": 0.89,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-content-safety",
+   "ts_utc": "2026-12-05T05:57:54Z",
+   "status": 404,
+   "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '3e84ff75-527b-4491-8647-530406876074': Not found for account 'Hd09LxJErpmdW0K_4Dg8JRGgBWPA_EfRQ7mw9epwRVg'\"}",
+   "total_s": 0.69,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ts_utc": "2026-12-05T05:57:55Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.96,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "ts_utc": "2026-12-05T05:57:56Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.11,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "nvidia/riva-translate-4b-instruct-v2",
+   "ts_utc": "2026-12-05T05:57:57Z",
+   "status": 200,
+   "ttft_s": 0.88,
+   "total_s": 1.0,
+   "reply": "Reply with exactly this word: READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "poolside/laguna-xs-2.1",
+   "ts_utc": "2026-12-05T05:57:58Z",
+   "status": 200,
+   "ttft_s": 0.78,
+   "total_s": 0.79,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "stepfun-ai/step-5-preview",
+   "ts_utc": "2026-12-05T05:57:59Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.24,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "thinkingmachines/inkling-2-small",
+   "ts_utc": "2026-12-05T05:58:00Z",
+   "status": 200,
+   "ttft_s": 1.26,
+   "total_s": 1.29,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T05:58:01Z",
+   "status": "timeout",
+   "total_s": 120.55,
+   "run": 1
+  },
+  {
+   "model": "bigcode/starcoder2-15b",
+   "ts_utc": "2026-12-05T06:00:02Z",
+   "status": 404,
+   "error": "404 page not found\n",
+   "total_s": 0.54,
+   "run": 2
+  },
+  {
+   "model": "fastino/gliner2-pii",
+   "ts_utc": "2026-12-05T06:00:02Z",
+   "status": 422,
+   "error": "{\"error\":{\"message\":\"invalid extraction request; check model, messages, labels and parameters\"}}",
+   "total_s": 0.71,
+   "run": 2
+  },
+  {
+   "model": "google/gemma-3-12b-it",
+   "ts_utc": "2026-12-05T06:00:03Z",
+   "status": 404,
+   "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account 'Hd09LxJErpmdW0K_4Dg8JRGgBWPA_EfRQ7mw9epwRVg'\"}",
+   "total_s": 0.6,
+   "run": 2
+  },
+  {
+   "model": "google/gemma-3-4b-it",
+   "ts_utc": "2026-12-05T06:00:04Z",
+   "status": 404,
+   "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'c322f327-55a3-4af3-a91f-c757e2b8b135': Not found for account 'Hd09LxJErpmdW0K_4Dg8JRGgBWPA_EfRQ7mw9epwRVg'\"}",
+   "total_s": 0.86,
+   "run": 2
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T06:00:04Z",
+   "status": 200,
+   "ttft_s": 1.34,
+   "total_s": 1.39,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "mistralai/mistral-large-4-1t-a52b",
+   "ts_utc": "2026-12-05T06:00:06Z",
+   "status": 200,
+   "ttft_s": 14.74,
+   "total_s": 14.74,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T06:00:21Z",
+   "status": 503,
+   "error": "{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",",
+   "total_s": 16.01,
+   "run": 2
+  },
+  {
+   "model": "nvidia/cosmos-reason2-8b",
+   "ts_utc": "2026-12-05T06:00:37Z",
+   "status": 404,
+   "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'e199b43b-6c62-4a63-9379-f60e1a953236': Not found for account 'Hd09LxJErpmdW0K_4Dg8JRGgBWPA_EfRQ7mw9epwRVg'\"}",
+   "total_s": 1.08,
+   "run": 2
+  },
+  {
+   "model": "nvidia/ising-calibration-1.5-31b",
+   "ts_utc": "2026-12-05T06:00:38Z",
+   "status": 200,
+   "ttft_s": 6.11,
+   "total_s": 6.12,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "nvidia/llama-3.1-nemoguard-8b-topic-control",
+   "ts_utc": "2026-12-05T06:00:44Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.84,
+   "reply": "",
+   "finish_reason": null,
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+   "ts_utc": "2026-12-05T06:00:45Z",
+   "status": 200,
+   "ttft_s": 0.77,
+   "total_s": 1.56,
+   "reply": "{\"User Safety\": \"safe\"} ",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+   "ts_utc": "2026-12-05T06:00:46Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.1,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T06:00:47Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 2.0,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-bolt-e4b",
+   "ts_utc": "2026-12-05T06:00:49Z",
+   "status": 200,
+   "ttft_s": 0.97,
+   "total_s": 0.99,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-content-safety",
+   "ts_utc": "2026-12-05T06:00:50Z",
+   "status": 404,
+   "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '3e84ff75-527b-4491-8647-530406876074': Not found for account 'Hd09LxJErpmdW0K_4Dg8JRGgBWPA_EfRQ7mw9epwRVg'\"}",
+   "total_s": 0.69,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ts_utc": "2026-12-05T06:00:51Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.97,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "ts_utc": "2026-12-05T06:00:52Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.1,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "nvidia/riva-translate-4b-instruct-v2",
+   "ts_utc": "2026-12-05T06:00:53Z",
+   "status": 200,
+   "ttft_s": 1.08,
+   "total_s": 1.18,
+   "reply": "Reply with exactly this word: READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "poolside/laguna-xs-2.1",
+   "ts_utc": "2026-12-05T06:00:54Z",
+   "status": 200,
+   "ttft_s": 0.82,
+   "total_s": 0.84,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "stepfun-ai/step-5-preview",
+   "ts_utc": "2026-12-05T06:00:55Z",
+   "status": 200,
+   "ttft_s": 1.32,
+   "total_s": 1.33,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "thinkingmachines/inkling-2-small",
+   "ts_utc": "2026-12-05T06:00:57Z",
+   "status": 200,
+   "ttft_s": 1.4,
+   "total_s": 1.4,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T06:00:58Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 41.92,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  }
+ ],
+ "openrouter_free_models": [
+  {
+   "id": "google/lyria-3-clip-preview",
+   "context_length": 1048576,
+   "name": "Google: Lyria 3 Clip Preview"
+  },
+  {
+   "id": "google/lyria-3-pro-preview",
+   "context_length": 1048576,
+   "name": "Google: Lyria 3 Pro Preview"
+  },
+  {
+   "id": "particle-ai/particle-1:free",
+   "context_length": 1048576,
+   "name": "Particle AI: Particle-1 (free)"
+  },
+  {
+   "id": "stealth/tinsel-alpha",
+   "context_length": 1048576,
+   "name": "Tinsel Alpha"
+  },
+  {
+   "id": "baidu/ernie-5.5-flash-preview:free",
+   "context_length": 1024000,
+   "name": "Baidu: ERNIE-5.5-Flash-Preview (free)"
+  },
+  {
+   "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "context_length": 1000000,
+   "name": "NVIDIA: Nemotron 3 Ultra (free)"
+  },
+  {
+   "id": "nvidia/nemotron-3.5-lightning:free",
+   "context_length": 1000000,
+   "name": "NVIDIA: Nemotron 3.5 Lightning (free)"
+  },
+  {
+   "id": "nvidia/nemotron-3.5-super-vl:free",
+   "context_length": 1000000,
+   "name": "NVIDIA: Nemotron 3.5 Super VL (free)"
+  },
+  {
+   "id": "scaledown/toolcall:free",
+   "context_length": 1000000,
+   "name": "ScaleDown: Toolcall (free)"
+  },
+  {
+   "id": "google/gemma-4-26b-a4b-it:free",
+   "context_length": 262144,
+   "name": "Google: Gemma 4 26B A4B  (free)"
+  },
+  {
+   "id": "google/gemma-4-31b-it:free",
+   "context_length": 262144,
+   "name": "Google: Gemma 4 31B (free)"
+  },
+  {
+   "id": "liquid/lfm-3-1.7b:free",
+   "context_length": 262144,
+   "name": "LiquidAI: LFM3-1.7B (free)"
+  },
+  {
+   "id": "recursive/flint-v1.1:free",
+   "context_length": 262144,
+   "name": "Recursive: Flint 1.1 (free)"
+  },
+  {
+   "id": "~recursive/flint-latest:free",
+   "context_length": 262144,
+   "name": "Recursive: Flint Latest (free)"
+  },
+  {
+   "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "context_length": 256000,
+   "name": "NVIDIA: Nemotron 3 Nano Omni (free)"
+  },
+  {
+   "id": "openrouter/free",
+   "context_length": 200000,
+   "name": "Free Models Router"
+  }
+ ],
+ "openrouter_probes": [
+  {
+   "model": "google/lyria-3-clip-preview",
+   "ts_utc": "2026-12-05T06:01:49Z",
+   "status": 400,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Request contains an invalid argument.\\\",\\n    \\\"status\\\": \\\"INVALI",
+   "total_s": 1.27,
+   "run": 1
+  },
+  {
+   "model": "google/lyria-3-pro-preview",
+   "ts_utc": "2026-12-05T06:01:50Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.59,
+   "reply": "",
+   "finish_reason": "stop",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "ts_utc": "2026-12-05T06:01:52Z",
+   "status": 429,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"particle-ai/particle-1:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use ",
+   "total_s": 8.42,
+   "run": 1
+  },
+  {
+   "model": "stealth/tinsel-alpha",
+   "ts_utc": "2026-12-05T06:02:00Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.36,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:02:02Z",
+   "status": 200,
+   "ttft_s": 1.7,
+   "total_s": 1.8,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:02:03Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 3.15,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "ts_utc": "2026-12-05T06:02:07Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.03,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:02:08Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.02,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "scaledown/toolcall:free",
+   "ts_utc": "2026-12-05T06:02:09Z",
+   "status": 400,
+   "error": "{\"error\":{\"message\":\"The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice\",\"code\":400,\"metadata\":{\"provider_name\":\"ScaleDown\"}},\"user_id\":\"user_2wybVcVn42FFrEG",
+   "total_s": 0.61,
+   "run": 1
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it:free",
+   "ts_utc": "2026-12-05T06:02:09Z",
+   "status": 429,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to u",
+   "total_s": 0.9,
+   "run": 1
+  },
+  {
+   "model": "google/gemma-4-31b-it:free",
+   "ts_utc": "2026-12-05T06:02:10Z",
+   "status": 429,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y",
+   "total_s": 0.77,
+   "run": 1
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "ts_utc": "2026-12-05T06:02:11Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.82,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "ts_utc": "2026-12-05T06:02:12Z",
+   "status": 200,
+   "ttft_s": 1.46,
+   "total_s": 1.46,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:02:14Z",
+   "status": 200,
+   "ttft_s": 1.52,
+   "total_s": 1.59,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "ts_utc": "2026-12-05T06:02:15Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.92,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 1
+  },
+  {
+   "model": "openrouter/free",
+   "ts_utc": "2026-12-05T06:02:16Z",
+   "status": 200,
+   "ttft_s": 2.01,
+   "total_s": 2.01,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 1
+  },
+  {
+   "model": "google/lyria-3-clip-preview",
+   "ts_utc": "2026-12-05T06:02:18Z",
+   "status": 400,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 400,\\n    \\\"message\\\": \\\"Request contains an invalid argument.\\\",\\n    \\\"status\\\": \\\"INVALI",
+   "total_s": 1.31,
+   "run": 2
+  },
+  {
+   "model": "google/lyria-3-pro-preview",
+   "ts_utc": "2026-12-05T06:02:19Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.97,
+   "reply": "",
+   "finish_reason": "stop",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "ts_utc": "2026-12-05T06:02:21Z",
+   "status": 200,
+   "ttft_s": 3.43,
+   "total_s": 3.44,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "stealth/tinsel-alpha",
+   "ts_utc": "2026-12-05T06:02:25Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.35,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:02:26Z",
+   "status": 200,
+   "ttft_s": 1.2,
+   "total_s": 1.21,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:02:27Z",
+   "status": 200,
+   "ttft_s": 1.86,
+   "total_s": 2.28,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-lightning:free",
+   "ts_utc": "2026-12-05T06:02:30Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.08,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:02:31Z",
+   "status": 200,
+   "ttft_s": 1.29,
+   "total_s": 1.3,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "scaledown/toolcall:free",
+   "ts_utc": "2026-12-05T06:02:32Z",
+   "status": 400,
+   "error": "{\"error\":{\"message\":\"The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice\",\"code\":400,\"metadata\":{\"provider_name\":\"ScaleDown\"}},\"user_id\":\"user_2wybVcVn42FFrEG",
+   "total_s": 0.59,
+   "run": 2
+  },
+  {
+   "model": "google/gemma-4-26b-a4b-it:free",
+   "ts_utc": "2026-12-05T06:02:33Z",
+   "status": 429,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to u",
+   "total_s": 0.87,
+   "run": 2
+  },
+  {
+   "model": "google/gemma-4-31b-it:free",
+   "ts_utc": "2026-12-05T06:02:34Z",
+   "status": 429,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use y",
+   "total_s": 0.59,
+   "run": 2
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "ts_utc": "2026-12-05T06:02:34Z",
+   "status": 429,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"liquid/lfm-3-1.7b:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your ",
+   "total_s": 0.7,
+   "run": 2
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "ts_utc": "2026-12-05T06:02:35Z",
+   "status": 200,
+   "ttft_s": 1.59,
+   "total_s": 1.61,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:02:37Z",
+   "status": 200,
+   "ttft_s": 1.27,
+   "total_s": 1.28,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "ts_utc": "2026-12-05T06:02:38Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.01,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  },
+  {
+   "model": "openrouter/free",
+   "ts_utc": "2026-12-05T06:02:39Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.97,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 2
+  }
+ ],
+ "openrouter_endpoints": {
+  "google/lyria-3-clip-preview": [
+   {
+    "name": "Google AI Studio | google/lyria-3-clip-preview-20260330",
+    "provider_name": "Google AI Studio",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "google/lyria-3-pro-preview": [
+   {
+    "name": "Google AI Studio | google/lyria-3-pro-preview-20260330",
+    "provider_name": "Google AI Studio",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "particle-ai/particle-1:free": [
+   {
+    "name": "Particle AI | particle-ai/particle-1-20261027:free",
+    "provider_name": "Particle AI",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "stealth/tinsel-alpha": [
+   {
+    "name": "Stealth | stealth/tinsel-alpha",
+    "provider_name": "Stealth",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "baidu/ernie-5.5-flash-preview:free": [
+   {
+    "name": "Baidu | baidu/ernie-5.5-flash-preview-20261110:free",
+    "provider_name": "Baidu",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "nvidia/nemotron-3-ultra-550b-a55b:free": [
+   {
+    "name": "Nvidia | nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+    "provider_name": "Nvidia",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "nvidia/nemotron-3.5-lightning:free": [
+   {
+    "name": "Nvidia | nvidia/nemotron-3.5-lightning-20260807:free",
+    "provider_name": "Nvidia",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "nvidia/nemotron-3.5-super-vl:free": [
+   {
+    "name": "Nvidia | nvidia/nemotron-3.5-super-vl-20261015:free",
+    "provider_name": "Nvidia",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "scaledown/toolcall:free": [
+   {
+    "name": "ScaleDown | scaledown/toolcall-20261201:free",
+    "provider_name": "ScaleDown",
+    "status": -2,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "google/gemma-4-26b-a4b-it:free": [
+   {
+    "name": "Google AI Studio | google/gemma-4-26b-a4b-it-20260403:free",
+    "provider_name": "Google AI Studio",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "google/gemma-4-31b-it:free": [
+   {
+    "name": "Google AI Studio | google/gemma-4-31b-it-20260402:free",
+    "provider_name": "Google AI Studio",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "liquid/lfm-3-1.7b:free": [
+   {
+    "name": "Liquid | liquid/lfm-3-1.7b-20261106:free",
+    "provider_name": "Liquid",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "recursive/flint-v1.1:free": [
+   {
+    "name": "Recursive | recursive/flint-v1.1-20261202:free",
+    "provider_name": "Recursive",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "~recursive/flint-latest:free": [],
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": [
+   {
+    "name": "Nvidia | nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428:free",
+    "provider_name": "Nvidia",
+    "status": 0,
+    "latency_last_30m": null,
+    "throughput_last_30m": null
+   }
+  ],
+  "openrouter/free": []
+ },
+ "configured_chain_reprobe": [
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T06:02:40Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 16.8,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 3
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T06:02:57Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 109.48,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 3
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T06:04:46Z",
+   "status": 200,
+   "ttft_s": 2.11,
+   "total_s": 2.18,
+   "reply": "READY",
+   "finish_reason": "stop",
+   "run": 3
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T06:04:48Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.31,
+   "reply": "",
+   "finish_reason": "length",
+   "note": "HTTP 200 but no content tokens received (reasoning may have consumed the token budget)",
+   "run": 3
+  }
+ ],
+ "updated_utc": "2026-12-05T06:04:50Z",
+ "nvidia_skipped_nonchat": [
+  "nvidia/ai-synthetic-video-detector",
+  "nvidia/embed-qa-4",
+  "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+  "nvidia/llama-3.2-nv-embedqa-1b-v1",
+  "nvidia/nemotron-3.5-embed-1b",
+  "nvidia/nemotron-3.5-embed-8b",
+  "nvidia/nv-embedqa-mistral-7b-v2",
+  "nvidia/nvclip",
+  "snowflake/arctic-embed-l"
+ ],
+ "openrouter_probe_cap_applied": false,
+ "finished_utc": "2026-12-05T06:04:50Z"
+}

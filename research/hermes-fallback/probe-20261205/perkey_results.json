@@ -1,0 +1,748 @@
+{
+ "started_utc": "2026-12-05T06:04:59Z",
+ "nvidia_perkey": [
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T06:04:59Z",
+   "status": 503,
+   "error": "{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",",
+   "total_s": 16.01,
+   "key_position": 1,
+   "run": 1
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T06:05:15Z",
+   "status": "timeout",
+   "total_s": 120.54,
+   "key_position": 1,
+   "run": 1
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T06:07:15Z",
+   "status": 200,
+   "ttft_s": 2.17,
+   "total_s": 2.2,
+   "reply": "READY",
+   "key_position": 1,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T06:07:18Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.8,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 1,
+   "run": 1
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T06:07:19Z",
+   "status": 503,
+   "error": "{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",",
+   "total_s": 15.82,
+   "key_position": 2,
+   "run": 1
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T06:07:35Z",
+   "status": "timeout",
+   "total_s": 120.41,
+   "key_position": 2,
+   "run": 1
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T06:09:36Z",
+   "status": 200,
+   "ttft_s": 2.25,
+   "total_s": 2.3,
+   "reply": "READY",
+   "key_position": 2,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T06:09:38Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.95,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 2,
+   "run": 1
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T06:09:40Z",
+   "status": 503,
+   "error": "{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",",
+   "total_s": 16.07,
+   "key_position": 3,
+   "run": 1
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T06:09:56Z",
+   "status": "timeout",
+   "total_s": 120.47,
+   "key_position": 3,
+   "run": 1
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T06:11:56Z",
+   "status": 200,
+   "ttft_s": 1.58,
+   "total_s": 1.62,
+   "reply": "READY",
+   "key_position": 3,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T06:11:58Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.36,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 3,
+   "run": 1
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T06:11:59Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 14.58,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 1,
+   "run": 2
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T06:12:14Z",
+   "status": "timeout",
+   "total_s": 120.31,
+   "key_position": 1,
+   "run": 2
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T06:14:14Z",
+   "status": 200,
+   "ttft_s": 1.56,
+   "total_s": 1.61,
+   "reply": "READY",
+   "key_position": 1,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T06:14:16Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.73,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 1,
+   "run": 2
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T06:14:18Z",
+   "status": 503,
+   "error": "{\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15000, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",",
+   "total_s": 15.64,
+   "key_position": 2,
+   "run": 2
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T06:14:33Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 5.81,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 2,
+   "run": 2
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T06:14:39Z",
+   "status": 200,
+   "ttft_s": 2.45,
+   "total_s": 2.63,
+   "reply": "READY",
+   "key_position": 2,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T06:14:42Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 2.72,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 2,
+   "run": 2
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "ts_utc": "2026-12-05T06:14:44Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 22.17,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 3,
+   "run": 2
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "ts_utc": "2026-12-05T06:15:07Z",
+   "status": 200,
+   "ttft_s": 88.0,
+   "total_s": 88.0,
+   "reply": "READY",
+   "key_position": 3,
+   "run": 2
+  },
+  {
+   "model": "minimaxai/minimax-m3.1-flash",
+   "ts_utc": "2026-12-05T06:16:35Z",
+   "status": 200,
+   "ttft_s": 1.42,
+   "total_s": 1.47,
+   "reply": "READY",
+   "key_position": 3,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ts_utc": "2026-12-05T06:16:36Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 2.12,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 3,
+   "run": 2
+  }
+ ],
+ "openrouter_perkey": [
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:16:38Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 2.2,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 1,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:16:40Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.85,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 1,
+   "run": 1
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:16:41Z",
+   "status": 200,
+   "ttft_s": 0.88,
+   "total_s": 0.88,
+   "reply": "READY",
+   "key_position": 1,
+   "run": 1
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:16:42Z",
+   "status": 200,
+   "ttft_s": 1.82,
+   "total_s": 1.83,
+   "reply": "READY",
+   "key_position": 1,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:16:44Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.11,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 2,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:16:45Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.04,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 2,
+   "run": 1
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:16:46Z",
+   "status": 200,
+   "ttft_s": 1.12,
+   "total_s": 1.13,
+   "reply": "READY",
+   "key_position": 2,
+   "run": 1
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:16:47Z",
+   "status": 200,
+   "ttft_s": 1.08,
+   "total_s": 1.13,
+   "reply": "READY",
+   "key_position": 2,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:16:48Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.23,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 3,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:16:50Z",
+   "status": 200,
+   "ttft_s": 1.07,
+   "total_s": 1.11,
+   "reply": "READY",
+   "key_position": 3,
+   "run": 1
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:16:51Z",
+   "status": 200,
+   "ttft_s": 1.16,
+   "total_s": 1.19,
+   "reply": "READY",
+   "key_position": 3,
+   "run": 1
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:16:52Z",
+   "status": 200,
+   "ttft_s": 0.97,
+   "total_s": 0.97,
+   "reply": "READY",
+   "key_position": 3,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:16:53Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.81,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 4,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:16:55Z",
+   "status": 200,
+   "ttft_s": 0.9,
+   "total_s": 0.91,
+   "reply": "READY",
+   "key_position": 4,
+   "run": 1
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:16:56Z",
+   "status": 200,
+   "ttft_s": 1.31,
+   "total_s": 1.32,
+   "reply": "READY",
+   "key_position": 4,
+   "run": 1
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:16:57Z",
+   "status": 429,
+   "error": "{\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"baidu/ernie-5.5-flash-preview:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key ",
+   "total_s": 1.31,
+   "key_position": 4,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:16:58Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.96,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 5,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:16:59Z",
+   "status": 200,
+   "ttft_s": 2.03,
+   "total_s": 2.04,
+   "reply": "READY",
+   "key_position": 5,
+   "run": 1
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:17:01Z",
+   "status": 200,
+   "ttft_s": 1.0,
+   "total_s": 1.01,
+   "reply": "READY",
+   "key_position": 5,
+   "run": 1
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:17:02Z",
+   "status": 200,
+   "ttft_s": 1.6,
+   "total_s": 1.6,
+   "reply": "READY",
+   "key_position": 5,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:17:04Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.25,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 6,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:17:05Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.96,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 6,
+   "run": 1
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:17:06Z",
+   "status": 200,
+   "ttft_s": 1.2,
+   "total_s": 1.21,
+   "reply": "READY",
+   "key_position": 6,
+   "run": 1
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:17:07Z",
+   "status": 200,
+   "ttft_s": 2.38,
+   "total_s": 2.43,
+   "reply": "READY",
+   "key_position": 6,
+   "run": 1
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:17:10Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.7,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 1,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:17:11Z",
+   "status": 200,
+   "ttft_s": 0.78,
+   "total_s": 0.79,
+   "reply": "READY",
+   "key_position": 1,
+   "run": 2
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:17:12Z",
+   "status": 200,
+   "ttft_s": 0.96,
+   "total_s": 0.97,
+   "reply": "READY",
+   "key_position": 1,
+   "run": 2
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:17:13Z",
+   "status": 200,
+   "ttft_s": 1.07,
+   "total_s": 1.07,
+   "reply": "READY",
+   "key_position": 1,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:17:14Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 1.87,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 2,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:17:16Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.8,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 2,
+   "run": 2
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:17:17Z",
+   "status": 200,
+   "ttft_s": 0.77,
+   "total_s": 0.78,
+   "reply": "READY",
+   "key_position": 2,
+   "run": 2
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:17:18Z",
+   "status": 200,
+   "ttft_s": 2.06,
+   "total_s": 2.06,
+   "reply": "READY",
+   "key_position": 2,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:17:20Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 5.8,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 3,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:17:26Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.79,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 3,
+   "run": 2
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:17:26Z",
+   "status": 200,
+   "ttft_s": 0.92,
+   "total_s": 0.92,
+   "reply": "READY",
+   "key_position": 3,
+   "run": 2
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:17:27Z",
+   "status": 200,
+   "ttft_s": 1.46,
+   "total_s": 1.48,
+   "reply": "READY",
+   "key_position": 3,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:17:29Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 2.23,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 4,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:17:31Z",
+   "status": 200,
+   "ttft_s": 0.8,
+   "total_s": 0.81,
+   "reply": "READY",
+   "key_position": 4,
+   "run": 2
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:17:32Z",
+   "status": 200,
+   "ttft_s": 1.05,
+   "total_s": 1.05,
+   "reply": "READY",
+   "key_position": 4,
+   "run": 2
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:17:33Z",
+   "status": 200,
+   "ttft_s": 1.37,
+   "total_s": 1.37,
+   "reply": "READY",
+   "key_position": 4,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:17:34Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 2.06,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 5,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:17:36Z",
+   "status": 200,
+   "ttft_s": 0.73,
+   "total_s": 0.74,
+   "reply": "READY",
+   "key_position": 5,
+   "run": 2
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:17:37Z",
+   "status": 200,
+   "ttft_s": 1.12,
+   "total_s": 1.13,
+   "reply": "READY",
+   "key_position": 5,
+   "run": 2
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:17:38Z",
+   "status": 200,
+   "ttft_s": 1.57,
+   "total_s": 1.57,
+   "reply": "READY",
+   "key_position": 5,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "ts_utc": "2026-12-05T06:17:40Z",
+   "status": 200,
+   "ttft_s": null,
+   "total_s": 0.9,
+   "reply": "",
+   "note": "HTTP 200 but no content tokens received",
+   "key_position": 6,
+   "run": 2
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "ts_utc": "2026-12-05T06:17:41Z",
+   "status": 200,
+   "ttft_s": 0.75,
+   "total_s": 0.78,
+   "reply": "READY",
+   "key_position": 6,
+   "run": 2
+  },
+  {
+   "model": "~recursive/flint-latest:free",
+   "ts_utc": "2026-12-05T06:17:41Z",
+   "status": 200,
+   "ttft_s": 1.19,
+   "total_s": 1.2,
+   "reply": "READY",
+   "key_position": 6,
+   "run": 2
+  },
+  {
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "ts_utc": "2026-12-05T06:17:43Z",
+   "status": 200,
+   "ttft_s": 5.4,
+   "total_s": 5.44,
+   "reply": "READY",
+   "key_position": 6,
+   "run": 2
+  }
+ ],
+ "or_models_probed": [
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "nvidia/nemotron-3.5-super-vl:free",
+  "~recursive/flint-latest:free",
+  "baidu/ernie-5.5-flash-preview:free"
+ ],
+ "updated_utc": "2026-12-05T06:17:48Z",
+ "finished_utc": "2026-12-05T06:17:48Z"
+}
