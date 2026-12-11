@@ -80,3 +80,7 @@ Remake ordered: the entire video, adults only, artsy journey, visuals learned fr
 - MV8_REBUILD_PROGRESS.md — the v2 build record, including the four failed attempts at the peak shot and the split-scene fix.
 - MV8_V3_PROGRESS.md — the v2 rejection, the v3 plan, all five v3 volleys, delivery, and the acceptance that closed the project.
 - work/rebuild/SCENE_PLAN_v2.md / SCENE_PLAN_v3.md, ASSET_BANK_v2.md, STILL_CHAIN_v2.md / STILL_CHAIN_v3.md, TAKE_LEDGER_v3.md, DETECTION_GAPS_v3.md — the rebuild plans, still chains, and ledgers.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: a Threads promo for MV-8 was posted between 2026-11-07 and 2026-11-09, before the release plan existed (found by the live platform audit of 2026-11-16), and MV-8 counts as already posted on Threads. This changes nothing about the hold: v1 itself never posts anywhere, under any label — the hold is on the version, and it stands. (Source: research/SESSION_LESSONS.md, Distribution.)

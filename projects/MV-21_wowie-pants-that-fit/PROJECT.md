@@ -69,3 +69,7 @@ All paths are inside the project folder in the wubutv-network musicvideo tree (M
 - `work/` — the assembly script (build_segments.py), the beat and feature data (mir_beats.json, mir_features.json), the track's recognition output, and the master-comparison arrays used in the loop-joint checks.
 - `work/stills/stack/` — the eight reference stills, ST-01 through ST-08.
 - `masters/` — the house master and the chat copy.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: MV-21 reached Threads on 2026-11-18, after eight failed attempts on 2026-11-16 (the first was cut mid-post by a service restart; repeat live scans confirmed it was not live before the retry went ahead). (Source: research/SESSION_LESSONS.md, Distribution.)

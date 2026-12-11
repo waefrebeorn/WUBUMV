@@ -80,3 +80,7 @@ The project folder records delivery of the masters on 2026-11-20 and nothing fur
 - `SUBS_FIX.json` — the burned-in karaoke subtitle job and its verification.
 - `lyrics.txt` — the lyric sheet as OCR'd from the uploaded video, frame-verified; `lyrics_draft.txt` is the raw OCR before cleanup.
 - `work/` — the intake and assembly tooling, per-take transcription checks (work/qc/), and the subtitle build files.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: MV-22 was posted twice on Threads in a lane race. The copy to keep is 18128969353809923; the duplicate, 17886467211527740, is the one to remove in-app. (Source: research/SESSION_LESSONS.md, Distribution.)

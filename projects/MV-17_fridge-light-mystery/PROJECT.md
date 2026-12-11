@@ -69,3 +69,7 @@ The project folder records delivery of the chat copy to the user on 2026-11-13. 
 - `VISUAL_GATE.md` — the frame-by-frame mouth and picture check on the finished master.
 - `work/qc/` — the per-take recognition transcripts used for the word checks, and the visual-gate frame sheets.
 - `lyrics.txt` — the user's lyric sheet, verbatim.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: MV-17 was posted on Threads on 2026-11-17 — twice, one second apart, with the identical caption, because the two Threads lanes raced and the shared lock did not keep them apart. The live copy is 18129522979903119. The lesson the sessions kept: a stale lock is not proof a post failed — verify live before any retry. (Source: research/SESSION_LESSONS.md, Distribution.)

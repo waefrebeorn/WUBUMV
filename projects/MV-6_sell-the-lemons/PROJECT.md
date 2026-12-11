@@ -71,3 +71,7 @@ Built: November 2026. Delivered 2026-11-06 (two format corrections the same day)
 - `MV6_ASSEMBLY_NOTES.md` — mouth-event map, warp table, the three gates, disclosures, and both format corrections.
 - `work/lyrics-redo/LYRICS_REDO_NOTES.md` — the 2026-11-12 caption redo, in full.
 - `MUSIC_VIDEO_LEDGER.md` — the master list. `MV6_DELIVERED.flag`, `MV6_LYRICS_DELIVERED.flag` — delivery records.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: a Threads promo for MV-6 was posted between 2026-11-07 and 2026-11-09, before the release plan existed (found by the live platform audit of 2026-11-16). MV-6 therefore counts as already posted on Threads and must not be re-posted there as new, and the release plan excluded MV-6's base version from the alternate-take tier as too close to the posted master. (Source: research/SESSION_LESSONS.md, Distribution.)

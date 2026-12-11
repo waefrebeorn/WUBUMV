@@ -60,3 +60,7 @@ Built: November 2026. Delivered 2026-11-05; lyrics redo delivered 2026-11-12.
 - `CUTLIST.md` + `masters/ASSEMBLY_REPORT.md` — how the master was assembled and gated.
 - `work/lyrics-redo/LYRICS_REDO_NOTES.md` — the 2026-11-12 caption redo, in full.
 - `MV4_DELIVERED.flag`, `MV4_LYRICS_DELIVERED.flag` — delivery records.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: an unnumbered "Futurama's finished" Threads promo — this video — was posted between 2026-11-07 and 2026-11-09, before the release plan existed (found by the live platform audit of 2026-11-16). The 2026-11-16 release plan excluded MV-4's base version from the alternate-take tier as too close to the posted master. (Source: research/SESSION_LESSONS.md, Distribution.)

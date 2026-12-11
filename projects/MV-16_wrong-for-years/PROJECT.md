@@ -73,3 +73,7 @@ The records in this folder show delivery as a chat copy sent to the user on 2026
 - `GATE_LOG.md` — the rebuild master's measured gate results and disclosures.
 - `work/vehicles/` — the per-scene generation prompts, including the two rebuild prompts (files ending `_rb`).
 - `lyrics.txt` — the user's lyric sheet, verbatim.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: MV-16 went live on Threads on 2026-11-17 (post 18017397185756510), as a verified retry of an interrupted attempt. (Source: research/SESSION_LESSONS.md, Distribution.)

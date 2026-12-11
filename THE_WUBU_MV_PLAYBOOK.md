@@ -147,6 +147,8 @@ Every take passes the gates before it may enter assembly. The gates are defect-c
 - **G7 — Lyric truth (the screening gate):** ASR the take's own audio (Checkpoint B config: distil-large-v3, vad_filter on, no conditioning on previous text) and compare against the sheet. **Wrong-lyric overlap < 0.5 = reject.** Screening thresholds: avg_logprob ≥ −1.0 and mean word probability ≥ 0.5 to pass screening; shipped takes measured at 1.00. Hand-check overrides exist for known ASR failure modes (ASR mishears names and homophones — a flagged take gets a human-ear listen before rejection, and the ASR error is logged, not silently fixed).
 - **G8 — Sync class:** SyncNet-class check on singing takes classifies the mouth performance as usable / warpable / hopeless before assembly time is spent on it.
 
+**The wordmark gate (hard fail — user ruling, 2026-10-11):** any frame showing UNC's hoodie must read exactly "~ WuBu ~" in yellow/gold — the tildes are part of the wordmark ("~ WuBu ~ is ~ WuBu ~"). A drifted wordmark is a hard QC fail across every build: re-fire once; if the re-fire drifts too, the take does not ship.
+
 **The singing-sample rule:** judge a singing take on samples at 2s, 5s, and 8s — a take that performs only in its first two seconds is a 2-second take wearing a 10-second coat; plan its slot accordingly.
 
 **The silent-rewrite audit:** generators silently rewrite — a character's stated attribute, a prop, a line — without refusing. The audit compares the delivered frames against the prompt's stated requirements one by one. Anything the prompt demanded that the frames do not show is a rewrite; log it, and either accept it knowingly or re-fire on that axis.

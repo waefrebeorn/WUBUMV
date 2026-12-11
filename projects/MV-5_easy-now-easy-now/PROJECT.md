@@ -61,3 +61,7 @@ Delivered masters, in order: v1 (2026-11-05), v2 (2026-11-06), v3 (2026-11-06), 
 - `ASSEMBLY_REPORT.md` (v1), `work/V2_ASSEMBLY.md`, `work/V3_ASSEMBLY*.md`, `work/V4_DIAGNOSIS.md` + `work/V4_ASSEMBLY_NOTES.md` — the version chain and what each fix changed.
 - `work/lyrics-redo/LYRICS_REDO_NOTES.md` — the 2026-11-12 caption redo. `work/q10/Q10_DIAGNOSIS.md` — the v5 repair diagnosis. `work/rebuild-v6/` — the v6 rebuild (plan, progress, gates).
 - `MUSIC_VIDEO_LEDGER.md` — the master list. Delivery flags: `MV5_DELIVERED.flag`, `MV5_V2/V3/V4/V5/V6_DELIVERED.flag`, `MV5_LYRICS_DELIVERED.flag`.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: a Threads promo for MV-5 was posted between 2026-11-07 and 2026-11-09, before the release plan existed (found by the live platform audit of 2026-11-16). MV-5 therefore counts as already posted on Threads and must not be re-posted there as new. (Source: research/SESSION_LESSONS.md, Distribution.)

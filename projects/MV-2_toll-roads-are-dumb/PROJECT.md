@@ -263,3 +263,7 @@ re-delivered.
   what was protected.
 - `MV2_V7_DELIVERED.flag`, `MV2_LYRICS_DELIVERED.flag` — delivery
   markers with the final checksums.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: a Threads promo for MV-2 was posted between 2026-11-07 and 2026-11-09, before the release plan existed (found by the live platform audit of 2026-11-16). MV-2 therefore counts as already posted on Threads and must not be re-posted there as new. The same release plan excluded the v6 and v7 non-lyrics versions from the alternate-take tier as too close to the posted master, and v1 is not uploadable — no file exists on this machine. (Source: research/SESSION_LESSONS.md, Distribution.)

@@ -64,3 +64,7 @@
 - `MV15_DELIVERED.flag` — the delivery record with hashes and gate numbers.
 - `masters/` — the house master and chat copy (media; not part of this repo copy).
 - Note: `MV15_PROGRESS.md` refers to warp disclosures being recorded "in CUTLIST", but no cutlist file is present in the project folder.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: MV-15 went live on Instagram and Threads on 2026-11-17. The 2026-11-16 release plan also recorded that MV-15's first master is not uploadable — no file exists on this machine. (Source: research/SESSION_LESSONS.md, Distribution.)

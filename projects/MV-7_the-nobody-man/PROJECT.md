@@ -69,3 +69,7 @@ This project has four builds. The first three were rejected by the user; the fou
 - MV7_OTAKU_REBUILD_BRIEF_2026-11-07.md / MV7_OTAKU_REBUILD_NOTES.md — the rejection, the new character lock, and the otaku build's record.
 - MV7_REBUILD2_BRIEF_2026-11-07.md / MV7_REBUILD2_NOTES.md / MV7_REBUILD2_PROGRESS.md — the second rejection, the re-analysis, and the rebuild-2 record.
 - work/qc_v7/ — one QC sheet per take. work/gate_final/ and work/gate_corrected/ — the master check evidence.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: a Threads promo for MV-7 was posted between 2026-11-07 and 2026-11-09, before the release plan existed (found by the live platform audit of 2026-11-16). MV-7 therefore counts as already posted on Threads and must not be re-posted there as new. (Source: research/SESSION_LESSONS.md, Distribution.)

@@ -96,3 +96,7 @@ Every take was checked with ffprobe specs and checksums, frame sheets, a motion 
 - `MV10_PROGRESS.md` — the running production log: volley-by-volley results, decisions (S03a restages, S06a fresh staging), timestamps.
 - `work/assembly_notes.md` — the assembly record: piece plan, warp audit and decisions, eye checks, the kinetic build, the disclosed mouth-lag flaw, and the ship decision.
 - `MV10_DELIVERED.flag` — the delivery record: master and chat-copy paths, checksums, sizes, specs, gate summary.
+
+## Wider record — distribution
+
+The project folder records no platform postings, but the wider session record does: MV-10 was the first post when TikTok posting relaunched on 2026-11-17 (the profile was checked first, to avoid double-posting), and it then went up on all three platforms. (Source: research/SESSION_LESSONS.md, Distribution.)
