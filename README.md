@@ -27,3 +27,9 @@ lives here.
 The MV project histories (MV-2…MV-14 ledgers, plans, QC) and the episode
 factory. They move only once the live pipeline is quiet, so nothing breaks
 mid-build.
+## Learn the system
+
+Start at [`docs/README.md`](docs/README.md) — architecture, getting-started,
+operations runbooks, the failures-and-fixes ledger, and live MV state.
+Reflexion tooling lives in `tools/selfimprove/`.
+
