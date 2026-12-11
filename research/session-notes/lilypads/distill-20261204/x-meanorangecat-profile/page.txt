@@ -1,0 +1,54 @@
+RETRIEVAL LOG — Item 134: https://x.com/MeanOrangeCat (X profile page)
+Retrieved 2026-12-05.
+
+Route 1 — FxTwitter API profile endpoint (https://api.fxtwitter.com/MeanOrangeCat):
+WORKED. HTTP 200, full profile record returned. Verbatim record below.
+
+Route 2 — Internet Archive snapshot check (archive.org/wayback/available?url=x.com/MeanOrangeCat):
+A snapshot exists (2025-05-14). Not needed — route 1 returned current data.
+
+Route 3 — Sites the bio links:
+- Website field: https://linktr.ee/meanorangecat — fetched, HTTP 200. Link targets extracted from the page data (listed below).
+- YouTube channel https://www.youtube.com/@meanorangecat — fetched, HTTP 200; channel title and channel description retrieved (below). The video grid did not come through in extractable form, so no video list beyond the one featured in the Linktree.
+- No individual X posts were retrieved on any route; the FxTwitter profile endpoint returns profile data only.
+
+================================================================
+VERBATIM FxTwitter PROFILE RECORD — @MeanOrangeCat
+================================================================
+screen_name: MeanOrangeCat
+url: https://x.com/MeanOrangeCat
+id: 1765598507682123776
+name: MeanOrangeCat
+description: Award winning AI filmmaking. Creative Partner: Leonardo |Runway | Kling | Dreamina - Support the show: figures available in link!
+location: Los Angeles, CA
+followers: 2791
+following: 1662
+likes: 22666
+media_count: 687
+tweets: 5264
+joined: Thu Mar 07 04:41:18 +0000 2024
+protected: false
+website: https://linktr.ee/meanorangecat (display: linktr.ee/meanorangecat)
+verification: verified (individual)
+banner_url: https://pbs.twimg.com/profile_banners/1765598507682123776/1793655579
+avatar_url: https://pbs.twimg.com/profile_images/1988014530560225281/1f2ZUXw8_normal.jpg
+
+================================================================
+LINKTREE TARGETS (extracted from linktr.ee/meanorangecat page data)
+================================================================
+- "** MOC ACTION FIGURES **" — MeanOrangeCatProd, Etsy shop: https://www.etsy.com/shop/MeanOrangeCatProd
+- "Full Throttle Freight - A MeanOrangeCat Short Adventure - YouTube": https://www.youtube.com/watch?v=36mK8Qc8cBY
+- "Youtube Channel": https://www.youtube.com/@meanorangecat
+- "Free MOC Video Game! Making Waves": https://making-waves.netlify.app
+- "Instagram": https://www.instagram.com/meanorangecat
+- "TikTok": https://tiktok.com/@meanorangecat
+- "We still call it Twitter": https://x.com/meanorangecat
+
+================================================================
+YOUTUBE CHANNEL (fetched 2026-12-05)
+================================================================
+Channel title: Mean Orange Cat
+Channel description: "Welcome to the home of The Mean Orange Cat Show, a series
+about a cat who's very good at action and very bad at staying out of trouble,
+created on a semi-regular basis by award-winning filmmakers using AI."
+Subscriber count did not come through in extractable form.

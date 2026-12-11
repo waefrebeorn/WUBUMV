@@ -1,0 +1,57 @@
+# Dialogue and on-screen text — Kling VIDEO 4.0 API | Runware Docs
+URL: https://runware.ai/docs/models/klingai-video-4-0/guides/dialogue-and-on-screen-text
+Fetched: 2026-12-05 (plain fetch, browser.open)
+Published: 2026-10-22 · Updated: 2026-10-23
+
+Kling VIDEO 4.0 generates speech with lip sync in Chinese, English, Japanese, Korean, Spanish, Portuguese, German, French and Hindi, and it renders readable text inside the frame. Both come from the prompt. A spoken line is written in quotation marks, and a sign or a subtitle is spelled out exactly as it should appear.
+
+[Example prompt — founder speaking to camera]
+A vertical selfie-style video of the founder of a small skincare brand, a woman in her early thirties with short black hair and a linen apron, standing in her bright packing studio with shelves of amber bottles behind her. She looks into the lens and says in warm, natural American English, at a relaxed pace: "We make every batch in small runs, so it's always fresh when it reaches you." She smiles at the end. Handheld phone camera, natural daylight. Audio: her voice clear and close, quiet room tone, no music, no subtitles.
+
+There is no separate speech parameter. The line goes inside `positivePrompt`, next to the description of the shot. Model ID: 'klingai:kling-video@4.0'. Example request: width 1080, height 1920, duration 8. (Code samples in JS SDK, Python SDK, curl, CLI, and raw JSON all pass the same positivePrompt string; omitted here — see page.)
+
+The quotation marks inside the prompt are escaped in JSON. Whatever sits between them is what the character says, word for word.
+
+A line works best when the prompt answers three questions: who says it, the exact words, and how it sounds. The speaker can be named by role or position ("the founder", "the woman on the left"). The words go in quotes. The delivery is where most of the character comes from: age, tone, pace and emotion, as in "warm, natural American English, at a relaxed pace".
+
+Match the line to the clip. An eight-second clip comfortably holds one or two short sentences. A speaker who has to rush a paragraph loses the natural pauses that make the delivery believable, and a line much shorter than the clip can be padded with invented words to fill the time. For longer copy, raise `duration` rather than packing more words into the same clip.
+
+To get speech in another language, write the line in that language and name the language in the sentence that introduces it. [Four versions of a hotel front-desk greeting follow on the page.]
+
+Accents belong in the delivery note. English takes American, British and Indian accents, and Chinese takes regional accents and dialects such as Cantonese. Name the one you want in the same place you name the language.
+
+Each take above is a separate generation from text, so the receptionist herself changes between them. To keep one presenter across every language, pass her in as a reference image or save her as an element, and change only the line.
+
+Conversations need two extra pieces of information: which person says which line, and when. Assign every line to someone the viewer can identify, put each turn on the clock, and say that people take turns:
+
+[Example — three lines from two speakers, each in its own time slot]
+A real estate agent in a gray suit shows a young couple around a sunny, empty two-bedroom apartment with white walls and oak floors. 0–4 s: medium shot of all three by the living room window. The agent gestures to the view and says in clear, upbeat American English: "You get morning sun in here all year round." 4–8 s: cut to a two-shot of the couple. The woman turns to her partner and asks: "Could we fit a desk by that window?" 8–12 s: cut back to the agent, who nods and answers: "Easily, there's almost ten feet of wall." Only one person speaks at a time, with no overlapping dialogue, and each person has a distinct voice. Audio: clear voices, the faint echo of an empty room, no music, no subtitles.
+
+The cuts in the prompt follow the dialogue: the camera is on whoever is talking. State "only one person speaks at a time" and "each person has a distinct voice" outright, since they keep lines from overlapping and voices from blending.
+
+The model can draw subtitles straight into the frame. This is the opposite of the "no subtitles" exclusion from Prompting: when you do want them, specify the position, the style, and the timing of every line, and make each subtitle match its spoken line word for word.
+
+[Example — subtitles timed to each spoken count]
+A vertical fitness clip: a female trainer in a teal sports top and black leggings does jumping jacks on a rooftop gym deck at sunrise, facing the camera. She counts out loud in energetic American English. 0.5–1.5 s: "One!" 2.0–3.0 s: "Two!" 3.5–4.5 s: "Three!" 5.0–6.0 s: "Four!" 7.0–9.0 s: "Great job, keep going!" Burn in English subtitles at the bottom center inside the title-safe area, 12% above the bottom edge, in bold white sans-serif text on a rounded black panel, one line at a time, each subtitle appearing and disappearing in sync with its spoken line. Audio: her voice, footsteps on the deck, light wind, no music.
+
+The timestamps do double duty: they schedule the speech and tell the model when each subtitle appears. Keep the panel inside the title-safe area and to one or two lines, the same rules a human editor would follow for a vertical platform.
+
+Signs and packaging follow the same principle as dialogue. Spell the text exactly, in quotes, and say where it sits. If the camera moves, ask for the text to stay fixed to its surface:
+
+[Example — a sign and a menu that hold their spelling through the dolly]
+A slow lateral dolly past a teal food truck parked on a city street at lunchtime. A large hand-painted sign on its side reads "TACO LIBRE" in bold yellow letters, and a chalkboard menu by the window reads "3 TACOS $9". The text stays sharp, correctly spelled, and fixed to the truck as the camera moves. A cook hands a paper tray of tacos through the window to a customer. Audio: street ambience, sizzling from the grill, light chatter, no music, no subtitles.
+
+The store name and the price both held their spelling through the dolly. Keep in-scene text to strings that short, and add longer copy in post.
+
+Summary list:
+1. Quote every line exactly. The words between the quotation marks are what gets spoken.
+2. Describe the voice, not just the words. Age, tone, pace and emotion turn a line into a performance.
+3. Write the line in its own language. Name the language and, if it matters, the accent in the same sentence.
+4. Schedule conversations. Assign each line to a speaker and a time slot, and state that only one person speaks at a time.
+5. Ask for subtitles with a full spec. Position, style, and a time range per line that matches the speech.
+6. Keep in-scene text short. A name and a price held their spelling through a camera move.
+
+Additional Details
+- Description: How to write spoken lines, languages and accents for Kling VIDEO 4.0, and how to get readable signs and burned-in subtitles that hold steady while the camera moves.
+- Published: 2026-10-22T00:00:00.000Z
+- Updated: 2026-10-23T09:43:49.000Z

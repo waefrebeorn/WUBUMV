@@ -1,0 +1,185 @@
+# Kling AI Prompt Guide 2026: Formula, Examples & Tips
+Source: https://yrom.com/kling-ai-prompt-guide/ (fetched in full via plain text fetch, 2026-12-05)
+Published: 2026-06-21
+
+If you've spent credits on a Kling AI video that hung at 99%, came out with melting fingers, or just ignored half your prompt, the problem usually isn't the model — it's the structure of the prompt itself. Kling rewards a specific formula, and once you understand it, the guesswork mostly disappears.
+
+This guide breaks down Kling's official prompt formula, how it changes across models, the exact character limits, and more than 20 ready-to-use prompts organized by style.
+
+## What Is Kling AI?
+
+Kling AI is Kuaishou's text-to-video and image-to-video generation platform. As of 2026, it spans several model generations — O1, 2.5 Turbo Pro, 2.6, and the newer Kling 3.0 family (the main 3.0 model plus 3.0 Omni, a multimodal variant built for reference-based editing and consistency work). Kling 3.0 launched in May 2026, adding native audio, lip-sync, and multi-shot scene generation on top of the physics-aware motion Kling has always been known for.
+
+The interface itself doesn't explain why one prompt works and another doesn't — which is exactly what this guide is for.
+
+## The Official Kling AI Prompt Formula
+
+Kling's own documentation gives a five-part structure for building prompts:
+
+> Subject + Subject Movement + Scene + Camera Language + Lighting and Atmosphere
+
+Kling's documentation frames this as Subject, Subject Movement, Scene, and then Camera Language plus Lighting and Atmosphere bundled together. Here's what each part actually does:
+
+| Element | What It Controls | Example |
+| Subject | Who or what appears on screen | "A young woman in a red coat" |
+| Subject Movement | What the subject physically does | "turns to look over her shoulder" |
+| Scene | The environment and key props | "on a rain-soaked train platform at dawn" |
+| Camera Language | Shot type, angle, and motion | "slow dolly-in, low angle" |
+| Lighting & Atmosphere | Mood, color, time of day | "cold blue fog, soft overhead light" |
+
+Kling's own walkthrough takes the bare sentence "A giant panda is reading a book in a café" and builds it out by layering in the panda's glasses, the table, the steaming coffee cup, the window, then the camera framing and lighting — that layering process is the entire skill. You're not writing a caption; you're writing a shot list.
+
+### A Worked Example
+
+A well-built Kling prompt for a product shot might read:
+
+"A static shot of a burger assembling itself in mid-air in dramatic slow-motion — a grilled patty, fresh lettuce, tomato, melting cheese, and a toasted bun fly into place from different directions, against a clean studio gradient background. TV food commercial style."
+
+This works because every formula element is present: a clear subject (the burger), an unambiguous scene (studio gradient), a defined action (ingredients flying into place), and a named style (food commercial). Specifying a static shot here also keeps the camera out of the way, so attention stays on the ingredient motion instead of getting distracted by camera movement.
+
+## Prompt Length: What's the Character Limit?
+
+Kling's API caps both the main prompt and the negative prompt at 2,500 characters each — roughly 400-500 words per field. In practice, that ceiling rarely matters. A focused 60-to-100-word prompt built on the formula above usually outperforms a prompt that fills the entire 2,500-character allowance with adjectives the model can't prioritize. Treat the limit as a ceiling, not a target.
+
+## Kling AI Models Compared (2026)
+
+Kling now ships four active model tiers, and they don't all want the same prompt complexity:
+
+| Model | Best For | Prompt Complexity |
+| O1 | Maximum creative control, complex multi-element scenes | Handles dense, layered prompts well |
+| 2.5 Turbo Pro | Fast iteration, budget-friendly drafts | Keep to 3-4 elements max |
+| 2.6 | Balanced quality and cost, improved audio | Supports 5-7 elements |
+| 3.0 / 3.0 Omni | Cinematic multi-shot, character consistency, reference-based editing | Full scene descriptions; Omni for image/video reference work |
+
+Kling doesn't document these per-model prompt limits anywhere in the interface itself — O1 handles complexity well, 2.5 Turbo Pro needs 3-4 elements max, 2.6 supports 5-7 elements, and 1.6 Standard needs simplified prompts. If you're getting inconsistent results, the first thing to check isn't your wording — it's whether your prompt complexity matches the model tier you picked.
+
+## Text-to-Video vs. Image-to-Video: Different Rules
+
+This is the single most common mistake new users make. In text-to-video, the model has no visual reference, so your prompt has to construct the entire scene from scratch. In image-to-video, the opposite is true — you should only describe the motion you want, and never redescribe what's already visible in the uploaded image. Re-describing the image confuses the model about what should change versus what should stay fixed.
+
+Text-to-video example (full scene description): "Professional female cyclist in a yellow racing jersey rides a road bike along a coastal highway, pedaling steadily uphill. A winding two-lane road curves along a clifftop with the ocean visible below, late afternoon golden hour light. Wide tracking shot following from behind and slightly above, warm side lighting, sports documentary style."
+
+Image-to-video example (motion only): "She turns her head toward the camera and smiles slightly. Wind moves through her hair. Slow push-in."
+
+## Camera Language Cheat Sheet
+
+Vague camera direction is the single biggest cause of inconsistent Kling output. For each movement, specify the speed ("slow dolly," "rapid pan," "gentle tilt"), define a start and end point ("pan from left to right across the city"), and layer movements when you want complexity ("tracking shot with slight handheld shake").
+
+- Pan — horizontal rotation from a fixed point; good for following a character's gaze to reveal what they're looking at, or building suspense with a slow reveal
+- Tilt — vertical rotation from a fixed point, mimicking looking up or down
+- Dolly-in / dolly-out — camera physically moves toward or away from the subject; combine dolly-out with zoom-in for an unsettling perspective shift while keeping subject size constant
+- Tracking shot — camera follows the subject's movement, staying at a consistent distance
+- Orbit — camera circles the subject; combine with tracking for dynamic movement around a moving subject
+- Rise/crane — camera moves vertically while panning, useful for revealing expansive landscapes or cityscapes
+
+The rule that matters most: camera movement should always be motivated by something — showing an action, revealing new information, or emphasizing emotion — not added just because it looks more "cinematic".
+
+## Negative Prompts: Don't Skip This Field
+
+A negative prompt tells Kling what to avoid — distorted hands, extra limbs, warped text, motion blur artifacts, camera shake you didn't ask for. It runs in a separate 2,500-character field from your main prompt. A simple starting negative prompt for most shots:
+
+"blurry, distorted face, extra fingers, warped hands, text artifacts, watermark, low quality, flickering, unwanted camera shake"
+
+## What's New for Prompting in Kling 3.0
+
+Kling 3.0 added several prompting tools that didn't exist in earlier versions:
+
+- Reference images — upload images and call them directly inside the prompt using @image syntax (e.g., @image1 for a character, @image2 for a lighting reference) to anchor style and consistency
+- Elements — build a reusable character or object profile from multiple reference angles, so the same face, outfit, and details stay consistent across separate generations
+- Multi-shot scenes — generate up to six consistent camera angles from a single prompt, with Kling handling the transitions automatically or letting you customize each shot's framing and duration
+- OmniEdit — generative fill, scene relighting, object swaps, and reframing on existing footage while preserving the original motion
+- Motion Control vs. Motion Brush — Motion Control transfers movement from a reference video onto a character image and works only in image-to-video mode; Motion Brush is a separate tool for localized motion painting on specific image regions
+
+## 20+ Ready-to-Use Kling AI Prompts
+
+### Cinematic & Narrative
+
+1. "Wide establishing shot of a lone detective standing under a flickering neon sign in a rainy cyberpunk alley at night. Slow dolly-in as he lights a cigarette. Cinematic lighting, 35mm film grain, moody color grade."
+
+2. "A young samurai with red hair and a black cloak stands in a rain-soaked alley. Camera pans slowly from feet to face. Anime style."
+
+3. "Astronaut walks across a red Martian dune at sunset, dust kicking up with each step. Wide tracking shot from the side, golden rim lighting, sci-fi documentary tone."
+
+4. "An elderly fisherman mends a net on a wooden dock at dawn, mist rising off the water. Slow push-in toward his hands, soft natural light, quiet observational style."
+
+### Product & Commercial
+
+5. "A static shot of a perfume bottle rotating slowly on a reflective black surface, light catching the glass. Studio lighting, luxury commercial style."
+
+6. "Sneaker drops into frame in slow motion, splashing through a puddle on a city street at night. Tracking shot following the splash, dramatic rim lighting."
+
+7. "Coffee pours into a white ceramic cup from above, steam rising. Static overhead shot, soft morning light, minimalist commercial style."
+
+### Nature & Travel
+
+8. "Drone shot rising over a misty mountain range at sunrise, clouds rolling through the valleys below. Slow upward crane movement, warm golden light."
+
+9. "Waves crash against black volcanic rocks in slow motion, spray catching the afternoon sun. Static wide shot, natural lighting, documentary style."
+
+10. "A fox walks through a snow-covered forest, breath visible in the cold air. Slow tracking shot from the side, soft overcast light."
+
+### Anime & Stylized
+
+11. "A magical girl summons a glowing staff in a city square at twilight, energy particles swirling around her. Dynamic low-angle shot, vibrant anime style, dramatic rim lighting."
+
+12. "Two rival swordsmen face off on a cherry blossom-covered bridge, petals drifting in the wind. Slow orbit around both characters, painterly anime style."
+
+### Dialogue & Multi-Shot
+
+13. "Multi-shot sequence: Shot 1 — medium wide shot of a woman in a wool coat on an empty train platform at dawn, cold fog, she looks up hesitantly. Shot 2 — close-up on her face as resolve sets in."
+
+14. "Two friends sit across a café table, mid-conversation. Shot 1 — over-the-shoulder on speaker one. Shot 2 — reaction close-up on speaker two."
+
+### Food & Lifestyle
+
+15. "A static shot of a burger assembling itself in mid-air in dramatic slow-motion, ingredients flying into place from different directions, clean studio gradient background. TV food commercial style."
+
+16. "Pizza dough is tossed and stretched by hand in a busy kitchen, flour dusting through the air. Tracking shot following the dough, warm kitchen lighting."
+
+### Abstract & Motion Graphics
+
+17. "Liquid gold paint swirls and ripples across a black surface in slow motion. Static overhead macro shot, dramatic side lighting."
+
+18. "Geometric shapes assemble into a logo from scattered fragments, smooth easing motion. Clean studio background, minimal corporate style."
+
+### Action & Sports
+
+19. "A skateboarder lands a trick on a city rooftop at golden hour, sneakers scraping the concrete. Slow-motion tracking shot from low angle, warm backlight."
+
+20. "A boxer throws a slow-motion punch, sweat flying off in the impact. Tight tracking shot circling slightly with the punch, dramatic gym lighting."
+
+### Image-to-Video Motion-Only Prompts
+
+21. "She turns her head toward the camera and smiles slightly, wind moving through her hair. Slow push-in."
+
+22. "The car door opens and he steps out, looking up at the building. Static camera."
+
+## Common Kling AI Prompt Mistakes (and How to Fix Them)
+
+Five failure patterns account for most bad Kling generations: too many elements crammed into one prompt causing overload, a missing camera instruction that defaults to a static shot, innocent words that accidentally trigger the content filter, open-ended motion descriptions that cause the generation to hang at 99%, and vague spatial language that creates physical distortions.
+
+- Fix for overload: Match element count to your model tier (see the comparison table above) and cut anything that isn't load-bearing for the shot.
+- Fix for static shots: Always name a camera movement, even a simple one — "static shot" is itself a valid, intentional choice; an unnamed one defaults to flat and lifeless.
+- Fix for 99% hangs: Give motion a clear endpoint instead of leaving it open-ended — for example, add "then settles back into place" rather than letting an action trail off with no resolution.
+- Fix for distortions: Replace vague spatial words ("nearby," "around it") with specific positions and directions ("two steps to her left," "from behind and slightly above").
+- Fix for filter triggers: If a generation fails with no clear visual reason, swap out aggressive or violent verbs for softer synonyms before assuming the model itself is broken.
+
+## Frequently Asked Questions (FAQs)
+
+[What is the Kling prompt formula?] Subject + Subject Movement + Scene + Camera Language + Lighting and Atmosphere. Cover all five and the model has far less to guess about.
+
+[What is the character limit?] Up to 2,500 characters for the main prompt and a separate 2,500 characters for the negative prompt — though prompts in the 60-100 word range usually perform better than ones that max out the limit.
+
+[Which model should I use?] 2.6 is a strong balance of quality and cost with improved audio support. 3.0 adds multi-shot scene generation, native lip-sync, reference-image consistency tools (Elements, @image syntax), and OmniEdit for editing existing footage.
+
+[Why does my generation hang at 99%?] This usually comes from open-ended motion instructions. Add a clear endpoint to the action you're describing instead of letting it trail off.
+
+[Should I redescribe the image in image-to-video?] No — in image-to-video mode, only describe the motion you want to add. Redescribing visible details confuses the model about what's allowed to change.
+
+[Is the negative prompt necessary?] It's optional but recommended, especially for hands, faces, and text — these are the areas Kling is most likely to distort without explicit guidance away from common artifacts.
+
+---
+
+Have a Kling prompt that's giving you trouble? Drop the details in the comments and I'll help you debug the formula.
+
+Published: 2026-06-21T16:50:52.000Z

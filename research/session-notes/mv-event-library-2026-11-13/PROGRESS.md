@@ -1,0 +1,12 @@
+# MV Event Library — PROGRESS (recovery run, coordinator 2ebf588e)
+- 05:14 EST recovery start: previous coordinator d967ff85 died ~05:10 EST (sqlx pool timeout) in reading phase; report dir empty, nothing lost.
+- Reading: visual-mv-forms SKILL.md DONE; taste report DONE (top-10 + streams); slopcannon SKILL skim in progress.
+- Next: Stream A (winners/canon) web research.
+- Stream A findings written to report.md (winners lists + ~35 signature events + 6 distilled lessons).
+- Stream B research done: typographic MV canon (RGD list, Creative Review on Justice/So-Me, AWN animation survey). Writing Stream B + C next.
+- Report COMPLETE: Streams A, B, C + honest limits written.
+- Building studio pack in ~/workspace/wubumv/studio/event-library/ (EVENT_LIBRARY, WINNERS_CANON, WORKFLOW, USED_EVENTS, PROPOSED_SKILL_RULE), then commit.
+- Studio pack written: studio/event-library/{EVENT_LIBRARY (64 events, 12 families), WINNERS_CANON, WORKFLOW, USED_EVENTS (seeded MV-11..14 + MV-5 v6), PROPOSED_SKILL_RULE}.md
+- Committing now (explicit globs), push, verify remote tip.
+- COMMITTED + PUSHED: f2d04f3 (5 files, 921 insertions), remote tip == local HEAD verified.
+- Job complete. Final report to parent follows.

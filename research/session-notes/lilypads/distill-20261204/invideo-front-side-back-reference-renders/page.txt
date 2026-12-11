@@ -1,0 +1,97 @@
+Multi-Angle Character Sheets for AI Video Consistency
+Product
+ModelsEnterprisePricingMCP
+ResourcesCommunity
+LoginSign up
+AI Filmmaking
+How do you use front, side, and back reference renders to keep AI characters consistent across scenes?
+Last updated July 27, 2026
+Build a multi-angle character sheet — front, side, back, plus a face close-up — lock it as a reference image, then feed it (alongside your style block) into every image-to-video generation. Done before any video is generated, this single asset is what holds the same person across every scene without LoRA fine-tuning.
+Start with the sheet, not the shot. The invideo agent is an agentic video tool that routes your inputs to the right image and video models, so you build the reference once and it gets attached to every downstream generation.
+1. Generate a 4-angle turnaround sheet at 4K. Prompt the invideo agent (or a casting sub-agent) to produce front, side, back, and face close-up of the character on a single sheet. Use Nano Banana or GPT-Image-2 for the sheet itself; use Recraft for the face portrait that feeds into it — Recraft renders pores, lines, and stubble, which is what stops AI faces from looking plastic. Remove anything held in the character's hands before generating — props in hand cause angle-to-angle drift on the turnaround.
+2. Generate 4 options of the sheet and lock one. Don't ship the first sheet. Ask for four variations of the turnaround, pick the strongest, and lock it as the canonical reference. One documented production locked each character in about 5 generations at roughly $9.78 per character. Locking character sheets and environment references before any video generation is the step that prevents consistency problems for the rest of the film.
+3. Add per-beat sheets when the character changes. If the character picks up a trinket, changes costume, or evolves across the film, generate a separate sheet for each beat. One sheet per visual state — same face, same body, updated detail — keeps continuity intact as the character changes.
+4. Feed the sheet into image-to-video, not text-to-video. Attach the locked sheet (plus your style block and location reference) to every video generation. Seedance 2.0 reference-to-video accepts character references alongside location references and carries that identity context across clips — this is why image-to-video beats text-to-video for consistency. Kling 3.0 and Veo similarly accept image conditioning; the invideo agent holds all of these and routes each shot to the model that handles your shot type best, so you never have to switch platforms per model.
+5. Use close-up panels, not just wides. Character sheets must include close-up panels — scars, accessories, small details — because video models lose those across cuts if they only ever see a wide. The agent needs to see exactly what the character is, or it hallucinates whatever's under the cap.
+6. Trace continuity errors back to the sheet, not the shot. When a shot drifts (wrong earring, wrong hair detail), ask the invideo agent to inspect the character sheet for the mistake. In a documented case, the agent identified the exact panel containing the error, corrected it, stored the updated sheet in context, and every downstream shot inherited the fix — no re-rolling the film. Surgical edits to the source beat slot-machine regenerations.
+LoRA fine-tuning is the deeper path if reference uploads still drift on a specific identity — it encodes the character into model weights rather than passing it in as conditioning. But it's rarely necessary at the short-film scale: a documented 70-second, 2-character short held the same person across every scene using only character sheets and persistent agent context, no LoRA. Across documented productions, this sheet-first approach delivered finished films at $315–$750 per minute over 2–5 day timelines.
+The practical floor is 3 angles (front, side, back); a 4th close-up angle materially improves identity retention; more angles past that yield diminishing returns against the setup cost.
+Watch some of these to see what works for you:See how character sheets are built and locked before any video generation begins
+Watch a full unedited session building character sheets and cinematic stills with the invideo agentSee the invideo agent fix a character sheet error and propagate the fix across every shot
+Seventy seconds. Two characters. The same person across every scene. No LoRA needed.
+— invideo creative team, on the After Her production workflow
+Share
+Related questions
+AI Filmmaking
+How many reference images do you need for consistent AI outfit and fabric generation?
+Upload a minimum of 4 reference images per outfit — front, side, back, and a fabric close-up — and add a fifth showing the fabric worn on a person. Four lock…Read answer
+AI Filmmaking
+What negative prompts should you use for AI character reference sheet generation?
+For AI character reference sheets, run two negative-prompt layers: an artifact layer (bad anatomy, extra limbs, missing fingers, distorted faces, blurry, low…Read answer
+AI Filmmaking
+How do you compare AI image models to choose the best one for a character before video production?
+Compare AI image models by running the identical character prompt on candidate models in parallel — Recraft, Nano Banana Pro, GPT-Image-2 — then judging outp…Read answer
+More on AI Filmmaking
+What AI tools generate the best character sheets for consistent AI video production?
+Is Recraft V4 actually good for generating photorealistic human faces, or are other AI image models better?
+How do you keep an AI video character consistent across scenes when their costume or appearance changes?
+How do you create a multi-angle character turnaround sheet for consistent AI video generation?
+How do you create a character reference sheet using Nano Banana for consistent AI video characters?
+Why do AI video characters look different after the third or fourth clip — and how do you fix it?
+How do you create a character sheet for AI video production?
+How do you create consistent AI video characters with the same face and outfit across scenes?
+How do you use reference images in AI video generation for consistent characters and scenes?
+What is the cheapest way to keep characters consistent across an AI video series?
+Products
+EditorNew
+CLINew
+MCP
+Agent Two
+Studiolegacy
+Create
+AI video generator
+AI Video Effects
+AI Image to Video
+AI Ads
+AI UGC
+AI Avatars
+AI Animation
+AI Text to Video
+AI Shorts
+AI Explainer
+AI Image Generator
+Edit
+AI Video editor
+Color grading
+Keyframe animation
+Collaborative video editing
+Video effects
+Online video editor
+Sound Design
+200+ AI models
+Video models
+Seedance 2.54k
+Kling 4.0
+Google Veo 3.1
+MAGI-2New
+Image models
+GPT Image 2.5
+Nano Banana 3
+Audio models
+ElevenLabs
+ElevenLabs Music
+Tools
+Video trimmer
+Video resizer
+Video speed changer
+Face swap video
+Video background remover
+Blur video
+View all tools
+Help
+Email Us
+Docs
+Affiliate program
+Get the app
+Privacy policy·Terms of service·Child safety
+© 2026 invideo

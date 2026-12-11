@@ -1,0 +1,16 @@
+RETRIEVAL LOG — item 144, https://x.com/slopAMPapp (X profile page)
+Retrieved 2026-12-05.
+
+Route 1 — FxTwitter API profile endpoint, exact case: https://api.fxtwitter.com/slopAMPapp
+WORKED. Full profile record returned (HTTP 200, code 200). Verbatim record below.
+Route 2 — FxTwitter API, lowercase: https://api.fxtwitter.com/slopampapp
+FAILED — 404 "User not found". (The reverse of the usual casing flakiness: for this handle only the exact-case path works.)
+Route 3 — Internet Archive snapshot of x.com/slopAMPapp
+NO SNAPSHOT. Wayback availability API returned archived_snapshots: {} (empty).
+Route 4 — Site linked from the bio: http://slopamp.com
+WORKED (HTTP 200). Page text fetched; key content quoted in DISTILL.md. The site confirms the app is at v3.2.2, free and open source, with Windows and Linux downloads, a GitHub link, and the @slopAMPapp handle in its header.
+
+Note: the profile endpoint returns profile data only — no individual posts were retrievable on any route. The slopamp.com homepage does embed one post fragment: "SlopAMP can stream AND download BOTH YouTube AND X videos... ⚡️v2.9 pic.twitter.com/iwb5fnNcPD — SlopAMP (@slopAMPapp) November 5, 2026".
+
+VERBATIM PROFILE RECORD (FxTwitter API, 2026-12-05):
+{"code":200,"message":"OK","user":{"screen_name":"slopAMPapp","url":"https://x.com/slopAMPapp","id":"2112611492994371584","followers":37,"following":22,"likes":161,"media_count":21,"tweets":50,"name":"SlopAMP","description":"Winamp + VLC, smashed together. Free, open source media player for Windows. Plays & downloads YouTube/X links. 1,700+ visualizer presets. http://slopamp.com 👽⚡","raw_description":{"text":"Winamp + VLC, smashed together. Free, open source media player for Windows. Plays & downloads YouTube/X links. 1,700+ visualizer presets. https://t.co/TGBxjQYVQR 👽⚡","facets":[{"type":"url","indices":[138,161],"original":"https://t.co/TGBxjQYVQR"}],"replacement":"http://slopamp.com","display":"slopamp.com"},"location":"USA ","banner_url":"https://pbs.twimg.com/profile_banners/2112611492994371584/1792521875","avatar_url":"https://pbs.twimg.com/profile_images/2112615982686404609/3b90etiW_normal.jpg","joined":"Tue Oct 20 18:30:52 +0000 2026","protected":false,"website":{"url":"http://slopamp.com","display_url":"slopamp.com"},"verification":{"verified":false,"verified_at":null,"type":null}}}

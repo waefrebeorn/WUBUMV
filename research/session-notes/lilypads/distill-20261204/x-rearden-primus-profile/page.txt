@@ -1,0 +1,16 @@
+RETRIEVAL LOG — item 143, https://x.com/rearden_primus (X profile page)
+Retrieved 2026-12-05.
+
+Route 1 — FxTwitter API profile endpoint, exact case: https://api.fxtwitter.com/rearden_primus
+WORKED. Full profile record returned (HTTP 200, code 200). Verbatim record below.
+Route 2 — FxTwitter API, lowercase: https://api.fxtwitter.com/rearden_primus (handle is already lowercase)
+WORKED. Identical record.
+Route 3 — Internet Archive snapshot of x.com/rearden_primus
+NO SNAPSHOT. Wayback availability API returned archived_snapshots: {} (empty).
+Route 4 — Other public profile / site linked from the bio
+NONE. The profile record has website: null and the bio contains no links. No other route to try.
+
+Note: the profile endpoint returns profile data only — no individual posts were retrievable on any route.
+
+VERBATIM PROFILE RECORD (FxTwitter API, 2026-12-05):
+{"code":200,"message":"OK","user":{"screen_name":"rearden_primus","url":"https://x.com/rearden_primus","id":"1541956128271003648","followers":113,"following":188,"likes":1561,"media_count":33,"tweets":571,"name":"Alder Cache","description":"Accountant turned solo-dev. Local AI MVs with Lora. Songs first, ship fast. $slopcore","raw_description":{"text":"Accountant turned solo-dev. Local AI MVs with Lora. Songs first, ship fast. $slopcore","facets":[{"type":"symbol","indices":[76,85],"original":"slopcore"}]},"location":"North Rockies","banner_url":"https://pbs.twimg.com/profile_banners/1541956128271003648/1791219720","avatar_url":"https://pbs.twimg.com/profile_images/2107153498815295488/pIAsXaN1_normal.jpg","joined":"Wed Jun 29 01:26:33 +0000 2022","protected":false,"website":null,"verification":{"verified":true,"verified_at":null,"type":"individual"}}}

@@ -1,0 +1,503 @@
+# AI Movie and Film Generator | Flick
+
+Make a short film from one prompt: storyboard it in chat, generate every shot with the same characters, and cut it on one canvas. Free to try.
+
+## Why an AI movie generator?
+
+Many tools called a movie generator pick an existing film for you to watch; this one makes a film. An AI film generator helps when the shots hold together as a story, yet most stop at single clips whose characters change from shot to shot. We read the prompts behind two short films from the Summer 2026 Filmmaker Residency: all 161 clips of Tusk Hunters, a 10:44 short by Alan Xiao, and all 69 clips of Lifeguard, a 4:35 short by Owen Doerr. Below are their real shots with the exact prompts, three steps from one prompt to a cut, and the prompt habits both films share.
+
+## How do you make a short film with an AI movie generator?
+
+In three steps: describe each shot, pick the film's look, then generate scene by scene and cut the film on one canvas.
+
+1. Step 1
+
+    ### Describe the shot.
+
+    Say what moves and where the camera stays: here a tiny knight walks toward a toy castle while a handheld camera holds its place and lets him go.
+
+   - Not sure where to start? Describe the concept in chat and Flick breaks it into a shot-by-shot storyboard first.
+
+   - In A Proper Introduction, a 5:45 short by Jaime Yao, 253 of the 897 generated images take a sketch of the shot as their composition reference.
+
+   Jaime Yao, director of A Proper Introduction · Seedance 2.0 · Image to video
+
+   ```
+   Handheld camera style.
+
+   The little knight walks toward the castle.
+
+   The camera stays in place and does not follow.
+
+   He gradually moves farther away from the camera. no background music.
+   ```
+
+2. Step 2
+
+    ### Pick the style.
+
+    Pick one look for the film, so every scene shares its light, grain and colour; each style opens in Flickpedia.
+
+3. Step 3
+
+    ### Build the whole short.
+
+    Lock your lead with a reference sheet, generate scene by scene, then trim the best takes on the timeline; this is part of the canvas behind Tusk Hunters, a residency film by Alan Xiao.
+
+   - Alan Xiao made 110 of Tusk Hunters' 161 clips with Seedance 2.0, 19 with Seedance 2.5 and 18 with Kling 3.0 4K, all on the Standard plan.
+
+   - Lifeguard runs 4:35 and was cut from 69 generated clips.
+
+## What does an AI movie generator do?
+
+It makes original footage for your story, scene by scene: you write the story, lock your characters once, and generate shots across Kling, Seedance and Veo without rebuilding consistency each time.
+
+- It plans the film with you in chat: the story, the characters and a shot-by-shot storyboard, before a single clip is generated.
+
+- It generates every shot from scratch with the video model you pick, not from stock clips, with dialogue and sound on the models that make audio.
+
+- It keeps each character's face and costume from shot to shot with reference sheets and Character Reference.
+
+- It cuts the shots together on a timeline in the same project, so the plan, the takes and the film stay in one place.
+
+Counted on the films' Flick canvases:
+
+- **161** clips generated for Tusk Hunters, a 10:44 short
+
+- **130** of those 161 shot prompts cite a reference image by name
+
+- **69** clips generated for Lifeguard, a 4:35 short
+
+- **68** of those 69 shot prompts fix the colour grade with hex codes
+
+## What do short films made with an AI movie generator look like?
+
+These four shorts were made in Flick, from the story to the final cut, by the Flick team and the Summer 2026 Filmmaker Residency, with running times from 4:35 to 10:44.
+
+## What does a shot prompt for a short film look like?
+
+Like a page from a shot list: the scene, then each shot's size, lens and camera move, the action timed by the second, any dialogue, and the sound.
+
+- These six shots are from Tusk Hunters by Alan Xiao, who wrote his prompts in Chinese with the dialogue in Russian; each prompt below is shown as he wrote it, with one line in English under it saying what it asks for.
+
+- 96 of the film's 161 prompts give the shot size (`景别`) and the camera move (`镜头运动`) their own heading.
+
+- Clips start muted, so turn the sound on to hear the lines spoken.
+
+### One long take, timed in two beats
+
+```
+
+场景：海上 — 橡皮艇前行
+
+Shot 1 — 船上固定机位，单个长镜头，约10秒 构图如同 Ivanov Shore 在船上，叼烟
+
+镜头架设于橡皮艇上，随艇体轻微起伏颠簸。三艘橡皮艇在海面上低速前行，云雾从正前方不断涌来，能见度极低。画面色调压抑。
+
+0–4s：静默凝视
+
+伊万诺夫坐于中间那艘橡皮艇。他嘴里叼着烟，烟雾随风细细散开。眼睛微眯，目光穿过雾气死死盯着前方，面部肌肉紧绷，下颌微收。一言不发，一动不动，只有随艇体起伏的细微晃动。
+
+5–10s：一个动作，一个眼神 他用手缓缓取下烟，停顿半秒，从鼻腔和嘴角同时呼出一口长烟，烟雾在风中迅速消散。随后眼神慢慢向上翻，看向天空——不是在看什么，更像是在想什么。表情没有变化。镜头保持静止直到结尾。
+
+声音设计：
+
+底层：发动机持续低鸣，随转速微微起伏
+
+中层：海浪拍打艇身的闷响，不规律
+
+高层：海风过耳，偶有强风切过的尖锐一瞬
+
+5秒处：烟雾呼出时的一声轻微气息声
+
+全程无配乐，无对白
+
+```
+
+Meaning: A locked shot from a rubber boat in fog, where Ivanov stares ahead, slowly takes the cigarette from his mouth, breathes out and looks up, with engine, waves and wind and no music.
+
+### Two lines of Russian on a misty shore
+
+```
+
+场景：岸边，清晨薄雾
+
+Shot 1 — 全程固定镜头，单个长镜头
+
+景别：全景如同Ivanov Shore，固定机位，海上薄雾蔓延。 时长：约8秒
+
+0–4s：穿橘色马甲的工人用低沉的声音对其他人说：「В общем, чтобы об этом никто не знал.」其他人没有回答，气氛凝重。
+
+同时，伊万诺夫02 伊万诺夫 工作服从画面右下方近景缓步入画，不紧不慢，他走向穿橘色马甲的人的方向。
+
+穿橘色马甲的人看到了伊万诺夫从画外走来，他对着伊万诺夫的方向说
+
+「Иван, ты как раз вовремя! 」
+
+伊万诺夫02 伊万诺夫 工作服走上前，与穿橘色马甲的人握手。伊万诺夫全程没有说话，只是点头示意。
+
+声音：海浪轻拍、薄雾中的风声；俄语对白；脚步声；握手后短暂沉默。
+
+```
+
+Meaning: A locked wide shot on a misty shore, where a worker in an orange vest says two lines in Russian and Ivanov walks in to shake his hand without a word.
+
+### A Steadicam exit with the focus passed to the dog
+
+```
+
+镜头｜伊万诺夫离屋登车·告别莱卡犬，场景在Ivanov Home 4
+
+镜头： 木屋门口，森林雾中小道。吉普车吉普车侧面和正面全景停在废弃钢琴右侧的小道上。35毫米镜头拍摄，斯坦尼康摄影机跟随。
+
+景别： 上半身特写起幅；随人物前行拉开为中景/全景；末段前后景纵深调度（伊万上半身背影居左前景，莱卡犬居右后景）。
+
+镜头运动： 斯坦尼康跟随伊万诺夫02 伊万诺夫 工作服移动；随人物停顿而停顿；末段焦点由前景伊万丝滑切换至后景莱卡犬。
+
+表演内容： 1–4秒：画外传来吉普引擎声。穿迷彩雨衣的伊万诺夫02 伊万诺夫 工作服左肩挎着挎包军用帆布挎包，白色背景从木屋门内走出（上半身特写）。他在门框处停留片刻，眯眼抬头望向天空，似在思忖，停顿约一秒（摄影机同步停顿），随后继续向前走。 4–9秒：伊万诺夫继续前行，后景中莱卡犬Husky Character Design Sheet也从门里跑出，停在木屋门口附近，望着伊万诺夫的背影。泊在钢琴右侧小道上的吉普车引擎声渐近渐强，车身从左侧画外缓缓入画。驾驶座上的俄罗斯司机全程模糊，仅见人影轮廓。 9–15秒：就在伊万诺夫刚把手搭上副驾驶车门的一刻，身后木屋处传来一声干脆的犬吠——同时焦点切至后景门口的莱卡犬Husky Character Design Sheet。伊万02 伊万诺夫 工作服停下动作，转身背对镜头望向狗的方向（摄影机同步停顿）：此时他的上半身背影位于画面左侧三分之一前景，莱卡犬位于右侧后景。伊万稳稳抬起右手举高，仿佛告别却并不挥动，只将手悬停空中，像在远远安抚狗。停顿约一秒，莱卡犬喉咙里发出一声极低沉的"呜"，顺从地坐回原地。伊万这才对着莱卡犬挥了两下手作别，随即拉开车门、坐进副驾驶，"砰"地关上车门。
+
+声音设计： 无对白，无配乐。雾林清晨极静的户外环境底噪与虫鸣；由远及近、渐强的吉普车引擎缓行声与刹停后的怠速声；伊万脚步踏过湿润土路的声响、挎包随步伐的轻晃声；副驾车门被拉开的金属声；后景一声干脆清亮的犬吠；莱卡犬极低沉的一声"呜"；末尾伊万挥手后拉门、落座、车门"砰"地关上的厚重闷响。
+
+```
+
+Meaning: A Steadicam follows Ivanov out of his cabin to a waiting jeep, then the focus pulls to his Laika as it barks, and he raises a hand to calm it before he gets in.
+
+### Four shots in one prompt, ending in an earthquake
+
+```
+
+镜头组 — 洞穴深处，发现异样
+
+场景参考：
+
+洞穴纵深背视图
+
+全局规范：50mm镜头，浅景深，焦点随叙事切换
+
+镜头 1 — 伊万诺夫面部特写
+
+视角 正面近景，伊万诺夫脸占画面右三分之二，左三分之一是背景虚化的达兰
+
+焦距 50mm，浅景深，焦点在伊万诺夫脸上
+
+光源 伊万诺夫手持探照灯冷白硬光从下方打亮其脸部，达兰头顶暖光在背景虚化处
+
+表演
+
+伊万诺夫谨慎地用探照灯照向前方，嘴微张，眼神专注中透露出不安
+
+他用低沉的嗓音用小声俄语说：
+
+"Там что-то есть. Живое."（有什么东西在下面。活的东西。）
+
+说完后，镜头焦点切换至后方的达兰
+
+达兰弯腰，眯起眼睛，努力看向前方黑暗
+
+声音
+
+主观放大的听觉，洞穴深处传来滑腻的触手蠕动声，低频湿润，仿佛整个洞穴是活体组织
+
+伊万诺夫俄语台词，语调压低，克制
+
+镜头 2 — 达兰面部特写
+
+视角 达兰面部特写，微微俯拍
+
+焦距 50mm，浅景深
+
+表演
+
+达兰刚弯腰看向前方，然后抬头与伊万诺夫对视
+
+突然洞穴开始轻微摇晃，持续5秒，类似4级地震
+
+达兰伸手扶住洞壁，身体随震动失稳，试图保持平衡
+
+声音
+
+地震开始：低频隆隆声从地下传来，岩石碎屑落下声，达兰压抑的喘息
+
+镜头 3 — 伊万诺夫面部特写
+
+视角 伊万诺夫面部特写
+
+焦距 50mm，浅景深
+
+时长 剧烈摇晃3秒 → 停止2秒
+
+表演
+
+伊万诺夫在剧烈震动中扶稳洞壁，身体大幅度晃动
+
+震动停止后，他扶稳，侧头看向达兰，眼神交流
+
+声音
+
+震动停止后骤然寂静，只剩碎石落地声和两人急促呼吸
+
+镜头 4 — 十级地震，两人坠落
+
+视角 宽一些的近景，能同时看到两人
+
+焦距 50mm，浅景深
+
+表演
+
+突然爆发十级地震，洞壁和地面爆裂
+
+达兰翻滚，瞬间坠落，出画
+
+伊万诺夫抓住根系植物挣扎，随即也坠入下层，出画
+
+画面最后停留在空荡荡的破裂洞穴，根系还在晃动
+
+声音
+
+巨大爆裂声，岩石崩塌，两人短促的惊呼声
+
+坠落后寂静，只剩余震的碎石滚落声和洞穴深处那滑腻的低频声仍在持续
+
+```
+
+Meaning: A group of close shots deep in a cave on a 50mm lens, where Ivanov whispers in Russian that something alive is down there and the focus passes between him and Dalan until the cave shakes.
+
+### A question and answer with a voice reference for each
+
+```
+
+全程无配乐, 伊万诺夫声音参考Ivan Reference 2，达兰声音参考Dalan Reference 2，场景参考劫后余生·海滩等待救援 达兰达兰-角色设计图 - 海滩问「Как твоё саха имя, Иван?」；伊万诺夫伊万诺夫狩猎黑衬衫版高清右手攥着黄铜纽扣细节研究停顿3秒，抬眼望向远方，答「Нет у меня саха имени.」
+
+```
+
+Meaning: Dalan asks Ivanov his Sakha name in Russian and Ivanov, holding a brass button, pauses and answers, with a voice reference for each man and no music.
+
+### A crash zoom from a knife to a flare gun
+
+```
+
+镜头1 如伊万诺夫蹲地插刀特写｜持续2秒 — 特写 · Crash Zoom · 插刀摸枪
+
+景别：85mm特写起，crash zoom in推进；前景插入泥地的刀，焦点后切至中景伊万诺夫。
+
+镜头运动：crash zoom in急速推近；焦点由前景刀刃拉切至中景伊万诺夫的上半身。
+
+表演内容：伊万诺夫伊万诺夫 雨衣敞开 空手单膝跪地，右手将短刀Spetsnaz Machete Reference Sheet狠狠插进泥泞的洞穴地面；焦点随即切换到中景，他的右手从雨衣口袋里摸出一把信号枪。SPSh-44 信号枪 参考表。全程看不到他的脸。
+
+声音设计：刀刃刺入湿泥的噗嗤闷响；雨衣布料摩擦与金属信号枪出袋的碰响；一次压住的粗喘；抬眼瞬间环境音短暂抽空。
+
+光效介质：低调高反差；冷蓝顶光自洞顶垂落勾勒轮廓，湿泥地面反射微弱冷光；浅景深下前景刀刃锐利、背景没入黑雾；薄雾弥散作介质。
+
+镜头2｜持续约4秒 — 特写 · 手持推进 · 信号枪上膛
+
+景别：85mm浅景深特写。信号弹枪为前景，伊万诺夫面部中景置于画面左三分之一，右侧三分之二留白。
+
+镜头运动：手持缓推。开场伊万诺夫伊万诺夫 雨衣敞开 空手压杠折枪，枪身自画面下方出画；镜头前推抵达面部特写；第2秒起前景虚焦手部塞弹入膛（信号弹造型参考信号弹）、合膛击锤，合上的枪重新自底部入画；伊万诺夫左手持枪顺势起身（此时构图如同伊万诺夫蹲地持枪 1），镜头随之抬升。
+
+表演内容：他专注而紧张——双唇紧闭，咬肌高高鼓起，下巴绷成坚硬直线；双眼死死下压锁定折开的枪膛，眼角微抽，显出高心率下的生理紧绷，眼神无慌乱、只有冷酷的机械专注。首秒压杠折枪、枪身下移出画后手上动作不停；第4秒起前景虚焦手部完成塞弹、合膛、击锤；击锤落下的最后一帧（约3.8s），他原本盯着枪的双眼极其迅猛凌厉地由下至上猛然抬起；随即左手持枪起身、镜头抬升。
+
+声音设计：压杠折枪的金属咔哒；信号弹入膛的沉实卡榫；合膛闭锁与击锤的干脆声响；起身时衣料摩擦；粗重压抑的呼吸贯穿，抬眼瞬间环境音短暂抽空。
+
+光效介质：低调高反差；冷调硬光自上方作主光，右侧大面积留白沉入暗部，面部半明半暗、下颌与眉骨留冷光边缘；浅景深令前景枪身与中景面孔虚实交替；薄雾作介质。
+
+```
+
+Meaning: A quick crash zoom on an 85mm close-up as Ivanov drives his knife into the mud and reaches for the flare gun, the focus racking from the blade to him.
+
+## How do you write shot prompts a video model follows?
+
+Give every shot prompt the same fixed parts, the duration, the sound, the camera, the colour grade and the motion second by second, so the model has fewer gaps to fill with choices you did not make.
+
+- All 69 of Lifeguard's shot prompts open with the duration and rule out background music.
+
+- 68 of the 69 fix the colour grade with a palette of hex codes, such as `#5FC6C2` for the sea.
+
+- 62 of the 69 lock the camera, so the movement in the shot comes from the action.
+
+- A Proper Introduction keeps the same habit in fewer words: 173 of its 217 prompts include `No background music`, so the score can be added in the edit.
+
+### A storm shot where the camera never moves
+
+```
+GLOBAL SETTINGS:
+
+Duration: 6s. Aspect ratio: 16:9. No background music, no score. Ambient sound effects only — a deafening sandstorm roar, wind howling, sand hissing and rattling against the metal chamber.
+
+@image1 is the start frame — the exterior of the chamber in the storm. Preserve it exactly.
+
+Camera: locked-off and completely static — no drift, no pan, no tilt, no push. The frame stays exactly where it starts.
+
+Color grade: strict palette — deep teals and cool greys for the chamber #161E20, #253534, #1B2727, #3F5153, #545456, #777775, warm amber #F2A462 and burnt sienna #BE704A for the sandstorm and light. No colors outside this palette. Cinematic photorealism, heavy atmospheric haze, film grain.
+
+MOTION (0–6s):
+
+The sandstorm rages around the static chamber. Sand streams and churns across the frame at speed, driven hard by the wind — tan haze billowing and rolling, thickening and thinning unevenly over the six seconds but never clearing. Loose sand blows and drifts against the base of the chamber, small grains kicking up off the ground. The chamber itself is unmoving, sealed, indifferent — everything alive in the shot is the storm. Relentless, violent, uninhabitable. Camera never moves.
+```
+
+### A prop, a hand and a door in one shot
+
+```
+Duration: 6s. Aspect ratio: 16:9. No background music, no score. Ambient sound effects only — low sandstorm rumble outside, a faint magical shimmer/chime as the amulet glows, then a hard metal CLANG and a violent gust as the door is pushed open.
+
+@image1 is the start frame — Benji's open hand with the amulet. Preserve it exactly. @image2 sets his hand's position gripping the red bar.
+
+Camera: locked-off and static, no drift.
+
+Color grade: strict palette — deep teals and cool greys #161E20, #253534, #1B2727, #3F5153, #545456, #777775, warm amber #F2A462 and burnt sienna #BE704A only where the storm-light reaches. No colors outside this palette. Cinematic photorealism, moody low-key lighting, film grain, atmospheric haze.
+
+MOTION (0–6s):
+
+Benji's open hand holds the amulet as in @image1. The amulet begins to glow with a subtle, soft white light, building gently, then fading away as the amulet itself disappears from his palm. His hand then moves, repositioning to grip the red bar, matching @image2. Once in position, he pushes the bar/door forward hard — a sudden, forceful shove — and the door gives way as sand BLOWS inward violently, blasting into frame from outside.
+
+Camera stays locked throughout — all movement is in Benji's hand, the amulet's glow and disappearance, and the hard push on the door.
+```
+
+### Two lines lip synced to recorded audio
+
+```
+GLOBAL SETTINGS:
+
+Duration: 5s. Aspect ratio: 16:9. No background music, no score. Ambient sound effects only — low sandstorm rumble outside, faint wind against the chamber.
+
+Benji Facing Joe, Profile Turn is the start frame — preserve it exactly. Benji Line2 3 Combined Gap is the combined dialogue line, with a one-second gap of silence built in between the two lines — sync mouth to it precisely.
+
+Camera: locked-off and static, no drift.
+
+Color grade: strict palette — deep teals and cool greys #161E20, #253534, #1B2727, #3F5153, #545456, #777775, warm amber #F2A462 and burnt sienna #BE704A only where the storm-light reaches. No colors outside this palette. Cinematic photorealism, moody low-key lighting, film grain, atmospheric haze.
+
+MOTION (0–5s):
+
+Benji holds the expression established in @image1 — flat, sedated, almost unreadable, but with something very faint and subtle underneath it: a barely-there worry, so slight it's easy to miss. Nothing dramatic, no obvious brow furrow, no wide eyes — just the smallest tightness around his eyes and stillness in his face that reads as quiet unease if you're looking closely.
+
+He speaks his first line, mouth synced to Benji Line2 3 Combined Gap — "You think it's coming back?" — flat and quiet. Then a full second of silence: he holds completely still, barely breathing, eyes distant, the subtle worry sitting under the stillness with nothing said. Then he speaks his second line, "Storm's kinda gnarly," same worn-down, low-energy delivery, the faint unease never breaking through into anything overt.
+
+Camera stays locked throughout — minimal physical movement, almost all of the performance lives in the barely-there shift in his eyes.
+```
+
+### A quiet beat with almost no movement
+
+```
+Duration: 4s. Aspect ratio: 16:9. No background music, no score. Ambient sound effects only — waves washing in, soft wind, the tower's flag stirring, loose sand hissing.
+
+@image1 is the start frame — Benji seated at the base of the tower, looking up toward the lifeguard. Preserve it exactly as the opening of the shot.
+
+Camera: locked-off, no drift. Hold the framing from @image1.
+
+Color grade: washed-out warm bleach-bypass, cross-processed, dreamlike remembered mood — faded reds, milky whites, golden nostalgic light. Strict palette: bright aqua #5FC6C2 sea, dusty coral #E8A87C highlights and reflected light, warm sand #F2C896 beach, hazy sky blue #C4D4D0 sky and haze, bleached white #F0E6C8 brightest whites. No colors outside this palette. Soft grain, atmospheric haze.
+
+MOTION (0–4s):
+
+Benji sits resting against the tower post, looking up toward the lifeguard off-frame with gratitude and adoration — his weak, tired smile softening and warming a little as he holds her gaze, eyes bright. A small, almost imperceptible tilt of his head up toward her. Barely any movement otherwise — just his hair and the loose sand shifting in the wind, his chest rising and falling as he catches his breath. A quiet, held, tender beat.
+```
+
+## How do you keep the same characters in every scene?
+
+Make one reference sheet per character, front, profiles, back and a close headshot on plain white, and cite it by name in each shot prompt that shows them.
+
+- 15 of Lifeguard's 69 shot prompts cite a character sheet by name, such as `@Lifeguard Character Reference Sheet`.
+
+- In Tusk Hunters, the shot of the hunter checking his pistol cites his sheet by its canvas name, `伊万诺夫角色设计参考表无刀版`, so his face and clothes match the sheet.
+
+### A reference sheet for the lifeguard
+
+```
+Regenerate this exact same character reference sheet keeping the woman's identity, face, dark curly hair, olive-bronze Mesopotamian features, toned physique, and her warm terracotta hex BE704A one piece lifeguard swimsuit, and the small greyish antiqued silver Pazuzu amulet on a thin cord around her neck all identical. TWO changes only: 1) Remove ALL text and the white cross graphic from the swimsuit so it is a clean plain solid terracotta suit with no lettering or logos on any view. 2) Have her HOLD a classic circular lifeguard ring buoy float, the round life preserver ring, held naturally at her side or in front of her in the full body views. Keep the same clean turnaround layout: full body front view, left profile, right profile, back view, plus the large closeup headshot panel. Same even flat lighting, orthographic framing, plain seamless pure white background. Show only this one character.
+```
+
+### A shot that cites two sheets by name
+
+```
+Duration: 5s. Aspect ratio: 16:9. No background music, no score. Ambient sound effects only — waves washing in, sand underfoot, wind building from a soft breeze to hard howling gusts by the end.
+
+@The Beach, Lifeguard Tower Distant sets the beach setting — sand, the lifeguard tower, the away-from-ocean angle. @Lifeguard Character Reference Sheet is the lifeguard — preserve her character sheet exactly. @Young Benji Character Sheet is Benji — preserve his character sheet exactly, keep wardrobe consistent.
+
+Camera: locked-off within each shot, no handheld drift. Hard cuts between the three shots.
+
+Color grade: washed-out warm bleach-bypass, cross-processed, dreamlike remembered mood — faded reds, milky whites, golden nostalgic light. Strict palette: bright aqua #5FC6C2 sea, dusty coral #E8A87C highlights and reflected light, warm sand #F2C896 beach, hazy sky blue #C4D4D0 sky and haze, bleached white #F0E6C8 brightest whites. No colors outside this palette. Soft grain, atmospheric haze.
+
+SHOT 1 (0–5s):
+
+Preserve @Image1's beach, tower, sky, and away-from-ocean angle. The lifeguard and Benji are close to camera near the shoreline, framed from behind at the start. They walk together up the sand toward the tower in the distance, moving away from camera — her arm around his shoulders steadying him, he leans into her, moving slowly. In her free hand she carries the red lifeguard ring at her side. Wind light, their hair and the tower's small flag just beginning to stir.
+```
+
+### A reference sheet for the hunter
+
+```
+Finalize this character design reference sheet of the same man at high fidelity, keeping everything identical: his face, weathered features, black hair, muscular build with visible arm scars, the black polo shirt with damp back stain, dark pants and black boots. The ONLY change: completely remove the large machete blade from his hands in every panel, so his hands are empty and relaxed at his sides in the front and back full body views, and in the close up panel his forearm rests naturally across his chest with an empty hand, no blade. Keep the same three panel layout (front full body, back full body, face and shoulders close up), plain white background, even studio lighting, cinematic realistic style.
+```
+
+### The shot that cites the hunter's sheet
+
+```
+
+镜头 1｜检查托卡列夫手枪 Ivanov with Trophy Rack
+
+镜头： 平视，全景，正面呈现伊万诺夫[Image 2]伊万诺夫角色设计参考表无刀版在房间中检查手枪的完整身姿与动作。
+
+景别： 全景。
+
+镜头运动： 固定镜头，无运动。
+
+表演内容： 伊万诺夫[Image 3]伊万诺夫角色设计参考表无刀版以娴熟老练的手法检查托卡列夫手枪TT33托卡列夫手枪参考表，技术动作细化如下：他先向后拉动套筒到位、迅速探视弹膛是否有余弹，随即松手令套筒复位；接着按下弹匣释放钮，弹匣顺势落入另一手掌心，他抬眼核对弹匣内的弹量与弹簧张力，再"咔"地将弹匣推回槽内锁紧；随后拨动保险，握持枪身微微抬起、目光沿准星与枪管方向短暂瞄准检视，最后压低枪口、垂臂持枪。整套动作连贯果断，透出军人般的肌肉记忆。
+
+声音设计： 无配乐。套筒拉动到位与复位的金属滑动与撞击声；弹匣释放、落入掌心、推回锁紧的清脆"咔嗒"声；保险拨动的细微机械声；检查间隙伊万诺夫沉稳克制的呼吸。
+
+光效及介质： 低调低反差。室内漫射柔光均匀铺陈，弱化阴影、还原技术动作的细节层次，让金属枪械的质感与手部操作清晰可读。空气通透洁净，极淡的室内微尘作介质，营造沉静、专注、暗流涌动的氛围
+
+```
+
+Meaning: A locked wide shot of Ivanov checking a Tokarev pistol step by step, citing his character sheet and the pistol's reference sheet so both stay the same.
+
+## Which video model should you use for each scene?
+
+Pick the model by what the shot needs, and mix them freely, since the shots of one film can come from different models on the same canvas.
+
+*Video models in Flick, the plan each needs, and how the films on this page used them*
+
+| Model | Plan | Longest clip | In the films on this page |
+| --- | --- | --- | --- |
+| Kling O3 Pro | Standard | 15 seconds | 156 of A Proper Introduction's 217 clips |
+| Seedance 2.0 | Standard | 15 seconds | 110 of Tusk Hunters' 161 clips and 66 of Lifeguard's 69 |
+| Seedance 2.5 | Standard | 30 seconds | 19 of Tusk Hunters' 161 clips and 60 of The Perfect Proposal's 326 |
+| Veo 3.1 | Standard | 8 seconds | Not used in these four films; it generates speech and sound with the picture |
+| MiniMax H3 Max | Free | 15 seconds | Not used in these four films; it is the way to draft shots on the free plan |
+
+## What do people ask about AI movie generators?
+
+**### What does an AI movie generator actually do?**
+
+An AI movie generator takes a concept and produces original footage, scene by scene. In Flick, you develop the story and storyboard in chat, then shoot each scene with a video model such as Kling, Seedance or Veo 3.1. Each shot is generated from scratch, not assembled from stock clips.
+
+**### Is an AI movie generator the same as a random movie generator?**
+
+They are different tools. A random movie generator picks an existing film for you to watch, while an AI movie generator like Flick makes a new film from your own story, with characters, shots and sound you direct.
+
+**### Can AI make a whole movie from one prompt?**
+
+One prompt can start a short film: Flick chat turns it into a story, a storyboard and first shots. A finished film still takes many generations and your own choices; Tusk Hunters, a 10:44 short made in Flick, was cut from 161 generated clips.
+
+**### How do characters stay consistent across scenes?**
+
+Lock a character once with a reference sheet or Character Reference: one image fixes the face, build and costume, and you cite it in each shot. Change the setting, the lighting or the angle, and the character holds.
+
+**### Which model should I use for each scene?**
+
+Pick based on what the scene demands, and mix models across shots on one canvas. Kling O3 Pro, Seedance 2.0, Seedance 2.5 and Veo 3.1 need the Standard plan ($20 a month), and MiniMax H3 Max runs on the free plan.
+
+**### How long can an AI-generated movie be?**
+
+As long as you cut it: each generated shot is a few seconds long, up to 30 seconds on Seedance 2.5, and you join shots on the timeline into a film of any length. The four Flick films above run from 4:35 to 10:44.
+
+**### Is Flick free to use?**
+
+Yes, Flick has a free plan with no credit card: 100 credits at signup, 200 more for joining the Flick Discord, and 100 credits every day. Image models such as Nano Banana Pro and GPT Image 2 are on the free plan, as are MiniMax H3 Max, MiniMax H3 Fast and Pruna Draft video. Kling, Veo 3.1 and Seedance come with the Standard plan, and paid plans start at $5 a month.
+
+**### Is the footage mine to use commercially?**
+
+Yes. You own the output you generate in Flick, for personal and commercial projects; see the Flick terms of use for full detail.
+
+**### How is this different from a prompt generator or storyboard tool?**
+
+A prompt generator stops at the prompt and a storyboard tool stops at the frame. Flick writes the story, boards it and generates the footage on the same canvas, so you go from concept to cut without switching tools or rebuilding character references.
+
+Source: https://flick.art/tools/ai-film-generator

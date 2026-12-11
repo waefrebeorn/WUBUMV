@@ -1,0 +1,418 @@
+SOURCE URL: https://brioi.com/en/articles/seedance-real-face/
+HTTP STATUS: 200
+
+Seedance Real Face Blocked: Fix & Likeness API Activation | BrioiSkip to main content
+
+Models & PricingDocsStatusGuidesAccount Store
+ENSign inContact sales
+
+EN
+
+Sign in to Console→Manage API keys, usage & unified balance
+
+New to Brioi?Sign up free→
+
+Models & PricingDocsStatusGuidesAccount Store
+
+Use cases
+
+Video generation APIImage generation APICoding tools
+
+Contact sales
+Sign in to ConsoleSign up free
+
+简体中文
+
+English
+
+繁體中文
+
+Русский
+
+Español
+
+Português
+
+Tiếng Việt
+
+Bahasa Indonesia
+
+Türkçe
+
+日本語
+
+한국어
+
+فارسی
+
+العربية
+
+Home
+
+Guides
+
+Seedance Real Face Restriction: Error Fix & Compliant API Setup
+
+Seedance Real Face Restriction:
+Error Fix & Compliant API Setup
+
+Seedance 2.0 and 2.5 reject real-face uploads (InputImageSensitiveContentDetected). With likeness authorization, activate real-person video on Brioi from ¥0.141 CNY/s.
+
+Updated 2026-12-0412 min read
+
+On this page
+
+Why Seedance rejects real faces
+
+Can Seedance generate video from a real person?
+
+Can the restriction be removed?
+
+What to put in a likeness authorization
+
+Common setups for real people in micro-dramas and comic dramas
+
+The risk in tutorials that promise to remove the face check
+
+Activating Seedance real-person footage on Brioi
+
+FAQ
+
+On this page(8)
+Why Seedance rejects real faces
+
+Can Seedance generate video from a real person?
+
+Can the restriction be removed?
+
+What to put in a likeness authorization
+
+Common setups for real people in micro-dramas and comic dramas
+
+The risk in tutorials that promise to remove the face check
+
+Activating Seedance real-person footage on Brioi
+
+FAQ
+
+Seedance 2.0 and 2.5 don’t accept reference images or video containing a real person’s face uploaded directly. ByteDance does this to protect people’s likeness, and it applies to every account and app that runs Seedance. The compliant path starts with the consent of the person in the footage: they complete verification themselves, or you get their likeness authorization in advance, and then you generate through a line that supports authorized real-person material. Through Brioi, Seedance can use real-person footage once you provide likeness authorization, activated through sales. If you only need a realistic person and not a specific one, a virtual or AI-generated character is simpler.
+
+Based on ByteDance Seed’s Seedance 2.0 launch post, BytePlus ModelArk’s portrait and real-human asset docs and usage rules, CapCut and ComfyUI official pages, and the Brioi API docs (checked 2026-11). Platform rules change, so check the official pages. This article is not legal advice.
+
+Why Seedance rejects real faces
+
+Most people hit this rule right after uploading a photo of themselves or an actor. Through the BytePlus API, the request fails with InputImageSensitiveContentDetected.PrivacyInformation (“The input image may contain a real person”) or the video equivalent. The rule travels with the model: it applies on BytePlus ModelArk, in Dreamina and CapCut, and in ComfyUI’s Seedance nodes.
+
+What the official sources say
+
+Source
+Date
+What it says
+
+Seedance 2.0 official launch (ByteDance Seed)
+2026-02
+“If you wish to use real human portraits as subject references for video generation, identity verification or prior legal authorization is required.”
+
+Create portrait videos with Dreamina Seedance models (BytePlus ModelArk)
+Updated 2026-11-03
+“Seedance 2.5 and Seedance 2.0 series models do not support directly uploading reference images/videos that contain real human faces.”
+
+Add real-human assets to asset library (BytePlus ModelArk)
+Updated 2026-10-13
+Real-person verification means “the ownership of portrait rights is secured at the source”, and “Real-human assets must be used only after the actor’s consent and authorization.”
+
+Dreamina Seedance 2.0 in CapCut (CapCut)
+2026-04
+The initial rollout restricts “the ability to make videos from images or videos that contain real faces.”
+
+So Seedance can work with real people. The rule is that you can’t take someone’s photo and use it as is; you first have to show that the person agreed.
+
+Why the rule is this strict
+
+Seedance 2.0 drew attention within days of its February 2026 launch, when viral clips used celebrity likenesses and studio characters. Disney and Paramount sent cease-and-desist letters, and on 20 February the Motion Picture Association sent its own over Seedance 2.0 and Seedream 5.0 Lite (Axios). In August, ByteDance and the MPA signed an agreement on IP guardrails for Seedance and Seedream. Seedance’s overseas releases on CapCut and BytePlus kept the real-face checks described above.
+
+The law points the same way in many markets:
+
+EU: the AI Act’s transparency rules (Article 50) apply from 2 August 2026. A deepfake, meaning AI-generated or manipulated video that resembles real people and could pass as authentic, must be disclosed, with a lighter duty for evidently fictional or artistic works (European Commission FAQ). A person’s image is also personal data under the GDPR.
+
+United States: likeness and publicity rights are set state by state. Tennessee’s ELVIS Act extends protection to a person’s voice, and California’s AB 2602 makes a contract term for a performer’s digital replica unenforceable if the intended uses aren’t described specifically and the performer had no lawyer or union representation. A federal NO FAKES Act has been proposed but was not law when checked.
+
+Platforms: YouTube and TikTok require creators to label realistic AI-generated content.
+
+The platform rules and these laws point the same way. For a specific project, ask a qualified lawyer.
+
+Can Seedance generate video from a real person?
+
+Yes, once authorization is in place. The path depends on what you need:
+
+What you need
+Path
+Conditions
+
+A specific actor’s or your own likeness
+BytePlus ModelArk real-human asset library
+The person completes real-person verification and authorizes your account; assets are added to the library before use
+
+The same, generated in batches through an API
+Brioi real-person footage
+Provide likeness authorization, activated through sales
+
+A realistic face, but not a specific person
+BytePlus preset digital characters
+BytePlus describes them as “free, compliant” portrait assets; activate the library first
+
+Continuing a character you generated earlier
+BytePlus trusted model outputs
+Same account, within 30 days, original unedited outputs from Seedance 2.5 or the 2.0 series, or images from Seedream 5.0 text-to-image
+
+Anime or 3D characters in a comic drama
+Use the character sheet as reference
+The sheet has no real face. The more photorealistic the style, the more you should test a small batch first
+
+The digital characters, trusted outputs and real-human library all live inside a BytePlus account and are referenced by asset:// IDs. On Brioi, reference assets are passed as HTTPS URLs, and real-person footage goes through the process in Activating Seedance real-person footage on Brioi below.
+
+Can the restriction be removed?
+
+There’s no switch that turns face detection off. Getting real-person footage through means moving it from “blocked” to “authorized”. BytePlus’s official process has three steps, described in Add real-human assets to asset library:
+
+The asset user (for example a production company) creates an invitation QR code. The account must first complete real-human or enterprise authentication. In the ModelArk Model Playground, go to My assets > Real-human > Add real-human assets > Create an asset group, set the authorization validity period, agree to the Personal Information Processing Rules and generate the QR code.
+
+The authorizer (for example an actor) verifies and uploads. They scan the code, sign in to their own BytePlus account, confirm who is being authorized and for what, agree to the facial information processing and authorization rules, complete real-person verification, then upload their own images, video or audio.
+
+The asset user accepts. In the real-human asset library, click Accept and acknowledge the risk notice; the asset becomes Active. Rejected assets can’t be used afterward. Once active, reference the asset as asset://<asset_id> in the Playground or the video generation API.
+
+Limits that tend to trip people up:
+
+One asset group covers one actor. It can hold different looks for that actor, but different people can’t share a group.
+
+Every upload goes through a face consistency check against the verified person, and material that fails isn’t stored, so side profiles or several people in one video often fail.
+
+Asset specs: BytePlus recommends a portrait-orientation, front-facing full-body image and a front-facing close-up with a neutral expression, framed above the shoulders, with the face filling about two-thirds of the frame. Images under 30 MB, 300–6000 px per side; video 2–30 seconds, up to 200 MB, 24–60 FPS; audio 2–30 seconds, up to 15 MB.
+
+Verification can fail because of lighting or angle. BytePlus suggests having the actor try again.
+
+Real faces in Dreamina, CapCut and ComfyUI
+
+Dreamina and CapCut run Seedance 2.0 and restricted real-face references in their initial rollout. ComfyUI’s Seedance 2.0 docs route real people through a Real Human workflow: the ByteDance Create Image/Video Asset node generates a verification link, the person completes a one-time liveness check, and later uploads of the same person reuse the returned Group ID. The same rule applies everywhere, so the approach is the same:
+
+Your own face: complete self-verification where the product offers it.
+
+Someone else’s face: get written authorization first, then use a path that supports authorized material, such as the BytePlus real-human library, ComfyUI’s Real Human workflow with the person doing the liveness check, or an API line with real-person footage activated.
+
+Just a realistic person: switch to a virtual or AI-generated character, so no specific person’s likeness is involved.
+
+Where verification lives in each product and what the prompts say will change; go by the current interface.
+
+What to put in a likeness authorization
+
+Below is what an authorization usually spells out. It’s general guidance, not legal advice; have a lawyer review your template before you use it.
+
+Item
+What to include
+
+Parties
+The person’s legal name and ID; the company’s legal name and registration number
+
+What is licensed
+Likeness, voice and name, each stated separately. Voice should be named explicitly
+
+Use
+As reference material for AI-generated video; the project or series title, episode count and distribution platforms; whether ads or product promotion are allowed
+
+Term
+Start and end dates; whether published episodes can stay up after the term ends
+
+Scope
+Territories and platforms; whether material may be shared with contractors or API providers for processing
+
+Prohibited uses
+For example no degrading portrayals, no false endorsements, no sensitive or political topics
+
+Payment and withdrawal
+How the person is paid; what happens to unpublished and published content if they withdraw consent
+
+Signature
+Signature and date, with a copy of ID
+
+Being specific pays off. Vague digital-replica terms can be unenforceable (see California’s AB 2602 above), and under the GDPR consent has to be specific and can be withdrawn. The more precisely the use and term are written, the fewer disputes later.
+
+Keep a file for each person on screen: the authorization, a copy of their ID, the original footage and the projects it was used in, so you can find everything if you need to check or take something down.
+
+What Brioi needs when activating real-person footage, and how review works, follows what sales tells you.
+
+Common setups for real people in micro-dramas and comic dramas
+
+Setup
+Good for
+Notes
+
+Authorized actor as the lead, shots generated by AI
+Live-action-style micro-dramas, brand ambassadors, talking-head product videos
+Authorize each actor separately and prepare reference shots; if you use their voice, include it in the authorization
+
+Key shots filmed, establishing shots and effects generated
+Series on a budget that still want real performances
+Match color and aspect ratio between filmed and generated shots
+
+Photorealistic virtual characters
+Series that don’t need a specific real person
+Test a small batch to make sure they aren’t blocked as real faces
+
+Anime or 3D characters
+Comic dramas
+Usually unaffected by the real-face rule; consistency comes from character sheets
+
+The full process from script to finished episode is in AI comic drama workflow.
+
+Seedance 2.0 micro-expressions: shooting emotional scenes
+
+ByteDance Seed’s launch post says Seedance 2.0 “accurately captures high-tension, large-scale action alongside subtle micro-expressions”. The same post says there is “still room for optimization regarding multi-subject consistency” and that occasional audio distortion still needs work. With that in mind:
+
+Keep emotional close-ups to one person, facing camera, using a clear front-facing photo or performance clip the actor has authorized.
+
+Split multi-person dialogue into one person per shot and cut them together in the edit.
+
+Keep close-ups to 4–6 seconds so you redo only the shot with the wrong expression.
+
+Render key emotional shots at 1080p and the rest at 720p to control cost. Per-second prices and an episode budget are in AI drama production cost.
+
+The risk in tutorials that promise to remove the face check
+
+Some tutorials claim they can make Seedance accept any real face without authorization. This article doesn’t cover them, because:
+
+They break platform rules: BytePlus says real-human assets may be used only after the actor’s consent and authorization, and its portrait usage rules make you responsible for having the rights to what you upload, with account suspension or termination and liability for third-party claims on the table.
+
+They can violate likeness and voice rights and AI disclosure rules: if the person never agreed, none of the consent requirements above are met.
+
+The work can be taken down: if the person or rights holder recognizes it and complains, platforms can remove it, and the generation spend and labor are lost.
+
+Delivery gets harder: brands and distribution platforms may ask where footage came from and who authorized it. Episodes without authorization are hard to deliver.
+
+For real-person footage, the dependable route is to get authorization and use a line that supports authorized material.
+
+Activating Seedance real-person footage on Brioi
+
+Brioi’s Seedance supports real-person footage once you provide likeness authorization, activated through sales. The usual steps:
+
+Prepare authorizations: a likeness authorization for each person on screen; if you’ll use their voice, include voice in it.
+
+Contact sales: use contact sales on this page or email sales@brioi.com, and describe the project type, number of people on screen and expected volume. What you need to submit and how review works follows what sales tells you.
+
+Create a key: on the API keys page, create a key in the Seedance 2.0 [按秒] group (the per-second Seedance group), which needs to be enabled by Brioi support. If you don’t have an account yet, sign up on the main site.
+
+Call the API: POST https://vip.brioi.com/v1/videos creates a task and GET /v1/videos/{task_id} checks it. Parameters, polling and error handling are in Seedance 2.0 API guide.
+
+Two things to keep in mind:
+
+After activation, prompts and assets still have to pass content safety. Tasks that trigger the content safety policy end as failed.
+
+Without real-person activation, virtual characters, products and scenes work as normal.
+
+Calling Seedance through Brioi also gets you:
+
+Enterprise pricing at about 10–50% of the official price, billed per second of output video, no subscription: seedance-2-0-mini is ¥0.141 CNY/s, seedance-2-0 (720p) is ¥0.48 CNY/s, and seedance-2-5 is ¥0.365 CNY/s as of 2026-12-04 on the pricing page. Compare all video models on the Video Generation API page.
+
+One balance for Seedance, GPT, Claude, Gemini and other models, topped up with USDT or an international card.
+
+Access where BytePlus ModelArk isn’t offered, including the United States, India, Russia and Ukraine.
+
+Automatic best-route selection: if one route has problems, traffic switches, and routes are monitored around the clock.
+
+Batch submission and concurrency, with higher concurrency arranged through sales.
+
+To try a few clips with authorized footage first, request a trial from sales.
+
+FAQ
+
+Why does Seedance reject my photo?
+
+The input contains what the system detects as a real person’s face, and Seedance 2.0 and 2.5 don’t take real faces uploaded directly. For your own face, complete self-verification where the product offers it. For an actor’s face, get written authorization first, then use the BytePlus real-human library or an API line with real-person footage activated, for example Brioi after you provide authorization and sales activates it. If you only need a realistic person, use a virtual or AI-generated character.
+
+Can the Seedance face restriction be removed completely?
+
+No. There’s no switch to turn face detection off. Footage can only become “authorized”: the person verifies, or an actor authorizes and the assets are added to a library. Methods that claim to remove the restriction in one click break platform rules and risk account bans, takedowns and infringement claims.
+
+Will an AI-generated realistic person be blocked as a real face?
+
+It can happen. ComfyUI’s Seedance 2.0 docs say AI-generated portraits can usually be used directly, but if the service flags an asset as protected real-person content, it returns an error. BytePlus’s trusted model outputs exist for this case: original outputs with faces generated in the same account within the last 30 days by Seedance 2.5, the 2.0 series or Seedream 5.0 can be used as input again. Test a few character images before batch production.
+
+Once footage is authorized, is the output still reviewed?
+
+Yes. Authorization settles whether a likeness may be used; the generated video still goes through content moderation. When you publish, label AI-generated content as the law and the platform require, such as the EU AI Act’s disclosure rules and YouTube’s and TikTok’s AI labels, and don’t strip AI-generated labels or watermarks a platform adds.
+
+One balance for every major model
+
+Seedance, GPT, Claude, Gemini and more on one balance, at about 10–50% of official rates, with keys and quotas per project. Sign up and pay as you go, or contact sales for a trial.
+
+Contact salesSign up free
+
+Video generation APIAPI docs
+
+Related guides
+
+Seedance 2.5 API Pricing & Setup: ¥0.365/s CNY (Flash ¥0.269/s)
+
+ByteDance's Seedance 2.5 video API on Brioi bills ¥0.365/s CNY (¥0.269/s for 2.5 Flash). Clips of 4–30 seconds up to 1080p, up to 50 reference assets, cost math and working curl example.
+2026-12-03
+
+Seedance 2.0 API Pricing & Setup: From ¥0.141/s CNY
+
+Seedance 2.0 on Brioi bills per output second: Mini ¥0.141/s, Fast ¥0.275/s, 2.0 720p ¥0.48/s CNY. No $30 activation floor, works in the US, batch jobs via POST /v1/videos.
+2026-12-04
+
+Sora API Pricing & Migration: ¥0.35/s CNY on Unified /v1/videos
+
+Call sora on Brioi at ¥0.35/s CNY via POST /v1/videos, or switch to Seedance 2.0 / 2.5, MAGI-2 and Wan 3.0 on the exact same async video endpoint without rewriting polling code.
+2026-12-03
+
+Wan 3.0 API Pricing and Setup: 720P Video at ¥0.28 CNY per Second
+
+Alibaba's Wan 3.0 video API on Brioi is billed per second: 480P ¥0.14 CNY, 720P ¥0.28 CNY, 1080P ¥0.56 CNY, and reference video length counts toward the bill. 4–30 second output, first and last frames, image, video and audio references. Price tables, cost math and a first request included.
+2026-12-01
+
+One API, one balance, every major AI model.
+
+Salessales@brioi.comSupportsupport@brioi.com
+
+Product
+Video generation APIImage generation APICoding toolsOne balanceModelsSmart routingFAQAccount Store
+
+Developers
+GuidesAPI docsAll model pricesRoute status
+
+Business
+Business controlsSecurity and procurementTerms of ServicePrivacy PolicyContact sales
+
+Account
+Create an accountSign inSign in to old site
+
+简体中文English繁體中文РусскийEspañolPortuguêsTiếng ViệtBahasa IndonesiaTürkçe日本語한국어فارسیالعربية
+© 2026 Brioi · Operated from Hong KongTerms of ServicePrivacy PolicyModels, versions and routes are updated continuously
+
+Contact sales
+
+Ask for a trial, recommended routes or account setup.
+
+Sales email
+
+sales@brioi.com
+
+Send an emailCopy address
+
+or add us on WeChat
+
+Scan with WeChat
+Open WeChat on your phone and scan the code.
+
+Save a screenshot, then pick it from WeChat Scan.
+
+WeChat ID Ghosts2077
+Copy WeChat ID
+
+Scan with WeChat
+Open WeChat on your phone and scan the code.
+
+Save a screenshot, then pick it from WeChat Scan.
+
+WeChat ID IMQ077
+Copy WeChat ID

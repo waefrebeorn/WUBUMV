@@ -1,0 +1,34 @@
+Exemplar-based Video Colorization with Long-term Spatiotemporal Dependency
+Source: https://arxiv.org/abs/2303.15081
+arXiv:2303.15081 [cs.CV] — Submitted on 27 Mar 2023
+
+Authors: Siqi Chen, Xueming Li, Xianlin Zhang, Mingdao Wang, Yu Zhang, Jiatong Han, Yue Zhang
+
+Abstract:
+Exemplar-based video colorization is an essential technique for applications like old movie restoration. Although recent methods perform well in still scenes or scenes with regular movement, they always lack robustness in moving scenes due to their weak ability in modeling long-term dependency both spatially and temporally, leading to color fading, color discontinuity or other artifacts. To solve this problem, we propose an exemplar-based video colorization framework with long-term spatiotemporal dependency. To enhance the long-term spatial dependency, a parallelized CNN-Transformer block and a double head non-local operation are designed. The proposed CNN-Transformer block can better incorporate long-term spatial dependency with local texture and structural features, and the double head non-local operation further leverages the performance of augmented feature. While for long-term temporal dependency enhancement, we further introduce the novel linkage subnet. The linkage subnet propagate motion information across adjacent frame blocks and help to maintain temporal continuity. Experiments demonstrate that our model outperforms recent state-of-the-art methods both quantitatively and qualitatively. Also, our model can generate more colorful, realistic and stabilized results, especially for scenes where objects change greatly and irregularly.
+
+--- FULL TEXT (https://arxiv.org/html/2303.15081v1), key sections ---
+
+Affiliation: School of Artificial Intelligence / School of Digital Media and Design Arts, Beijing University of Posts and Telecommunications, Beijing, China.
+
+METHOD (Sections 1 and 3):
+The framework has three components: a Correspondence subnet, a Colorization subnet, and a Linkage subnet. Input is a grayscale video in CIELAB space (the L luminance channel); a single color reference image y (in Lab) guides the color. The Correspondence subnet warps the reference's chrominance (ab channels) onto each frame block based on feature correlation, producing a warped color result and a similarity map. Features come from a pretrained ResNet-101 (relu1_2 + relu2_3 = low-level; relu3_3 + relu3_19 = high-level). A "double head non-local operation" is used: a vanilla head that matches mostly by texture, and an augmented head that carries more global/long-range information; the Colorization subnet combines both heads' warped colors. Parallelized CNN-Transformer blocks (CNN branch for local texture/structure, Transformer branch for long-range spatial dependency) are used in both the Correspondence and Colorization subnets. Because of memory limits, long videos are cut into frame blocks processed sequentially; the Linkage subnet keeps an information matrix of previous frame blocks and interacts with the current block via attention, so color stays continuous across block boundaries instead of only frame-to-frame.
+
+IMPLEMENTATION (Section 4):
+Multi-head attention heads: 6 in the Correspondence subnet, 4 elsewhere. 3 Residual blocks and 3 CNN-Transformer blocks. Training data: DAVIS, FVI (sampled from YouTube-VOS), Videvo — 2,090 training videos total. Training clips: max 20 frames, first frame used as the reference. Optical flow from RAFT; frames resized to 384x216 (16:9). Transformer branch initialized from the pretrained video instance segmentation network VisTR. Loss weights: L1 0.5, perceptual 0.05, temporal 3.0, adversarial 0.2, smooth 4.0. Trained 10 epochs with AdamW on a single NVIDIA RTX 3090.
+
+RESULTS (Section 5, Table 1 — DAVIS / Videvo test sets; FID and LPIPS lower is better, PSNR and COLOR higher is better, WE = warp error, lower is better):
+- This paper: DAVIS FID 54.52, LPIPS 0.0621, PSNR 31.77, COLOR 14.37, WE 2.486 | Videvo FID 59.77, LPIPS 0.0770, PSNR 30.50, COLOR 11.66, WE 1.599
+- DeepExemplar (previous best exemplar method): DAVIS FID 57.50, PSNR 31.05 | Videvo FID 65.28, PSNR 29.96
+- DeepRemaster*: DAVIS FID 104.63, PSNR 26.22 | Videvo FID 110.26, PSNR 26.61
+The paper's method takes best FID, LPIPS and PSNR on both datasets. The authors note the lowest warp-error scores (FullyAutomatic, DeepRemaster) come partly from faded color — less color change between frames means less measured warp error, at the cost of low COLOR scores.
+
+ABLATIONS (Table 2): removing the Transformer branch + linkage subnet hurts both image and video metrics; removing the linkage subnet alone leaves image quality about the same but raises warp error (worse temporal consistency); removing the augmented head of the double-head operation lowers image quality.
+
+FRAME BLOCK SIZE (Table 3): quality is roughly flat for block size N = 1..6; fastest processing at N=3 (DAVIS) and N=5 (Videvo).
+
+FAILURE CASES (Section 5.3, Fig. 8):
+1. Wrong correspondence: on a rotating carousel, look-alike horses move into each other's positions and are matched to the wrong reference horse, producing inaccurate, inconsistent color.
+2. Object not in the reference: a police car that enters the scene has no color to copy from the reference image, so it cannot be colorized well.
+
+CONCLUSION (Section 6): the method produces the most colorful and realistic results especially in motion areas, but has a stated limitation: strong dependency on the reference image.

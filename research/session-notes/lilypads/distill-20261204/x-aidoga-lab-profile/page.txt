@@ -1,0 +1,53 @@
+RETRIEVAL LOG — https://x.com/aidoga_lab (item 136)
+Retrieved 2026-12-05.
+
+Route 1 — FxTwitter API profile endpoint (https://api.fxtwitter.com/aidoga_lab):
+FLAKY, then WORKED. First call returned {"code":404,"message":"User not found"}.
+On a retry round: attempt 1 returned the full profile record (code 200),
+attempt 2 returned 404 again, attempt 3 returned the full record again,
+identical both times. The verbatim JSON from a successful call is saved below.
+(The 404s are route flakiness, not a missing account — the same handle returned
+a complete record twice.)
+
+Route 2 — Internet Archive snapshot of the profile URL:
+Checked the Wayback availability API for both x.com/aidoga_lab and
+twitter.com/aidoga_lab: NO snapshots exist for either. Not needed — route 1 worked.
+
+Route 3 — website linked from the bio (https://aidoga-lab.pages.dev/):
+FETCHED. It is a JavaScript-heavy portfolio shell; the static text that came
+through is summarised below. Individual film titles did not come through in the
+static text (they load with the page's scripts), but the work categories, the
+lab's own description, and one interactive tool did.
+
+Not retrievable on any route used: individual posts / the feed itself. Everything
+about this creator's output in the distill comes from the profile record and the
+linked site's static text, not from reading posts.
+
+--- VERBATIM FXTWITTER PROFILE RECORD ---
+{"code":200,"message":"OK","user":{"screen_name":"aidoga_lab","url":"https://x.com/aidoga_lab","id":"2066123852376395777","followers":1818,"following":404,"likes":2616,"media_count":173,"tweets":1193,"name":"AI動画ラボ | AI contents director","description":"AIで映像・オーディオヴィジュアル・MV・FUI・音楽・キャラクターをつくっています。コード×生成動画AIで実験中。仕事・コラボの相談はDMへ👇\nAI video, AV, MV & FUI. Code × gen-AI. Work / collab DMs open (EN OK)","raw_description":{"text":"AIで映像・オーディオヴィジュアル・MV・FUI・音楽・キャラクターをつくっています。コード×生成動画AIで実験中。仕事・コラボの相談はDMへ👇\nAI video, AV, MV & FUI. Code × gen-AI. Work / collab DMs open (EN OK)","facets":[]},"location":"","banner_url":"https://pbs.twimg.com/profile_banners/2066123852376395777/1795575547","avatar_url":"https://pbs.twimg.com/profile_images/2125426785806589952/-UnaCbjt_normal.png","joined":"Sun Jun 14 11:54:55 +0000 2026","protected":false,"website":{"url":"https://aidoga-lab.pages.dev/","display_url":"aidoga-lab.pages.dev"},"verification":{"verified":true,"verified_at":null,"type":"individual"}}}
+
+Field notes (transcribed from the record above):
+- Display name: AI動画ラボ | AI contents director ("AI Video Lab | AI contents director")
+- Handle: @aidoga_lab
+- Joined: June 14, 2026
+- Followers: 1,818 · Following: 404
+- Posts (tweets): 1,193 · Media posts: 173 · Likes given: 2,616
+- Verified: yes (individual)
+- Bio (Japanese, verbatim): "AIで映像・オーディオヴィジュアル・MV・FUI・音楽・キャラクターをつくっています。コード×生成動画AIで実験中。仕事・コラボの相談はDMへ👇"
+  Bio (the account's own English line): "AI video, AV, MV & FUI. Code × gen-AI. Work / collab DMs open (EN OK)"
+  Japanese line translated: "I make video, audiovisual work, MVs, FUI, music and characters with AI. Experimenting with code × generative video AI. Work / collab enquiries by DM."
+- Website: https://aidoga-lab.pages.dev/
+
+--- LINKED SITE (aidoga-lab.pages.dev) — STATIC TEXT SUMMARY ---
+The site presents itself as "aidoga_lab — Works", an archive ("Works 2026©Archive Vol.01").
+Its own description: "aidoga_lab is an AI creative lab. Every film is shown in the shape it was made."
+Work categories listed on the site: Motion Graphics / Short Animation / Music Video /
+Lyric Video / Kinetic Typography / Commercial / Service Film / Brand Film / Explainer /
+Showreel / Clay Animation / Voice Drama / AI Film / Visual Art / Generative Art /
+VJ Loop / Character Design / Virtual Artist / Game / Interactive Web / Horror.
+The site also hosts an interactive piece called "Remix Gacha": a beat-based remix
+playground for one of the works, running at 124 BPM, with switchable effects
+(FX, Zoom, Flip, Mono, Color, Type, Speed) and cut lengths of 1 bar, 2 beats,
+1 beat and ½ beat, started/stopped with the space key ("Beat · Space = Stop").
+Contact is via the X account. Individual film titles did not appear in the
+static text (script-loaded), so no titles are recorded here.

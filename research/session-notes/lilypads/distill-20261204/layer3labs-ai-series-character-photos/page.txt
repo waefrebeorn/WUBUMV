@@ -1,0 +1,86 @@
+Make an AI Series With Character Photos — https://www.layer3labs.io/guides/make-an-ai-series-with-character-photos
+Published: 2026-10-16. Fetched 2026-12-05 via browser page fetch (plain route, full text).
+
+To make an AI series with character photos, save your character reference pictures as a reusable Element in Kling and tag that Element by name in each scene prompt so the model preserves visual consistency across separate clips.
+
+Relying on prompt text alone causes character features to drift across scenes, which makes dedicated visual references and prompt tagging necessary for ongoing productions. The Kling Element Library user guide documents how Kling stores characters, props, costumes, scenes, and other subjects as persistent assets to keep generations consistent across Video 3.0 and Omni models.
+
+Turn Character Photos Into Reusable Kling Elements
+
+Building a multi-image character element involves uploading a front-facing main image and at least one supplementary photo into the Kling Element Library. The Element Library functions as a persistent asset repository where you store characters, costumes, props, and scenes so the AI model keeps them visually uniform across generations. A multi-image element requires at least two reference images, consisting of one main picture plus one additional view, and accepts a maximum of four total images.
+
+Kling recommends using a clear, front-facing main image to achieve higher visual consistency across shots. You can then add one to three supplementary images that display different angles or reveal specific details of the character. The system automatically categorizes uploads into subject types including Characters, Animals, Items, Costumes, Scenes, and Others, while requiring a unique name for each element in your library.
+
+If you possess only one portrait, you can upload that single main image and let the AI multi-view feature generate extra perspective views automatically. You can write your own custom element description or use AI Auto-Description to summarize the visual traits for you.
+
+- Upload a front-facing portrait as the main reference image.
+- Add one to three supplementary photos showing alternate angles or costume details.
+- Give the element a unique name and write a description, or use AI Auto-Description.
+
+Creating an element is free. AI multi-view gives members 3 free uses per day, then costs 5 credits per generation; non-members pay 5 credits per generation.
+
+Call the Character in Each Shot Using Prompt Tags
+
+In Kling Omni, typing @ in the prompt calls up your added elements, so you do not re-upload image files for every generation. You can also browse your saved assets and insert characters manually using the Add from Element Library option in the UI.
+
+The user guide's example prompt is: [@Banana Cat] strolls through the streets of Tokyo.
+
+For productions using Video 3.0, creators can bind elements that appear in the start frame of the clip. Video 3.0 supports binding up to three additional elements alongside a start frame or across start-and-end frames.
+
+Generation Limits and Library Capacity by Tier
+
+Kling enforces specific element caps per generation depending on whether your input prompt includes a reference video. In Video 3.0 Omni or Video O1, generations that include a video in the input allow up to 4 elements total. If you generate clips in Video 3.0 Omni or Video O1 without an input video, the limit expands to 7 elements total. Image 3.0 Omni and Image O1 generations support up to 10 combined images and elements.
+
+Total storage capacity inside the Element Library scales according to your subscription tier. Non-members receive a baseline cap of 30 elements, while Standard subscribers can store up to 50 elements. Pro and Premier plan members receive a limit of 150 elements, and Ultra tier subscribers can store up to 500 elements. Existing elements remain fully usable if you downgrade your account, but you cannot create or edit elements beyond your active tier limit.
+
+Creating an element in the library does not cost any account credits. However, using the AI multi-view generation tool costs non-members 5 credits per generation. Subscription members receive 3 free multi-view operations per day, after which each multi-view run consumes 5 credits.
+
+- Video Input Cap: Up to 4 elements total for Video 3.0 Omni or Video O1 generations that include a video input.
+- No-Video Cap: Up to 7 elements total for Video 3.0 Omni or Video O1 generations without an input video.
+- Image Generation Cap: Up to 10 images and elements combined within Image 3.0 Omni or Image O1.
+- Library Storage Caps: 30 elements for non-members, 50 for Standard, 150 for Pro and Premier, and 500 for Ultra subscribers.
+
+Adding a Voice to a Character Element
+
+Kling allows creators to bind a voice directly to character elements so recurring figures maintain both vocal and visual continuity. Voice binding applies exclusively to assets assigned to the Character subject type, remaining unavailable for items, costumes, scenes, or animal categories. You can bind a voice by uploading an external audio track, selecting a pre-recorded option from the Kling Voice Library, or choosing to leave the character without a voice.
+
+For voice binding, the user guide FAQ gives 5 to 30 seconds of audio.
+
+In Kling 3.0 Omni, creators can also generate a character element directly from a short reference video clip. The user guide FAQ specifies uploading a video between 3 and 8 seconds in length featuring a single visible character. Kling extracts both the visual appearance and the native spoken voice from the footage, giving you the option to keep that native voice or replace it.
+
+Building a Character From a Video Clip
+
+Kling 3.0 Omni can build a character element directly from a short video clip of a single character, with voice consistency included. According to the Kling AI element library user guide, you can upload or record a 3 to 8 second clip. The model extracts the appearance and the native voice from the footage, giving you the choice to keep that voice or replace it.
+
+This changes series planning because a character no longer needs photos: a 3 to 8 second clip can supply both appearance and voice, and voices can be bound to either video or multi-image character elements, so photo-built and clip-built characters can appear in the same series. Element caps apply per generation (4 total when the input includes a video, up to 7 without one), so count the elements in each shot.
+
+- Voices can be bound to video or multi-image character elements.
+- Video generation supports up to 7 reference characters, and image generation supports up to 10.
+- Video 3.0 Omni or Video O1 allows 4 total elements per generation with a video input, or up to 7 elements without a video.
+- In Video 3.0, you can add up to 3 additional bound elements using a start frame or start and end frames.
+- The documentation does not state a maximum output duration for generations.
+
+Planning an AI Series With Character Photos Across Many Clips
+
+"In our view, keep one element per recurring character, reuse the same main image in every shot, and write each shot as its own prompt. Prompt text alone drifts across scenes, so reusing the same main image keeps the look stable between clips."
+
+Cost and Alternatives to Kling: production expenses depend on subscription tier and credits consumed by scene iterations (page links out to its own Kling pricing analysis and generator comparisons).
+
+Frequently Asked Questions
+
+Q: How many photos do I need per character?
+A: A multi-image element in the Kling Element Library requires at least 2 reference images and accepts up to 4 total photos. Kling recommends using one front-facing portrait as the main image to achieve higher consistency, followed by 1 to 3 supplementary images showing different angles or specific details. If you only have one photo, you can use the AI multi-view feature to generate additional perspective angles.
+
+Q: Can I give a character a voice?
+A: Yes, you can bind a voice to any Character element in Kling by uploading an audio file between 5 and 30 seconds long or by choosing one from the Voice Library. In Kling 3.0 Omni, you can also create an element from a 3 to 8 second video clip of a single subject, which extracts the character appearance and native voice automatically.
+
+Q: How many characters can appear in one video?
+A: The limit counts all elements together, so characters share it with props, costumes and scenes. In Video 3.0 Omni or Video O1, you can include up to 4 elements total if your input contains a reference video, or up to 7 elements total if your generation does not include an input video. For image generations in Image 3.0 Omni or Image O1, you can use up to 10 combined images and elements.
+
+Q: Is creating an element free?
+A: Yes, creating an element in the Kling Element Library is free. However, generating additional perspective angles using the AI multi-view tool costs non-members 5 credits per generation, while members receive 3 free daily uses before paying 5 credits per run.
+
+Additional Details
+- Name: Make an AI Series With Character Photos
+- Description: Learn how to make an AI series with character photos using the Kling Element Library to keep recurring characters consistent across video generations.
+- Published: 2026-10-16

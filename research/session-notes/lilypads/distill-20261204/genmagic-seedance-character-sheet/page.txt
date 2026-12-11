@@ -1,0 +1,82 @@
+Seedance Character Sheet (2026): Consistent Characters | GenMagic
+URL: https://genmagic.co/blog/seedance-character-sheet
+Published: 2026-11-11. Updated: 2026-12-03.
+(Note: fetched via browser text extraction; the site blocks plain curl behind a Vercel security checkpoint.)
+
+Seedance follows a character sheet passed as a reference image: in our test of four video models on one sheet, Seedance 2.0 Mini stayed closest to it. What makes it work is a clean sheet (one character, three views, a plain background), a prompt that says what each picture is for, and the same sheet in every clip. The character has to be drawn, animated or 3D: Seedance turns down photos of real people.
+
+A note on who wrote this: GenMagic runs Seedance 2.0, 2.0 Mini, 2.0 Fast and 2.5 next to the other reference models, from one balance. The test below was run in its studio on October 29, 2026; the episode was made from the same sheet on November 6.
+
+## Make the sheet
+
+A sheet for a video model is not an artist's model sheet. Twenty small panels of expressions, props and colour swatches read as one cluttered picture with twenty tiny faces. What Seedance follows best is one character, large, in a few views:
+
+- Three views, full body: front, side and back (or front, three-quarter and side), in a neutral standing pose.
+- One character per sheet. Two people on one sheet get merged.
+- A plain light background and even light, so nothing in the sheet competes with the character.
+- The outfit of the series. If the character changes clothes in an episode, make a second sheet for that outfit.
+- Drawn, painted, anime or 3D, never a photo of a real person.
+
+The sheet prompt we use, in an image model that is good at keeping one subject consistent (we made the test's sheet with Nano Banana 2.1, at $0.058 an image today):
+
+> Character sheet of [describe your character: age, hair, clothes and one detail people remember]. Full body, shown from the front, the side and the back, standing in a neutral pose, on a plain light grey background with even light. Animated film style.
+
+Swap "Animated film style" for "stylized 3D animation, soft family-film lighting" or "anime, cel shading, clean line art" to set the look of the whole series; describe the look rather than naming a studio, which Seedance turns down. Generate a few, pick the one you would be happy to see in every clip, and keep that exact file: every clip of the series starts from it.
+
+## Use the sheet in Seedance
+
+Attach the sheet as a reference image, not as the opening frame. As an opening frame, the clip starts on the sheet itself; as a reference, Seedance builds a new scene and keeps the character in it.
+
+Then write the prompt in this order:
+
+1. Say what each picture is. "Image 1 is Mia's character sheet." With several pictures, one line each: "Image 2 is the workshop."
+2. Say what to take from it. "Keep Mia's face, curly red hair, round green glasses and yellow raincoat exactly as in Image 1."
+3. The shot: who does what, where, and how the camera moves, in one or two sentences.
+4. The style, the same words in every clip of the series.
+
+> Image 1 is Mia's character sheet. Keep Mia's face, curly red hair, round green glasses and yellow raincoat exactly as in Image 1. Mia walks into a cozy wooden workshop, picks up a small brass gear from the workbench and holds it up to the camera with a big smile. Slow push-in. Animated film style, warm light.
+
+Test result (Oct 29, 2026): both clips 5 seconds, 720p, no sound, the sheet passed as a reference.
+- Seedance 2.0 Mini: closest to the sheet, the most cinematic camera. Cost in the test $0.50; price today $0.57.
+- Wan 3.0: faithful, simpler staging, clips up to 30 s with sound. Cost in the test $0.55; price today $0.45.
+
+What breaks it:
+- A prompt that re-describes the character differently from the sheet ("a blonde girl" with a red-haired sheet). Describe what must stay, not a new look.
+- Long, busy shots. Keep each clip to one action; the character drifts more over long takes with many things happening.
+- A new sheet every time. Regenerating the sheet between episodes gives you a slightly different character each time.
+
+## Several characters in one scene
+
+Seedance 2.0 takes several reference pictures at once (ByteDance's technical paper describes up to 9 images). Give each character their own sheet and name them all:
+
+> Image 1 is Mia's character sheet. Image 2 is Theo's character sheet. Image 3 is the workshop. Keep Mia and Theo exactly as in their sheets. Mia hands Theo the brass gear; he turns it over, then laughs. Medium shot, the workshop from Image 3 behind them. Animated film style, warm light.
+
+- One sheet per character, never two characters on one sheet.
+- A place reference (a drawing or render of the set) keeps the background the same between clips too.
+- Keep the cast small per shot: two or three characters is where references hold best.
+
+## A whole series from one sheet
+
+- The same sheet file, every clip, and the same style words at the end of every prompt.
+- Draft on Seedance 2.0 Mini or Fast, then make the shots you keep on Seedance 2.0 or 2.5 (2.5 makes takes of up to 30 seconds).
+- Continue a shot from its last frame when the next clip should pick up exactly where the last ended.
+- Automate it once the look is settled: an n8n template turns a short brief from a form into an episode (writes the script, draws the character sheet once, makes a keyframe and a 5-second clip per scene from that sheet, adds a voiceover per scene, saves to Google Drive).
+
+## What an episode costs
+
+Prices for a 60-second episode made of twelve 5-second shots, without sound (GenMagic balance prices):
+- Seedance 2.0 Mini: $0.25 per 5s shot at 480p; $3.03 per episode at 480p; $6.80 at 720p.
+- Seedance 2.0 Fast: $0.40; $4.84; $10.89.
+- Seedance 2.0: $0.50; $6.05; $13.61.
+- Seedance 2.5: $0.77; $9.25; $20.80.
+Count on a few retakes per episode. Top-ups start at $5 and never expire; a new account gets $0.50 of free credit once its email is verified.
+
+## Questions
+
+- Does Seedance accept a character sheet as a reference? Yes. Seedance 2.0, 2.0 Mini, 2.0 Fast and 2.5 take a character sheet as a reference image. In our test of four reference models on one sheet, Seedance 2.0 Mini stayed closest to it.
+- What should a character sheet for Seedance look like? One character, full body, in three views (front, side, back), on a plain light background with even light, in the style of the series. Leave out expression grids, props and colour swatches.
+- How do I keep a character consistent in Seedance? Use the same sheet file in every clip, say in the prompt what the sheet is and what must stay the same, keep each shot to one action, and end every prompt with the same style words.
+- Can I use a photo of a real person as the character? Not in Seedance: it turns down photos of real people. Use a drawn or 3D version of the character, or Wan 3.0 or Kling 3.0, which take real photos.
+- How many characters can Seedance keep in one scene? ByteDance describes up to 9 reference images for Seedance 2.0. In practice, two or three characters per shot, each with their own sheet, hold best.
+- Should I pass the sheet as the first frame or as a reference? As a reference. As a first frame, the clip opens on the sheet itself instead of on your scene.
+- Which Seedance model is best for a series? Seedance 2.0 Mini or Fast for drafts and most shots, Seedance 2.0 or 2.5 for the shots that matter most; 2.5 for single takes longer than 15 seconds.

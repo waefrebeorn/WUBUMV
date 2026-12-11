@@ -1,0 +1,5 @@
+# Shipping timing controls — index
+- Veo 3.1: fixed 8s, first/last frame, ingredients, extension; duration 4/6/8 in some API wrappers. Sources: https://picir.ai/m/veo/veo-3-1 , https://www.aifreeapi.com/en/posts/veo-3-1-modes-tutorial , https://docs.magnific.com/api-reference/image-to-video/veo-3-1/overview
+- Seedance 2.5: 4-30s, integer-second timestamps Shot (0-3s) etc; 2.0 ignores timestamps and vendor warned precise timing unstable. Sources: https://omniakey.com/blog/seedance-2-5-prompt-guide , https://ofox.ai/blog/how-to-use-seedance-2-5-prompts-timestamps-cost-2026/ , https://fuser.studio/articles/seedance-2-5-prompt-guide
+- Veo audio guides: tone influences pacing, keep dialogue short/one line, speech competes with clip length. https://www.bottlerocketcontent.com/veo-3-1s-native-audio-explained-what-it-does-and-why-it-changes-the-workflow/ , https://eastondev.com/blog/en/posts/ai/20251207-veo3-audio-generation-guide/
+- Kling lip sync/avatar: audio 2-60s web, video 2-10s API asymmetry; avatar length follows audio, up to 5 min in one guide. https://invideo.io/blog/ai-lipsync-models/ , https://www.kling4.co/blog/kling-lip-sync-guide-2026

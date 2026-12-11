@@ -1,0 +1,19 @@
+# Key findings — read 2026-12-05, sources in report.md Sources
+- Groq free (Nov 2026): gpt-oss-120b/20b + qwen3.8-27b 30RPM/1000RPD/8K TPM/200K TPD; Whisper 20RPM/2000RPD/8h/day; Orpheus TTS 10RPM/100RPD/3.6K TPD, 200char cap; Prompt Guard 14,400RPD. Llama chat models LEFT free tier 16 Aug 2026.
+- Cerebras: NO permanent free tier since 16 Jul 2026 — $5 trial, 30 days, REQUIRES verified payment method. Fails operator no-card rule.
+- Mistral: free Experiment API REMOVED early Nov 2026; Free plan = browser only, no API access.
+- HF Inference Providers: free = $0 credits (was $0.10/mo); calls 402 without purchase. PRO $9/mo for $2.
+- Gemini free: CONFLICTING by date — mid-2026 Flash 1,500 RPD; Dec 3 2026 AI Studio capture: flagship Flash/Hydrogen 20 RPD, Flash-Lite 500 RPD, 5-10 RPM/250K TPM, per-project. Data used for training on free tier.
+- Cloudflare Workers AI: 10,000 neurons/day, no card, OpenAI-compat /ai/v1 for chat+embeddings; full modality catalog.
+- SambaNova free (no card linked): 20 RPM/20 RPD/200K TPD per model, preview/eval only.
+- Cohere trial key: 1,000 calls/mo total, 20 chat RPM, embed 2,000 inputs/min, rerank 10/min — NON-commercial/production prohibited.
+- GitHub Models: Low 15RPM/150RPD, High 10/50, reasoning 1/8, 8K in/4K out caps, prototyping only; one tracker says retiring/closed to new users — conflicting.
+- Kilo gateway: anonymous 200 req/hr/IP, :free models may train on prompts. Requesty: 200 RPD free models, no card.
+- OpenRouter free non-chat (28 Nov–4 Dec 2026): embeds nemotron-3/3.5-embed-1b/8b:free, rerank nemotron-3.5-rerank-8b:free, TTS fish s2.1-pro-free/s3-pro, heygen voice, STT fish transcribe-2-pro. Chat list rotated: Inkling/Nemotron Super etc paid by late Nov per daily checker.
+- NIM: up to 40 RPM, phone no card, base integrate.api.nvidia.com/v1, EVAL ONLY terms, catalog churns with EOL/410 dates.
+- Search: Tavily 1,000cr/mo no card; Exa $10/mo no card (~2,500 Lite); Firecrawl 1,000cr/mo no card (Hermes default backend); Brave $5cr/mo BUT card required; Serper 2,500 one-time; Jina Reader 20 RPM no key / 500 RPM +10M tokens with free key; DDG MCP no key; keyless MCPs: Exa, Tavily, Parallel, You.com free 100/day.
+- Hermes native: web backends firecrawl|tavily|exa|parallel; TTS edge default free no key; STT groq option native; memory providers honcho/hindsight/supermemory/mem0/openviking/holographic/byterover/retaindb, ONE active; Pollinations image_gen plugin native, no key watermarked route; cron built-in; fallback_providers + credential pools + auxiliary slots; custom provider = base_url+key_env.
+- Memory free: Holographic = local SQLite, no key/no LLM/no network — best free fit. Hindsight self-host MIT best benchmarks, needs own LLM. Mem0 Hobby free (10K adds/1K retrieval Oct snapshot vs 50K/10K later snapshot — conflict). Supermemory $5cr/mo. Honcho self-host free AGPL, cloud $2/1M tokens.
+- Vector: Qdrant Cloud free forever 1GB RAM/4GB disk (suspends after idle in some snapshots); self-host free. Pinecone Starter 2GB/1M reads/2M writes mo. Turso 100DB/5GB/500M reads. Neon pgvector 1GB/proj.
+- Uptime: healthchecks free 20 checks; cron-job.org free fair-use 1-min; UptimeRobot free 50 monitors 5-min but NO heartbeat on free.
+- Academic: arXiv no key 1 req/3s; S2 no-key shared pool 100/5min, frequent 429, key raises; Crossref polite ~5-10/s; OpenAlex since Feb 2026 metered ~$1/day with free key (~1,000 searches), $0.10/day keyless; PubMed 3/s no key 10/s with; Unpaywall 100K/day w/ email; GitHub API 60/hr unauth, 5,000/hr auth.

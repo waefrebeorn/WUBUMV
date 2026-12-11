@@ -1,0 +1,21 @@
+RETRIEVAL LOG — https://x.com/soundboostcom (X profile page)
+Attempted 2026-12-05, item 145 of the distill queue. No profile content was retrieved on any route.
+
+Route 1 — FxTwitter API profile endpoint via curl (https://api.fxtwitter.com/soundboostcom):
+Returned a Cloudflare "Just a moment..." challenge page (HTTP 403). No profile data.
+
+Route 2 — FxTwitter API profile endpoint via text fetch, four casings:
+- https://api.fxtwitter.com/soundboostcom → 404
+- https://api.fxtwitter.com/SoundBoostCom → 404
+- https://api.fxtwitter.com/Soundboostcom → 404
+- https://api.fxtwitter.com/SOUNDBOOSTCOM → 404
+(The route is casing-flaky for other handles in this queue; all four casings were tried here and all returned 404.)
+
+Route 3 — Internet Archive (Wayback Machine):
+- Availability API for x.com/soundboostcom: no archived snapshots.
+- CDX search for twitter.com/soundboostcom: no captures.
+
+Route 4 — other public sites:
+The bio could not be read, so no bio-linked site could be identified from the profile itself. The domain matching the handle, soundboost.com, was fetched as a check: it is "SoundBoost.ai", an AI audio-mastering service (algorithmic mastering, A/B comparison against the original mix, "Mastering Engine v3.5" with six named AI mastering personas, prompt-to-mastering). Whether that service is the operation behind the @soundboostcom X account could NOT be confirmed from anything retrieved in this pass, so no content from that site is attributed to the account in the distill.
+
+Result: documented retrieval failure. Bio, display name, follower/post counts, linked sites, and feed content all remain unknown from this pass.

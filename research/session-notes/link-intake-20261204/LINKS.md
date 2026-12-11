@@ -1,0 +1,198 @@
+# Link intake — 2026-11-29 → 2026-12-04 (Telegram msgs 1305+)
+
+Sent during the token outage; drained 2026-12-04. Deduplicated by status id.
+Status: QUEUED → STUDYING → STUDIED (SOURCES #) → BACKED UP
+
+- [ ] msg 1325 — @justblox12 — https://x.com/justblox12/status/2126798784525197705 — STUDIED (SOURCES #168) → BACKED UP
+- [ ] msg 1326 — @stellan628605 — https://x.com/stellan628605/status/2126721071944700162 — STUDIED (SOURCES #162) → BACKED UP fbf2c122
+- [ ] msg 1327 — @stellan628605 — https://x.com/stellan628605/status/2126681466386133120 — STUDIED (SOURCES #163) → BACKED UP fbf2c122
+- [ ] msg 1328 — @justblox12 — https://x.com/justblox12/status/2126513012693762196 — STUDIED (SOURCES #169) → BACKED UP
+- [ ] msg 1329 — @stellan628605 — https://x.com/stellan628605/status/2126714901603422651 — STUDIED (SOURCES #166) → BACKED UP
+- [ ] msg 1330 — @creativestorytv — https://x.com/creativestorytv/status/2126813386591891622 — STUDIED (SOURCES #160) → BACKED UP fbf2c122
+- [ ] msg 1331 — @aesthetic_misss — https://x.com/aesthetic_misss/status/2126455031842984168 — STUDIED (SOURCES #167) → BACKED UP
+- [ ] msg 1332 — @kennedy_ortiz9 — https://x.com/kennedy_ortiz9/status/2126654313925865484 — STUDIED (SOURCES #164) → BACKED UP
+- [ ] msg 1333 — @clipcraft7 — https://x.com/clipcraft7/status/2126665252196483558 — STUDIED (SOURCES #158) → BACKED UP 0fc92888
+- [ ] msg 1334 — @hisytstory — https://x.com/hisytstory/status/2126693094540148864 — STUDIED (SOURCES #165) → BACKED UP
+- [ ] msg 1335 — @shahzaibazhar08 — https://x.com/shahzaibazhar08/status/2126601137331794285 — STUDIED (SOURCES #170) → BACKED UP
+- [ ] msg 1336 — @seb_254_clark — https://x.com/seb_254_clark/status/2126735213120368836 — UNREACHABLE (404 on all routes, documented + backed up 2026-12-04)
+- [ ] msg 1337 — @creativestorytv — https://x.com/creativestorytv/status/2126843590177358113 — STUDIED (SOURCES #161) → BACKED UP fbf2c122
+- [ ] msg 1338 — @clipcraft7 — https://x.com/clipcraft7/status/2126714565001900504 — STUDIED (SOURCES #159) → BACKED UP 0fc92888
+- [ ] msg 1339 — @jizelle_patriot — https://x.com/jizelle_patriot/status/2125982318125092975/video/1 — STUDIED (SOURCES #171) → BACKED UP
+- [ ] msg 1340 — @stellan628605 — https://x.com/stellan628605/status/2126601483156422955 — STUDIED (SOURCES #172) → BACKED UP
+- [ ] msg 1341 — @justblox12 — https://x.com/justblox12/status/2126687596768288845 — STUDIED (SOURCES #173) → BACKED UP
+- [ ] msg 1342 — @creativestorytv — https://x.com/creativestorytv/status/2126692605593616741 — STUDIED (SOURCES #174) → BACKED UP
+- [ ] msg 1343 — @jizelle_patriot — https://x.com/jizelle_patriot/status/2126706125932478967/video/1 — STUDIED (SOURCES #175) → BACKED UP
+- [ ] msg 1344 — @clipcraft7 — https://x.com/clipcraft7/status/2126648600859967769 — STUDIED (SOURCES #176) → BACKED UP
+- [ ] msg 1345 — @stellan628605 — https://x.com/stellan628605/status/2126678403835441588 — STUDIED (SOURCES #179) → BACKED UP
+- [ ] msg 1346 — @_robloxstories — https://x.com/_robloxstories/status/2126671692382478346 — STUDIED (SOURCES #180) → BACKED UP
+- [ ] msg 1347 — @fancyfoodmart — https://x.com/fancyfoodmart/status/2126715010172805632 — STUDIED (SOURCES #177) → BACKED UP
+- [ ] msg 1348 — @0xfrosteeze — https://x.com/0xfrosteeze/status/2126589838484713896 — STUDIED (SOURCES #178) → BACKED UP
+- [ ] msg 1349 — @clipcraft7 — https://x.com/clipcraft7/status/2126720969486033137 — STUDIED (SOURCES #181) → BACKED UP
+- [ ] msg 1350 — @phiolanos — https://x.com/phiolanos/status/2126576120934085103 — STUDIED (SOURCES #182) → BACKED UP
+- [ ] msg 1351 — @creativestorytv — https://x.com/creativestorytv/status/2126602001920250055 — STUDIED (SOURCES #185) → BACKED UP
+- [ ] msg 1352 — @bueze006 — https://x.com/bueze006/status/2126780966052241780 — STUDIED (SOURCES #186) → BACKED UP
+- [ ] msg 1353 — @_robloxstories — https://x.com/_robloxstories/status/2126822093870264641 — STUDIED (SOURCES #183) → BACKED UP
+- [ ] msg 1354 — @stellan628605 — https://x.com/stellan628605/status/2126405558899216422 — STUDIED (SOURCES #184) → BACKED UP
+- [ ] msg 1355 — @bueze006 — https://x.com/bueze006/status/2126922008784957880 — STUDIED (SOURCES #188) → BACKED UP
+- [ ] msg 1356 — @phiolanos — https://x.com/phiolanos/status/2126899903893045316 — UNREACHABLE (documented, backed up)
+- [ ] msg 1357 — @memebomba — https://x.com/memebomba/status/2126553090916524371/video/1 — STUDIED (SOURCES #189) → BACKED UP
+- [ ] msg 1358 — @boss_bee_ — https://x.com/boss_bee_/status/2126590029917233400 — STUDIED (SOURCES #190) → BACKED UP
+- [ ] msg 1359 — @austine1134 — https://x.com/austine1134/status/2126730290638795213/video/1 — STUDIED (SOURCES #187) → BACKED UP
+- [ ] msg 1360 — @bueze006 — https://x.com/bueze006/status/2126601101835186397/video/1 — UNREACHABLE (documented, backed up)
+- [ ] msg 1361 — @kennedy_ortiz9 — https://x.com/kennedy_ortiz9/status/2126893275324031200/video/1 — STUDIED (SOURCES #193) → BACKED UP
+- [ ] msg 1362 — @creativestorytv — https://x.com/creativestorytv/status/2126752990786642168 — STUDIED (SOURCES #194) → BACKED UP
+- [ ] msg 1363 — @aesthetic_misss — https://x.com/aesthetic_misss/status/2126904197442355448 — STUDIED (SOURCES #195) → BACKED UP
+- [ ] msg 1364 — @buihe16332 — https://x.com/buihe16332/status/2126601558032847011/video/1 — STUDIED (SOURCES #196) → BACKED UP
+- [ ] msg 1365 — @thatchaosgirl9 — https://x.com/thatchaosgirl9/status/2126807147506008229 — STUDIED (SOURCES #191) → BACKED UP
+- [ ] msg 1366 — @jizelle_patriot — https://x.com/jizelle_patriot/status/2125777040792301995/video/1 — STUDIED (SOURCES #192) → BACKED UP
+- [ ] msg 1367 — @roxisstory — https://x.com/roxisstory/status/2126759331035258969/video/1 — STUDIED (SOURCES #199) → BACKED UP
+- [ ] msg 1368 — @stellan628605 — https://x.com/stellan628605/status/2126650258956620254 — STUDIED (SOURCES #200) → BACKED UP
+- [ ] msg 1369 — @deankouu — https://x.com/deankouu/status/2126746431084270011 — STUDIED (SOURCES #201) → BACKED UP
+- [ ] msg 1370 — @creativestorytv — https://x.com/creativestorytv/status/2126903987953893776/video/1 — STUDIED (SOURCES #202) → BACKED UP
+- [ ] msg 1371 — @jizelle_patriot — https://x.com/jizelle_patriot/status/2126585636593553850 — STUDIED (SOURCES #197) → BACKED UP
+- [ ] msg 1372 — @buihe16332 — https://x.com/buihe16332/status/2126723241301397666 — STUDIED (SOURCES #198) → BACKED UP
+- [ ] msg 1373 — @boss_bee_ — https://x.com/boss_bee_/status/2126721885828456580 — STUDIED (SOURCES #207) → BACKED UP
+- [ ] msg 1374 — @bakkarabua67929 — https://x.com/bakkarabua67929/status/2126801306606321909 — STUDIED (SOURCES #208) → BACKED UP
+- [ ] msg 1375 — @clipcraft7 — https://x.com/clipcraft7/status/2126609089446695133 — STUDIED (SOURCES #203) → BACKED UP
+- [ ] msg 1376 — @buihe16332 — https://x.com/buihe16332/status/2126902804023275971 — STUDIED (SOURCES #204) → BACKED UP
+- [ ] msg 1377 — @thecontentlab01 — https://x.com/thecontentlab01/status/2126728711999566117 — STUDIED (SOURCES #205) → BACKED UP
+- [ ] msg 1378 — @pur_chos — https://x.com/pur_chos/status/2126965347412754601 — STUDIED (SOURCES #206) → BACKED UP
+- [ ] msg 1379 — @robbercat_sol — https://x.com/robbercat_sol/status/2126948749117464821 — STUDIED (SOURCES #209) → BACKED UP
+- [ ] msg 1380 — @bakkarabua67929 — https://x.com/bakkarabua67929/status/2126707689711415419 — STUDIED (SOURCES #210) → BACKED UP
+- [ ] msg 1381 — @katheri23760769 — https://x.com/katheri23760769/status/2126918060712099998 — STUDIED (SOURCES #211) → BACKED UP
+- [ ] msg 1382 — @aesthetic_misss — https://x.com/aesthetic_misss/status/2126946000396857646 — STUDIED (SOURCES #212) → BACKED UP
+- [ ] msg 1383 — @stellan628605 — https://x.com/stellan628605/status/2126976472384713071 — STUDIED (SOURCES #213) → BACKED UP
+- [ ] msg 1384 — @fancyfoodmart — https://x.com/fancyfoodmart/status/2126917972492956145 — STUDIED (SOURCES #214) → BACKED UP
+- [ ] msg 1385 — @pur_chos — https://x.com/pur_chos/status/2126927347597406560 — STUDIED (SOURCES #215) → BACKED UP
+- [ ] msg 1386 — @kennedy_ortiz9 — https://x.com/kennedy_ortiz9/status/2126749862251417653 — STUDIED (SOURCES #216) → BACKED UP
+- [ ] msg 1387 — @thatchaosgirl9 — https://x.com/thatchaosgirl9/status/2126709684027662762 — STUDIED (SOURCES #219) → BACKED UP
+- [ ] msg 1388 — @ajoksmama — https://x.com/ajoksmama/status/2126693194985320782 — STUDIED (SOURCES #220) → BACKED UP
+- [ ] msg 1389 — @mviews3 — https://x.com/mviews3/status/2126958079334125826 — STUDIED (SOURCES #217) → BACKED UP
+- [ ] msg 1390 — @roxisstory — https://x.com/roxisstory/status/2126622797761847477 — STUDIED (SOURCES #218) → BACKED UP
+- [ ] msg 1391 — @jizelle_patriot — https://x.com/jizelle_patriot/status/2126936800812003807 — STUDIED (SOURCES #225) → BACKED UP
+- [ ] msg 1392 — @will4money — https://x.com/will4money/status/2126637254466568515 — STUDIED (SOURCES #226) → BACKED UP
+- [ ] msg 1393 — @zarnab_with_ai — https://x.com/zarnab_with_ai/status/2126866890593333416 — STUDIED (SOURCES #223) → BACKED UP
+- [ ] msg 1394 — @kennedy_ortiz9 — https://x.com/kennedy_ortiz9/status/2126930932804575477 — STUDIED (SOURCES #224) → BACKED UP
+- [ ] msg 1395 — @zartashw3 — https://x.com/zartashw3/status/2126744358758318104 — STUDIED (SOURCES #221) → BACKED UP
+- [ ] msg 1396 — @loverwandatours — https://x.com/loverwandatours/status/2126708346505834922 — STUDIED (SOURCES #222) → BACKED UP
+- [ ] msg 1397 — @kennedy_ortiz9 — https://x.com/kennedy_ortiz9/status/2126979976503460070 — STUDIED (SOURCES #227) → BACKED UP
+- [ ] msg 1398 — @94lisc — https://x.com/94lisc/status/2126773120988016725 — STUDIED (SOURCES #228) → BACKED UP
+- [ ] msg 1399 — @creativestorytv — https://x.com/creativestorytv/status/2126873786276368805 — STUDIED (SOURCES #231) → BACKED UP
+- [ ] msg 1400 — @aesthetic_misss — https://x.com/aesthetic_misss/status/2127013320175874111 — STUDIED (SOURCES #232) → BACKED UP
+- [ ] msg 1401 — @stellan628605 — https://x.com/stellan628605/status/2126996396918308958 — STUDIED (SOURCES #229) → BACKED UP
+- [ ] msg 1402 — @kennedy_ortiz9 — https://x.com/kennedy_ortiz9/status/2127019419805298922 — STUDIED (SOURCES #230) → BACKED UP
+- [ ] msg 1403 — @creativestorytv — https://x.com/creativestorytv/status/2126994585570132351 — STUDIED (SOURCES #237) → BACKED UP
+- [ ] msg 1404 — @aesthetic_misss — https://x.com/aesthetic_misss/status/2127131264264401036 — STUDIED (SOURCES #238) → BACKED UP
+- [ ] msg 1405 — @seb_254_clark — https://x.com/seb_254_clark/status/2127084966903521536 — STUDIED (SOURCES #233) → BACKED UP
+- [ ] msg 1406 — @creativestorytv — https://x.com/creativestorytv/status/2127145577892761877/video/1 — STUDIED (SOURCES #234) → BACKED UP
+- [ ] msg 1565 — @_robloxstories — https://x.com/_robloxstories/status/2128211096561721528 — STUDIED (SOURCES #235) → BACKED UP
+- [ ] msg 1566 — @clipcraft7 — https://x.com/clipcraft7/status/2128108720404021526 — STUDIED (SOURCES #236) → BACKED UP
+- [ ] msg 1567 — @justblox12 — https://x.com/justblox12/status/2128016559650287980/video/1 — STUDIED (SOURCES #239) → BACKED UP
+- [ ] msg 1568 — @okonkwojac30717 — https://x.com/okonkwojac30717/status/2128148155094995284 — STUDIED (SOURCES #240) → BACKED UP
+- [ ] msg 1569 — @clipcraft7 — https://x.com/clipcraft7/status/2128031258634485905 — STUDIED (SOURCES #243) → BACKED UP
+- [ ] msg 1570 — @creativestorytv — https://x.com/creativestorytv/status/2128127047046431062 — STUDIED (SOURCES #244) → BACKED UP
+- [ ] msg 1571 — @clipcraft7 — https://x.com/clipcraft7/status/2128244973833171219 — STUDIED (SOURCES #241) → BACKED UP
+- [ ] msg 1572 — @pur_chos — https://x.com/pur_chos/status/2127933840094289989 — STUDIED (SOURCES #242) → BACKED UP
+- [ ] msg 1573 — @0xfrosteeze — https://x.com/0xfrosteeze/status/2128065156449980440 — STUDIED (SOURCES #249) → BACKED UP
+- [ ] msg 1574 — @clipcraft7 — https://x.com/clipcraft7/status/2128100200707207599 — STUDIED (SOURCES #250) → BACKED UP
+- [ ] msg 1575 — @clipcraft7 — https://x.com/clipcraft7/status/2128113047587697098/video/1 — STUDIED (SOURCES #247) → BACKED UP
+- [ ] msg 1576 — @pur_chos — https://x.com/pur_chos/status/2128072534134566968/video/1 — STUDIED (SOURCES #248) → BACKED UP
+- [ ] msg 1577 — @pur_chos — https://x.com/pur_chos/status/2128175440108060956 — STUDIED (SOURCES #245) → BACKED UP
+- [ ] msg 1578 — @memebomba — https://x.com/memebomba/status/2128219110123384930 — STUDIED (SOURCES #246) → BACKED UP
+- [ ] msg 1579 — @seb_254_clark — https://x.com/seb_254_clark/status/2128117745346916429 — STUDIED (SOURCES #252) → BACKED UP
+- [ ] msg 1580 — @techiadaily — https://x.com/techiadaily/status/2128158411363618995/video/1 — STUDIED (SOURCES #253) → BACKED UP
+- [ ] msg 1581 — @nancyjosep45957 — https://x.com/nancyjosep45957/status/2127988214115795063 — UNREACHABLE (FxTwitter 404 twice + vxtwitter fail; failure documented in study folder)
+- [ ] msg 1582 — @ijeonguu — https://x.com/ijeonguu/status/2128027130420449737/video/1 — STUDIED (SOURCES #251) → BACKED UP
+- [ ] msg 1583 — @shahzaibazhar08 — https://x.com/shahzaibazhar08/status/2127984168021930325 — STUDIED (SOURCES #254) → BACKED UP
+- [ ] msg 1584 — @ijeonguu — https://x.com/ijeonguu/status/2128026802929168454 — STUDIED (SOURCES #255) → BACKED UP
+- [ ] msg 1585 — @majestyurl — https://x.com/majestyurl/status/2127840121210998950/video/1 — STUDIED (SOURCES #256) → BACKED UP
+- [ ] msg 1586 — @austine1134 — https://x.com/austine1134/status/2128184921990766680/video/1 — STUDIED (SOURCES #257) → BACKED UP
+- [ ] msg 1587 — @pur_chos — https://x.com/pur_chos/status/2128130091540701524 — STUDIED (SOURCES #258) → BACKED UP
+- [ ] msg 1588 — @okonkwojac30717 — https://x.com/okonkwojac30717/status/2128027686022922737 — STUDIED (SOURCES #259) → BACKED UP
+- [ ] msg 1589 — @pur_chos — https://x.com/pur_chos/status/2128174995163812138 — STUDIED (SOURCES #260) → BACKED UP
+- [ ] msg 1590 — @eatsimple_x — https://x.com/eatsimple_x/status/2128291457975058898 — STUDIED (SOURCES #261) → BACKED UP
+- [ ] msg 1591 — @clipcraft7 — https://x.com/clipcraft7/status/2128034483123134858 — STUDIED (SOURCES #264) → BACKED UP
+- [ ] msg 1592 — @fasciacompany — https://x.com/fasciacompany/status/2128190183862616174 — STUDIED (SOURCES #265) → BACKED UP
+- [ ] msg 1593 — @gossip_goblin — https://x.com/gossip_goblin/status/2127803936078024793/video/1 — STUDIED (SOURCES #266) → BACKED UP
+- [ ] msg 1594 — @gossip_goblin — https://x.com/gossip_goblin/status/2125261471915385272/video/1 — STUDIED (SOURCES #267) → BACKED UP
+- [ ] msg 1595 — @kurupuri0 — https://x.com/kurupuri0/status/2128093972409258085/video/1 — STUDIED (SOURCES #262) → BACKED UP
+- [ ] msg 1596 — @m00nblada — https://x.com/m00nblada/status/2128254183820173684/video/1 — STUDIED (SOURCES #263) → BACKED UP
+- [ ] msg 1597 — @kurupuri0 — https://x.com/kurupuri0/status/2128109247485677918 — STUDIED (SOURCES #268) → BACKED UP
+- [ ] msg 1598 — @solopopsss — https://x.com/solopopsss/status/2128120755829301258 — STUDIED (SOURCES #269) → BACKED UP
+- [ ] msg 1599 — @kurupuri0 — https://x.com/kurupuri0/status/2128161773186699417 — STUDIED (SOURCES #270) → BACKED UP
+- [ ] msg 1600 — @seb_254_clark — https://x.com/seb_254_clark/status/2128393823059665120 — STUDIED (SOURCES #271) → BACKED UP
+- [ ] msg 1601 — @solopopsss — https://x.com/solopopsss/status/2125935014441554296/video/1 — STUDIED (SOURCES #272) → BACKED UP
+- [ ] msg 1602 — @memesps2 — https://x.com/memesps2/status/2128107911956296167/video/1 — STUDIED (SOURCES #273) → BACKED UP
+- [ ] msg 1603 — @kurupuri0 — https://x.com/kurupuri0/status/2128325056036241658 — STUDIED (SOURCES #274) → BACKED UP
+- [ ] msg 1604 — @devgetsit — https://x.com/devgetsit/status/2128231169065943394 — STUDIED (SOURCES #275) → BACKED UP
+- [ ] msg 1605 — @avaroseekp — https://x.com/avaroseekp/status/2128390967367790704 — STUDIED (SOURCES #276) → BACKED UP
+- [ ] msg 1606 — @artisin_ai — https://x.com/artisin_ai/status/2128217658646839733 — STUDIED (SOURCES #277) → BACKED UP
+- [ ] msg 1607 — @rebel_roblox — https://x.com/rebel_roblox/status/2128178380608864296/video/1 — STUDIED (SOURCES #279) → BACKED UP
+- [ ] msg 1608 — @kurupuri0 — https://x.com/kurupuri0/status/2128373517578375297 — STUDIED (SOURCES #278) → BACKED UP
+- [ ] msg 1609 — @gracepeter89128 — https://x.com/gracepeter89128/status/2128397689075421257 — STUDIED (SOURCES #280) → BACKED UP
+- [ ] msg 1610 — @gracepeter89128 — https://x.com/gracepeter89128/status/2128396856321519827 — STUDIED (SOURCES #281) → BACKED UP
+- [ ] msg 1611 — @no_bodytoldyou — https://x.com/no_bodytoldyou/status/2128120499649572967 — STUDIED (SOURCES #284) → BACKED UP
+- [ ] msg 1612 — @_robloxstories — https://x.com/_robloxstories/status/2128573232357810350 — STUDIED (SOURCES #285) → BACKED UP
+- [ ] msg 1613 — @_robloxstories — https://x.com/_robloxstories/status/2128519536626598319 — STUDIED (SOURCES #282) → BACKED UP
+- [ ] msg 1614 — @seb_254_clark — https://x.com/seb_254_clark/status/2128535182353531154 — STUDIED (SOURCES #283) → BACKED UP
+- [ ] msg 1615 — @beeeeeeeegyoshi — https://x.com/beeeeeeeegyoshi/status/2128227307768959166 — STUDIED (SOURCES #288) → BACKED UP
+- [ ] msg 1616 — @roxisstory — https://x.com/roxisstory/status/2128554674433540470 — STUDIED (SOURCES #289) → BACKED UP
+- [ ] msg 1617 — @bueze006 — https://x.com/bueze006/status/2128443141933928736 — STUDIED (SOURCES #290) → BACKED UP
+- [ ] msg 1618 — @pur_chos — https://x.com/pur_chos/status/2128528813781037257 — STUDIED (SOURCES #291) → BACKED UP
+- [ ] msg 1619 — @_robloxstories — https://x.com/_robloxstories/status/2128536490276008075 — STUDIED (SOURCES #286) → BACKED UP
+- [ ] msg 1620 — @ectoworldoff — https://x.com/ectoworldoff/status/2128599499539145166 — STUDIED (SOURCES #287) → BACKED UP
+- [ ] msg 1621 — @bennettwaisbren — https://x.com/bennettwaisbren/status/2128490689449369902 — STUDIED (SOURCES #296) → BACKED UP
+- [ ] msg 1622 — @clipcraft7 — https://x.com/clipcraft7/status/2128535935759605841 — STUDIED (SOURCES #297) → BACKED UP
+- [ ] msg 1623 — @_robloxstories — https://x.com/_robloxstories/status/2128600159789425017 — STUDIED (SOURCES #157) → BACKED UP 9f1f0eef
+- [ ] msg 1624 — @pur_chos — https://x.com/pur_chos/status/2128403298403381365 — STUDIED (SOURCES #154) → BACKED UP b4baa745
+- [ ] msg 1625 — @clipcraft7 — https://x.com/clipcraft7/status/2128535788316942394 — STUDIED (SOURCES #152) → BACKED UP 4fdb33cc
+- [ ] msg 1626 — @thatchaosgirl9 — https://x.com/thatchaosgirl9/status/2128593588900765740/video/1 — STUDIED (SOURCES #294) → BACKED UP
+- [ ] msg 1627 — @z3pio_ — https://x.com/z3pio_/status/2128483642196271518 — STUDIED (SOURCES #295) → BACKED UP
+- [ ] msg 1628 — @floridamanpig — https://x.com/floridamanpig/status/2128351494025986086 — STUDIED (SOURCES #292) → BACKED UP
+- [ ] msg 1629 — @eggstonite — https://x.com/eggstonite/status/2128588620344836593/video/1 — STUDIED (SOURCES #293) → BACKED UP
+- [ ] msg 1630 — @grindhousfntazy — https://x.com/grindhousfntazy/status/2128508978795815158 — STUDIED (SOURCES #298) → BACKED UP
+- [ ] msg 1631 — @pur_chos — https://x.com/pur_chos/status/2128627646657597807 — STUDIED (SOURCES #155) → BACKED UP b4baa745
+- [ ] msg 1632 — @hebertysales — https://x.com/hebertysales/status/2128497488802054347 — STUDIED (SOURCES #299) → BACKED UP
+- [ ] msg 1633 — @clipcraft7 — https://x.com/clipcraft7/status/2128419947478990860 — STUDIED (SOURCES #153) → BACKED UP 4fdb33cc
+- [ ] msg 1634 — @agbap_s — https://x.com/agbap_s/status/2128285587648004273 — STUDIED (SOURCES #302) → BACKED UP
+- [ ] msg 1635 — @justblox12 — https://x.com/justblox12/status/2128630468145041895 — STUDIED (SOURCES #156) → BACKED UP 9f1f0eef
+- [ ] msg 1636 — @clipcraft7 — https://x.com/clipcraft7/status/2128401288241066454 — STUDIED (SOURCES #303) → BACKED UP
+- [ ] msg 1637 — @nancyjosep45957 — https://x.com/nancyjosep45957/status/2128470418030055523 — STUDIED (SOURCES #300) → BACKED UP
+- [ ] msg 1638 — @eatsimple_x — https://x.com/eatsimple_x/status/2128493459392843995 — STUDIED (SOURCES #301) → BACKED UP
+- [ ] msg 1639 — @hauntedai — https://x.com/hauntedai/status/2128603112491646977/video/1 — STUDIED (SOURCES #306) → BACKED UP
+- [ ] msg 1640 — @clipcraft7 — https://x.com/clipcraft7/status/2128420079490507072 — STUDIED (SOURCES #307) → BACKED UP
+- [ ] msg 1641 — @pounddz — https://x.com/pounddz/status/2128631479836070339 — STUDIED (SOURCES #304) → BACKED UP
+- [ ] msg 1642 — @chetaslua — https://x.com/chetaslua/status/2127470136512954771 — STUDIED (SOURCES #305) → BACKED UP
+- [ ] msg 1643 — @clipcraft7 — https://x.com/clipcraft7/status/2128630738719216063 — STUDIED (SOURCES #308) → BACKED UP
+- [ ] msg 1644 — @seb_254_clark — https://x.com/seb_254_clark/status/2128542300573946013 — STUDIED (SOURCES #309) → BACKED UP
+- [ ] msg 1645 — @averyrunsai — https://x.com/averyrunsai/status/2128502723850985934 — STUDIED (SOURCES #310) → BACKED UP
+- [ ] msg 1646 — @gormtheold25 — https://x.com/gormtheold25/status/2128611093249679746/video/1 — STUDIED (SOURCES #311) → BACKED UP
+- [ ] msg 1647 — @memesps2 — https://x.com/memesps2/status/2128455816802148837/video/1 — STUDIED (SOURCES #312) → BACKED UP
+- [ ] msg 1648 — @pur_chos — https://x.com/pur_chos/status/2128627821358751747 — STUDIED (SOURCES #313) → BACKED UP
+- [ ] msg 1649 — @blvcklightai — https://x.com/blvcklightai/status/2128650371111563456 — STUDIED (SOURCES #314) → BACKED UP
+- [ ] msg 1650 — @clipcraft7 — https://x.com/clipcraft7/status/2128575944269156705/video/1 — STUDIED (SOURCES #315) → BACKED UP
+- [ ] msg 1651 — @explorax_ — https://x.com/explorax_/status/2128532720905011274 — STUDIED (SOURCES #316) → BACKED UP
+- [ ] msg 1652 — @clipcraft7 — https://x.com/clipcraft7/status/2128654929766060228 — STUDIED (SOURCES #317) → BACKED UP
+- [ ] msg 1653 — @slickmanthing — https://x.com/slickmanthing/status/2128623863915303063 — STUDIED (SOURCES #318) → BACKED UP
+- [ ] msg 1654 — @abijoko4 — https://x.com/abijoko4/status/2128414514504954017 — STUDIED (SOURCES #319) → BACKED UP
+- [ ] msg 1655 — @philosophymeme0 — https://x.com/philosophymeme0/status/2128646545025179889/video/1 — STUDIED (SOURCES #320) → BACKED UP
+- [ ] msg 1657 — @0xfrosteeze — https://x.com/0xfrosteeze/status/2128753673652085096 — STUDIED (SOURCES #321) → BACKED UP
+- [ ] msg 1658 — @justblox12 — https://x.com/justblox12/status/2128721459065552947 — STUDIED (SOURCES #322) → BACKED UP
+- [ ] msg 1660 — @_robloxstories — https://x.com/_robloxstories/status/2128850811686191364 — STUDIED (SOURCES #396) → BACKED UP
+- [ ] msg 1661 — @slickmanthing — https://x.com/slickmanthing/status/2128880911420735584 — STUDIED (SOURCES #395) → BACKED UP
+- [ ] msg 1662 — @bueze006 — https://x.com/bueze006/status/2128803608565006775 — STUDIED (SOURCES #397) → BACKED UP
+- [ ] msg 1663 — @moviq_ai — https://x.com/moviq_ai/status/2128740700074246613 — STUDIED (SOURCES #398) → BACKED UP
+- [x] msg 1667 — @clipcraft7 — https://x.com/clipcraft7/status/2128741538649735539 — STUDIED (SOURCES #472) → BACKED UP
+- [x] msg 1668 — @jonmudx — https://x.com/jonmudx/status/2128739048084922487 — STUDIED (SOURCES #471) → BACKED UP
+- [x] msg 1669 — @vybvovision — https://x.com/vybvovision/status/2128857679737282991 — STUDIED (SOURCES #473) → BACKED UP
+- [x] msg 1670 — @boss_bee_ — https://x.com/boss_bee_/status/2128925151135969292 — STUDIED (SOURCES #474) → BACKED UP
+- [ ] msg 1671 — @creativestorytv — https://x.com/creativestorytv/status/2128580035464286629 — STUDIED (SOURCES #512) → BACKED UP
+- [ ] msg 1673 — @_robloxstories — https://x.com/_robloxstories/status/2128899381843697686 — STUDIED (SOURCES #513) → BACKED UP
+- [ ] msg 1674 — @realharderonke — https://x.com/realharderonke/status/2128926937599062185 — STUDIED (SOURCES #514) → BACKED UP
+- [ ] msg 1676 — @clipcraft7 — https://x.com/clipcraft7/status/2128856557941100629 — STUDIED (SOURCES #515) → BACKED UP
+- [ ] msg 1678 — @jonmudx — https://x.com/jonmudx/status/2128863609992417704 — STUDIED (SOURCES #516) → BACKED UP
+- [ ] msg 1679 — @rebel_roblox — https://x.com/rebel_roblox/status/2128845618072445296 — STUDIED (SOURCES #517) → BACKED UP
+- [ ] msg 1682 — @gracepeter89128 — https://x.com/gracepeter89128/status/2129060284908351999 — STUDIED (SOURCES #524) → BACKED UP
+
+- msg 1685 (2026-12-05, Telegram): https://x.com/rebel_roblox/status/2129023013337391455 — STUDIED (SOURCES #556) → BACKED UP
+- msg 1684 (2026-12-05, Telegram): https://x.com/moviq_ai/status/2128889245485908424 — STUDIED (SOURCES #555) → BACKED UP

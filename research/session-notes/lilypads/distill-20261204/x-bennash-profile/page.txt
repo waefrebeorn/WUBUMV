@@ -1,0 +1,103 @@
+RETRIEVAL LOG — https://x.com/BenNash — retrieved 2026-12-05
+Route 1: plain fetch of the profile URL via browser fetch tool — BLOCKED by domain policy (x.com not fetchable that way). Not retried.
+Route 2: FxTwitter API (api.fxtwitter.com/BenNash) — SUCCESS, full profile record (code 200), saved below.
+Route 3: Internet Archive — a snapshot exists (2025-05-22, web.archive.org/web/20250522105718/https://x.com/bennash) but was not needed; the live API record above is newer.
+Route 4: linked profiles — bio links youtube.com/bennash and bennash.com. YouTube channel page fetched (HTTP 200): channel name "Ben Nash", 13.1K subscribers shown in the page data; the video grid did NOT come through on the plain fetch (the /videos page returned a shell without video entries), so no video titles were retrieved. bennash.com fetched: homepage describes him as "FULL STACK CREATOR", "DESIGN • CODE • ART • AI", current focus "AI-Driven Creative Workflow Applications" and "Modular Content & CMS-Driven Platforms", based in Cincinnati, OH; the portfolio is mid-redeploy ("New Portfolio Deploying Soon", Q1 2026), so work samples were not visible.
+No individual X posts were retrieved on any route.
+
+=== FxTwitter API profile record (api.fxtwitter.com/BenNash, code 200) ===
+{
+  "code": 200,
+  "message": "OK",
+  "user": {
+    "screen_name": "bennash",
+    "url": "https://x.com/bennash",
+    "id": "2066761",
+    "followers": 15445,
+    "following": 7195,
+    "likes": 267746,
+    "media_count": 16586,
+    "tweets": 59864,
+    "name": "Ben Nash",
+    "description": "thinking big & iterating daily\ndesigner, developer, artist\nhttp://youtube.com/bennash\nhttp://bennash.com\nhttp://rendergeist.com\nhttp://basiccrop.com\nhttp://basicslice.com\nhttp://basicog.com",
+    "raw_description": {
+      "text": "thinking big & iterating daily\ndesigner, developer, artist\nhttps://t.co/FZGkMmazpG\nhttps://t.co/Kd5k0KyFeE\nhttps://t.co/6qwZdsdReG\nhttps://t.co/fyZcCi1YAD\nhttps://t.co/xwlZmjLhyp\nhttps://t.co/8MofvMFEGX",
+      "facets": [
+        {
+          "type": "url",
+          "indices": [
+            59,
+            82
+          ],
+          "original": "https://t.co/FZGkMmazpG",
+          "replacement": "http://youtube.com/bennash",
+          "display": "youtube.com/bennash"
+        },
+        {
+          "type": "url",
+          "indices": [
+            83,
+            106
+          ],
+          "original": "https://t.co/Kd5k0KyFeE",
+          "replacement": "http://bennash.com",
+          "display": "bennash.com"
+        },
+        {
+          "type": "url",
+          "indices": [
+            107,
+            130
+          ],
+          "original": "https://t.co/6qwZdsdReG",
+          "replacement": "http://rendergeist.com",
+          "display": "rendergeist.com"
+        },
+        {
+          "type": "url",
+          "indices": [
+            131,
+            154
+          ],
+          "original": "https://t.co/fyZcCi1YAD",
+          "replacement": "http://basiccrop.com",
+          "display": "basiccrop.com"
+        },
+        {
+          "type": "url",
+          "indices": [
+            155,
+            178
+          ],
+          "original": "https://t.co/xwlZmjLhyp",
+          "replacement": "http://basicslice.com",
+          "display": "basicslice.com"
+        },
+        {
+          "type": "url",
+          "indices": [
+            179,
+            202
+          ],
+          "original": "https://t.co/8MofvMFEGX",
+          "replacement": "http://basicog.com",
+          "display": "basicog.com"
+        }
+      ]
+    },
+    "location": "Cincinnati",
+    "banner_url": "https://pbs.twimg.com/profile_banners/2066761/1789601749",
+    "avatar_url": "https://pbs.twimg.com/profile_images/1189674361/ben-d_normal.png",
+    "joined": "Sat Mar 24 00:19:23 +0000 2007",
+    "protected": false,
+    "website": {
+      "url": "https://www.bennash.com",
+      "display_url": "bennash.com"
+    },
+    "verification": {
+      "verified": true,
+      "verified_at": null,
+      "type": "individual"
+    }
+  }
+}

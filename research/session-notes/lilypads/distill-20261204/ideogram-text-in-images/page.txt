@@ -1,0 +1,90 @@
+# Text in Images | Ideogram Docs
+Source: https://docs.ideogram.ai/prompting/text-in-images
+Fetched via browser.open, 2026-12-05.
+
+Generate text in Ideogram images using quoted wording and layout instructions. Fix spelling with targeted edits or editable Studio text layers.
+
+Ideogram can put text almost anywhere in an image: a caption over a photo, a headline on a poster, a brand name on a bottle, a slogan on a t-shirt, a title on a book cover or YouTube thumbnail, or the words on a flyer, invitation or greeting card. Put the exact words in quotation marks and describe where they sit.
+
+Prompt:
+> A risograph poster pasted on a sunlit brick wall with text that reads: "Everything you can imagine is real. – Pablo Picasso"
+
+The prompt named the text and where it goes. The model chose the layout and lettering.
+
+## Write the text into the prompt
+
+- **Quote the exact words.** Anything inside quotation marks is text to render. Keep spelling and capitals as you want them to appear.
+- **Mention the text early.** Text named near the start of the prompt comes out more reliably than text added at the end.
+- **Say where it appears.** "Painted across the mural behind the artist" or "curving along the bottom" gives the model a place to put the words.
+- **Keep it short.** Each extra word raises the odds of a typo or a dropped letter. Short phrases work best.
+- **Keep the scene simple.** A busy scene leaves less room for clean lettering.
+
+> On the wall behind the artist, the phrase "Inspire Daily" is painted in large brush strokes across a mural, at the back of a vibrant and creative studio.
+
+> A vintage poster design with the words "Ride Free" curving along the bottom in retro lettering, featuring a smiling woman on a bicycle on a countryside road.
+
+Text can be part of an object, or the object can form the text:
+
+**Text on an object** — *A close-up detailed product photo of a vibrant and energetic baseball cap, featuring a stylish red panda embroidered emblem that exudes vitality. The cap is embroidered with the team's name, "Red Panda," displayed boldly in white bold script font below the sleek red panda design.*
+
+**Text formed by objects** — *A striking photograph in which a glass of milk is placed on a wooden table. A splash of milk comes out of the glass, forming the word "Milk" in a swirly manner just above the glass. The background is blurred but looks like a homely kitchen.*
+
+## Describe the lettering
+
+For generated lettering, describe the weight, shape and mood of the letters rather than relying on a font name to reproduce a particular font file. This differs from a **text layer in Studio**, where you can choose a font and edit the wording directly.
+
+Examples (all: The word "Welcome" written in [style] typeface, in deep forest green on a warm cream background):
+- **bold sans-serif**
+- **ultra thin sans-serif**
+- **serif**
+- **thin rounded bauhaus style**
+- **thin and refined formal script** typeface **with flourishes**
+- **an elongated and artistic 1960's hippie-style**
+
+If you leave the style out, the model picks one that suits the scene. Magic Prompt will also add a fitting style when it expands your prompt.
+
+## More than one block of text
+
+Give each block its own words, style and place. Describe them in reading order, from the top of the image down:
+
+> A vintage jazz poster. At the top, the headline "BLUE NOTE SESSIONS" in large gold serif capitals. Below the trumpeter, "Live jazz every Saturday night" in off-white italic serif. At the bottom, "THE VELVET ROOM" in small gold sans-serif capitals.
+
+Plain text leaves the model to interpret the layout. To describe separate regions more explicitly, use a JSON prompt. On Ideogram 4.5 and 4.0, each text element can have its own `text`, `desc` (how it looks), `color_palette` and `bbox`. These guide the composition; inspect the generated placement and spelling.
+
+## Limits
+
+- **Long passages.** Ideogram handles titles and short blocks well. Add body copy or full documents later in a design tool.
+- **Languages.** Text comes out most accurately in English. Non-Latin scripts and accented letters can come out wrong or not at all.
+
+## Fix misspelled text
+
+An image can still come back with a doubled letter or a missing word. Try these in order:
+
+1. Generate again. Each run gives the text another chance.
+2. Swap long or unusual words for shorter ones.
+3. Fix only the text in Studio, so the rest of the image stays the same.
+
+It's often easier to keep an image whose text is right and fix the scene around it than the other way around.
+
+Once you have an image you like, **Layerize text** in Studio turns its text into editable layers you can retype, move or restyle.
+
+### Fix the text in Studio
+
+1. Open Studio and select **Browse Library**.
+2. Choose the image, or use **Upload image** for a file on your device.
+3. Use **AI edit** to describe the fix, like "change the sign to read Open Daily".
+
+Or use **Select area**: paint over the wrong word and say what it should read. Select area needs a paid plan.
+
+### Generated lettering or an editable text layer?
+
+Use generated lettering when the words should be integrated into a scene, such as a sign, embroidery or painted wall. Use a Studio text layer when the exact wording, font, size or placement needs to remain editable.
+
+For text already baked into an image, try **Layerize text**, then edit the detected layers. If no text layers are created, add a text layer yourself or make a targeted image edit. Detection isn't guaranteed for every decorative or distorted word.
+
+| You want | Use |
+| --- | --- |
+| Words that belong to the scene, such as a sign, embroidery or a painted wall | Generated lettering: put the words in quotation marks in your prompt |
+| Wording, font, size or placement you can keep changing | A text layer in Studio |
+| To fix words already in an image | **Layerize text**, then edit the detected layer |
+| To fix words that Layerize text can't detect | A targeted edit: AI edit or Select area in Studio, or Precise Edit with a mask |

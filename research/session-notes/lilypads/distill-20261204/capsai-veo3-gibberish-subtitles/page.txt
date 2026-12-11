@@ -1,0 +1,102 @@
+Veo 3 Subtitles Issue: Garbled Text and Real Captions
+https://capsai.co/blogs/veo-3-gibberish-subtitles
+Fetched 2026-12-05 via browser.open.
+
+The Veo 3 subtitles issue is this: the model drew garbled, made-up subtitles into clips with dialogue, even when the prompt asked for none. MIT Technology Review reported it on 15 July 2025. Google has not published a statement that it is fixed, and its video docs, updated on 10 November 2026, still explain how "to prevent the model from rendering text in the video": write the spoken line after a colon and leave out the quotation marks.
+
+Two things follow. The stray text is part of the picture, so no setting removes it once the clip exists. And none of the Google pages we read describes a caption file or a subtitles switch for generated videos, so subtitles that match the words have to be added afterwards. We did not generate test clips for this post, so it does not say how often today's models still do this. It reports what Google's pages say on 11 November 2026 and what to do with your clip either way.
+
+## What was reported in July 2025
+
+The report came less than two months after Veo 3 launched at the end of May 2025. Its main points, all dated to that summer:
+
+- The symptom. With dialogue in the scene, Veo 3 "often adds nonsensical, garbled subtitles", including when the prompt explicitly said no captions.
+- How common. One advertising creative director estimated that up to 40% of her dialogue scenes were affected. That is one user's estimate, not a measured rate.
+- The likely cause. Google has not published its training data. A researcher quoted in the article pointed out that online videos often have subtitles baked into the frames, so a model trained on them can learn that a video with speech should have text at the bottom.
+- Google's response then. A Google Labs executive said on 9 June 2025 that fixes had been developed. More than a month later users were still reporting it, and a Google spokesperson asked people to retry the prompt and send feedback with the thumbs buttons.
+- What users did. They regenerated the clip, which cost credits each time, cropped the frame, or ran a subtitle-removal tool.
+
+That is the 2025 picture. Veo 3.1 followed on 15 October 2025, and the line-up has changed again since.
+
+## What Google's pages say on 11 November 2026
+
+| Where you generate | Model named on Google's page | What the page says about text or subtitles |
+| Gemini app | Gemini Omni 1.2 Flash, described as the latest video model | Nothing about subtitles or on-screen text |
+| Google Flow | Gemini Omni and Veo 3.1 | Nothing; a Flow Help search for subtitles returns no results |
+| Gemini API | Veo 3.1 Preview was shut down on 22 October 2026; Gemini Omni Flash replaces it | Text you ask for is rendered readable; put negatives in the prompt |
+| Google Cloud (Agent Platform) | Gemini Omni Flash and Veo | Avoid quotation marks to prevent rendered text |
+
+So the only current Google guidance aimed at this problem is in the video best practices for Google Cloud. It does not use the word subtitles, but it describes the same thing: text the model draws into the video when a prompt contains speech.
+
+The closest thing to a recent official thread is on Google's AI developer forum. A user posted a screenshot of prompt text drawn into a Veo video on 18 August 2025, a Google staff member asked whether a negative prompt had been tried, and the thread closed automatically on 5 November 2026 without a fix being posted.
+
+## How to prompt so the model does not draw text
+
+These steps come from Google's current docs. They reduce the chance of text; none of the pages promises it will never appear.
+
+1. Write speech after a colon, without quotation marks. Google's example marks this as not recommended: A woman says: "My name is Clara." And this as recommended: A woman says: My name is Clara.
+2. Describe what to leave out; do not give orders. Where a negative prompt field exists, Google's prompt guide advises against words such as "no" or "don't" and recommends naming the things themselves. Applied here, that would be a negative prompt of subtitles, captions, on-screen text. That wording is ours, and we have not tested it.
+3. With Gemini Omni, put the negative in the prompt. The Gemini API docs say Omni has no separate negative prompt setting and that short negatives go in the main prompt.
+4. If you want words on screen, say exactly which. The same docs say Omni renders requested text readably, and that it helps to define what any naturally occurring text should say.
+5. Try again. That was Google's own advice in 2025, and it still costs a generation each time.
+
+One conflict to know about: Google's Veo 3.1 prompting guide from 16 October 2025 tells you to put dialogue in quotation marks. The best-practice page is newer, so if text keeps appearing, drop the quotes first.
+
+## If your clip already has garbled subtitles
+
+The text is in the pixels, so the choices are the same as for any burned-in caption:
+
+- Regenerate with the prompt changes above. Cleanest result, and it uses credits.
+- Crop above the text. You lose part of the frame, and a 9:16 clip may no longer fill a phone screen.
+- Cover or blur the band where the text sits. Quick, but it shows.
+- AI text removal in an editor. How clean the result is depends on the footage.
+
+The trade-offs of each are in how to remove captions from a video. Gemini Apps Help also says a generated video can be edited with a prompt to remove objects and characters. It does not mention on-screen text, and we have not tried it on subtitles.
+
+## How to add real captions to an AI-generated video
+
+Real captions come from the audio of the finished clip, not from the prompt. That matters with generated dialogue, because the caption should show what the viewer hears. Any caption tool that transcribes speech can do this. With CapsAI the steps are:
+
+1. Finish the edit first. Clips are short, 4 to 8 seconds for Veo 3.1 and up to 15 seconds for Gemini Omni by Google's figures, so most people stitch several together. Caption the stitched video once.
+2. Upload the MP4 or MOV on the AI caption generator page. The limit is 10 minutes per video. A video of up to 3 minutes needs no sign-up to try, and you sign in when you export.
+3. Pick the language being spoken. There are 11: English, Hinglish, Hindi, Bengali, Telugu, Marathi, Tamil, Urdu, Gujarati, Kannada and Punjabi.
+4. Read the draft against the audio. The draft comes from speech recognition, so check names and unusual words. Fix the line, and adjust the timing if a caption arrives early.
+5. Choose a style and position, then export. You get one MP4 with the captions burned in. Exporting needs a one-time pack, from $2 (₹49 in India, €2 in the euro area).
+
+The longer walk-through is on add captions to a video.
+
+Know the limits. CapsAI does not erase text that is already in the picture, so garbled subtitles have to go first, by one of the routes above. It does not give you an SRT or VTT file, does not translate, and does not caption speech in languages outside those 11. Burned-in captions also cannot be switched off by the viewer; burn subtitles to video compares them with a caption track.
+
+There are other routes. If the video is going to YouTube, YouTube can add its own automatic caption track that viewers turn on or off, covered in does YouTube auto-generate subtitles. Google Flow lists a Type Overlays tool for adding animated text, though its page does not say that it transcribes speech. And if you were hoping Gemini itself would caption an uploaded video, can ChatGPT, Gemini or Claude add captions to a video covers what each assistant does.
+
+## What to do next
+
+Before you generate, write dialogue after a colon with no quotation marks. If text still shows up, regenerate or crop it out. When the clip is clean and the edit is done, open the uploader with English selected and add captions that match the words.
+
+## Frequently Asked Questions
+
+Q: Why does Veo 3 add gibberish subtitles?
+A: Google has not given a technical explanation. MIT Technology Review reported on 15 July 2025 that Veo 3 often added garbled subtitles to clips with dialogue, and a researcher it quoted said the likely cause is training video with subtitles baked into the frames, so the model learns that speech comes with text at the bottom.
+
+Q: Does Veo 3.1 still add unwanted subtitles?
+A: Google has not said either way, and we did not generate test clips. As of 11 November 2026 Google Cloud's video best-practice page, updated the day before, still tells users how to prevent the model from rendering text in the video, which suggests it can still happen.
+
+Q: How do I stop Veo from adding subtitles?
+A: Google's current advice is to write the spoken line after a colon and leave out quotation marks, for example: A woman says: My name is Clara. For negative prompts it recommends naming what you do not want, not writing no or don't. Neither is a guarantee, so check each clip and regenerate if text appears.
+
+Q: Can I turn subtitles off in Veo, Flow or Gemini?
+A: No switch for it is documented on the Google help and docs pages we read on 11 November 2026, and a Flow Help search for subtitles returned no results. Text the model draws is part of the picture, not a caption track, so it cannot be toggled off after the clip is made.
+
+Q: How do I remove gibberish subtitles from a Veo video?
+A: Regenerate the clip with the prompt changed, crop the frame above the text, cover or blur the band where it sits, or use an AI text-removal tool in an editor. Regenerating gives the cleanest result but uses credits; cropping changes the framing; covering shows.
+
+Q: How do I add accurate subtitles to a Veo or Gemini video?
+A: Use a tool that transcribes the audio of the finished clip. In CapsAI you upload the MP4 or MOV, choose the spoken language from 11 options, correct the draft against the audio and export one MP4 with burned-in captions. It does not remove text already in the picture and does not export SRT files.
+
+Q: Does Veo give you an SRT or caption file?
+A: None of the Google pages we read on 11 November 2026 describes a caption file, an SRT download or a caption track for generated videos. They describe video with native audio. If you need a caption file, transcribe the finished clip with a tool that exports one.
+
+## Additional Details
+
+- Name: Veo 3 gibberish subtitles: Google's advice, and adding real captions
+- Description: Veo 3 drew garbled subtitles into dialogue clips (reported July 2025). What Google's docs say on 11 Nov 2026, the prompt fix, and how to add accurate captions.

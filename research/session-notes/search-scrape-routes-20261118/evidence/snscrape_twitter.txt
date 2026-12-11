@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/hatch/workspace/research_notes/search-scrape-routes-20261118/staging/./venv/bin/snscrape", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/research_notes/search-scrape-routes-20261118/staging/venv/lib/python3.12/site-packages/snscrape/_cli.py", line 308, in main
+    args = parse_args()
+           ^^^^^^^^^^^^
+  File "/home/hatch/workspace/research_notes/search-scrape-routes-20261118/staging/venv/lib/python3.12/site-packages/snscrape/_cli.py", line 233, in parse_args
+    import snscrape.modules
+  File "/home/hatch/workspace/research_notes/search-scrape-routes-20261118/staging/venv/lib/python3.12/site-packages/snscrape/modules/__init__.py", line 17, in <module>
+    _import_modules()
+  File "/home/hatch/workspace/research_notes/search-scrape-routes-20261118/staging/venv/lib/python3.12/site-packages/snscrape/modules/__init__.py", line 13, in _import_modules
+    module = importer.find_module(moduleName).load_module(moduleName)
+             ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FileFinder' object has no attribute 'find_module'
