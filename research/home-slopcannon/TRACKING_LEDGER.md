@@ -25,7 +25,7 @@ tried are named), **QUEUED** (located, not yet read).
 | api.slop.cc/v1/capabilities (live contract) | READ (round 3) |
 | slop.cc/agent-beta.txt | READ |
 | slop.cc/for-agents | READ (round 1, via llms.txt) |
-| slop.cc/wiki — Director's Wiki, 154 guides / 411 terms | INDEXED (full index mapped; top-12 guides QUEUED by name in SAUCE_ROUND_3 §6) |
+| slop.cc/wiki — Director's Wiki, 154 guides / 411 terms | INDEXED + 3 READ IN FULL (round 4: sync diagnosis, dialogue staging, character consistency); the rest of the index stands mapped with one-line summaries |
 | character.slop.cc/llms.txt + per-character sheet.md/wiki.md format | READ (round 3) |
 | tv.slop.cc/llms.txt | GONE/BLOCKED — HTTP 451 from the fetch route; Slop TV's model already documented in Batch 2 (scheduled channels, TV guide, character credit on import) |
 | Connect guides (connect-claude-code / codex / grok / generic) | READ (round 1 skim — OAuth/token mechanics only) |
@@ -92,6 +92,20 @@ the 2026 identity-preservation production guide, Ducklygen +
 Island Class + model-sheet guides, triXope Film Auteur Studio,
 Framewright, Seedance storyboard template, Pixal3D docs, ComfyUI
 official turnaround template.
+
+## Round 4 (2026-12-11) — read/studied, written up in SAUCE_ROUND_4.md
+
+| Source | Status |
+| --- | --- |
+| Quickstart repo in full: examples/ (Pyramids conversation + plan, glass-bead conversation, Take Da Charge treatment) and the skill's scripts (9,202 lines: validate-timed-plan, take-sound-sync, prepare-scene-audio, run-sync-conformance, assemble-master) | STUDIED — the scripts are the spec: plan constants, the silent-mouth regex, sync-repair thresholds, the conformance fixture |
+| Official ComfyUI H3 prompt guide (docs.comfy.org) | STUDIED — prompt structure, no negatives, canvas-as-behaviour, the R2V sheet rule, audio retention markers |
+| Darksidewalker H3 usage guide (Civitai article 40487) | READ IN FULL — file/sampler canon, VAE choice, finishes measured, latent-session continuity |
+| freakyjolly LTX-2.3 walkthrough | READ — IA2V settings, song-template limits, ID-LoRA, Dub-It |
+| OneShot MV README (VisualFrisson) | STUDIED — energy-tiered cutting, portrait vision check, SyncNet take check, looks-on-the-drop |
+| Lily Cut README (Ckuf111) | STUDIED — bar-aligned clips, Native Audio Lock node, resumable queue, VideoSeal |
+| InfiniteYou README (ByteDance) | READ — VRAM ladder 43/30/24/16 GB, variant and tuning numbers |
+| InstantCharacter README (Tencent Hunyuan) | READ — 28 steps / guidance 3.5, <22 GB offload build |
+| Hosted API + company-integration references | SKIMMED — hosted-service surface; structure noted, not applicable locally |
 
 ## Ring 4 — found while chasing the above, queued
 

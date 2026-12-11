@@ -1,5 +1,12 @@
 # Link audit — every http link in every session, file and registry
 
+**Fixes applied the same day:** the six unregistered user-sent
+posts are now registered in the master SOURCES registry
+(#659–#664, verified on origin/main), the @xiaoying_eth study is
+aggregated into this repo at `research/xiaoying-links-20261117/`,
+and the recovered sources are folded into the playbook. See
+MISSED_SAUCE.md for what was found.
+
 Run 2026-12-11 on the user's order ("search all sessions and db for
 http to categorize and find all links and find all the missed
 sauce"). Method and results below; the finds are in MISSED_SAUCE.md,
