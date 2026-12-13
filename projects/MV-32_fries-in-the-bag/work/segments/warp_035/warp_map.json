@@ -1,0 +1,48 @@
+{
+ "take_span": [
+  0.0,
+  3.36
+ ],
+ "song_span": [
+  68.68,
+  70.22
+ ],
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 68.68,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.88,
+   "song_time": 68.92,
+   "kind": "deviant_word",
+   "word": "your",
+   "deviant_frames": 3.92
+  },
+  {
+   "take_time": 1.5,
+   "song_time": 69.08,
+   "kind": "deviant_word",
+   "word": "shit",
+   "deviant_frames": 6.9
+  },
+  {
+   "take_time": 1.98,
+   "song_time": 69.4,
+   "kind": "deviant_word",
+   "word": "smoove",
+   "deviant_frames": 4.5
+  },
+  {
+   "take_time": 3.36,
+   "song_time": 70.22,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 37,
+ "mode": "nearest"
+}

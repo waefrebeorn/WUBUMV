@@ -1,0 +1,41 @@
+{
+ "take_span": [
+  0.0,
+  3.46
+ ],
+ "song_span": [
+  25.82,
+  27.76
+ ],
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 25.82,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.96,
+   "song_time": 27.12,
+   "kind": "deviant_word",
+   "word": "in",
+   "deviant_frames": 4.82
+  },
+  {
+   "take_time": 2.7,
+   "song_time": 27.44,
+   "kind": "deviant_word",
+   "word": "coal",
+   "deviant_frames": 2.55
+  },
+  {
+   "take_time": 3.46,
+   "song_time": 27.76,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 47,
+ "mode": "nearest"
+}

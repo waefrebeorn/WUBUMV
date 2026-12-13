@@ -1,0 +1,97 @@
+{
+ "seg": 26,
+ "scene": 22,
+ "take": "mv30_s22_fix1",
+ "hero_chorus": false,
+ "take_span_plan": [
+  0.0,
+  7.49
+ ],
+ "take_span_used": [
+  0.0,
+  7.49
+ ],
+ "song_span": [
+  146.5,
+  153.0
+ ],
+ "frames": 156,
+ "method": "capped warp",
+ "cut_moves": [],
+ "chunk_ratios": [
+  0.55,
+  0.574,
+  3.269,
+  1.769,
+  0.417,
+  0.481,
+  0.976
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.3055,
+  "ratio_max": 4.0995,
+  "perceived_fast_max": 3.27,
+  "perceived_slow_min": 0.244
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 2.0
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 384.4
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 394.4
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 398.5
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 399.6
+  }
+ ],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "are",
+  "drift_ms": 399.6
+ },
+ "word_drifts": [
+  {
+   "word": "Coal",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "mines",
+   "drift_ms": 1.6
+  },
+  {
+   "word": "are",
+   "drift_ms": 399.6
+  },
+  {
+   "word": "Coal",
+   "drift_ms": -260.4
+  },
+  {
+   "word": "mines",
+   "drift_ms": -140.4
+  },
+  {
+   "word": "are",
+   "drift_ms": -5.2
+  },
+  {
+   "word": "callin',",
+   "drift_ms": 4.8
+  }
+ ]
+}

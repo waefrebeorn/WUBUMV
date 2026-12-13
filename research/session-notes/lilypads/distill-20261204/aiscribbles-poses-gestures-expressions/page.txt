@@ -1,0 +1,266 @@
+Poses, Gestures, and Expressions for AI Image Prompts
+https://www.aiscribbles.com/guide/poses-gestures-and-expressions/
+
+## Poses, Gestures, and Expressions
+
+Describe people through observable body mechanics rather than vague emotional labels. A reliable order is:
+
+[count and identity] + [body orientation] + [weight and limb position] + [hand action] + [head and gaze] + [facial expression] + [interaction/contact]
+
+Example: `one older adult standing in left profile, weight on the rear leg, both hands gently cupping a mug at chest height, chin slightly lowered, looking at the rising steam with relaxed eyelids and a faint closed-mouth smile`.
+
+## Body orientation
+
+| Term | Visible arrangement | Prompt cue |
+| Front-facing | Chest and pelvis face camera directly. | `standing square to camera` |
+| Three-quarter | Torso turned 30–60 degrees, preserving dimensionality. | `body turned three-quarters camera-left` |
+| Profile | Torso or face at roughly 90 degrees. | `clean right-facing profile` |
+| Rear-facing | Back toward camera. | `rear view, shoulders level` |
+| Rear three-quarter | Back dominates with one side visible. | `rear three-quarter walking pose` |
+| Contrapposto | Weight rests on one leg; hips and shoulders tilt oppositely. | `relaxed contrapposto stance` |
+| Twisted torso | Pelvis and chest rotate in different directions. | `torso twisting back toward camera` |
+| Open posture | Chest unobstructed, shoulders relaxed/back, limbs uncrossed. | `open welcoming posture` |
+| Closed posture | Arms or legs cross/protect torso; shoulders may curl inward. | `guarded closed posture` |
+| Foreshortened | Limb or torso points toward lens and compresses in depth. | `foreshortened hand reaching toward camera` |
+
+Specify orientation separately for head, shoulders, torso, and hips when a pose turns: `hips face away, shoulders twist back, head turns toward camera`.
+
+## Standing poses
+
+- Neutral stance: feet under hips, weight balanced, arms resting naturally.
+- Contrapposto: one straight weight-bearing leg, one relaxed bent leg, opposing hip/shoulder slope.
+- Wide stance: feet beyond shoulder width, stable or assertive.
+- Narrow stance: feet close, compact, formal, or tentative.
+- Staggered stance: one foot ahead of the other, ready to move.
+- Lunge: front knee bent and rear leg extended; state direction and depth.
+- Tiptoe / relevé: heels lifted, weight on forefeet; balance and calf tension visible.
+- One foot crossed in front: casual fashion pose with narrowed silhouette.
+- Leaning against a wall: shoulder, back, or hip bears contact; include contact shadow.
+- Hip popped: weight pushed to one side with lateral hip angle.
+- Hands on hips / akimbo: elbows angle outward; can read assertive or practical.
+- At attention: heels aligned, spine upright, arms straight, formal symmetry.
+- Slouched standing: pelvis forward, shoulders rounded, uneven relaxed weight.
+- Braced against wind: torso leans, feet stagger, clothing and hair align with wind.
+
+## Seated, kneeling, and reclining poses
+
+| Pose | Body mechanics |
+| Upright seated | Sit bones supported, spine tall, feet grounded. |
+| Perched | Body rests near seat edge, often leaning forward and ready to rise. |
+| Relaxed seated | Pelvis back, torso reclined, limbs loose. |
+| Cross-legged on chair | One leg crosses at knee or ankle; name which. |
+| Cross-legged on floor | Legs fold in front; hands may rest on knees or lap. |
+| Side-saddle seated | Both legs angle to one side. |
+| Straddling chair | Torso faces chair back or seat orientation; clarify. |
+| Forward lean | Elbows or forearms may rest on thighs, conveying attention. |
+| Kneeling upright | Both knees down, hips extended above heels. |
+| Half-kneeling | One knee down, opposite foot planted. |
+| Sitting on heels | Hips rest on heels; feet and ankles folded beneath. |
+| Crouch / squat | Hips lowered, knees bent; heels planted or lifted. |
+| Supine | Lying on back, face upward. |
+| Prone | Lying on stomach, face turned or lifted. |
+| Side-lying | Body supported along one side, stacked or bent limbs. |
+| Reclining | Torso supported at an angle by elbow, cushions, or furniture. |
+| Fetal curl | Side-lying with spine, hips, and knees flexed inward. |
+
+## Walking, running, and dynamic action
+
+- Mid-stride walk: one foot contacts ground while the other passes or swings.
+- Heel strike: forward heel just touches ground, rear toe about to lift.
+- Toe-off: rear foot pushes from toes, showing propulsion.
+- Power walk: long stride, active opposing arm swing, upright torso.
+- Jog: compact airborne or support phase, relaxed elbows.
+- Sprint: forward lean, high knee drive, strong opposing arms, visible exertion.
+- Jump: state takeoff, airborne apex, or landing; identify limb positions.
+- Leap: long airborne travel with extended split or reaching limbs.
+- Landing: bent knees and hips absorb force, arms counterbalance.
+- Pivot: planted foot anchors while torso and free leg rotate.
+- Spin / turn: clothing and hair trail rotational direction.
+- Reach: shoulder protracts and arm extends toward a named object/location.
+- Pull: elbows bend and body shifts away from resistance.
+- Push: arms extend and body leans into resistance.
+- Carry: specify object, hand, contact point, weight, and resulting posture.
+- Lift: knees/hips and grip should reflect object mass.
+- Throw: identify wind-up, release, or follow-through phase.
+- Catch: hands orient toward incoming object, elbows ready to absorb force.
+- Dance: name movement vocabulary when possible—arabesque, plié, pirouette, dip, kick, or partnered hold.
+
+For believable motion, include support and counterbalance: `left foot planted, right leg swinging forward, left arm back and right arm forward`.
+
+## Arm positions
+
+| Position | Prompt wording |
+| Arms at sides | `arms resting naturally beside torso` |
+| Arms crossed | `forearms crossed loosely over chest, hands visible` |
+| Hands clasped behind back | `both hands linked behind lower back` |
+| Hands clasped in front | `fingers loosely interlaced at waist` |
+| Arms overhead | `both arms extended upward, elbows soft` |
+| One arm raised | Name side, elbow angle, and purpose. |
+| Elbows on table | Clarify whether hands support chin or interact with object. |
+| Forearms parallel | Useful for workbench, keyboard, or presentation poses. |
+| Open-arm gesture | `arms spread at shoulder height, palms forward` |
+| Self-embrace | `arms wrapped around torso, hands gripping opposite upper arms` |
+| Pointing | Name hand, finger, and destination. |
+| Beckoning | Palm orientation and curling fingers matter. |
+| Waving | Open palm, spread fingers, raised beside head. |
+
+## Hand and finger gestures
+
+Hands are easier to generate when each has one clear job.
+
+- Open palm: fingers naturally separated; specify palm toward camera, upward, or downward.
+- Relaxed hand: gently curved fingers, thumb separated, no clenched tension.
+- Fist: fingers curled into palm with thumb outside; state loose or tight.
+- Pinch grip: thumb meets index fingertip for a small object.
+- Precision grip: fingertips manipulate a delicate object.
+- Power grip: fingers and thumb wrap firmly around a handle.
+- Cradle: palms support an object from below and sides.
+- Cup: curved hands enclose water, flame, face, or small object.
+- Interlaced fingers: fingers alternate between hands; clarify where hands rest.
+- Steepled fingers: fingertips meet while palms remain apart.
+- Prayer hands: palms pressed together vertically.
+- Thumbs-up / thumbs-down: closed hand with one thumb extended.
+- Peace / V sign: index and middle fingers extended, others folded.
+- OK sign: thumb and index make a ring, three fingers extend.
+- Finger gun: index extended and thumb raised; context may affect meaning.
+- Shushing: index finger vertical before lips without penetrating face.
+- Salute: hand near brow with controlled finger alignment.
+- Hand over heart: palm lies flat on upper chest.
+- Hand to chin: fingertips support or touch chin; often thoughtful.
+- Hand in pocket: specify thumb out or whole hand inserted and preserve pocket opening.
+- Adjusting clothing: fingers contact lapel, cuff, glasses, hat brim, or zipper.
+
+When exact hands matter, say: `both hands fully visible, five naturally separated fingers on each, left hand holding the cup handle, right palm supporting the base`.
+
+## Head angle and gaze
+
+| Term | Visible cue |
+| Head level | Eyes and ear line approximately horizontal. |
+| Chin raised | Neck extends, gaze may angle upward; can read proud or attentive. |
+| Chin lowered | Upper lids become prominent; can read reflective, shy, or intense. |
+| Head tilt | One ear moves toward shoulder; friendly, curious, or dynamic depending on expression. |
+| Looking at camera | Eye lines connect directly with viewer. |
+| Looking off-camera | Specify camera-left/right and height. |
+| Looking upward | Pupils rise and chin may follow unless only eyes move. |
+| Looking downward | Eyes/chin orient toward named object or ground. |
+| Looking back over shoulder | Torso faces away while head rotates toward camera. |
+| Side-eye | Head remains mostly fixed while pupils shift laterally. |
+| Eyes closed | Lids fully meet; expression depends on brow/mouth/body. |
+| Unfocused distant gaze | Eyes directed beyond nearby scene without a precise target. |
+| Shared gaze | Two people look at same object. |
+| Mutual gaze | People look into each other's eyes. |
+| Averted gaze | Subject deliberately looks away from person or lens. |
+
+## Facial-action vocabulary
+
+Emotion words can be ambiguous. Combine brow, eyelid, cheeks, lips, jaw, and gaze.
+
+### Brows and forehead
+
+- Brows raised: forehead creases; surprise, interest, or invitation.
+- Inner brows raised: central brow arches upward; concern, sadness, or pleading.
+- Brows lowered: upper face tightens; concentration or anger depending on mouth.
+- Brows drawn together: vertical glabellar crease; worry, effort, or scrutiny.
+- One brow raised: asymmetry suggests skepticism or playful inquiry.
+- Relaxed brow: smooth forehead, neutral low tension.
+
+### Eyes and cheeks
+
+- Wide eyes: upper lids raised, more sclera visible; surprise, alarm, wonder.
+- Narrowed eyes: lids tighten; focus, suspicion, glare, or bright-light response.
+- Soft eyes: relaxed lids and steady gaze; warmth or calm.
+- Squinting: lids nearly close, often from sun, laughter, or close inspection.
+- Crow's-feet visible: outer-eye creases often accompany a genuine broad smile.
+- Cheeks raised: lower lids compress during smiling.
+- Tear-filled eyes: glossy lower waterline and pooled tears, not necessarily falling.
+- Tear track: one or more wet trails down cheek with reflective edge.
+
+### Mouth and jaw
+
+- Closed-mouth smile: lip corners rise, teeth hidden.
+- Faint smile: very slight corner lift; restrained warmth.
+- Broad smile: corners lift strongly, cheeks rise, teeth may show.
+- Open-mouth laugh: jaw open, cheeks raised, eyes often narrowed.
+- Neutral mouth: lips gently meet without tension.
+- Pressed lips: lips compressed into a line; restraint or disapproval.
+- Pursed lips: lips protrude and narrow; thought, whistle, or kiss depending on context.
+- Downturned mouth: corners lower; displeasure or sadness.
+- Parted lips: small opening; breath, attention, or uncertainty.
+- Open jaw: broad mouth opening; shout, shock, yawn, or singing requires context.
+- Clenched jaw: masseter tension, compressed lips or visible teeth.
+- Bitten lower lip: upper teeth lightly contact lower lip; context changes meaning.
+
+## Expression recipes
+
+| Intended expression | Observable combination |
+| Calm contentment | Relaxed brow, soft eyes, faint closed-mouth smile, loose jaw. |
+| Genuine joy | Broad smile, raised cheeks, outer-eye creases, open posture. |
+| Quiet sadness | Inner brows raised, lowered gaze, slightly downturned closed lips. |
+| Grief | Brows drawn and raised centrally, tears, open or trembling mouth, collapsed posture. |
+| Surprise | Raised brows, wide eyes, parted or rounded mouth. |
+| Fear | Raised drawn-together brows, widened eyes, tense lower lids, mouth stretched or open. |
+| Anger | Brows lowered and together, hard stare, tense eyelids, compressed lips or bared teeth. |
+| Disgust | Nose wrinkled, upper lip raised, narrowed eyes, head pulled slightly back. |
+| Skepticism | One brow raised, slight squint, one mouth corner tightened. |
+| Concentration | Brows gently drawn, narrowed gaze fixed on task, relaxed or slightly parted mouth. |
+| Determination | Level direct gaze, lowered brows, firm mouth, forward posture. |
+| Curiosity | Slight head tilt, raised brows, attentive eyes, softly parted lips. |
+| Embarrassment | Averted/downward gaze, asymmetric small smile, shoulders slightly raised or inward. |
+| Fatigue | Heavy eyelids, relaxed facial muscles, slumped posture, mouth slightly open. |
+| Serenity | Smooth brow, gently closed or soft eyes, neutral-to-faint smile, even posture. |
+
+Avoid reducing complex experiences to stereotypes. Pose, clothing, disability, age, ethnicity, gender expression, or body type does not inherently imply personality or emotion.
+
+## Two-person interaction
+
+- Handshake: right hands usually meet between bodies; elbows bend naturally.
+- High-five: raised open palms meet with aligned height and clear separation from faces.
+- Hug: name frontal, side, or rear embrace and which arms pass over/under.
+- Side embrace: one arm around shoulders or waist while bodies face similar direction.
+- Holding hands: identify each person's side and grip; arms bridge the gap without merging.
+- Arm-in-arm: forearms link at elbows.
+- Guiding touch: hand rests lightly at shoulder blade, elbow, or forearm.
+- Supporting weight: helper's stance and grip visibly counter the other person's load.
+- Passing an object: both sets of hands contact or approach the same object at a believable transfer point.
+- Conversation: mutual or alternating gaze, listening posture, natural gesture asymmetry.
+- Collaborating: shared focal object, complementary hand actions, readable personal space.
+- Dancing together: define hold, foot placement, leader/follower geometry only if relevant.
+
+## Group arrangements
+
+| Arrangement | Pose logic |
+| Formal row | Bodies face camera, spacing regular, heights deliberately arranged. |
+| Staggered rows | Front seated/kneeling and rear standing so faces remain visible. |
+| Semicircle | Group curves around activity or central subject. |
+| Cluster | Bodies overlap naturally around a common focus. |
+| Triangular group | Three main heads or bodies form a stable triangle. |
+| Procession | People align along path with repeated direction. |
+| Crowd flow | Many bodies move coherently toward/away from a destination. |
+| Conversational circle | Torsos and gaze turn inward; central space remains open. |
+| Team huddle | Heads and shoulders lean inward, arms may link. |
+| Candid group | Uneven poses and gaze directions, but relationships remain legible. |
+
+## Inclusive physical description
+
+Useful neutral descriptors include age range, height relationship, body build, skin tone, hair texture and style, visible mobility aids, prostheses, scars, freckles, wrinkles, and clothing fit. Describe these as visual facts without turning them into mood shorthand.
+
+- For skin, request `natural pores, varied undertones, subtle subsurface warmth, unretouched texture` when realism matters.
+- For older people, specify desired features such as fine lines, silver hair, age spots, or posture without using `old` as a synonym for frail.
+- For wheelchairs, canes, crutches, or prostheses, describe contact, grip, and geometry as carefully as any other prop.
+- For groups, explicitly request variation only when relevant and avoid tokenistic checklists.
+
+## Prompt patterns
+
+```
+full-body candid portrait of one adult stepping off a curb, left foot planted below, right foot pushing from curb, torso leaning slightly forward, right arm swinging back, left hand holding a closed umbrella, looking toward camera-right with a focused neutral expression
+```
+
+```
+two friends seated at a small table in profile, one leaning forward with open palm upward while speaking, the other holding a mug with both hands and making attentive eye contact, relaxed brows, natural asymmetric postures, all hands visible and separate
+```
+
+```
+three dancers at the airborne apex of a coordinated leap, each with a distinct silhouette, clear spacing between limbs, fabric trailing backward, toes extended, heads aligned toward the same destination, believable cast shadows directly beneath them
+```
+
+Prioritize clear anatomy and one readable action per limb. Add emotion through facial and postural evidence rather than contradictory adjective lists.

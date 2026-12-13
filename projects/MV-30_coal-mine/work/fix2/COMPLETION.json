@@ -1,0 +1,815 @@
+{
+ "project": "MV-30_coal-mine",
+ "task": "FIX2 RE-CUT \u2014 warp speed-ratio cap [0.50, 2.00] (msg 966) + take-audio anchors & chunk-before-warp (msg 968)",
+ "base_master_untouched": "masters/mv30_coal-mine-songs_16x9_fix1.mp4 md5 58ec875e8c67882387183a851590c783",
+ "fix2_master": "masters/mv30_coal-mine-songs_16x9_fix2.mp4",
+ "fix2_master_md5": "da9ae923dd664f798a00a86060b1b792",
+ "fix2_master_bytes": 122074199,
+ "spec": "1280x720, 24/1 fps, 4676 frames, 194.833s, h264 CRF18 + AAC 192k + mov_text, burned-in karaoke + ~ WuBu ~ bug",
+ "crf18_proof": "size differential vs CRF-23 twin (work/swing/master_crf23_fix2.mp4, 66926574 bytes): ratio 1.82x (SEI string not used \u2014 this VM stamps crf=23.0 regardless)",
+ "chat_copy": "masters/mv30_coal-mine-songs_16x9_fix2_50mb.mp4",
+ "chat_copy_md5": "b35c8a4b58788633d3966db80e297760",
+ "chat_copy_bytes": 40010772,
+ "ratio_cap": {
+  "law": "local warp speed ratio within [0.50, 2.00] everywhere (msg 966); endpoints exact",
+  "worst_fix1_extreme": 714.286,
+  "worst_fix2_extreme": 2.0,
+  "capped_with_residual_spans": [],
+  "per_warp": {
+   "seg001_S02": {
+    "fix1_Mprime": [
+     -0.0,
+     2.449
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.9545
+    ],
+    "method": "chunk-slip",
+    "worst_word_drift_ms": 3.2,
+    "worst_word": "are"
+   },
+   "seg003_S03": {
+    "fix1_Mprime": [
+     0.1628,
+     2.7155
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.8921
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 328.6,
+    "worst_word": "Get"
+   },
+   "seg004_S04": {
+    "fix1_Mprime": [
+     0.0457,
+     2.5393
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.5248
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": -690.0,
+    "worst_word": "Get"
+   },
+   "seg005_S05": {
+    "fix1_Mprime": [
+     0.2305,
+     1.4542
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.2852
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 136.8,
+    "worst_word": "all"
+   },
+   "seg007_S06": {
+    "fix1_Mprime": [
+     0.3286,
+     1.4326
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.1901
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 36.0,
+    "worst_word": "Judges"
+   },
+   "seg008_S07": {
+    "fix1_Mprime": [
+     0.4087,
+     1.9969
+    ],
+    "fix2_Mprime": [
+     0.5373,
+     1.6875
+    ],
+    "method": "chunk (already in cap)",
+    "worst_word_drift_ms": -54.0,
+    "worst_word": "the"
+   },
+   "seg010_S08": {
+    "fix1_Mprime": [
+     0.2058,
+     2.3556
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.378
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": -289.8,
+    "worst_word": "Coal"
+   },
+   "seg012_S09": {
+    "fix1_Mprime": [
+     0.059,
+     1.837
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.0765
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": -560.0,
+    "worst_word": "get"
+   },
+   "seg013_S10": {
+    "fix1_Mprime": [
+     0.5742,
+     3.6522
+    ],
+    "fix2_Mprime": [
+     0.8676,
+     2.0
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": -320.0,
+    "worst_word": "ain't"
+   },
+   "seg014_S10": {
+    "fix1_Mprime": [
+     0.0014,
+     1.5498
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.4348
+    ],
+    "method": "chunk-slip",
+    "worst_word_drift_ms": 1.1,
+    "worst_word": "in"
+   },
+   "seg015_S11": {
+    "fix1_Mprime": [
+     0.3099,
+     1.4669
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.2388
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": -72.4,
+    "worst_word": "blow"
+   },
+   "seg016_S12": {
+    "fix1_Mprime": [
+     0.2105,
+     1.8497
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.5874
+    ],
+    "method": "both",
+    "worst_word_drift_ms": -98.1,
+    "worst_word": "told"
+   },
+   "seg017_S13": {
+    "fix1_Mprime": [
+     0.2122,
+     2.2171
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.8894
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": -197.5,
+    "worst_word": "too"
+   },
+   "seg018_S14": {
+    "fix1_Mprime": [
+     0.1657,
+     1.4947
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.179
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 582.8,
+    "worst_word": "Coal"
+   },
+   "seg019_S15": {
+    "fix1_Mprime": [
+     0.2932,
+     1.2493
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.1116
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 166.7,
+    "worst_word": "your"
+   },
+   "seg020_S16": {
+    "fix1_Mprime": [
+     0.4562,
+     1.8001
+    ],
+    "fix2_Mprime": [
+     0.5476,
+     1.6316
+    ],
+    "method": "chunk (already in cap)",
+    "worst_word_drift_ms": -20.2,
+    "worst_word": "mine"
+   },
+   "seg021_S17": {
+    "fix1_Mprime": [
+     0.1226,
+     1.6484
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.4777
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 377.2,
+    "worst_word": "Blow"
+   },
+   "seg022_S18": {
+    "fix1_Mprime": [
+     0.0,
+     2.1842
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.8949
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": -419.6,
+    "worst_word": "Smooth"
+   },
+   "seg023_S19": {
+    "fix1_Mprime": [
+     0.0,
+     3.2779
+    ],
+    "fix2_Mprime": [
+     0.5,
+     2.0
+    ],
+    "method": "both",
+    "worst_word_drift_ms": 326.0,
+    "worst_word": "off"
+   },
+   "seg024_S20": {
+    "fix1_Mprime": [
+     0.1224,
+     2.1391
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.8615
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 236.0,
+    "worst_word": "machine"
+   },
+   "seg025_S21": {
+    "fix1_Mprime": [
+     0.0624,
+     2.7301
+    ],
+    "fix2_Mprime": [
+     0.5,
+     2.0
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": -528.6,
+    "worst_word": "Blow"
+   },
+   "seg026_S22": {
+    "fix1_Mprime": [
+     0.3055,
+     4.0995
+    ],
+    "fix2_Mprime": [
+     0.5,
+     2.0
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 399.6,
+    "worst_word": "are"
+   },
+   "seg027_S23": {
+    "fix1_Mprime": [
+     0.0,
+     1.4686
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.2947
+    ],
+    "method": "both",
+    "worst_word_drift_ms": -273.3,
+    "worst_word": "get"
+   },
+   "seg028_S24": {
+    "fix1_Mprime": [
+     0.1062,
+     4.6631
+    ],
+    "fix2_Mprime": [
+     0.5,
+     2.0
+    ],
+    "method": "capped warp",
+    "worst_word_drift_ms": 190.1,
+    "worst_word": "in"
+   },
+   "seg029_S25": {
+    "fix1_Mprime": [
+     0.2946,
+     2.9734
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.9689
+    ],
+    "method": "both",
+    "worst_word_drift_ms": 25.9,
+    "worst_word": "off,"
+   },
+   "seg032_S26": {
+    "fix1_Mprime": [
+     0.0,
+     2.8063
+    ],
+    "fix2_Mprime": [
+     0.7301,
+     2.0
+    ],
+    "method": "chunk-slip",
+    "worst_word_drift_ms": 140.0,
+    "worst_word": "Smooth"
+   },
+   "seg033_S26": {
+    "fix1_Mprime": [
+     0.2432,
+     1.8677
+    ],
+    "fix2_Mprime": [
+     0.5,
+     1.13
+    ],
+    "method": "both",
+    "worst_word_drift_ms": -171.6,
+    "worst_word": "are"
+   },
+   "seg036_S26": {
+    "fix1_Mprime": [
+     0.0,
+     5.0662
+    ],
+    "fix2_Mprime": [
+     0.5,
+     2.0
+    ],
+    "method": "chunk-slip",
+    "worst_word_drift_ms": 3.4,
+    "worst_word": "Smooth"
+   }
+  }
+ },
+ "methods": {
+  "chunk-slip": [
+   1,
+   14,
+   32,
+   36
+  ],
+  "chunk (already in cap)": [
+   8,
+   20
+  ],
+  "both": [
+   16,
+   23,
+   27,
+   29,
+   33
+  ],
+  "capped warp": [
+   3,
+   4,
+   5,
+   7,
+   10,
+   12,
+   13,
+   15,
+   17,
+   18,
+   19,
+   21,
+   22,
+   24,
+   25,
+   26,
+   28
+  ]
+ },
+ "anchor_audit": "28/28 spans CLEAN \u2014 310 anchor pairs verified against the takes' own ASR word times, 0 moved (work/fix2/anchor_audit.json)",
+ "worst_sync_drift_by_scene_ms": {
+  "S02": {
+   "drift_ms": 3.2,
+   "word": "are",
+   "seg": 1
+  },
+  "S03": {
+   "drift_ms": 328.6,
+   "word": "Get",
+   "seg": 3
+  },
+  "S04": {
+   "drift_ms": -690.0,
+   "word": "Get",
+   "seg": 4
+  },
+  "S05": {
+   "drift_ms": 136.8,
+   "word": "all",
+   "seg": 5
+  },
+  "S06": {
+   "drift_ms": 36.0,
+   "word": "Judges",
+   "seg": 7
+  },
+  "S07": {
+   "drift_ms": -54.0,
+   "word": "the",
+   "seg": 8
+  },
+  "S08": {
+   "drift_ms": -289.8,
+   "word": "Coal",
+   "seg": 10
+  },
+  "S09": {
+   "drift_ms": -560.0,
+   "word": "get",
+   "seg": 12
+  },
+  "S10": {
+   "drift_ms": -320.0,
+   "word": "ain't",
+   "seg": 13
+  },
+  "S11": {
+   "drift_ms": -72.4,
+   "word": "blow",
+   "seg": 15
+  },
+  "S12": {
+   "drift_ms": -98.1,
+   "word": "told",
+   "seg": 16
+  },
+  "S13": {
+   "drift_ms": -197.5,
+   "word": "too",
+   "seg": 17
+  },
+  "S14": {
+   "drift_ms": 582.8,
+   "word": "Coal",
+   "seg": 18
+  },
+  "S15": {
+   "drift_ms": 166.7,
+   "word": "your",
+   "seg": 19
+  },
+  "S16": {
+   "drift_ms": -20.2,
+   "word": "mine",
+   "seg": 20
+  },
+  "S17": {
+   "drift_ms": 377.2,
+   "word": "Blow",
+   "seg": 21
+  },
+  "S18": {
+   "drift_ms": -419.6,
+   "word": "Smooth",
+   "seg": 22
+  },
+  "S19": {
+   "drift_ms": 326.0,
+   "word": "off",
+   "seg": 23
+  },
+  "S20": {
+   "drift_ms": 236.0,
+   "word": "machine",
+   "seg": 24
+  },
+  "S21": {
+   "drift_ms": -528.6,
+   "word": "Blow",
+   "seg": 25
+  },
+  "S22": {
+   "drift_ms": 399.6,
+   "word": "are",
+   "seg": 26
+  },
+  "S23": {
+   "drift_ms": -273.3,
+   "word": "get",
+   "seg": 27
+  },
+  "S24": {
+   "drift_ms": 190.1,
+   "word": "in",
+   "seg": 28
+  },
+  "S25": {
+   "drift_ms": 25.9,
+   "word": "off,",
+   "seg": 29
+  },
+  "S26": {
+   "drift_ms": -171.6,
+   "word": "are",
+   "seg": 33
+  }
+ },
+ "named_drifts_over_120ms": {
+  "seg003_S03": [
+   {
+    "word": "the",
+    "drift_ms": -201.4
+   },
+   {
+    "word": "coal",
+    "drift_ms": -231.4
+   },
+   {
+    "word": "mine",
+    "drift_ms": -281.4
+   },
+   {
+    "word": "Get",
+    "drift_ms": 328.6
+   },
+   {
+    "word": "your",
+    "drift_ms": 208.6
+   },
+   {
+    "word": "booty",
+    "drift_ms": 168.6
+   }
+  ],
+  "seg004_S04": [
+   {
+    "word": "itself",
+    "drift_ms": -180.0
+   },
+   {
+    "word": "Get",
+    "drift_ms": -690.0
+   },
+   {
+    "word": "your",
+    "drift_ms": 340.0
+   },
+   {
+    "word": "booty",
+    "drift_ms": 230.0
+   },
+   {
+    "word": "In",
+    "drift_ms": 200.0
+   }
+  ],
+  "seg005_S05": [
+   {
+    "word": "all",
+    "drift_ms": 136.8
+   }
+  ],
+  "seg010_S08": [
+   {
+    "word": "Coal",
+    "drift_ms": -289.8
+   },
+   {
+    "word": "mines",
+    "drift_ms": 180.2
+   }
+  ],
+  "seg012_S09": [
+   {
+    "word": "get",
+    "drift_ms": -560.0
+   },
+   {
+    "word": "your",
+    "drift_ms": 250.0
+   },
+   {
+    "word": "booty",
+    "drift_ms": 220.0
+   }
+  ],
+  "seg013_S10": [
+   {
+    "word": "ain't",
+    "drift_ms": -320.0
+   }
+  ],
+  "seg017_S13": [
+   {
+    "word": "too",
+    "drift_ms": -197.5
+   },
+   {
+    "word": "want",
+    "drift_ms": 162.5
+   }
+  ],
+  "seg018_S14": [
+   {
+    "word": "are",
+    "drift_ms": -227.2
+   },
+   {
+    "word": "calling",
+    "drift_ms": -407.2
+   },
+   {
+    "word": "Coal",
+    "drift_ms": 582.8
+   }
+  ],
+  "seg019_S15": [
+   {
+    "word": "mine",
+    "drift_ms": -123.3
+   },
+   {
+    "word": "your",
+    "drift_ms": 166.7
+   }
+  ],
+  "seg021_S17": [
+   {
+    "word": "all",
+    "drift_ms": -292.8
+   },
+   {
+    "word": "Blow",
+    "drift_ms": 377.2
+   }
+  ],
+  "seg022_S18": [
+   {
+    "word": "Smooth",
+    "drift_ms": 364.0
+   },
+   {
+    "word": "all",
+    "drift_ms": 133.9
+   },
+   {
+    "word": "Smooth",
+    "drift_ms": -419.6
+   }
+  ],
+  "seg023_S19": [
+   {
+    "word": "off",
+    "drift_ms": 326.0
+   },
+   {
+    "word": "Smooth",
+    "drift_ms": -174.0
+   },
+   {
+    "word": "off",
+    "drift_ms": -154.0
+   }
+  ],
+  "seg024_S20": [
+   {
+    "word": "The",
+    "drift_ms": -184.0
+   },
+   {
+    "word": "machine",
+    "drift_ms": 236.0
+   }
+  ],
+  "seg025_S21": [
+   {
+    "word": "Blow",
+    "drift_ms": -528.6
+   },
+   {
+    "word": "it",
+    "drift_ms": 251.4
+   },
+   {
+    "word": "smooth",
+    "drift_ms": 201.4
+   },
+   {
+    "word": "off",
+    "drift_ms": 171.4
+   }
+  ],
+  "seg026_S22": [
+   {
+    "word": "are",
+    "drift_ms": 399.6
+   },
+   {
+    "word": "Coal",
+    "drift_ms": -260.4
+   },
+   {
+    "word": "mines",
+    "drift_ms": -140.4
+   }
+  ],
+  "seg027_S23": [
+   {
+    "word": "mine,",
+    "drift_ms": -139.2
+   },
+   {
+    "word": "get",
+    "drift_ms": -273.3
+   },
+   {
+    "word": "your",
+    "drift_ms": 206.7
+   }
+  ],
+  "seg028_S24": [
+   {
+    "word": "your",
+    "drift_ms": 122.5
+   },
+   {
+    "word": "in",
+    "drift_ms": 190.1
+   }
+  ],
+  "seg032_S26": [
+   {
+    "word": "Smooth",
+    "drift_ms": 140.0
+   }
+  ],
+  "seg033_S26": [
+   {
+    "word": "are",
+    "drift_ms": -171.6
+   }
+  ]
+ },
+ "drift_note": "22/28 spans contain an inter-anchor chunk whose performed ratio lies outside [0.50, 2.00] (feasibility wall): the capped map is the smoothest endpoint-exact compromise and the drift is the disclosed price of removing the speed jumps. Anchor-weight escalation x64 moved worst anchor drift <2ms on walled spans.",
+ "pacing": {
+  "shots": 37,
+  "median_shot_s": 6.21,
+  "mean_shot_s": 5.27,
+  "sub_1s_shots": 2,
+  "sub_1s_named": [
+   "S08 COVER 0.50s lead-in",
+   "S09 COVER 0.50s lead-in"
+  ],
+  "sub_0.5s_shots": 0,
+  "densest_30s_window_shots": 9,
+  "verdict": "PASS \u2014 identical to fix1 (edit record unchanged)"
+ },
+ "qc": {
+  "ffprobe_master": "h264 1280x720 24fps, 4676 frames, 194.833s, AAC 192k, mov_text (58 entries) \u2014 matches fix1 spec exactly",
+  "freezedetect": "0 freeze events >= 2s at n=-60dB over the full master",
+  "spot_frames": {
+   "12.0s_S02": "Huang lantern shot, karaoke 'Coal mines are calling' w/ highlight, gold bug \u2014 PASS",
+   "28.5s_S04": "approved Von take mid-swing, exaggerated booty on the BACK, karaoke live \u2014 PASS",
+   "108.0s_S16": "Von barrel-carry (fix1 worst span, M' to 7.50), karaoke live \u2014 PASS",
+   "112.5s_S17": "black caption band present 111.3-114.5s as in fix1, balloon-pop frame \u2014 PASS",
+   "129.0s_S19": "Boss/crew dance mid-motion (fix1 flat spot M' min 0.000), karaoke 'Smoov off' \u2014 PASS"
+  },
+  "per_segment_realized_ratios": "every warp segment's render log (work/swing/warp_fix2/segNNN/warp_log_fix2.json) reports per-frame ratio inside [0.500, 2.000]",
+  "base_fix1_master_md5_verified_unchanged": "58ec875e8c67882387183a851590c783"
+ },
+ "delivered_flag": "NONE \u2014 parent handles delivery"
+}

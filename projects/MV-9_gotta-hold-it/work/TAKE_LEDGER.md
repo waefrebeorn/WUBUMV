@@ -78,3 +78,17 @@ Running total: 24 KEEP / 11 REJECT.
 | S15 | media-generation-mv9-s15-t2-0-fd91721a-4bcc-445c-8729-e81743e081fd.mp4 | b753dec1d276509eacf6f5b8218a5e53 | KEEP | REROLL v2 (axis identity) FIXED: the man IS the anchor young man — dark messy black hair, sharp nose, light stubble, damp grey t-shirt with sweat patches, NO backpack — verified full-res at t=0.5/2.0/5.0s (work/qc/s15-t2/frame_t*.png; t=2.0 profile shows the face, mouth closed). Black phone with cracked corner in his LEFT hand (matches anchor still); blank cadmium yellow wristband on LEFT wrist. Blue porta-potty doors completely plain, no signs, no lettering; fence above the doors; stage glow far away; line stretching to the horizon — the S01 rhyme holds. Mouth closed throughout (correct — montage); 0 words transcribed. Motion mean 7.51, max run 0f, NO 12fps doubling (even 7.87 / odd 7.99) — genuinely moving every frame, camera already drifting at frame zero. DISCLOSED: (1) the vehicle's CUT 3 (door swinging shut) is not a distinct cut — the take is one continuous drifting line shot; assembly uses the line/doors/horizon cuts it needs; (2) other crowd members carry backpacks (the man in blue ahead) — the ban was on OUR man, who carries none. 10.000s, 1280x720. |
 
 Running total: 25 KEEP / 11 REJECT.
+
+## Q7 fix volley (2026-11-13) — 6 generations, cap spent on the two priority fixes
+| Scene | Take | md5 | Verdict | Notes |
+|---|---|---|---|---|
+| S08b | work/q7/takes/mv9-s08b-q7-t1.mp4 | a593b29fa4a2b90db67192d60acdfc69 | REJECT | "Inside the port-a-sai…" garble, 1.6s gap, shouted FESTIVAL (1.40s), word "box" never sung. |
+| S08b | work/q7/takes/mv9-s08b-q7-t2.mp4 | 6bf2d09586a7343f9f0cb0e4d9549424 | REJECT | Clean "Inside the Port-A-Festival" (festival 1.14s) but the line ENDS at festival — "box" never sung. |
+| S08b | work/q7/takes/mv9-s08b-q7-t3.mp4 | 95774de94b91af796ec2ce9d75311b2f | REJECT | "Portafestival" slur 2.02–6.06 with eyes closed + non-articulating smile; detached "Box" @7.98 in a different tighter shot ("oo" pucker). Not assemblable. |
+| S08b | work/q7/takes/mv9-s08b-q7-t4.mp4 | 47237b0bf21711dc0b7c13fa09784ac3 | REJECT (for the fix) | Sings "Inside the porta, inside the porta, box." (matches the song's performed doubling; box held 4.50–7.30) but contains NO "festival". G7 PASS (0.8) — not a wrong-lyric take — yet shipping it would mouth wrong words across the song's festival hold. |
+| S11a | work/q7/takes/mv9-s11a-q7-t1.mp4 | 17be8416ca2c7ef760599a6d2d5744c3 | REJECT | Tap pours a normal DOWNWARD stream in every sampled frame; only a transient upward jet off the phone (~3.5s) runs up. The scene's water runs down — the v1 flaw repeated. |
+| S11a | takes/media-generation-mv9-s11a-q7-t2-0-b5d6940c77bdf8adb1a192c83cd7d5ca.mp4 | b5d6940c77bdf8adb1a192c83cd7d5ca | KEEP (Q7) | Fountain column erupts UP out of the basin past his hands/face for the whole take (eye reads t1.5/3.5/5.5/7.0, one continuous push-in). Dispensers plain (droplet pictogram, no lettering); mouth closed; crowd adults, hazy; phone glowing cadmium; wristband yellow ribbon, no printing. NIT: two thin tap trickles still pour down at frame-left. Assembly window 1.00–6.375 @1.00x. Event: 3.3 Reverse-Time Rebuild. 10.000s, 1280x720. |
+Q7 generation total: 1 KEEP / 5 REJECT. S08b's fix shipped as a cap-edge
+re-warp of the ORIGINAL s08b-t1 take instead (see assembly_notes Q7 +
+work/q7/GATE_LOG_Q7.md). S06/S15 optional takes were NOT fired — the
+cap went to the priority fixes; both items stay open.

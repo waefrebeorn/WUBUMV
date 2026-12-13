@@ -1,0 +1,63 @@
+{
+ "label": "seg044",
+ "take": "mv32_s10_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  3.32,
+  4.42
+ ],
+ "take_span_used": [
+  3.32,
+  4.42
+ ],
+ "song_span": [
+  65.98,
+  66.92
+ ],
+ "method": "chunk (already in cap)",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.855
+ ],
+ "capped": {
+  "ratio_min": 0.8545,
+  "ratio_max": 0.8545
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 3.32,
+   "song_time": 65.98,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 4.42,
+   "song_time": 66.92,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Coal",
+   "song_start": 65.98,
+   "take_start": 3.32,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "inside",
+   "song_start": 66.28,
+   "take_start": 3.64,
+   "reachable": true,
+   "residual_ms": -26.5
+  }
+ ],
+ "members": [
+  44
+ ],
+ "fix1_worst_ratio": 1.526
+}

@@ -1,0 +1,122 @@
+{
+ "seg": 7,
+ "scene": 6,
+ "take": "mv30_s06_t1",
+ "hero_chorus": false,
+ "take_span_plan": [
+  0.0,
+  8.2
+ ],
+ "take_span_used": [
+  0.0,
+  8.2
+ ],
+ "song_span": [
+  39.5,
+  46.0
+ ],
+ "frames": 156,
+ "method": "capped warp",
+ "cut_moves": [],
+ "chunk_ratios": [
+  1.0,
+  0.826,
+  0.654,
+  1.2,
+  1.062,
+  1.25,
+  0.437,
+  0.883,
+  0.48,
+  0.6,
+  0.87,
+  0.75,
+  0.778,
+  0.895,
+  0.929
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.3286,
+  "ratio_max": 1.4326,
+  "perceived_fast_max": 3.04,
+  "perceived_slow_min": 0.698
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.1901
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 36.0
+  }
+ ],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "Judges",
+  "drift_ms": 36.0
+ },
+ "word_drifts": [
+  {
+   "word": "1",
+   "drift_ms": 0.0
+  },
+  {
+   "word": ".4",
+   "drift_ms": -0.1
+  },
+  {
+   "word": "trillion,",
+   "drift_ms": -0.7
+  },
+  {
+   "word": "they",
+   "drift_ms": -2.8
+  },
+  {
+   "word": "took",
+   "drift_ms": -4.0
+  },
+  {
+   "word": "it",
+   "drift_ms": -11.5
+  },
+  {
+   "word": "clean",
+   "drift_ms": -26.9
+  },
+  {
+   "word": "Judges",
+   "drift_ms": 36.0
+  },
+  {
+   "word": "in",
+   "drift_ms": -3.2
+  },
+  {
+   "word": "the",
+   "drift_ms": 7.0
+  },
+  {
+   "word": "dark",
+   "drift_ms": 4.2
+  },
+  {
+   "word": "with",
+   "drift_ms": 1.1
+  },
+  {
+   "word": "a",
+   "drift_ms": 0.6
+  },
+  {
+   "word": "coal",
+   "drift_ms": 0.4
+  },
+  {
+   "word": "machine",
+   "drift_ms": 0.0
+  }
+ ]
+}

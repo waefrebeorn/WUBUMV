@@ -1,0 +1,70 @@
+{
+ "label": "seg083",
+ "take": "mv32_s19_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  0.98,
+  1.66
+ ],
+ "take_span_used": [
+  0.98,
+  1.38
+ ],
+ "song_span": [
+  108.06,
+  108.26
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 1.66,
+   "to": 1.38,
+   "tail_k_before": 0.294
+  }
+ ],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 1.38,
+   "to": 1.38,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.5
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.98,
+   "song_time": 108.06,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.3796003996004054,
+   "song_time": 108.26,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "them",
+   "song_start": 108.06,
+   "take_start": 0.98,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  83
+ ],
+ "fix1_worst_ratio": 3.4
+}

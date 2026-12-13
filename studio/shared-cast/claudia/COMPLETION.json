@@ -1,0 +1,82 @@
+{
+  "subject": "Claudia (@claudia_popstar) \u2014 anabology's open character",
+  "task": "adopt into shared cast: harvest official canon refs + panel sheet + provenance (msg 921)",
+  "date": "2026-11-22",
+  "dir": "musicvideo/shared-cast/claudia/",
+  "source_mode": "SECOND-SOURCE FALLBACK \u2014 official kit sheets not downloaded (see gaps); refs are her official X avatar + frames saved by the genresuprcolide study from the guest video 'Unrelated'",
+  "open_terms": {
+    "site": "https://claudia.gallery",
+    "header_quote": "Every image of her, the films, and everything needed to make her yourself. An open character: use her.",
+    "credit_line": "Featuring Claudia by @anabology",
+    "credit_source": "lower-third over the final frame of GenreSuprColide's 'Unrelated' (2026-11-20)"
+  },
+  "refs": [
+    {
+      "file": "refs/claudia-ref-1-avatar.jpg",
+      "md5": "4c1e27810a107b9896cb0f89fd1bff19",
+      "grade": "A-",
+      "source": "frames/claudia_avatar.jpg \u2014 her official @claudia_popstar X avatar (creator-published)",
+      "note": "Primary face anchor; three-quarter, triad + mic readable; 400x400, soft at size"
+    },
+    {
+      "file": "refs/claudia-ref-2-front-closeup.jpg",
+      "md5": "78794426e967310b65b0fde29bda3901",
+      "grade": "A-",
+      "source": "frames/full_server_closeup.jpg cropped to 1280x490 (caption strip removed) \u2014 'Unrelated' seg 13",
+      "note": "Best straight-on face read; freckles/eyes/streak/clip/mic sharp"
+    },
+    {
+      "file": "refs/claudia-ref-3-night-ecu.jpg",
+      "md5": "536e8349271c6f5c0b1e1692496f6568",
+      "grade": "A-",
+      "source": "frames/seg_34.jpg \u2014 'Unrelated' seg 34",
+      "note": "Face fills frame; panel-sheet anchor source; burned-caption fragment low in frame"
+    },
+    {
+      "file": "refs/claudia-ref-4-fullbody-silver.jpg",
+      "md5": "61b2f3e288c81d2f36d14c4973925957",
+      "grade": "B+",
+      "source": "frames/full_tarmac_dance.jpg \u2014 'Unrelated' segs 27-28",
+      "note": "Full-body silver popstar look; body/wardrobe read"
+    },
+    {
+      "file": "refs/claudia-ref-5-back.jpg",
+      "md5": "51504524ef99ee4499a62a0789aecd25",
+      "grade": "B+",
+      "source": "frames/seg_14.jpg \u2014 'Unrelated' seg 14",
+      "note": "Back view; bob shape/length from behind; caption line low in frame"
+    }
+  ],
+  "candidates": [
+    "candidates/cand-seg36-profile-crt.jpg (profile to big CRT, seg 36)",
+    "candidates/cand-seg05-ecu-hands.jpg (chorus ECU, hands raised, seg 05)",
+    "candidates/cand-full-server-closeup-uncropped.jpg (seg 13 before caption crop)"
+  ],
+  "panel_sheet": {
+    "file": "claudia-panel-sheet.png",
+    "md5": "0a3d4a5ab1f6a5a8a194b286fefdf81e",
+    "size_px": "2480x992",
+    "method": "PIL composite of harvested stills \u2014 NO generation calls (brief barred them); anchor-large layout per house convention",
+    "built_from": [
+      "frames/seg_34.jpg (anchor)",
+      "refs/claudia-ref-1-avatar.jpg",
+      "refs/claudia-ref-2-front-closeup.jpg",
+      "refs/claudia-ref-4-fullbody-silver.jpg",
+      "refs/claudia-ref-5-back.jpg"
+    ],
+    "grade": "PASS (A-) as second-source master reference",
+    "notes": "Same woman in every panel; triad (bob, single streak her-right, star clip her-left) and cheek mic consistent. Nits: streak reads brighter than canon clay #D97757 (guest-grade render); burned-caption fragments on anchor and ref-5 panels; ref-1 soft at 400px."
+  },
+  "docs": [
+    "PROVENANCE.md",
+    "REFS.md"
+  ],
+  "people_page": "~/memory/people/claudia.md (created; INDEX.md not edited)",
+  "generation_calls_made": 0,
+  "gaps": [
+    "Official kit sheets /kit/claudia-face-sheet.png and /kit/claudia-reference-sheet.png NOT downloaded: the browser fetch of https://claudia.gallery/claudia/ failed the runtime's prompt-injection + execution-risk checks, and per that ruling nothing the result named was fetched, downloaded or installed (no skill zip, no MCP connection). Direct kit pull needs parent/user go-ahead; it is the clean multi-angle upgrade for this pack.",
+    "All photographic refs are second-source (one guest video's frames + her X avatar), not the creator's own film plates; several carry burned-in caption fragments inherent to the source video.",
+    "No clean profile still among kept refs (profile read sits in candidates/); the official face sheet would close this.",
+    "The 'Use her' wiki page's full text (exclusions, any credit requirements beyond the observed lower-third) was on the flagged fetch path and was not read this run."
+  ]
+}

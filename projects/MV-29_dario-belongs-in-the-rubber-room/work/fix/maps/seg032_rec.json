@@ -1,0 +1,157 @@
+{
+ "label": "seg032_s12_L22",
+ "take": "mv29_s12_fix1.mp4",
+ "take_span_plan": [
+  4.2,
+  7.68
+ ],
+ "take_span_used": [
+  4.2,
+  7.68
+ ],
+ "song_span": [
+  84.29166666666667,
+  86.125
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.396,
+  0.6,
+  0.444,
+  0.294,
+  0.714,
+  0.725
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5953
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 162.8
+  }
+ ],
+ "penalty_extra_words": 1,
+ "anchors": [
+  {
+   "take_time": 4.2,
+   "song_time": 84.29166666666667,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 5.08,
+   "song_time": 84.64,
+   "kind": "deviant_word",
+   "word": "mass",
+   "deviant_frames": 2.77
+  },
+  {
+   "take_time": 5.48,
+   "song_time": 84.88,
+   "kind": "deviant_word",
+   "word": "watch",
+   "deviant_frames": 2.06
+  },
+  {
+   "take_time": 6.2,
+   "song_time": 85.2,
+   "kind": "deviant_word",
+   "word": "and",
+   "deviant_frames": 3.49
+  },
+  {
+   "take_time": 6.54,
+   "song_time": 85.3,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 5.39
+  },
+  {
+   "take_time": 6.68,
+   "song_time": 85.4,
+   "kind": "deviant_word",
+   "word": "weapons",
+   "deviant_frames": 4.76
+  },
+  {
+   "take_time": 7.68,
+   "song_time": 86.125,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "No",
+   "song_start": 84.28,
+   "take_start": 4.2,
+   "reachable": true,
+   "residual_ms": 11.7,
+   "beat_offset_song_ms": 214.9,
+   "beat_offset_realized_ms": 226.6
+  },
+  {
+   "word": "mass",
+   "song_start": 84.64,
+   "take_start": 5.08,
+   "reachable": true,
+   "residual_ms": 92.1,
+   "beat_offset_song_ms": 85.1,
+   "beat_offset_realized_ms": 177.2
+  },
+  {
+   "word": "watch",
+   "song_start": 84.88,
+   "take_start": 5.48,
+   "reachable": true,
+   "residual_ms": 52.3,
+   "beat_offset_song_ms": -164.7,
+   "beat_offset_realized_ms": -112.4
+  },
+  {
+   "word": "and",
+   "song_start": 85.2,
+   "take_start": 6.2,
+   "reachable": true,
+   "residual_ms": 92.7,
+   "beat_offset_song_ms": 155.3,
+   "beat_offset_realized_ms": -241.8
+  },
+  {
+   "word": "the",
+   "song_start": 85.3,
+   "take_start": 6.54,
+   "reachable": true,
+   "residual_ms": 162.8,
+   "beat_offset_song_ms": -234.5,
+   "beat_offset_realized_ms": -71.7
+  },
+  {
+   "word": "weapons",
+   "song_start": 85.4,
+   "take_start": 6.68,
+   "reachable": true,
+   "residual_ms": 132.9,
+   "beat_offset_song_ms": -134.5,
+   "beat_offset_realized_ms": -1.6
+  },
+  {
+   "word": "hold",
+   "song_start": 85.84,
+   "take_start": 7.16,
+   "reachable": true,
+   "residual_ms": -21.6,
+   "beat_offset_song_ms": -184.3,
+   "beat_offset_realized_ms": -205.9
+  }
+ ],
+ "idx": 32,
+ "scene": 12,
+ "line": "L22",
+ "pairing": "positional (count-verified)"
+}

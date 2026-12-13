@@ -1,0 +1,147 @@
+{
+ "project": "MV-31 'GTA6 Happened' \u2014 CAMPAIGN-2 LIKENESS REFIRE (fix2)",
+ "date": "2026-11-23",
+ "coordinator": "MV-31 fix2 campaign-2 coordinator (subagent 330c654f)",
+ "authority": "Telegram msgs 959-961 (all delivered Von takes rejected), 964 (refire-only), 966 (warp speed cap [0.50,2.00]), 968 (take audio is the lineup; chunk before warp)",
+ "outputs": {
+  "master": {
+   "path": "masters/mv31_gta6-happened_16x9_fix2.mp4",
+   "md5": "4060909475d9e5a27217ac473ef4341d",
+   "bytes": 99182660,
+   "frames": 4579,
+   "duration_s": 190.805,
+   "spec": "1280x720 24fps CRF18, AAC 192k 48k from track.mp4, mov_text eng, burned-in word-timed karaoke, gold ~ WuBu ~ corner bug, faststart"
+  },
+  "crf23_twin": {
+   "path": "work/swing/master_crf23_fix2.mp4",
+   "md5": "deb0f88b588eef3e09c0fa9bc1a573ee",
+   "bytes": 52204906
+  },
+  "crf_proof": "size differential 99182660/52204906 = 1.900x (SEI string not used: this ffmpeg stamps crf=23.0 regardless)",
+  "chat_copy": {
+   "path": "masters/mv31_gta6-happened_16x9_fix2_50mb.mp4",
+   "md5": "d31f85cc5fc9d746506aabe4a70e31ad",
+   "bytes": 36849331,
+   "frames": 4579,
+   "duration_s": 190.805,
+   "note": "<=50MB, audio + mov_text copied from master"
+  },
+  "joined": {
+   "path": "work/swing/joined.mp4",
+   "md5": "9381bc4c90919d7ebc5c861594f9c4be",
+   "frames": 4579,
+   "duration_s": 190.79,
+   "note": "builder-asserted 4579f AND duration before encode"
+  },
+  "base_masters_untouched": [
+   "masters/mv31_gta6-happened_16x9.mp4 (md5 eb90e11e21ee22b4c1360a13677e83c9)",
+   "masters/mv31_gta6-happened_16x9_fix1.mp4 (md5 ea6fac74cba362d18cd772c53f652501)"
+  ],
+  "flag": "MV31_FIX2_DELIVERED.flag NOT written \u2014 parent writes it after chat delivery"
+ },
+ "takes_landed": {
+  "count": "20 of 24 owed scenes",
+  "takes": {
+   "s02": "cd8b426560e7929a20848c81162736d1",
+   "s03": "352ee0b48323b6d3c45c68a322cd180a",
+   "s05": "bf47e64ed4e0c1e6a46ecb4d57df8411",
+   "s06": "c60be0f2632fc0d73b8b8c8dea11cce2",
+   "s07": "da3a09a959359852215c5ce976b10db5",
+   "s09": "92256cb36daa32b055d4c4c486244217",
+   "s10": "3c722a684dd484abe158330376405a7f",
+   "s11": "24868679826271f2e0b15df04e57eb34",
+   "s12": "c94b6a73fef114bdca54504ab31bebe8",
+   "s13": "d376111bbf9e2c17d381c14bf2fee528",
+   "s15": "20d2fca4acfbd98a69d844384bcf0a78",
+   "s16": "ca55c1f2015f2094e77bb5949d520896",
+   "s17": "3b6c7496e95e204633ff61af53ee346a",
+   "s18": "f0b2c46fc86529255e71d9b93bb03879",
+   "s19": "a20b9d37aab016cd4200dc19c8f39e08",
+   "s20": "d1b004aae81d74277d6e977873bb548c",
+   "s21": "088fb7fea5ceeecb61ea8f66474da94c",
+   "s22": "b2b1f63990cc51cbab3f577207dba8f1",
+   "s23": "b6a3c7cc35391809a7efda05fc04d50c",
+   "s25": "0545788e611bc39de0fbb8cddc1d4308"
+  },
+  "grading": "every landed take eye-graded A/A- against the real Von refs (shared-cast/theo-von/refs) and ASR-verified (Whisper large-v3-turbo, work/fix2/qc/asr_takes.json); one take rejected on eye-QC (first s05_c2, detached-sphere flaw amplified in motion) and superseded"
+ },
+ "scenes_not_landed_disclosed_covers": {
+  "S04": "5 input classes refused (all integrity_check_failed) incl. final take-frame attempt (frame from s03_c2); cover = s10_c2 non-singing span",
+  "S08": "5 input classes refused incl. take-frame (frame from s07_c2); cover = non-singing spans of s11_c2/s02_c2/s16_c2/s03_c2; fix1 open item S08 L14 closes as DISCLOSED COVER (no verifiable S08 take ever landed)",
+  "S14": "4 input classes refused incl. take-frame (frame from s15_c2); cover = non-singing spans of s05_c2/s17_c2/s18_c2/s12_c2/s23_c2",
+  "S24": "5 input classes refused incl. take-frame (frame from s23_c2); cover = s03_c2/s16_c2/s22_c2/s23_c2 tails + tier-2 s19_c2/s20_c2 spans"
+ },
+ "sync_method_ledger": {
+  "chunk_slip_k1": [
+   "S07 L10 group",
+   "S09 L15 group",
+   "S16 L38 call group",
+   "S20 L51 split into 2 chunks at internal pause",
+   "S25 L66"
+  ],
+  "verse_run_warps": [
+   "S05 L4+L5",
+   "S06 L6+L7",
+   "S10 L20+L21",
+   "S11 L22+L23",
+   "S12 L24+L25",
+   "S13 L26+L28",
+   "S15 L34-L37",
+   "S18 L42+L43+L45",
+   "S20 L49+L51",
+   "S21 L53+L54",
+   "S22 L56-L58",
+   "S23 L59-L62"
+  ],
+  "single_warps": [
+   "S02 L1",
+   "S03 L2",
+   "S07 L8",
+   "S09 L18",
+   "S16 L39",
+   "S17 L40",
+   "S19 L47"
+  ],
+  "warp_cap_rendered": "19 of 20 warps render inside [0.50, 2.00] (verified per warp from warp_render_log.json, spans matched to plan \u2014 one stale fix1 warp cache caught and rebuilt); sole exception S09 L17 CAPPED-WITH-RESIDUAL constant 0.465 (0.8s span)",
+  "worst_realized_word_drifts_ms": {
+   "S19 '6'": -1900,
+   "S20 'Off'": -1023,
+   "S15 'shoulders'": -798,
+   "S18 'Blow'": 526,
+   "S07 'smooth'": 505,
+   "S05 'Get'": 417,
+   "S02 'are'": 403,
+   "S22 'gonna'": 348,
+   "note": "cost of cap compliance after render-stage anchor dropping (work/fix2/fix_warp_caps.py); all drifts >120ms named in FIX2_LEDGER render-stage section; S19 figure is the merged 2.24s ASR token 'GTI6' onset under a linear map"
+  },
+  "tag_covers_in_take": [
+   "S20 L52",
+   "S25 L67 (held tail, mouth unreadable)"
+  ],
+  "ride_lines_disclosed": [
+   "S07 L9/L11",
+   "S09 L16 (helmet ACTION performed; words not sung \u2014 take sang L17 early) + L19 stub",
+   "S13 L27/L29",
+   "S17 L41 (head words weak in ASR)",
+   "S18 L44/L46",
+   "S19 L48",
+   "S20 L50 (inside L49)",
+   "S08 L14 (on cover)"
+  ]
+ },
+ "pacing_law_gate_pre_encode": {
+  "segments": 52,
+  "shots": 52,
+  "median_shot_s": 3.04,
+  "mean_shot_s": 3.67,
+  "sub_1s_shots": 6,
+  "sub_1s_runtime_share": "2.4%",
+  "sub_05s_shots": 0,
+  "max_segments_per_30s": 11,
+  "note": "gate measured and ledgered BEFORE encode (FIX2_LEDGER plan section)"
+ },
+ "owned_error": "S19 vehicle (coordinator-rewritten) asked for 'IT'LL NEVAH END' as the second line; the song's L48 is 'Nigga it's over'. The landed A-grade take performs the wrong tag under L48's span; L48 rides the take-contiguous filler, disclosed. L47 is a verified keep.",
+ "refusals": "every refusal this campaign returned integrity_check_failed with no finer check_type; volleys 3-9 + stills batches logged in FIX2_LEDGER; take-frame class finished 0/6",
+ "ledger": "work/fix2/FIX2_LEDGER.md",
+ "plan": "work/swing/plan.json (built by work/fix2/make_fix2_plan.py v3 + work/fix2/fix_warp_caps.py)"
+}

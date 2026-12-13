@@ -1,0 +1,113 @@
+{
+ "segment": {
+  "take_span": [
+   2.66,
+   3.379
+  ],
+  "song_span": [
+   89.88,
+   90.24
+  ],
+  "n_out_frames": 9,
+  "method": "both"
+ },
+ "per_frame_ratio_min": 0.5004,
+ "per_frame_ratio_max": 0.5005,
+ "per_word_realized_onset_error": [
+  {
+   "word": "are",
+   "song_onset_frame_exact": 0.0,
+   "realized_out_frame": 0,
+   "error_frames": 0.0
+  },
+  {
+   "word": "calling",
+   "song_onset_frame_exact": 2.4,
+   "realized_out_frame": 4,
+   "error_frames": 1.6
+  }
+ ],
+ "frames": [
+  {
+   "out_frame": 0,
+   "song_time": 89.88,
+   "src_time": 2.66,
+   "src_pos_frames": 63.84,
+   "src_frame": 64,
+   "rule": "nearest",
+   "local_ratio": 0.5005
+  },
+  {
+   "out_frame": 1,
+   "song_time": 89.9217,
+   "src_time": 2.7433,
+   "src_pos_frames": 65.838,
+   "src_frame": 66,
+   "rule": "nearest",
+   "local_ratio": 0.5005
+  },
+  {
+   "out_frame": 2,
+   "song_time": 89.9633,
+   "src_time": 2.8265,
+   "src_pos_frames": 67.836,
+   "src_frame": 67,
+   "rule": "earlier_frame_bias(floor)",
+   "local_ratio": 0.5005
+  },
+  {
+   "out_frame": 3,
+   "song_time": 90.005,
+   "src_time": 2.9098,
+   "src_pos_frames": 69.834,
+   "src_frame": 70,
+   "rule": "nearest",
+   "local_ratio": 0.5004
+  },
+  {
+   "out_frame": 4,
+   "song_time": 90.0467,
+   "src_time": 2.993,
+   "src_pos_frames": 71.832,
+   "src_frame": 72,
+   "rule": "nearest",
+   "local_ratio": 0.5005
+  },
+  {
+   "out_frame": 5,
+   "song_time": 90.0883,
+   "src_time": 3.0763,
+   "src_pos_frames": 73.83,
+   "src_frame": 74,
+   "rule": "nearest",
+   "local_ratio": 0.5005
+  },
+  {
+   "out_frame": 6,
+   "song_time": 90.13,
+   "src_time": 3.1595,
+   "src_pos_frames": 75.828,
+   "src_frame": 76,
+   "rule": "nearest",
+   "local_ratio": 0.5005
+  },
+  {
+   "out_frame": 7,
+   "song_time": 90.1717,
+   "src_time": 3.2428,
+   "src_pos_frames": 77.826,
+   "src_frame": 78,
+   "rule": "nearest",
+   "local_ratio": 0.5005
+  },
+  {
+   "out_frame": 8,
+   "song_time": 90.2133,
+   "src_time": 3.326,
+   "src_pos_frames": 79.824,
+   "src_frame": 80,
+   "rule": "nearest",
+   "local_ratio": 0.5005
+  }
+ ]
+}

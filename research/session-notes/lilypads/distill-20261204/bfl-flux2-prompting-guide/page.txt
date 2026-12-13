@@ -1,0 +1,201 @@
+# Prompting Guide - FLUX.2 [pro] & [max] - Black Forest Labs
+Source: https://docs.bfl.ml/guides/prompting_guide_flux2
+Fetched via browser text extraction, 2026-12-05.
+
+## Prompt Structure
+
+Use this framework for consistent results: **Subject + Action + Style + Context**
+
+- **Subject**: The main focus (person, object, character)
+- **Action**: What the subject is doing or their pose
+- **Style**: Artistic approach, medium, or aesthetic
+- **Context**: Setting, lighting, time, mood, or atmospheric conditions
+
+- Example 1
+- Example 2
+- Example 3
+- Example 4
+
+Word order matters - FLUX.2 pays more attention to what comes first. Put your most important elements at the beginning: **Priority order**: Main subject → Key action → Critical style → Essential context → Secondary details
+
+**Prompt length guidance**:
+
+- **Short (10-30 words)**: Quick concepts and style exploration
+- **Medium (30-80 words)**: Usually ideal for most projects
+- **Long (80+ words)**: Complex scenes requiring detailed specifications
+
+## Photorealistic Styles
+
+FLUX.2 generates photorealistic images from simple, natural language prompts. Reference specific eras, cameras, and techniques for distinctive looks.
+
+### Style Reference Guide
+
+| Style | Key Descriptors |
+| --- | --- |
+| **Modern Digital** | "shot on Sony A7IV, clean sharp, high dynamic range" |
+| **2000s Digicam** | "early digital camera, slight noise, flash photography, candid, 2000s digicam style" |
+| **80s Vintage** | "film grain, warm color cast, soft focus, 80s vintage photo" |
+| **Analog Film** | "shot on Kodak Portra 400, natural grain, organic colors" |
+
+- Modern Photorealism
+- 2000s Digicam
+- 80s Vintage
+- Analog Photography
+
+### Camera and Lens Simulation
+
+Be specific about camera settings for authentic results:
+[expanded example content not present in the text extraction]
+
+## Typography and Design
+
+FLUX.2 generates clean typography, product marketing materials, and magazine layouts.
+
+- Product Advertisement
+- Magazine Cover
+- White Paper Poster
+- Groovy Retro Poster
+
+### Text Rendering Tips
+
+FLUX.2 can generate readable text when you describe it clearly:
+
+- **Use quotation marks**: *"The text 'OPEN' appears in red neon letters above the door"*
+- **Specify placement**: Where text appears relative to other elements
+- **Describe style**: "elegant serif typography", "bold industrial lettering", "handwritten script"
+- **Font size**: "large headline text", "small body copy", "medium subheading"
+- **Color**: Use hex codes for brand text: *"The logo text 'ACME' in color #FF5733"*
+
+## HEX Color Code Prompting
+
+FLUX.2 supports precise color matching using hex codes. Useful for brand consistency and design work.
+
+### Basic Syntax
+
+Signal hex colors with keywords like "color" or "hex" followed by the code:
+
+`Apple: #0047AB`
+
+### Gradient Colors
+
+Apply gradients by specifying start and end colors:
+
+`Gradient start: #02eb3c` `Gradient end: #edfa3c` `Flowers: #ff0088`
+
+### Color in JSON Prompts
+
+Combine hex colors with structured prompts for maximum control: `#E91E63` `#9C27B0` `#673AB7` `#3F51B5`
+
+## Infographics and Data Visualization
+
+FLUX.2 can generate infographics with clean typography and structured layouts.
+
+### Infographic Template
+
+**Example Prompt:** *"Create a vertical infographic about coffee consumption worldwide. Title: 'Global Coffee Culture'. Include 3 sections with statistics, use icons for each country, color scheme #4A2C2A (brown) and #F5E6D3 (cream). Modern minimalist style with clean typography."*
+
+## Multi-Language Prompting
+
+FLUX.2 understands multiple languages. Prompt in your native language for more culturally authentic results.
+
+- French
+- Thai
+- Korean
+
+## Comic Strips and Sequential Art
+
+Create consistent comic panels with character continuity. The key is to define your character in detail and maintain that description across panels.
+
+### The Diffusion Man Story
+
+Generate each panel separately while keeping character descriptions consistent:
+
+Panel 1: The Crisis
+Panel 2: The Transformation
+Panel 3: The Battle
+Panel 4: Victory
+
+## JSON Structured Prompting
+
+For complex scenes and production workflows, FLUX.2 interprets structured JSON prompts, giving you precise control over every aspect of your image.
+
+**When to use JSON**:
+
+- Production workflows requiring consistent structure
+- Automation and programmatic generation
+- Complex scenes with multiple subjects and relationships
+- When you need to iterate on specific elements independently
+
+**When natural language works better**:
+
+- Quick iterations and exploration
+- Simple, single-subject scenes
+- When prompt length isn't a concern
+- Creative workflows where flexibility matters
+
+FLUX.2 understands both formats equally well—choose based on your workflow needs.
+
+### The Base Schema
+[schema content not present in the text extraction]
+
+### Precise Color Control Example
+
+Break down products into components and assign exact hex colors to each part for brand consistency. Each subject has a `type`, `description` with explicit color specification, `position`, and `color_match: "exact"` for precise control.
+
+### Building a Prompt Step by Step
+
+Step 1: Generating a coffee mug — Single matte black mug with steam
+Step 2: Adding a second mug in a different color — Added a yellow mug to the composition
+Step 3: Change the color of the steam — Changed the steam color to bright red
+
+## Multi-Reference Image Editing
+
+Multi-reference works well for:
+
+- **Fashion shoots**: Combine clothing items into styled outfits
+- **Interior design**: Place furniture and decor in rooms
+- **Product composites**: Combine multiple products in scenes
+- **Character consistency**: Maintain identity across variations
+
+### Fashion Editorial Example (8 references)
+
+**Prompt:** *"A spiritual architectural photograph captured on expired Kodak Ektachrome 64 slide film cross-processed from 1987 with a 35mm spherical lens at f/5.6, featuring model standing before small forest chapel in clearing. The model wears the outfit, positioned on stone steps leading to wooden chapel, red creating stark contrast against weathered brown timber. Background shows traditional Schwarzwald chapel - dark wood construction with small bell tower, carved wooden door, religious paintings under eaves, surrounding clearing with wild flowers, tall firs creating natural cathedral, small cemetery with wooden crosses. Dappled forest light at 1/125. Cross-processed Ektachrome showing extreme color shifts - cyan-magenta split, warm wood tones pushed to orange-brown, oversaturated red, crushed black shadows, blown highlights, heavy grain creating mysterious atmosphere. Composition emphasizes sacred spaces and pilgrimage. Thomas Struth church interiors, Candida Höfer architectural documentation, religious tourism meets fashion editorial, spiritual Schwarzwald mysticism."*
+
+8 input references (clothing, accessories, style elements) → combined output
+
+## Prompt Upsampling
+
+FLUX.2 includes a `prompt_upsampling` parameter that automatically enhances your prompt. Use it for:
+
+- Quick iterations without crafting detailed prompts
+- Exploring creative variations
+- When you have a basic concept but want richer output
+
+## Aspect Ratios and Resolution
+
+| Aspect Ratio | Use Case | Example Dimensions |
+| --- | --- | --- |
+| **1:1** (Square) | Social media, product shots | 1024×1024, 1536×1536 |
+| **16:9** (Widescreen) | Landscapes, cinematic shots | 1920×1080, 1536×864 |
+| **9:16** (Portrait) | Mobile content, portraits | 1080×1920, 864×1536 |
+| **4:3** (Classic) | Magazine layouts, presentations | 1536×1152, 1024×768 |
+| **21:9** (Ultrawide) | Panoramas, wide scenes | 2048×864 |
+
+**Resolution limits**: Minimum 64×64, maximum 4MP (e.g., 2048×2048). Output dimensions must be multiples of 16. Recommended up to 2MP for most use cases.
+
+## Best Practices Summary
+[summary content not present in the text extraction]
+
+## Quick Reference
+
+| Technique | When to Use | Key Syntax |
+| --- | --- | --- |
+| JSON Prompts | Complex scenes, automation | `{"scene": "...", "style": "..."}` |
+| Hex Colors | Brand work, precise matching | `color #FF5733` or `hex #FF5733` |
+| Camera References | Photorealism | `shot on [camera], [lens], [settings]` |
+| Style Eras | Period-specific looks | `80s vintage`, `2000s digicam` |
+| Multi-Reference | Composite images | [pro]: 8, [flex]: 10, [dev]: ~6 |
+| Seed | Reproducible results | `seed: 42` |
+| Guidance [flex] | Prompt adherence | `guidance: 4.5` (1.5-10) |
+| Steps [flex] | Quality vs speed | `steps: 50` (max 50) |
+| Aspect Ratios | Use case optimization | 1:1, 16:9, 9:16, 4:3, 21:9 |

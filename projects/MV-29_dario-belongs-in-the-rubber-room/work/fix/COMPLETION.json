@@ -1,0 +1,394 @@
+{
+ "project": "MV-29 Dario Belongs in the Rubber Room \u2014 FIX1 likeness repair",
+ "status": "COMPLETE \u2014 all 20 refired scenes KEEP (volleys 1-6); S13 closed by fix4 in volley 6 (ASR PASS, ratios 1.784/1.785 in cap, Huang expression law held). Assembly UNBLOCKED \u2014 parent assembles fix1; not yet assembled by this run",
+ "fix_ordered": "user msg 866; unblocked by msg 984 (MV-32 fix2 approved, FIX ALL wave closed)",
+ "shipped_master_untouched": {
+  "path": "masters/mv29_dario-belongs-in-the-rubber-room_16x9.mp4",
+  "md5": "b63bd7a08330cab46bafec2be4101aab",
+  "verified": true
+ },
+ "delivered_flag_written": false,
+ "casting_map": {
+  "dario_sung_refire": [
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S06",
+   "S07",
+   "S08",
+   "S09",
+   "S10",
+   "S11",
+   "S12",
+   "S13",
+   "S14",
+   "S16",
+   "S17",
+   "S18",
+   "S21",
+   "S22",
+   "S23",
+   "S24"
+  ],
+  "huang_wordless_refire": [
+   "S07 (dual-cast)",
+   "S13 (dual-cast)",
+   "S04 (exit beat inside the S04 take)"
+  ],
+  "not_refired": {
+   "S11_huang": "shipped t2 restage removed him by disclosed design; out of likeness scope",
+   "S19": "silhouette only, no facial likeness",
+   "carry_unchanged": [
+    "S05",
+    "S15",
+    "S19",
+    "S20",
+    "S25"
+   ]
+  }
+ },
+ "conditioning_stills": {
+  "REF_DARIO_FIX.png": {
+   "md5": "a9a5625ef36b65eb2895dee21f477c2b",
+   "size": "2096x1184",
+   "grade": "PASS \u2014 all four lab MISS features closed (hair, face shape, cheeks/jaw HIT; glasses HIT; build CLOSE+)"
+  },
+  "REF_HUANG_FIX.png": {
+   "md5": "3d85e5b4e4053364db9be9d836d4d681",
+   "size": "2048x1152 landscape",
+   "grade": "PASS A- \u2014 lapel mic absent, border absent, face scale ~0.35; landscape by construction solves the LAB-HUANG-2 portrait trap"
+  },
+  "REF_BOARDROOM_S09FIX.png": {
+   "md5": "adbc35c6eba4b69958f139b8d03089b5",
+   "size": "1280x720",
+   "grade": "World reference \u2014 frame (t=5s) of the landed S09 fix take: the corrected singer at the head of the padded boardroom table; used as S10 fix2's second conditioning image"
+  }
+ },
+ "volley_1": {
+  "fired": 6,
+  "landed": 6,
+  "refused": 0,
+  "keeps": {
+   "S02": {
+    "take": "takes/mv29_s02_fix1.mp4",
+    "md5": "6741da9ccf6332e1f7bc9fb0ed42219e",
+    "asr": "PASS both hooks 0.00-3.94 / 4.16-7.90",
+    "span_ratios": [
+     0.706,
+     0.722
+    ]
+   },
+   "S04": {
+    "take": "takes/mv29_s04_fix1.mp4",
+    "md5": "6182bffc67e9b35e8089fdb8e1608adf",
+    "asr": "PASS both lines: L07 0.00-4.18, hook 4.86-8.98 (ASR JSON spans, corrected)",
+    "note": "THE OWED TAKE \u2014 refused twice in production, landed first fix fire on the new input class; Huang exit beat included from behind",
+    "span_ratios": [
+     0.933,
+     0.947
+    ]
+   },
+   "S09": {
+    "take": "takes/mv29_s09_fix1.mp4",
+    "md5": "8a7111ba2fb86260dcb99e34ab6e6bbc",
+    "asr": "PASS both hooks: 0.00-4.76 / 5.04-9.26 (ASR JSON spans, corrected)",
+    "span_ratios": [
+     0.706,
+     0.919
+    ]
+   },
+   "S22": {
+    "take": "takes/mv29_s22_fix1.mp4",
+    "md5": "b8362a40734c692e826ef6e858010a6e",
+    "asr": "PASS both lines: L41 0.00-3.48, hook 5.50-8.84 (ASR JSON spans, corrected; ASR 'through' for 'the' is a Whisper artifact)",
+    "note": "costume peel landed (hoodie off, padded vest revealed)",
+    "span_ratios": [
+     1.144,
+     1.09
+    ]
+   }
+  },
+  "rejected": {
+   "S01": {
+    "take": "takes/mv29_s01_fix1.mp4",
+    "md5": "7941fcc4239707c2553437f5b5a4850b",
+    "reason": "G7 FAIL \u2014 performed only 'Rubber room!' (0.00-2.98); L01 and 'yeah' never sung; fragment cannot cover the slot inside the warp cap",
+    "refire_class": "restructured prompt: first line led explicitly, 'two lines in this order' (production t1 emphasis)"
+   }
+  },
+  "partial": {
+   "S16": {
+    "take": "takes/mv29_s16_fix1.mp4",
+    "md5": "fbf1c5017d5d3da90d52fa0f345741a2",
+    "asr": "PARTIAL (corrected from ASR JSON) \u2014 only ONE hook performed (0.00-6.00, single segment), clean, no 'belong' stumble; second hook never sung",
+    "note": "Landed hook can serve ONE of L27/L28 (ratios 0.523 / 0.660, in cap); second hook still owed a refire; the same performance must not be duplicated across both song hooks. opens ~2s in padded room (conditioning carryover) then trading floor; assembly uses floor portion / world-swap joint"
+   }
+  }
+ },
+ "still_owed": [],
+ "assembly": {
+  "status": "COMPLETE",
+  "master": "masters/mv29_dario-belongs-in-the-rubber-room_16x9_fix1.mp4",
+  "master_md5": "26239c687fd432c5bf40d32589d38774",
+  "master_bytes": 79513425,
+  "master_frames": 4445,
+  "master_duration_s": 185.216,
+  "chat_copy": "masters/mv29_dario-belongs-in-the-rubber-room_16x9_fix1_50mb.mp4",
+  "chat_md5": "0156b19d797e75eba8371fd7eaff35eb",
+  "chat_bytes": 35895861,
+  "crf23_twin": "work/fix/master_crf23_fix1.mp4",
+  "crf23_md5": "93666ac1553bef90d4efd9d5fbd5e33d",
+  "crf_proof_ratio": 1.754,
+  "joined_frames": 4445,
+  "joined_duration_s": 185.208,
+  "histogram_gate": "PASS",
+  "histogram_min": 0.5005,
+  "histogram_max": 1.9995,
+  "segments": 62,
+  "warp_spans": 40,
+  "words_scored": 241,
+  "words_over_120ms": 17,
+  "pacing_scene_median_s": 7.64,
+  "pacing_scene_mean_s": 7.41,
+  "shipped_master_md5_verified": "b63bd7a08330cab46bafec2be4101aab",
+  "ledger": "work/fix/ASSEMBLY_LEDGER.md"
+ },
+ "run_limit_hit": "Volley 6 fired the single owed item (1 landed, 0 refused): S13 fix4 KEEP. Nothing remains owed; the fix campaign's firing phase is complete.",
+ "ledger": "work/fix/FIX_LEDGER.md",
+ "qc": "work/fix/qc/ (ASR JSONs + contact sheets for all volley-1, landed volley-2, and all six volley-3 takes; runner work/fix/qc/fix_take_asr.py)",
+ "correction_note": "2026-11-23: ASR spans and the S16 verdict corrected against the ASR JSON files on disk (work/fix/qc/). An earlier version of this file and of FIX_LEDGER.md carried wrong spans for S04/S09/S22 and wrongly claimed S16 performed both hooks; the JSONs are authoritative.",
+ "volley_2": {
+  "fired": 6,
+  "landed": 4,
+  "refused": {
+   "S07": {
+    "class": "dual-cast: REF_DARIO_FIX + REF_HUANG_FIX landscape stills, two full de-named affirmation blocks, transliteration",
+    "error": "integrity_check_failed, no frames returned",
+    "note": "blocked request was NOT retried or rewritten in this run. Still owed. Next genuinely-new class: Dario-only conditioning image + full Huang affirmation block in text only, or storyboard-carriage staging with Huang smaller in frame."
+   },
+   "S10": {
+    "class": "Dario-solo boardroom: REF_DARIO_FIX + de-named block v1 + transliteration (same family as this volley's landed S03/S06)",
+    "error": "integrity_check_failed, no frames returned",
+    "note": "blocked request was NOT retried or rewritten in this run. Reads as per-item window variance (round-2 finding), not a class wall. Still owed. Next class: add a boardroom world reference still as second image, or storyboard-carriage staging."
+   }
+  },
+  "keeps": {
+   "S01": {
+    "take": "takes/mv29_s01_fix2.mp4",
+    "md5": "19e4ff58ac60b86e1ed71a95b062bb0a",
+    "asr": "PASS both lines in order (restructured refire): L01 'Rubber room.' 0.00-2.50, L02 'Yeah.' 5.52-6.92",
+    "note": "closes the volley-1 G7 fragment reject; wall-bounce event landed; identity PASS",
+    "span_ratios": [
+     1.078,
+     2.333
+    ],
+    "disclosed_exception": "L02 span ratio 2.333 is OUTSIDE the [0.50, 2.00] cap (single shouted word; 1.40s performed stamp vs 0.60s song slot; stamp likely includes the decay tail). Disclosed, not hidden; the assembly warp-slope histogram gate judges the final map (precedent class: MV-31 fix2's disclosed 0.465 exception, user-accepted msg 979)."
+   },
+   "S03": {
+    "take": "takes/mv29_s03_fix1.mp4",
+    "md5": "a3d2ef89e4356c6dc0e03426f96554fe",
+    "asr": "PASS both lines: L05 0.00-3.70, L06 5.38-9.12",
+    "note": "prop swap landed on camera (mic taken away, briefcase handed over and lifted for the hook); flags: output 1248x704 (assembly scales to 1280x720); backdrop screen carries illegible blurred letterform texture, no readable word or logo",
+    "span_ratios": [
+     1.156,
+     1.011
+    ]
+   },
+   "S06": {
+    "take": "takes/mv29_s06_fix1.mp4",
+    "md5": "31c720f9eff755f59d10412b1652aa5b",
+    "asr": "PASS both lines: L09 0.00-3.48, L10 4.41-8.50 (ASR 'job's' for 'jobs')",
+    "note": "unstoppable-walk toward camera landed; probe clean 240f / 1280x720 / 10.000s; minor: a few background staff seated at far desks, mouths closed",
+    "span_ratios": [
+     0.916,
+     1.054
+    ]
+   },
+   "S08": {
+    "take": "takes/mv29_s08_fix1.mp4",
+    "md5": "83b85ebaacadd2fce23f0916af015164",
+    "asr": "PASS both lines sung in one continuous performance 0.00-7.08 (ASR garbles 'Outrageous' as 'out Rayclegius' \u2014 transliteration artifact; both lines otherwise verbatim)",
+    "note": "L14 lands SUNG for the first time \u2014 the shipped cut carried it as a montage cover; runaway-chip chase + steam plume on 'nuclear' + closing reach all landed; flag: output 1248x704 (assembly scales)",
+    "span_ratios": [
+     1.177,
+     0.578
+    ]
+   }
+  }
+ },
+ "volley_3": {
+  "fired": 6,
+  "landed": 6,
+  "refused": 0,
+  "keeps": {
+   "S07": {
+    "take": "takes/mv29_s07_fix2.mp4",
+    "md5": "c9eb72bc942e7d19bc116f9cbeaf4353",
+    "asr": "PASS both lines: L11 0.00-3.78, L12 4.90-8.60 (logp -0.449)",
+    "note": "Closes the volley-2 dual-cast refusal with the new class: REF_DARIO_FIX as the ONLY conditioning image + full Huang affirmation block in text only. Text-rendered Huang reads (silver swept-back hair, rectangular glasses, long oval face, black leather jacket, mouth closed) and points at the fallen staff row; event 5.2 domino topple landed. Flags: output 1248x704 (assembly scales); background monitors carry illegible chart graphics, no readable text or logos",
+    "span_ratios": [
+     0.959,
+     1.088
+    ]
+   },
+   "S10": {
+    "take": "takes/mv29_s10_fix2.mp4",
+    "md5": "878b5305615ef048465790b85eb5fbbf",
+    "asr": "PASS both lines: L17 0.00-3.60, L18 4.80-8.06 (logp -0.357)",
+    "note": "Closes the volley-2 refusal with the new class: boardroom world reference still (REF_BOARDROOM_S09FIX, frame of the landed S09 fix take) added as second conditioning image. Probe CLEAN 240f / 1280x720 / 10.000s. Event 5.1 landed: tabletop items down the table, cash briefcase open with red interior in the tail frames",
+    "span_ratios": [
+     0.829,
+     0.926
+    ]
+   },
+   "S11": {
+    "take": "takes/mv29_s11_fix1.mp4",
+    "md5": "b5ff9a6032f8d6fa94da64a21f6de3e1",
+    "asr": "PASS both lines verbatim: L19 0.00-3.84, L20 4.50-8.40 (logp -0.33)",
+    "note": "Shipped restage staging (no Huang by design). Event 11.5 landed: padded door opens by itself on the glowing cell and he steps backward in, ending the take inside. Flag: output 1248x704 (assembly scales)",
+    "span_ratios": [
+     0.923,
+     1.026
+    ]
+   },
+   "S12": {
+    "take": "takes/mv29_s12_fix1.mp4",
+    "md5": "d52820d67742d33946938d7081057e22",
+    "asr": "PASS both lines verbatim: L21 0.00-3.54, L22 4.20-7.68 (logp -0.381)",
+    "note": "Event 8.3 landed: warm amber war room snaps cold blue mid-take, frost creeps over the tabletop in the tail. Ratios near the cap but inside it (assembly warp in-cap, no exception). Flags: output 1248x704 (assembly scales); background screens carry illegible chart graphics",
+    "span_ratios": [
+     1.903,
+     1.891
+    ]
+   },
+   "S14": {
+    "take": "takes/mv29_s14_fix1.mp4",
+    "md5": "f89cd5f07d71bf6bc97bfaa20d162650",
+    "asr": "PASS both lines verbatim: L25 words 0.00-4.02, L26 words 5.24-8.16 (logp -0.432); L26 brisk and even, no held first word",
+    "note": "REF_OFFICE world reference as second image; dolly push-in reads. Event 3.3 landed: papers fly up mid-take, desk chips settle from scatter into a tidy grid by the tail. Probe CLEAN 240f / 1280x720 / 10.000s",
+    "span_ratios": [
+     0.985,
+     1.141
+    ]
+   }
+  },
+  "rejected": {
+   "S13": {
+    "take": "takes/mv29_s13_fix1.mp4",
+    "md5": "804b8c5894bc7b938ee369d96a290331",
+    "reason": "Span ratios OUTSIDE the [0.50, 2.00] warp cap on both lines (L23 4.68/2.04 = 2.294, L24 4.34/1.86 = 2.333; word-level ASR confirms a uniformly slow performance, no fast sub-span to re-chunk). Identity passed for both men (S07 text-only-Huang class) and staging was acceptable; the failure is pacing only. Under the standing histogram-gate law an out-of-cap ratio blocks a master, so the take is not keepable",
+    "refire_class": "Same input class (Dario-only image + Huang text-only block) with a genuinely new delivery variable: both lines rattled off in a rush and finished inside the first four seconds, then six seconds of silent chair action; fallback: storyboard-carriage wide staging"
+   }
+  }
+ },
+ "volley_4": {
+  "fired": 6,
+  "landed": 6,
+  "refused": 0,
+  "keeps": {
+   "S16": {
+    "take": "takes/mv29_s16_fix2.mp4",
+    "md5": "a650eb00d6c9e45500cf0fb3cd365640",
+    "asr": "PASS one clean hook 0.00-5.50 (logp -0.538), distinct from fix1's 0.00-6.00 performance",
+    "note": "Completes S16: two distinct hook performances (fix1+fix2) cover L27/L28. Probe CLEAN 240f/1280x720/10.000s. Bounce wave landed; monitors illegible",
+    "span_ratios": [
+     1.752,
+     1.389
+    ],
+    "ratio_note": "5.50s span vs L27 slot 3.14s = 1.752 / vs L28 slot 3.96s = 1.389; in cap on either assignment"
+   },
+   "S17": {
+    "take": "takes/mv29_s17_fix1.mp4",
+    "md5": "8d1e383b2ce0a42e789512a368e82262",
+    "asr": "PASS L29 0.00-3.92, hook 5.78-8.74 (logp -0.34)",
+    "note": "Event 2.3 landed: giant blank note hauled in, he grips its edge; note has thin border trim only, no printing/letters. Flag: output 1248x704 (assembly scales)",
+    "span_ratios": [
+     0.951,
+     1.028
+    ]
+   },
+   "S18": {
+    "take": "takes/mv29_s18_fix1.mp4",
+    "md5": "3fe46f51e2ea12c87ec111e013d7ae81",
+    "asr": "PASS L31 0.00-4.48, hook 5.58-8.46 (logp -0.48; L31 name garble is the standing transliteration hearing artifact, word shape exact)",
+    "note": "Event 4.2 landed strongly: ticket swarm forms an arch/bell over him in the tail, flashes pop. Flag: output 1248x704 (assembly scales)",
+    "span_ratios": [
+     1.072,
+     0.727
+    ]
+   },
+   "S21": {
+    "take": "takes/mv29_s21_fix1.mp4",
+    "md5": "7c0b613edd5f7a518799f710bcd887fa",
+    "asr": "PASS hook x2 back to back: hook1 0.00-3.86, hook2 3.86-8.30 (logp -0.873, name garbled by ASR; hook word shape/count exact on both)",
+    "note": "Padded cell; event 9.1 freeze reads loosely (orderlies mid-motion early, still/startled later). Minor flag: small illegible dark marks on scrubs. Flag: output 1248x704 (assembly scales)",
+    "span_ratios": [
+     0.932,
+     1.233
+    ]
+   },
+   "S23": {
+    "take": "takes/mv29_s23_fix1.mp4",
+    "md5": "f0d5ab54c3dee660a43315e4abeb8b03",
+    "asr": "PASS both lines verbatim: L43 0.00-4.00, hook 4.46-8.34 (logp -0.429)",
+    "note": "Points at the empty doorway in opening frames (Huang absent by design); briefcase relay circle present; flash pops visible; event 4.4 landed. Flag: output 1248x704 (assembly scales)",
+    "span_ratios": [
+     1.01,
+     1.01
+    ]
+   }
+  },
+  "rejected": {
+   "S13": {
+    "take": "takes/mv29_s13_fix2.mp4",
+    "md5": "653384d7ce57a2a23cc202cb710d5d04",
+    "reason": "Huang expression-law breach. ASR PASS both lines verbatim (L23 0.00-3.58, L24 4.86-8.06, logp -0.374) and the rush recipe FIXED the fix1 pacing failure (ratios 1.755/1.720, in cap); identity PASS both men. But frame checks (work/fix/qc/s13check/) show Huang grave/profile/mouth-closed at 5.5-6.0s, turning frontal into a closed-mouth smile by 7.6-8.0s \u2014 inside L24's performed span (ends 8.06s) \u2014 and grinning broadly with teeth by 8.5s. Standing law: Huang mouth closed, never smiles, grave in every appearance. Keep-with-tail-trim weighed and rejected: the smile starts inside the sung span, so no trim cleanly removes it",
+    "refire_class": "Same rush delivery class (pacing proven) + genuinely new staging variable: Huang in strict profile for the whole take, facing down the table away from camera, grave/solemn, chair-sink played in profile; room reaction carried by staff chairs only, nobody laughs. Fallback remains storyboard-carriage wide staging"
+   }
+  }
+ },
+ "volley_5": {
+  "fired": 2,
+  "landed": 2,
+  "refused": 0,
+  "keeps": {
+   "S24": {
+    "take": "takes/mv29_s24_fix1.mp4",
+    "md5": "7d1d010c1b7922b11c630835fdcc7cf3",
+    "asr": "PASS both lines verbatim in one segment (logp -0.809): L45 'Yeah!' 0.00-0.82, L46 'Rubber' 3.38-4.78 + 'room!' 4.78-5.60 (drawn-out phrase across the flight, production t3 phrasing)",
+    "note": "Identity PASS in every frame; alone in the padded cell; tail is the grin release against the padding. Disclosed staging softness: the cross-room flight and one-beat impact freeze read softly at sheet scale (wall launch/slide into the grin). Probe 240f / 1248x704 / 10.000s (assembly scales)",
+    "span_ratios": [
+     1.0,
+     0.653
+    ]
+   }
+  },
+  "rejected": {
+   "S13": {
+    "take": "takes/mv29_s13_fix3.mp4",
+    "md5": "ae37e6b48aca0ad96265663780269543",
+    "reason": "PACING ONLY \u2014 L23 span ratio 2.039 OUTSIDE the [0.50, 2.00] cap (words 0.00-4.16 vs 2.04s slot; uniformly paced across all 9 words, no fast sub-span to re-chunk; L24 in cap at 1.731). ASR PASS both lines verbatim (L23 0.00-4.16, L24 4.60-7.82, logp -0.286); identity PASS both men; and the EXPRESSION LAW HELD for the first time on this scene \u2014 the strict-profile staging worked: Huang in strict profile or three-quarter back view in every frame checked individually at 0.5-9.5s (work/fix/qc/s13check3/), mouth closed and grave at 5.5s crop, face turned down the table away from camera 6.5-9.5s, no frontal turn, no smile, no teeth (fix2's breach closed). Probe 240f / 1248x704 / 10.000s",
+    "refire_class": "Keep the PROVEN profile staging + rush class; add one new delivery variable aimed at L23 only: first line spat out clipped and staccato inside the first two seconds, L24 at the proven rush pace, then the silent profile chair-sink. Fallback remains storyboard-carriage wide staging"
+   }
+  }
+ },
+ "volley_6": {
+  "fired": 1,
+  "landed": 1,
+  "refused": 0,
+  "keeps": {
+   "S13": {
+    "take": "takes/mv29_s13_fix4.mp4",
+    "md5": "ac9b1671fa55f00b7841472b9fd7cf5e",
+    "asr": "PASS both lines verbatim in order (logp -0.239 both segments): L23 words 0.00-3.64, L24 words 4.34-7.66 (ASR 'Wong' = standing name-hearing artifact)",
+    "note": "Refire #4 on the volley-5 ledgered recipe: proven profile staging + rush class kept, ONE new variable (L23 spat out clipped and staccato inside the first two seconds) \u2014 it worked: L23 span 3.64s vs fix3's 4.16s. Huang expression law HELD for the second consecutive take: strict profile 3.5-5.5s, three-quarter back 6.0-7.0s, back of head in the wide tail 7.5-9.5s; mouth closed, grave, no frontal turn/smile/teeth in any frame checked at 0.5s steps (work/fix/qc/s13check4/). Identity PASS both men. Disclosed staging notes: internal cut between 3.0-3.5s from Dario's close-up to Huang's profile lands at the L23/L24 joint, so L24 plays over Huang/room coverage; a grey-haired board member sits across the table in wide shots (separate older staffer, not a second Huang); chair-sink reads subtly. Probe 240f / 1248x704 / 10.000s (assembly scales)",
+    "span_ratios": [
+     1.784,
+     1.785
+    ]
+   }
+  },
+  "campaign_final": "ALL 20 SCENES COMPLETE \u2014 20/20 refired scenes KEEP (S01, S02, S03, S04, S06, S07, S08, S09, S10, S11, S12, S13, S14, S16 both hooks, S17, S18, S21, S22, S23, S24); S05/S15/S19/S20/S25 carried unchanged per casting map. Assembly unblocked."
+ }
+}

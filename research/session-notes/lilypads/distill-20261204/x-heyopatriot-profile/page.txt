@@ -1,0 +1,64 @@
+RETRIEVAL LOG — Item 133: https://x.com/HeyoPatriot (X profile page)
+Retrieved 2026-12-05.
+
+Route 1 — FxTwitter API profile endpoint (https://api.fxtwitter.com/HeyoPatriot):
+WORKED. HTTP 200, full profile record returned. Verbatim record below.
+
+Route 2 — Internet Archive snapshot check (archive.org/wayback/available?url=x.com/HeyoPatriot):
+No snapshot exists (archived_snapshots empty). Not needed — route 1 succeeded.
+
+Route 3 — Sites/accounts the bio links:
+- Website field: http://slopAMP.com — fetched, HTTP 200, full page text retrieved (summary in notes below).
+- Mentioned account @slopAMPapp — FxTwitter profile endpoint: exact-case path returned 404; lowercase path (api.fxtwitter.com/slopampapp) returned HTTP 200 with the full profile record (verbatim below).
+- No individual posts were retrieved on any route; the FxTwitter profile endpoint returns profile data only.
+
+================================================================
+VERBATIM FxTwitter PROFILE RECORD — @HeyoPatriot
+================================================================
+screen_name: HeyoPatriot
+url: https://x.com/HeyoPatriot
+id: 1683468873645817857
+name: heyopatriot
+description: 🇺🇲 #SI #web3 #memes #mma
+Creator of @slopAMPapp ⚡
+location: Texas
+followers: 3221
+following: 773
+likes: 272306
+media_count: 5622
+tweets: 136271
+joined: Mon Jul 24 13:27:20 +0000 2023
+protected: false
+website: http://slopAMP.com (display: slopAMP.com)
+verification: verified (individual)
+banner_url: https://pbs.twimg.com/profile_banners/1683468873645817857/1752810558
+avatar_url: https://pbs.twimg.com/profile_images/1958631581603471360/BYhAar5X_normal.jpg
+
+================================================================
+VERBATIM FxTwitter PROFILE RECORD — @slopAMPapp (the app account named in the bio)
+================================================================
+screen_name: slopAMPapp
+url: https://x.com/slopAMPapp
+id: 2112611492994371584
+name: SlopAMP
+description: Winamp + VLC, smashed together. Free, open source media player for Windows. Plays & downloads YouTube/X links. 1,700+ visualizer presets. http://slopamp.com 👽⚡
+followers: 37
+following: 22
+likes: 161
+media_count: 21
+tweets: 50
+website: slopamp.com
+
+================================================================
+NOTES FROM slopAMP.com (fetched 2026-12-05, HTTP 200)
+================================================================
+"SlopAMP — Winamp and VLC, smashed together. Free. Open source. Auto-updates.
+Plays almost anything — MKV, AVI, FLAC and more via bundled FFmpeg. Powered by
+Electron & FFmpeg. Plays & downloads YouTube links with yt-dlp. Built-in file
+manager for downloads. Butterchurn visualizer (open-source MilkDrop). 1,700+
+visualizer presets." Current version 3.2.2, Windows installer (~148 MB),
+portable build, and Linux .deb / AppImage. Plays local files and YouTube/X
+links; can save links as video or MP3; built-in trim editor for MP4/MP3;
+hardware-accelerated live conversion (NVENC, then AMF, then QuickSync, CPU
+fallback); subtitles and album art supported. The page embeds a post from
+@slopAMPapp dated November 5, 2026 ("Free and open source at slopamp.com ⚡️v2.9").

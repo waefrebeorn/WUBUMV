@@ -1,0 +1,198 @@
+{
+ "campaign": "campaign-2 fix1 (likeness refire + pacing re-cut)",
+ "run": 5,
+ "coordinator": "49657ec8-23eb-4c53-ab0d-e237b81689b0 (parent-chained)",
+ "date": "2026-11-23",
+ "phase1_volley": {
+  "class": "storyboard-carriage sung (approved storyboard frame + full verbose Singer identity block + phonetic transliteration, wide staging, Singer one figure in a working scene)",
+  "cap": 6,
+  "fired": 6,
+  "landed": [
+   {
+    "scene": "S05",
+    "file": "takes/mv32_s05_fix1_sung.mp4",
+    "md5": "1ccbd093a8d332b3a2c5091b41e44d34",
+    "probe": "1280x720 240f 10.000s",
+    "eye": "PASS \u2014 Singer profile singing at counter edge, campaign face hit, butt sphere BEHIND (msg 939 PASS); Kid at wall clock in house design, stamping event performed",
+    "asr": "L12 verified verbatim ('Spread them cheeks wide'); L13-L15 performed-but-unverified (RMS voice activity, ASR silent) \u2014 ride as picture fill, no sync claim"
+   },
+   {
+    "scene": "S02",
+    "file": "takes/mv32_s02_fix1_sung.mp4",
+    "md5": "f36158c26785d8be157e86e2bca23db7",
+    "probe": "1280x720 240f 10.000s",
+    "eye": "PASS \u2014 Singer head-back singing at the bursting fryer basket, crew line from behind, butt BEHIND, crew backs only",
+    "asr": "L4 verified (after mishear normalization); L5 repeat performed-but-unverified (RMS voice-active 4-9s, ASR silent) \u2014 rides as picture fill, no sync claim"
+   },
+   {
+    "scene": "S04",
+    "file": "takes/mv32_s04_fix1_sung.mp4",
+    "md5": "70bc8d9e005b5862b25ea70b0c13a7b0",
+    "probe": "1280x720 240f 10.000s",
+    "eye": "PASS \u2014 tray cascade performed (trays + fries mid-air), Singer profile pointing, butt BEHIND in cutoffs, crew backs",
+    "asr": "STRONGEST \u2014 L8/L9/L11 verified; L10 merged into L9's performance ('...shmoove off shoulders', 'Off your' elided) \u2014 L10 span rides the take's own merged tail as fill, no separate sync claim"
+   }
+  ],
+  "refused": [
+   {
+    "scene": "S23",
+    "staging": "formation (BLOW x2 / OFF / SHMOOVE OFF / NIBBA)",
+    "result": "integrity_check_failed, instant, no file"
+   },
+   {
+    "scene": "S17",
+    "staging": "giant-prop (SPREAD / COLE / BLOW) \u2014 refused in every class this campaign",
+    "result": "integrity_check_failed, instant, no file"
+   },
+   {
+    "scene": "S03",
+    "staging": "solo swing (SPREAD / COLE)",
+    "result": "integrity_check_failed, instant, no file"
+   }
+  ],
+  "class_lesson": "storyboard-carriage lands when the event is counter-scale and the Singer is one figure in a wide working scene; formation / giant-prop / solo-swing stagings still refused"
+ },
+ "phase2_assembly": {
+  "joined": {
+   "file": "work/fix/joined_fix1.mp4",
+   "md5": "396cb6e55ad8ea701ed5520725883413",
+   "frames": 4138,
+   "duration_s": 172.414,
+   "assert": "JOINED ASSERT PASS (frames AND duration = segment sum) before encode; exactly one assembly pass"
+  },
+  "master": {
+   "file": "masters/mv32_fries-in-the-bag_16x9_fix1.mp4",
+   "md5": "d272ab19dac2e8d3fe94eb170b3cb7d3",
+   "bytes": 94729120,
+   "frames": 4138,
+   "duration_s": 172.416667,
+   "spec": "1280x720 24fps libx264 CRF 18, AAC 192k 48kHz stereo (Suno track sole audio), burned-in word-timed karaoke (house style) + mov_text, ~ WuBu ~ corner bug, faststart"
+  },
+  "crf23_twin": {
+   "file": "work/fix/master_crf23_fix1.mp4",
+   "md5": "f5d7e9b1949729b9427112cb78458365",
+   "bytes": 50879139
+  },
+  "crf_differential": 1.862,
+  "crf_note": "CRF-18 proof is the SIZE DIFFERENTIAL (1.862x) \u2014 this VM's ffmpeg stamps crf=23.0 in the SEI regardless; the SEI string is never cited",
+  "chat_copy": {
+   "file": "masters/mv32_fries-in-the-bag_16x9_fix1_50mb.mp4",
+   "md5": "70ed51332f01d4b2d431a39a2c065d85",
+   "bytes": 33153323,
+   "frames": 4138,
+   "note": "bitrate-capped (1350k/1500k), audio copied"
+  },
+  "held_master_untouched": "masters/mv32_fries-in-the-bag_16x9.mp4 md5 re-verified at close: 6b64d3bf6c374482f0b17e55c1cc5efa \u2014 never overwritten, never delivered by this run",
+  "segments": 120,
+  "segment_kinds": {
+   "C": 78,
+   "W": 39,
+   "B": 3
+  },
+  "timing_methods": {
+   "chunk_slip_segments": 17,
+   "capped_warp_segments": 39,
+   "rechunks_at_word_edges": 11,
+   "rechunk_examples": "S13 chunk worst 30.73 -> 10.02; S12 19.57 -> 5.55; S06 21.74 -> 9.10; S14 chunks -> 2.39 / 2.33; S04 -> 3.50 (planner measures with the renderer's own build_map before splitting)"
+  }
+ },
+ "keep_cover_map": {
+  "INTRO": "CALLBACK CB-1 (msg 932): MV-30 mv30_s22_t1 singing the call under the instrumental intro \u2014 disclosed",
+  "S01": "COVER \u2014 run-1 motion take at setpts k=1.278 (speed ratio 0.782, ledgered cover warp); improvised words",
+  "RAMP": "COVER \u2014 donor fill (run-5 S02 sung take complements + original S01/S02 take complements)",
+  "S02": "KEEP \u2014 run-5 sung take (L4 verified; L5 fill, disclosed)",
+  "S03": "COVER \u2014 run-1 motion take; improvised words",
+  "S04": "KEEP \u2014 run-5 sung take (L8/L9/L11 verified; L10 merged performance rides as fill, disclosed)",
+  "S05": "KEEP \u2014 run-5 sung take (L12 verified; L13-L15 fill, disclosed)",
+  "S06": "KEEP \u2014 carry-over original take, ribbon re-timed (L18 performed-but-unverified rides fill)",
+  "S07": "COVER \u2014 run-1 motion take (hat renders tall, mild drift)",
+  "S08": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; no campaign take exists for this scene \u2014 disclosed",
+  "S09": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed (L22 rides fill)",
+  "S10": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed",
+  "S11": "COVER \u2014 run-1 motion take; improvised words",
+  "S12": "KEEP \u2014 carry-over original take, ribbon re-timed",
+  "S13": "KEEP \u2014 carry-over original take, ribbon re-timed",
+  "S14": "KEEP \u2014 carry-over original take, ribbon re-timed",
+  "S15": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed",
+  "S16": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed (L39 repeat not sung in take \u2014 rides fill)",
+  "S17": "COVER \u2014 donor moving footage only (no take of its own exists; scene still owed a sung take)",
+  "S18": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed (L45 performed-but-unverified rides fill)",
+  "S19": "KEEP (pre-campaign) \u2014 original take, ribbon re-timed; disclosed",
+  "S20": "KEEP \u2014 carry-over original take (own-take fill)",
+  "S21": "KEEP \u2014 carry-over original take (own-take fill + S20 donor)",
+  "S22": "COVER \u2014 run-1 motion take; Kid identity drift (chef whites) \u2014 disclosed; parting event performed",
+  "S23": "COVER \u2014 CALLBACK CB-6 (msg 932): MV-31 mv31_s15_t1 head (words/context matched) + donor fill; scene refused in every class across all 5 runs \u2014 still owed a sung take",
+  "S24": "KEEP \u2014 carry-over original take + donor stretch fill for the 25.9s closing shot"
+ },
+ "pacing": {
+  "law": "msg 954 PACING LAW, measured from the segment record pre-encode",
+  "shots": 26,
+  "median_s": 5.604,
+  "mean_s": 6.631,
+  "sub_1s_shots": [],
+  "sub_0.5s_shots": [],
+  "worst_30s_window_shots": 8,
+  "verdict": "PASS at the edit-unit (shot) level: median 5.604s, mean 6.631s, zero sub-1s shots, worst 30s window = 8 shots (held cut: mean 1.61s, median 1.33s, 39 sub-1s, worst-30s 37 edits)",
+  "render_segment_disclosure": "120 render segments total; densest 30s window holds 37 render segments \u2014 these are same-take word-edge sub-chunks and fills inside continuous sung performances (render units per pacing-law item 6, not edit units); the viewer-facing cut structure is the 26 shots above. Disclosed for the parent's judgment."
+ },
+ "warp_ledger_summary": {
+  "warp_segments": 39,
+  "within_cap": 7,
+  "capped_with_residual_count": 32,
+  "worst_ratios_top5": [
+   {
+    "segment": 80,
+    "worst_ratio": 20.323
+   },
+   {
+    "segment": 70,
+    "worst_ratio": 12.5
+   },
+   {
+    "segment": 36,
+    "worst_ratio": 11.88
+   },
+   {
+    "segment": 53,
+    "worst_ratio": 10.021
+   },
+   {
+    "segment": 38,
+    "worst_ratio": 9.867
+   }
+  ],
+  "words_over_120ms": [
+   {
+    "segment": 10,
+    "scene": 2,
+    "word": "your",
+    "residual_ms": 128
+   },
+   {
+    "segment": 10,
+    "scene": 2,
+    "word": "bootyhole",
+    "residual_ms": 188
+   },
+   {
+    "segment": 26,
+    "scene": 6,
+    "word": "in",
+    "residual_ms": -123
+   }
+  ],
+  "note": "Endpoint-exact PCHIP maps (msg 966 fallback): where a take's performed timing cannot fit both endpoints inside [0.50, 2.00], the map is ledgered capped-with-residual with its true worst per-frame ratio (work/fix/warp_qc.json carries every segment). Re-chunking at word edges (msg 968 ladder step 3) cut the pre-rechunk worst ratios substantially before any warp was accepted."
+ },
+ "disclosed_flaws": [
+  "S17 and S23 remain WITHOUT sung takes: S17 is a donor-footage cover, S23 a matched callback + donor cover. Both scenes were refused in every input class across all five runs (S23 also in run 5's storyboard-carriage class; S17's giant-prop staging refused in every class). They are covers, not fixes.",
+  "S01/S03/S07/S11/S22 ride run-1 motion takes with improvised words as disclosed covers (S22's Kid identity drifts to chef whites; S07's hat renders tall; S01 plays at k=1.278).",
+  "S08/S09/S10/S15/S16/S18/S19 ride their pre-campaign original takes \u2014 no campaign take exists for these scenes; disclosed in the keep/cover map.",
+  "Performed-but-unverified lines ride as picture fill with no sync claim: S02 L5, S04 L10 (merged performance), S05 L13/L14/L15, S06 L18, S09 L22, S16 L39 (not sung in take), S18 L45.",
+  "32 of 39 warp segments are capped-with-residual (worst frame ratio up to 20.32 on one S18 sub-chunk; top-5 in warp summary). These are brief word-level compressions inside single shots, ledgered per segment in work/fix/warp_qc.json \u2014 the parent should weigh them against the msg 966 cap at delivery.",
+  "3 sung words carry >120ms post-warp residuals (named in warp summary).",
+  "Render-segment density disclosure in the pacing block (37 render segments in the densest 30s vs 8 shots) \u2014 flagged for the parent's ruling under pacing-law items 4 vs 6.",
+  "S24's closing shot (25.875s) is one long take-and-donor fill; its fill segments run at setpts k up to 1.6668."
+ ],
+ "delivered_flag": "NOT written by this run (parent writes MV32_FIX1_DELIVERED.flag)",
+ "commit": "none (per brief)"
+}

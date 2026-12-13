@@ -1,0 +1,107 @@
+{
+ "label": "seg079",
+ "take": "mv32_s18_t1.mp4",
+ "hero": true,
+ "take_span_plan": [
+  1.14,
+  1.859
+ ],
+ "take_span_used": [
+  1.14,
+  1.859
+ ],
+ "song_span": [
+  102.14,
+  102.5
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  0.2,
+  2.012
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 1500.0,
+   "worst_anchor_drift_ms": 180.3
+  },
+  {
+   "round": 1,
+   "weight": 6000.0,
+   "worst_anchor_drift_ms": 180.3
+  },
+  {
+   "round": 2,
+   "weight": 24000.0,
+   "worst_anchor_drift_ms": 180.3
+  },
+  {
+   "round": 3,
+   "weight": 96000.0,
+   "worst_anchor_drift_ms": 180.3
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 1.14,
+   "song_time": 102.14,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.74,
+   "song_time": 102.26,
+   "kind": "deviant_word",
+   "word": "smoove",
+   "deviant_frames": 4.33
+  },
+  {
+   "take_time": 1.8592807192807181,
+   "song_time": 102.5,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 2.12,
+   "song_time": 102.4,
+   "kind": "deviant_word",
+   "word": "off",
+   "deviant_frames": 5.53
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "shit",
+   "song_start": 102.14,
+   "take_start": 1.14,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "smoove",
+   "song_start": 102.26,
+   "take_start": 1.74,
+   "reachable": true,
+   "residual_ms": 180.3
+  },
+  {
+   "word": "off",
+   "song_start": 102.4,
+   "take_start": 2.12,
+   "reachable": false,
+   "residual_ms": null
+  }
+ ],
+ "onset_window_fallback": true,
+ "members": [
+  79
+ ],
+ "fix1_worst_ratio": 7.251
+}

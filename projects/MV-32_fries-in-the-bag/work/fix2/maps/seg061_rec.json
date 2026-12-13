@@ -1,0 +1,63 @@
+{
+ "label": "seg061",
+ "take": "mv32_s14_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  7.08,
+  7.56
+ ],
+ "take_span_used": [
+  7.08,
+  7.56
+ ],
+ "song_span": [
+  87.4,
+  87.64
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 7.56,
+   "to": 7.56,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.5
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 7.08,
+   "song_time": 87.4,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 7.55952047952047,
+   "song_time": 87.64,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Blow",
+   "song_start": 87.4,
+   "take_start": 7.08,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  61
+ ],
+ "fix1_worst_ratio": 2.0
+}

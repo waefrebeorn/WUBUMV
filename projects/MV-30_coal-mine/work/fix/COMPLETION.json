@@ -1,0 +1,206 @@
+{
+ "project": "MV-30_coal-mine",
+ "task": "FIX coordinator \u2014 msg 944 fix-all + msg 959 likeness verdict + msg 964 no-still-frames",
+ "fix_master": "masters/mv30_coal-mine-songs_16x9_fix1.mp4",
+ "fix_master_md5": "58ec875e8c67882387183a851590c783",
+ "fix_master_bytes": 118700775,
+ "spec": "1280x720, 24fps, 4676 frames, 194.833s, h264 CRF18 + AAC 192k + mov_text, burned-in karaoke + ~ WuBu ~ bug",
+ "crf18_proof": "size differential vs CRF-23 twin (work/swing/master_crf23_fix1.mp4, 64983282 bytes): ratio 1.83x (SEI string not used \u2014 this VM stamps crf=23.0 regardless)",
+ "chat_copy": "masters/mv30_coal-mine-songs_16x9_fix1_50mb.mp4 (41337518 bytes)",
+ "delivered_master_untouched": "masters/mv30_coal-mine-songs_16x9.mp4 md5 3b4c9b8cd1ac770998da17839e44d60a \u2014 stands; NO delivered flag placed (parent handles delivery)",
+ "covers_landed_vs_still_covered": {
+  "landed_real_sung_takes": [
+   "S02 (fix2)",
+   "S03 (fix4)",
+   "S08 (fix1)",
+   "S09 (fix1)",
+   "S10 (fix2, Musk)",
+   "S14 (fix2)",
+   "S15 (fix3)",
+   "S21 (fix2)",
+   "S26 (fix4 Hero + fix2 Veteran + fix5 Hero)"
+  ],
+  "still_covered": []
+ },
+ "msg959_disposition": {
+  "new_takes_via_msg949_or_takeframe_route": [
+   "S04 fix1",
+   "S05 fix1 (partial, disclosed)",
+   "S11 fix1",
+   "S12 fix1",
+   "S16 fix1",
+   "S17 fix2",
+   "S18 fix1",
+   "S20 fix1",
+   "S22 fix1 (disclosed)",
+   "S23 fix1",
+   "S24 fix1",
+   "S25 fix1"
+  ],
+  "tainted_fix_takes_superseded": [
+   "S14 fix1 -> fix2",
+   "S21 fix1 -> fix2",
+   "S26 fix1+fix3 -> fix4+fix5"
+  ],
+  "retained_under_protest": [],
+  "note": "Every pre-fix Von take in the delivered master has been replaced by a new take whose face derives from a fresh panel-conditioned graded still or from another NEW take. Non-Von scenes retained as delivered: S01 (wordless), S06/S07/S13 (Judge), S19 (Boss/crew), Veteran scenes, S02/S03/S08/S09/S10/S15 wave-1 fix takes (clean provenance)."
+ },
+ "msg964_still_frame_spans_replaced": [
+  "S08 bridge (ex-S02fix2 footage)",
+  "S12 head (merged into the S12 warp \u2014 one shot)",
+  "S26 174.8 (ex-S23fix1 tail)",
+  "S26 185.7 (ex-S19t1)",
+  "S26 188.3 (ex-S26fix4 slice)",
+  "S26 192.1 (ex-S08fix1 tail)"
+ ],
+ "warp_readings_new_takes": {
+  "S04_fix1": {
+   "speed": [
+    0.046,
+    2.539
+   ],
+   "max_onset_err_f": 1.32
+  },
+  "S05_fix1": {
+   "speed": [
+    0.231,
+    1.454
+   ],
+   "max_onset_err_f": 12.48,
+   "note": "line-2 words carried by the map (ASR partial) \u2014 disclosed"
+  },
+  "S11_fix1": {
+   "speed": [
+    0.31,
+    1.467
+   ],
+   "max_onset_err_f": 0.84
+  },
+  "S12_fix1": {
+   "speed": [
+    0.21,
+    1.85
+   ],
+   "max_onset_err_f": 1.32
+  },
+  "S14_fix2": {
+   "speed": [
+    0.166,
+    1.495
+   ],
+   "max_onset_err_f": 0.96
+  },
+  "S16_fix1": {
+   "speed": [
+    0.456,
+    1.8
+   ],
+   "max_onset_err_f": 1.44
+  },
+  "S17_fix2": {
+   "speed": [
+    0.123,
+    1.648
+   ],
+   "max_onset_err_f": 1.12
+  },
+  "S18_fix1": {
+   "speed": [
+    0.0,
+    2.184
+   ],
+   "max_onset_err_f": 12.12,
+   "note": "12.12f is one dropped chant word measured against the map; 10 anchors placed by construction"
+  },
+  "S20_fix1": {
+   "speed": [
+    0.122,
+    2.139
+   ],
+   "max_onset_err_f": 1.6
+  },
+  "S21_fix2": {
+   "speed": [
+    0.062,
+    2.73
+   ],
+   "max_onset_err_f": 1.36
+  },
+  "S22_fix1": {
+   "speed": [
+    0.305,
+    4.099
+   ],
+   "max_onset_err_f": 1.0,
+   "note": "hand-aligned 7 anchors; speed peak in the swallowed call-1 'calling' gap"
+  },
+  "S23_fix1": {
+   "speed": [
+    0.0,
+    1.469
+   ],
+   "max_onset_err_f": 2.4
+  },
+  "S24_fix1": {
+   "speed": [
+    0.106,
+    4.663
+   ],
+   "max_onset_err_f": 3.48,
+   "note": "one fast local stretch between unevenly paced words"
+  },
+  "S25_fix1": {
+   "speed": [
+    0.295,
+    2.973
+   ],
+   "max_onset_err_f": 2.76
+  },
+  "S26_fix4": {
+   "speed": [
+    0.0,
+    2.806
+   ],
+   "max_onset_err_f": 0.72,
+   "note": "zero-speed region = held quiet sway, outro by design"
+  },
+  "S26_fix5": {
+   "speed": [
+    0.0,
+    5.066
+   ],
+   "max_onset_err_f": 0.04,
+   "note": "PCHIP overshoot peak in the pre-line stillness of a 2.4s outro whisper shot"
+  }
+ },
+ "pacing_law": {
+  "shots": 37,
+  "render_entries": 38,
+  "median_s": 6.21,
+  "mean_s": 5.27,
+  "sub_1s_shots": 2,
+  "sub_1s_runtime_share_pct": 0.51,
+  "sub_0.5s_shots": 0,
+  "max_shots_in_30s": 9,
+  "callbacks": 0,
+  "verdict": "LAW SATISFIED on all six clauses; stats written to FIX_LEDGER.md before encode"
+ },
+ "assembly": {
+  "segments": "38/38 built, 0 frame mismatches",
+  "joined_probe": "4676f / 194.832s verified BEFORE encode",
+  "single_pass": true
+ },
+ "disclosed_flaws": [
+  "S05 fix1 PARTIAL: line 1 ASR-verified; line 2 performed under the take's crowd-cheering bed, ASR-unverified, warp anchors line-1 + edges (S05 fix2 take-frame attempt was refused).",
+  "S22 fix1: the take's call-1 'calling' is swallowed (two voices walking); hand-aligned 7 anchors, that word unanchored; local speed peak 4.10x in the gap.",
+  "S03 fix4 (wave 1): butt exaggeration milder than house peak; singing face in over-shoulder turns.",
+  "S10 fix2 (wave 1): Musk in the Hero's planned slot (casting deviation under msg 944); Musk likeness softens in motion.",
+  "S24 fix1: Veteran's silver hair reads faintly lavender under the lantern light in some frames; local warp speed peak 4.66x.",
+  "S12 fix1: the caught script page carries illegible gibberish prop text (diegetic).",
+  "S18 fix1: one chant word ('Smooth' in the song ASR) unanchored; anchors otherwise dense (10).",
+  "S26 outro: fix4/fix5 warps contain zero-speed held-sway regions and a PCHIP overshoot peak (5.07x) in fix5's pre-line stillness \u2014 outro whispers in the dark, disclosed.",
+  "Kept delivered scenes retain their v1 warp readings (e.g. S10 L17 dropped-'Blow' metric 16.8f, sub-floor speed notes) as disclosed at v1 delivery.",
+  "Likeness grading is internal (panel + real refs); the user's playback verdict (msg 959 standard) remains the authority over every keep."
+ ],
+ "effort_ledger": "work/fix/FIX_LEDGER.md \u2014 every fire with input class, grade, refusal and outcome; TAKE_HISTORY.md appended."
+}

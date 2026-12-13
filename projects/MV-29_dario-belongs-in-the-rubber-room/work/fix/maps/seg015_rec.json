@@ -1,0 +1,165 @@
+{
+ "label": "seg015_s07_L11",
+ "take": "mv29_s07_fix2.mp4",
+ "take_span_plan": [
+  0.0,
+  3.78
+ ],
+ "take_span_used": [
+  0.0,
+  3.78
+ ],
+ "song_span": [
+  40.5,
+  44.416666666666664
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  1.212,
+  1.467,
+  0.724,
+  0.313,
+  1.053,
+  1.812,
+  1.182
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 1.7992
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 34.7
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 40.5,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.66,
+   "song_time": 41.3,
+   "kind": "deviant_word",
+   "word": "and",
+   "deviant_frames": 2.79
+  },
+  {
+   "take_time": 0.96,
+   "song_time": 41.74,
+   "kind": "deviant_word",
+   "word": "finance,",
+   "deviant_frames": 5.89
+  },
+  {
+   "take_time": 2.12,
+   "song_time": 42.58,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 2.8
+  },
+  {
+   "take_time": 2.44,
+   "song_time": 42.68,
+   "kind": "deviant_word",
+   "word": "white",
+   "deviant_frames": 8.36
+  },
+  {
+   "take_time": 2.82,
+   "song_time": 43.08,
+   "kind": "deviant_word",
+   "word": "collar",
+   "deviant_frames": 8.21
+  },
+  {
+   "take_time": 3.14,
+   "song_time": 43.66,
+   "kind": "deviant_word",
+   "word": "fall",
+   "deviant_frames": 2.24
+  },
+  {
+   "take_time": 3.78,
+   "song_time": 44.416666666666664,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Law",
+   "song_start": 40.48,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 20.0,
+   "beat_offset_song_ms": 6.7,
+   "beat_offset_realized_ms": 26.7
+  },
+  {
+   "word": "and",
+   "song_start": 41.3,
+   "take_start": 0.66,
+   "reachable": true,
+   "residual_ms": -1.4,
+   "beat_offset_song_ms": -152.9,
+   "beat_offset_realized_ms": -154.3
+  },
+  {
+   "word": "finance,",
+   "song_start": 41.74,
+   "take_start": 0.96,
+   "reachable": true,
+   "residual_ms": -5.4,
+   "beat_offset_song_ms": -202.7,
+   "beat_offset_realized_ms": -208.1
+  },
+  {
+   "word": "the",
+   "song_start": 42.58,
+   "take_start": 2.12,
+   "reachable": true,
+   "residual_ms": -34.7,
+   "beat_offset_song_ms": 147.6,
+   "beat_offset_realized_ms": 112.9
+  },
+  {
+   "word": "white",
+   "song_start": 42.68,
+   "take_start": 2.44,
+   "reachable": true,
+   "residual_ms": 27.7,
+   "beat_offset_song_ms": -242.2,
+   "beat_offset_realized_ms": -214.5
+  },
+  {
+   "word": "collar",
+   "song_start": 43.08,
+   "take_start": 2.82,
+   "reachable": true,
+   "residual_ms": 9.6,
+   "beat_offset_song_ms": 157.8,
+   "beat_offset_realized_ms": 167.4
+  },
+  {
+   "word": "fall",
+   "song_start": 43.66,
+   "take_start": 3.14,
+   "reachable": true,
+   "residual_ms": 2.6,
+   "beat_offset_song_ms": -241.8,
+   "beat_offset_realized_ms": -239.2
+  }
+ ],
+ "idx": 15,
+ "scene": 7,
+ "line": "L11",
+ "pairing": "hand-paired (ASR garble)"
+}

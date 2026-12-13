@@ -1,0 +1,8 @@
+# slop.cc — verified live 2026-11-01
+URL: https://slop.cc/ ; https://slop.cc/wiki/features ; https://slop.cc/wiki/cannon-credits
+- Tagline: "Song in. Music video out." "turns a song, reference images, and an idea into a timed, editable music video."
+- 5 steps: 01 Load it (song, people/visual references, idea); 02 Direct it (Producer brainstorm, timed story + scene references); 03 Fire it (exact credit total shown, launches ready scenes, clips attached automatically); 04 timeline reroll only missed scenes, earlier takes stay; 05 Finish it (cut active takes to song, optional captions, download master).
+- Wiki 12 guides (29 Sep 2026 "Inside the Cannon"): Producer, reference bank (one pool/project, subset per scene), scene timeline (numbered scenes, timing/words/direction/references/take history), Firing, Takes/rerolls, Final assembly (MP4, included), Chat+Studio (same project), own-footage restyle (keeps source cuts/timing), agent via MCP (Claude, Claude Code, Codex, Grok, any MCP client), Cannon Credits, captions (timed to every sung word, 12 styles).
+- Credits guide updated 30 Sep 2026: 8 credits per finished second at Quality 2K; first pass charges saved timeline length, reroll only reshot scene; assembly/status/downloads/caption changes/project edits included; failed/rejected render releases hold; if balance insufficient, nothing submitted/deducted. Standard packs ~$13.33 per finished minute at 2K. Implied 3-min first pass = 1,440 credits ~ $40.
+- News dates on homepage: Sep 24 2026 agent/MCP, Sep 27 own footage, Sep 29 Inside Cannon guide.
+- Did NOT sign in; no pricing pack list, no model names, no launch date found on public pages visited.

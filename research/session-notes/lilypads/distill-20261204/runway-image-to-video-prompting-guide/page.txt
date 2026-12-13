@@ -1,0 +1,75 @@
+Image to Video Prompting Guide – Runway
+https://help.runwayml.com/hc/en-us/articles/48324313115155-Image-to-Video-Prompting-Guide
+Fetched 2026-12-05 via browser text extraction.
+
+Introduction
+
+Image to Video models transform images into videos with a text prompt. When using this generative mode, your image defines composition, subject matter, lighting, and style that guide the video.
+
+Your prompt's role is to describe what should happen — the motion, camera work, and temporal progression you want to see using clear, direct language.
+
+[Example] Prompt: "The camera executes an aggressive, sweeping horizontal arc around the subject, followed by an extremely rapid, aggressive crash zoom that concludes with a sharp focus on the subject's eyes."
+
+This guide builds on knowledge outlined in our Introduction to Prompting guide by introducing concepts specific to Image to Video, and is currently optimized for the newest Gen-4.5 model.
+
+Related articles: Introduction to Prompting; Creating with Gen-4.5; Camera Terms, Prompts, & Examples; Text to Video Prompting Guide.
+
+Core prompt elements
+
+Text prompt
+
+Effective image to video prompts focus almost exclusively on motion. Rather than describing elements present in the image, use your prompt to describe the motion of the scene.
+
+Motion components: Subject action / Environmental motion / Camera motion / Motion style & timing / Direction & speed.
+
+To control individual elements from your image, refer to characters and objects with general language to isolate them and define motion.
+
+Do I need to include every component in my prompt? No, you do not. Omitting certain components grants the model creative freedom to produce your video. We recommend starting with a simple prompt that focuses on the most critical motion components and then adding more detail to refine as-needed. This approach to iterating helps you understand how additions and changes may affect your results.
+
+Are there situations where I should describe visual components? Yes:
+- Introducing an element not present in the image
+- Dramatic changes from the starting image
+- Specifying transformation details
+- Specifying interactions between two (or more) elements
+
+Image prompt
+
+Your input image acts as the first frame and provides the model with the composition, subject matter, lighting, and style information for the video.
+
+For best results, ensure that the input image is high quality and free of visual artifacts. Visual artifacts, such as blurry hands or faces, may be intensified once your image is transformed into a video.
+
+Prompt structure & organization
+
+You don't need to follow a strict formula to generate great results. Structure and order are far less important than clearly conveying an idea and reducing ambiguity.
+
+However, establishing an organization method can assist with effectively conveying ideas and make future iteration easier. We recommend trying this structure if you're new to generative media:
+
+"The camera [motion description] as the subject [action]. [Additional descriptions]"
+
+Examples following a similar structure:
+- "The camera slowly pushes in as the person scales the giant soda."
+- "Handheld camera: The man stands still as the crowd moves around him. He starts yelling as the camera slowly zooms out. Natural camera shake."
+- "Whip pan to painting of a fox. Whip pan back to the woman with a curious expression. Whip pan back to the fox painting, the fox is moving."
+
+For more prompt examples and their outputs, please see our Camera Terms, Prompts, & Examples.
+
+Advanced techniques
+
+Sequential prompting: Sequential prompting provides an order of events for temporal control. This can be done through natural language, or by providing rough timestamps for an action to occur:
+- Natural language: "X occurs, then Y occurs. Finally, Z occurs."
+- Timestamps: "[00:01] X occurs. [00:03] Y occurs. [00:04] Z occurs."
+For best results, consider if the requested sequences make sense with the selected duration. You may opt for a higher durations for more complex sequences.
+
+Creating longer sequences: Create longer sequences by extracting the last frame of a completed generation and using that as the image input for a new video. To extract the last frame: move the playback scrubber to the very end of the completed video; select Use from beneath the video; select Use current frame. This will load in the selected frame into the current model. Once the generation completes, you can combine both clips in a video editor to adjust timing and remove the shared frame.
+
+FAQ
+
+Why am I having challenges receiving the desired motion with a certain image? Input images can contain implied motion through elements like motion blur, mid-action elements and poses, or directional lines. Prompting for motion that contradicts these visual cues may require more iteration to achieve your desired result. If you're not getting the motion you want after several iterations, check your input image for implied motion cues and consider using Text/Image to Image to remove or minimize cues before generating. [Example: prompting for a motionless, parked car contradicted prominent dust clouds and motion blur in the image; removing the dust clouds and motion blur provided the desired results with the same prompt.]
+
+Why did I receive an unwanted cut in my video? Receiving unwanted cuts in your video may indicate that your image and prompt combination would benefit from a higher duration. First, try increasing the duration to iterate for a seamless shot. If cuts continue to occur, check your prompt for phrasing that might indicate a cut and consider adding a prompt component like "Continuous, seamless shot" to your input.
+
+How do I minimize camera motion for my shot? Video models are designed to produce motion, so ensuring that you describe what motion should occur within the frame is important to receiving shots with less motion. However, this alone may not result in a perfectly still shot. You can try adding prompt elements like the examples below to further reinforce minimal motion:
+- "The locked-off camera remains perfectly still."
+- "The camera must start and end on the exact same frame to create a perfect loop."
+- "Minimal subject motion only."
+Using these methods to reduce camera motion and then stabilizing the shot in a video editor can help achieve the desired effect. Alternatively, consider using the Animate Frames app using the same image for both inputs for even more control.

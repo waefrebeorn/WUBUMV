@@ -1,0 +1,65 @@
+{
+ "seg": 33,
+ "scene": 26,
+ "take": "mv30_s26_fix2",
+ "hero_chorus": false,
+ "take_span_plan": [
+  0.0,
+  5.46
+ ],
+ "take_span_used": [
+  0.0,
+  4.18
+ ],
+ "song_span": [
+  182.4,
+  185.7
+ ],
+ "frames": 79,
+ "method": "both",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 5.46,
+   "to": 4.18,
+   "tail_k_before": 0.265
+  }
+ ],
+ "chunk_ratios": [
+  1.219,
+  0.293,
+  0.5
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.2432,
+  "ratio_max": 1.8677,
+  "perceived_fast_max": 4.11,
+  "perceived_slow_min": 0.535
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.13
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 171.6
+  }
+ ],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "are",
+  "drift_ms": -171.6
+ },
+ "word_drifts": [
+  {
+   "word": "are",
+   "drift_ms": -171.6
+  },
+  {
+   "word": "calling",
+   "drift_ms": 0.0
+  }
+ ]
+}

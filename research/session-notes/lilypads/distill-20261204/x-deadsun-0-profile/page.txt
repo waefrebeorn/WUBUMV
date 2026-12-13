@@ -1,0 +1,48 @@
+RETRIEVAL LOG — https://x.com/deadsun_0 (X profile page)
+Retrieved 2026-12-05.
+
+Route 1 — FxTwitter API profile endpoint (https://api.fxtwitter.com/deadsun_0):
+HTTP 200 on the exact-case path, first try. Full profile record returned (below).
+
+Route 2 — Bio-linked site: YouTube channel https://www.youtube.com/@deadsun_0
+Plain fetch with browser user-agent: HTTP 200. Channel page shell returned:
+channel name "Dead Sun", description matches the X bio (with an extra line
+"Pure fun. No pressure."), 1.79K subscribers, 7 videos. The video grid did
+NOT come through the plain fetch (script-rendered), so no video titles or
+topics were retrievable from YouTube.
+
+Route 3 — Internet Archive (Wayback availability API for x.com/deadsun_0):
+No snapshot exists. Not needed — Route 1 returned the full record.
+
+No individual X posts were retrievable on any route (the profile endpoint
+returns profile data only).
+
+--- FxTwitter API profile record (verbatim) ---
+{
+    "code": 200,
+    "message": "OK",
+    "user": {
+        "screen_name": "deadsun_0",
+        "url": "https://x.com/deadsun_0",
+        "id": "1981696619495276544",
+        "followers": 2132,
+        "following": 1160,
+        "likes": 25029,
+        "media_count": 1617,
+        "tweets": 10347,
+        "name": "Dead Sun",
+        "description": "Making weird, beautiful, funny music moments with AI. Sharing tips along the way.\n\nMusic videos • musical comedy • strange experiments\n\nPirates. Wizards.",
+        "location": "Texas",
+        "joined": "Fri Oct 24 12:17:53 +0000 2025",
+        "protected": false,
+        "website": {
+            "url": "https://youtube.com/@deadsun_0",
+            "display_url": "youtube.com/@deadsun_0"
+        },
+        "verification": {
+            "verified": true,
+            "verified_at": null,
+            "type": "individual"
+        }
+    }
+}

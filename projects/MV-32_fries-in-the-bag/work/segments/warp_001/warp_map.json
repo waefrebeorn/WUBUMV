@@ -1,0 +1,41 @@
+{
+ "take_span": [
+  1.2,
+  3.84
+ ],
+ "song_span": [
+  7.2,
+  9.46
+ ],
+ "anchors": [
+  {
+   "take_time": 1.2,
+   "song_time": 7.2,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 3.0,
+   "song_time": 8.58,
+   "kind": "deviant_word",
+   "word": "are",
+   "deviant_frames": 3.86
+  },
+  {
+   "take_time": 3.26,
+   "song_time": 8.7,
+   "kind": "deviant_word",
+   "word": "calling",
+   "deviant_frames": 6.32
+  },
+  {
+   "take_time": 3.84,
+   "song_time": 9.46,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 54,
+ "mode": "nearest"
+}

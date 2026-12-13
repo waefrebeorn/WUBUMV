@@ -1,0 +1,171 @@
+{
+ "seg": 26,
+ "scene": "S18",
+ "kind": "WARP",
+ "take": "mv33_s18_t1.mp4",
+ "take_span": [
+  0.0,
+  9.612
+ ],
+ "song_span": [
+  116.08333333333333,
+  122.41666666666667
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  0.728,
+  0.85,
+  0.545,
+  1.2,
+  0.493,
+  0.6,
+  0.81,
+  1.103,
+  0.161,
+  0.889,
+  0.8,
+  0.813,
+  0.843
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.1948
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 353.9
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 370.0
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 374.1
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 374.0
+  }
+ ],
+ "penalty_extra_words": 2,
+ "worst_word_drift": {
+  "word": "then",
+  "song_onset": 120.46,
+  "take_onset": 5.78,
+  "carried": false,
+  "drift_ms": -374.0
+ },
+ "word_drifts": [
+  {
+   "word": "Smooth",
+   "song_onset": 116.08333333333333,
+   "take_onset": 0.0,
+   "carried": false,
+   "drift_ms": 0.0
+  },
+  {
+   "word": "on,",
+   "song_onset": 116.68,
+   "take_onset": 0.82,
+   "carried": false,
+   "drift_ms": 0.0
+  },
+  {
+   "word": "smooth",
+   "song_onset": 117.36,
+   "take_onset": 1.62,
+   "carried": false,
+   "drift_ms": -0.0
+  },
+  {
+   "word": "on,",
+   "song_onset": 117.72,
+   "take_onset": 2.28,
+   "carried": false,
+   "drift_ms": -0.0
+  },
+  {
+   "word": "blow",
+   "song_onset": 118.56,
+   "take_onset": 2.98,
+   "carried": false,
+   "drift_ms": -5.2
+  },
+  {
+   "word": "your",
+   "song_onset": 118.8,
+   "take_onset": 4.08,
+   "carried": false,
+   "drift_ms": 304.8
+  },
+  {
+   "word": "shit,",
+   "song_onset": 119.3,
+   "take_onset": 4.48,
+   "carried": false,
+   "drift_ms": 4.8
+  },
+  {
+   "word": "smooth",
+   "song_onset": 119.48,
+   "take_onset": 4.78,
+   "carried": false,
+   "drift_ms": -0.2
+  },
+  {
+   "word": "off,",
+   "song_onset": 119.82,
+   "take_onset": 5.2,
+   "carried": false,
+   "drift_ms": -24.0
+  },
+  {
+   "word": "then",
+   "song_onset": 120.46,
+   "take_onset": 5.78,
+   "carried": false,
+   "drift_ms": -374.0
+  },
+  {
+   "word": "blow",
+   "song_onset": 120.76,
+   "take_onset": 7.64,
+   "carried": false,
+   "drift_ms": 256.0
+  },
+  {
+   "word": "that",
+   "song_onset": 121.08,
+   "take_onset": 8.0,
+   "carried": false,
+   "drift_ms": 116.0
+  },
+  {
+   "word": "shit",
+   "song_onset": 121.32,
+   "take_onset": 8.3,
+   "carried": false,
+   "drift_ms": 26.0
+  },
+  {
+   "word": "back",
+   "song_onset": 121.58,
+   "take_onset": 8.62,
+   "carried": false,
+   "drift_ms": 0.5
+  },
+  {
+   "word": "on,",
+   "song_onset": 121.9,
+   "take_onset": 8.86,
+   "carried": false,
+   "drift_ms": -112.1
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "segment": {
+  "take_span": [
+   3.74,
+   4.5
+  ],
+  "song_span": [
+   62.2,
+   62.34
+  ],
+  "n_out_frames": 3
+ },
+ "anchors_used": [
+  {
+   "take_time": 3.74,
+   "song_time": 62.2,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 4.5,
+   "song_time": 62.34,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "cap_violations_pre_render": [
+  {
+   "type": "local_speed_below_slow_floor",
+   "floor": 0.5,
+   "take_time_range": [
+    3.74,
+    4.5
+   ],
+   "min_speed": 0.1842,
+   "note": "PCHIP map demands sub-floor local speed; shipped constant-k hid this. Structural finding per L12/L15 \u2014 rendered anyway for prototype measurement."
+  }
+ ],
+ "per_frame_speed_min": 0.1842,
+ "per_frame_speed_max": 0.1842,
+ "slope_steps_over_0.25": [],
+ "per_word_realized_onset_error": [
+  {
+   "word": "coal",
+   "song_onset_frame_exact": 0.0,
+   "realized_out_frame": 0,
+   "error_frames": 0.0
+  }
+ ],
+ "rife_jobs": [],
+ "frames": [
+  {
+   "out_frame": 0,
+   "song_time": 62.2,
+   "src_time": 3.74,
+   "src_pos_frames": 89.76,
+   "src_frame": 90,
+   "rule": "nearest",
+   "local_speed": 0.1842,
+   "synthesized": false
+  },
+  {
+   "out_frame": 1,
+   "song_time": 62.2417,
+   "src_time": 3.9662,
+   "src_pos_frames": 95.189,
+   "src_frame": 95,
+   "rule": "nearest",
+   "local_speed": 0.1842,
+   "synthesized": false
+  },
+  {
+   "out_frame": 2,
+   "song_time": 62.2833,
+   "src_time": 4.1924,
+   "src_pos_frames": 100.617,
+   "src_frame": 101,
+   "rule": "nearest",
+   "local_speed": 0.1842,
+   "synthesized": false
+  }
+ ]
+}

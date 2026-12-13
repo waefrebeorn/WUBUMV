@@ -1,0 +1,96 @@
+Why AI Video Generators Refuse Your Prompt (and How to Get the Shot Anyway)
+Paintbrush blog — https://www.paintbrush.gg/blog/ai-video-prompt-refused-content-policy
+Published: 2026-11-14. Updated: 2026-11-22.
+Fetched 2026-12-05 via plain fetch (full text retrieved).
+
+AI video generators refuse prompts for violence, nudity and realistic faces. Why it happens, how Paintbrush remakes refused shots on Wan 3.0, and what it costs.
+
+AI video generators refuse prompts because the model's host checks each request against a content policy, and those policies are stricter than most stories. Violence, blood, nudity and realistic human faces are the usual triggers. In Paintbrush a refused shot does not stop the story: when the default model, Seedance 2.5, refuses or fails a shot, the same job makes it on Wan 3.0, which has no blanket content filter, and the Seedance charge is refunded. For a story that is mature throughout, an Uncensored switch puts the whole project on Wan 3.0.
+
+Below: what sets filters off, why rewording is a poor fix, what Paintbrush does with a refused shot, and when to change the whole project instead.
+
+## Why do AI video generators refuse prompts?
+
+A hosted video model is checked in up to three places: the text of the prompt, the reference images, and the finished clip. A request can be rejected at once, or accepted and then failed some seconds later when a later check objects. From the outside both look like an error that mentions a content policy.
+
+The policies are built for the broadest possible audience. They have to cover advertising, children's content and social media with one set of rules, so they err towards refusing. A story is a narrower thing with different needs, and its ordinary material trips the same wires as content that deserves to be blocked.
+
+## What usually triggers a refusal?
+
+| Trigger | Example from an ordinary story | Why the filter objects |
+| Violence and injury | A soldier pressing a hand to a bleeding wound | Blood and weapons are scored as graphic content |
+| Nudity and intimacy | Two adult characters in bed; a figure-drawing class | Policies rarely separate intimacy from explicit content |
+| Realistic faces | An invented, photoreal detective | The filter cannot tell an invented person from a real one, so it treats the face as a possible likeness |
+| Drugs, alcohol and smoking | A character lighting a cigarette in a noir scene | Listed as restricted regardless of context |
+| Horror imagery | A creature, a corpse, a possessed child | Scored as disturbing content, more so when a child is in the shot |
+| Words that sound worse than they are | "She shoots him a look", "he is dead tired" | Prompt checks react to words, not meanings |
+
+The realistic-face trigger surprises people most. It has nothing to do with the story's subject: a photoreal character who was invented from a written description can be refused as a possible real person. Paintbrush runs Seedance on a host that registers a shot's reference images before generating, which is why realistic casts pass on the default model, but it is the reason photoreal projects are refused on many other tools.
+
+## Why is rewording the prompt a poor fix?
+
+The common advice is to swap words: "crimson liquid" for blood, "sleeping" for dead. It sometimes gets a request through, and it has three costs.
+
+- The shot changes. A model told about crimson liquid draws spilled paint. You pass the filter and lose the scene.
+- It is unreliable. The same wording passes one day and fails the next, and a clip can still be failed after it was accepted.
+- It does not help with faces. No choice of words makes a reference image look less like a person.
+
+Rewording is right for the last trigger in the table, where the prompt really did say something it did not mean. "She gives him a sharp look" is a better shot description than "she shoots him a look" for any model. For the other triggers, the reliable fix is a model that will draw the shot as written.
+
+## What does Paintbrush do when a shot is refused?
+
+It makes the shot on the other model, in the same job, without asking you to do anything.
+
+1. Seedance 2.5 refuses the request or fails the clip. This can happen when the request is submitted or after it was queued.
+2. The Seedance charge is refunded. If the request was refused outright, nothing was generated and the charge is returned at once. If the clip failed after queueing, its video charge is refunded before anything else happens.
+3. The request is rebuilt for Wan 3.0. The clip length becomes the shortest Wan length that holds the shot, and the dialogue is prepared the way Wan needs it: each line as text with a sample of the speaker's voice.
+4. Wan 3.0 makes the clip and its price is charged. A keyframe that was already drawn for the shot is kept and stays charged, so the shot still opens on the composition you saw.
+
+Only a refused or failed Seedance video moves this way. A failed keyframe image, a Wan failure or a timeout fails the job in the ordinary way, and a failed job is refunded in full.
+
+## What does a refused shot cost?
+
+Usually less than it would have, because Wan 3.0 is the cheaper model. As of November 2026 Seedance is 10.92 credits per second of clip and Wan is 6.5, and every clip on either model also pays 5 credits for music removal.
+
+| Shot | On Seedance 2.5 | Remade on Wan 3.0 |
+| 5.0 seconds, on-camera dialogue or no lines | 5-second clip, 59.6 credits | 5-second clip, 37.5 credits |
+| 5.0 seconds, narration or offscreen lines only | 5-second clip, 72.1 credits | 5-second clip, 50 credits |
+| 5.2 seconds, on-camera dialogue or no lines | 6-second clip, 70.5 credits | 10-second clip, 70 credits |
+
+Wan makes clips of 2, 5, 10, 15, 20, 25 or 30 seconds only, so a shot just over one of those lengths pays for the next, and can cost about what it would have on Seedance. The shot is still trimmed to its real length in the edit.
+
+## When should you switch the whole project to Uncensored?
+
+The automatic retry is meant for the odd shot. Three signs say the project wants the switch instead:
+
+- Several shots in one chapter are being remade. The two models speak dialogue differently: Seedance plays the recorded performance, and Wan performs the lines itself in a sampled voice. A conversation holds together better when every shot of it comes from one model.
+- The story is mature from the first page. A slasher, a war film or an adult romance will be refused often enough that trying Seedance first only adds waiting.
+- You want the lower price. At 6.5 credits per second against 10.92, Wan costs about 40% less than the default for the same length of clip.
+
+The switch is in the project's Settings menu, and it applies to video generated from then on. "How the Uncensored switch works" covers the trade-offs in full. Images need no switch: characters, settings and keyframes are drawn with safe mode off in every project.
+
+## What gets refused even on an uncensored model?
+
+An uncensored model has no blanket filter, but it is hosted by a company with terms of service, and Paintbrush refuses to save an image its host withholds. Sexual content involving minors is refused everywhere and should never be requested. Content that puts a real person into sexual or degrading scenes harms that person and is illegal in many places; uncensored mode is for fiction. When a request is rejected on Wan, the job fails and is refunded, and rewriting the shot is the only way forward.
+
+## How do you write shots that are refused less often?
+
+- Describe what the camera sees. "Blood soaks through the bandage on his forearm" is clearer for the model, and for any filter, than "a horrific gory injury".
+- Avoid accidental trigger words. Idioms about shooting, killing and dying read as literal to a prompt check and to the model.
+- State ages plainly for adult characters. Write the age into the character's description, so an adult is never mistaken for a younger person in a scene with intimacy or violence.
+- Keep children out of graphic shots. Cut away. It is the right call for the story as well as for the filter.
+- Fix the shot, not the wording, when the picture is wrong. If a clip was made but looks wrong, see "how to fix a bad AI video shot".
+
+## Frequently asked questions
+
+### Am I charged when a shot is refused?
+Not for the refused attempt. The Seedance video charge is refunded and the Wan clip is charged at its own, lower rate. If the shot cannot be made at all, the job fails and every charge tied to it is refunded.
+
+### Do I have to turn on Uncensored to get a refused shot made?
+No. With the switch off, a shot Seedance refuses is made on Wan 3.0 automatically. The switch is for projects where you want every shot on Wan from the start.
+
+### Why was my realistic character refused on another tool?
+Because many hosts reject photoreal faces as possible likenesses of real people, even when the character is invented. It is a check on the image, not on your story.
+
+### Will a shot remade on Wan look different from the rest?
+It uses the same character and setting references and opens on the same keyframe or matched frame, so the cast and the room carry over. The motion and the delivery of on-camera lines are a different model's work, which is the reason to switch the whole project when many shots are affected.

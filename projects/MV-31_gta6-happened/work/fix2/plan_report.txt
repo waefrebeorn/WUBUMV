@@ -1,0 +1,72 @@
+segments=52 shots=52 median=3.04s mean=3.67s sub1s_segs=6 sub1s_shots=6 sub05_segs=0 max_segs_per_30s=11
+SUB1S: 8 [1271, 1289] 0.75 FIX2 DISCLOSED COVER (own take could not land (multiple classes)): cam
+SUB1S: 9 [1385, 1404] 0.79 FIX2 capped warp (msgs 966/968): L17 internal drift >120ms at k=1.0 af
+SUB1S: 14 [2315, 2333] 0.75 FIX2 DISCLOSED COVER (own take could not land (multiple classes)): cam
+SUB1S: 18 [3097, 3115] 0.75 FIX2 DISCLOSED COVER (gap beside warp/tail item): campaign-2 footage f
+SUB1S: 20 [3425, 3444] 0.79 FIX2 tag cover-in-take (disclosed): L52p9 rides the take's held tail (
+SUB1S: 24 [4271, 4289] 0.75 FIX2 DISCLOSED COVER (own take could not land (multiple classes)): cam
+S02 filler-after-L1 out 6.90-10.29 ts 3.96
+S02 WARP L1 out 4.29-6.90 k=0.659 dropped=[('mines', 496)] residual=None
+S03 filler-after-L2 out 14.80-17.92 ts 4.78
+S03 WARP L2 out 10.29-14.80 k=0.943 dropped=[] residual=None
+S05 verse-run warp L4,L5 endpoint k=0.842
+S05 WARP L4,L5 out 20.40-27.10 k=0.842 dropped=[('your', 1017), ('coal', 633), ('in', 866), ('the', 624)] residual=None
+S06 verse-run warp L6,L7 endpoint k=0.822
+S06 WARP L6,L7 out 27.08-34.10 k=0.824 dropped=[] residual=None
+S07 WARP L8 out 34.08-36.90 k=1.021 dropped=[('your', 139)] residual=None
+S07 chunk-slip L10 out 36.90-45.42 ts 0.00
+S09 chunk-slip L15 out 53.71-57.70 ts 0.00
+S09 WARP L17 out 57.70-58.50 k=0.465 dropped=[('that', 69)] residual=0.465
+S09 WARP L18 out 58.50-60.00 k=1.056 dropped=[] residual=None
+S10 verse-run warp L20,L21 endpoint k=0.782
+S10 WARP L20,L21 out 60.00-65.30 k=0.782 dropped=[] residual=None
+S11 verse-run warp L22,L23 endpoint k=1.026
+S11 WARP L22,L23 out 65.29-72.30 k=1.028 dropped=[] residual=None
+S12 verse-run warp L24,L25 endpoint k=0.767
+S12 WARP L24,L25 out 72.29-78.80 k=0.767 dropped=[('itself', 830), ('cold', 672), ('mine', 464), ('gonna', 319)] residual=None
+S13 verse-run warp L26,L28 endpoint k=1.194
+S13 filler-after-L26,L28 out 86.20-90.00 ts 6.20
+S13 WARP L26,L28 out 78.79-86.20 k=1.195 dropped=[] residual=None
+S15 verse-run warp L34,L35,L36,L37 endpoint k=0.708
+S15 WARP L34,L35,L36,L37 out 97.20-104.00 k=0.708 dropped=[('get', 340), ('your', 127), ('Unacceptable,', 627), ('your', 330), ('shit', 359)] residual=None
+S16 chunk-slip L38 out 104.00-107.10 ts 0.00
+S16 WARP L39 out 107.10-110.71 k=0.986 dropped=[('booty', 595)] residual=None
+S17 filler-after-L40 out 113.70-117.50 ts 4.34
+S17 WARP L40 out 110.70-113.70 k=0.691 dropped=[] residual=None
+S18 verse-run warp L42,L43,L45 endpoint k=1.229
+S18 WARP L42,L43,L45 out 117.50-127.90 k=1.229 dropped=[('your', 2257)] residual=None
+S19 filler-after-L47 out 134.60-137.00 ts 3.96
+S19 WARP L47 out 129.79-134.60 k=1.214 dropped=[('over,', 504), ('led', 943), ('me', 624), ('6', 1900)] residual=None
+S20 L51 chunk-SPLIT at internal pause (msg 968 chunk timing)
+S20 verse-run warp L49,L51,L51 endpoint k=0.947
+S20 WARP L49,L51p1,L51p2 out 137.00-142.70 k=0.947 dropped=[] residual=None
+S20 TAIL-cover L52p9 out 142.70-143.50 ts 9.20
+S21 verse-run warp L53,L54 endpoint k=0.605
+S21 filler-after-L53,L54 out 147.20-150.00 ts 6.12
+S21 WARP L53,L54 out 143.50-147.20 k=0.605 dropped=[('your', 534)] residual=None
+S22 verse-run warp L56,L57,L58 endpoint k=1.052
+S22 WARP L56,L57,L58 out 150.00-159.71 k=1.053 dropped=[('This', 1427), ('itself,', 447)] residual=None
+S23 verse-run warp L59,L60,L61,L62 endpoint k=1.250
+S23 WARP L59,L60,L61,L62 out 159.70-170.30 k=1.25 dropped=[('off', 980), ('blow', 1080), ('Blow', 1675)] residual=None
+S25 chunk-slip L66 out 178.71-184.00 ts 0.00
+S25 TAIL-cover L67p9 out 184.00-186.70 ts 7.30
+S04 COVER t1 from s10_c2 6.78-9.28 -> out 17.92-20.42
+S08 COVER t1 from s11_c2 6.82-10.00 -> out 45.42-48.60
+S08 COVER t1 from s02_c2 7.35-10.00 -> out 48.60-51.24
+S08 COVER t1 from s16_c2 3.10-4.81 -> out 51.24-52.96
+S08 COVER t1 from s03_c2 7.90-8.65 -> out 52.96-53.71
+S14 COVER t1 from s05_c2 7.96-10.00 -> out 90.00-92.04
+S14 COVER t1 from s17_c2 8.14-10.00 -> out 92.04-93.90
+S14 COVER t1 from s18_c2 8.46-10.00 -> out 93.90-95.44
+S14 COVER t1 from s12_c2 8.48-9.50 -> out 95.44-96.46
+S14 COVER t1 from s23_c2 8.48-9.23 -> out 96.46-97.21
+S18 COVER t1 from s07_c2 8.52-9.66 -> out 127.90-129.04
+S18 COVER t1 from s06_c2 8.52-9.27 -> out 129.04-129.79
+S24 COVER t1 from s03_c2 8.65-10.00 -> out 170.29-171.64
+S24 COVER t2 from s19_c2 6.36-10.00 -> out 171.64-175.28
+S24 COVER t2 from s20_c2 6.02-8.69 -> out 175.28-177.96
+S24 COVER t2 from s25_c2 5.29-6.04 -> out 177.96-178.71
+S25 COVER t2 from s09_c2 3.99-5.76 -> out 186.70-188.47
+S25 COVER t2 from s25_c2 6.04-7.30 -> out 188.47-189.73
+S25 COVER t2 from s21_c2 8.92-9.98 -> out 189.73-190.79
+plan.json written: 52 segments, 4579 frames

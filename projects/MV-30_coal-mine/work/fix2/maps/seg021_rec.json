@@ -1,0 +1,112 @@
+{
+ "seg": 21,
+ "scene": 17,
+ "take": "mv30_s17_fix2",
+ "hero_chorus": false,
+ "take_span_plan": [
+  0.0,
+  7.61
+ ],
+ "take_span_used": [
+  0.0,
+  7.61
+ ],
+ "song_span": [
+  111.5,
+  117.2
+ ],
+ "frames": 137,
+ "method": "capped warp",
+ "cut_moves": [],
+ "chunk_ratios": [
+  1.206,
+  0.857,
+  0.611,
+  1.308,
+  0.236,
+  1.12,
+  1.476,
+  0.742,
+  0.857,
+  1.094
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.1226,
+  "ratio_max": 1.6484,
+  "perceived_fast_max": 8.15,
+  "perceived_slow_min": 0.607
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.4777
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 382.8
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 371.2
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 375.9
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 377.2
+  }
+ ],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "Blow",
+  "drift_ms": 377.2
+ },
+ "word_drifts": [
+  {
+   "word": "Blow",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "your",
+   "drift_ms": -0.0
+  },
+  {
+   "word": "shit",
+   "drift_ms": -3.3
+  },
+  {
+   "word": "smooth",
+   "drift_ms": -82.8
+  },
+  {
+   "word": "all",
+   "drift_ms": -292.8
+  },
+  {
+   "word": "Blow",
+   "drift_ms": 377.2
+  },
+  {
+   "word": "your",
+   "drift_ms": 1.9
+  },
+  {
+   "word": "shit",
+   "drift_ms": -0.0
+  },
+  {
+   "word": "smooth",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "all",
+   "drift_ms": -0.0
+  }
+ ]
+}

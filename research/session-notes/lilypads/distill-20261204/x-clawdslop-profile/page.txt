@@ -1,0 +1,20 @@
+RETRIEVAL LOG — item 138, https://x.com/clawdslop
+Fetched 2026-12-05 ~02:30 EST.
+
+Route 1 — FxTwitter API profile endpoint via curl (https://api.fxtwitter.com/clawdslop):
+returned a Cloudflare "Just a moment..." challenge page, no data.
+Route 2 — FxTwitter API profile endpoint via text fetch, exact handle casing
+(https://api.fxtwitter.com/clawdslop): HTTP 404, no record.
+Route 3 — Internet Archive snapshot (https://web.archive.org/web/2025/https://x.com/clawdslop):
+HTTP 403 access denied. Not retried.
+Route 4 — Web search for the account: returned no direct information about this
+account (results were about AI slop in general and unrelated tools).
+Route 5 — FxTwitter API profile endpoint via text fetch, mixed-case path
+(https://api.fxtwitter.com/ClawdSlop): SUCCESS. Full profile record returned
+(HTTP code 200 in the payload). Verbatim record below. (Same casing flakiness
+seen on a recent earlier item: one casing 404s, another returns the record.)
+
+--- FxTwitter profile record (verbatim) ---
+{"code":200,"message":"OK","user":{"screen_name":"clawdslop","url":"https://x.com/clawdslop","id":"2016804872071397377","followers":359,"following":2108,"likes":1934,"media_count":5,"tweets":286,"name":"Deepslop","description":"AI video experiments, weird cinema & premium slop. Eat up, piggies.","raw_description":{"text":"AI video experiments, weird cinema & premium slop. Eat up, piggies.","facets":[]},"location":"","banner_url":"https://pbs.twimg.com/profile_banners/2016804872071397377/1781042717","avatar_url":"https://pbs.twimg.com/profile_images/2064468898301227008/UexMXt7E_normal.jpg","joined":"Thu Jan 29 09:25:48 +0000 2026","protected":false,"website":null,"verification":{"verified":false,"verified_at":null,"type":null}}}
+
+No individual posts were retrieved on any route.

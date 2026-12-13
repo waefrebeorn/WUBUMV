@@ -1,0 +1,112 @@
+How to Create AI Storyboard Frames From One Prompt
+Source: https://astorie.ai/how-to/create-ai-storyboard-frames
+Fetched: 2026-12-05 (browser.open)
+
+Quick Answer
+To create AI storyboard frames, start with a fixed character and scene reference, then break your story into clear visual beats. Instead of generating every frame separately, you can generate the full sequence as one storyboard grid and split it into individual images afterward.
+
+I tested this workflow in Astorie with Nano Banana 2, which was free to use during my test. I created a six-frame rainy-night sequence in one generation, then used Grid Crop to turn the storyboard sheet into separate image nodes. The character, location, red umbrella, and story progression stayed consistent across the full sequence.
+
+What to Prepare Before Creating AI Storyboard Frames
+You do not need a finished screenplay to start. A short scene with a clear beginning, change, and ending is enough.
+
+For my test, I used a simple story: a woman enters a convenience store on a rainy night, notices an abandoned red umbrella, picks it up, and walks back into the rain.
+
+Before generating the storyboard, I prepared three things:
+- Character reference: Sarah — Keeps the protagonist recognizable
+- Scene reference: Rainy convenience store — Anchors the location and visual style
+- Story beat: Sarah finds a red umbrella — Gives the sequence a clear progression
+
+The key is to separate what should stay consistent from what should change. The character, store, lighting, and umbrella should remain recognizable. The framing, composition, and action should change from frame to frame.
+
+How to Create AI Storyboard Frames Step by Step
+
+Step 1: Create and Save Your Character and Scene References
+I started by creating two reference images and saving them as Elements in Astorie.
+
+The first was @Sarah, my character reference. Sarah has shoulder-length black hair, a navy jacket, a cream sweater, dark trousers, and a shoulder bag.
+
+The second was @store, my scene reference. It establishes the convenience store with glass doors on the left, a checkout counter on the right, grocery aisles in the center, and a mix of cool fluorescent light and warmer light behind the counter.
+
+Saving these references meant I did not have to describe Sarah and the store from scratch in every frame. Instead, I could use @Sarah and @store and spend more of the prompt on action and composition.
+
+Step 2: Plan the Story as a Six-Frame Sequence
+Before generating anything, I divided the scene into six frames.
+- Frame 1 | Wide | Sarah enters the convenience store
+- Frame 2 | Medium/Wide | She approaches the counter
+- Frame 3 | Insert | The red umbrella is revealed
+- Frame 4 | Close-up | Sarah notices the umbrella
+- Frame 5 | Medium | She picks it up
+- Frame 6 | Wide | She walks back into the rain
+
+The sequence moves from Wide -> Medium/Wide -> Insert -> Close-up -> Medium -> Wide. That variation matters. A storyboard is not just a collection of attractive images. Each frame should communicate something new. The first wide frame establishes where Sarah is. The insert turns the umbrella into the story focus. The close-up gives us her reaction. The final wide frame resolves the action. This also gives the image model clearer instructions. Instead of asking it to invent six variations of one scene, you tell it exactly what each frame needs to accomplish.
+
+Step 3: Generate All Six Storyboard Frames in One Prompt
+Next, I selected Nano Banana 2 in Astorie. It was available as a free image model during my test. Instead of creating six image nodes and prompting them separately, I asked the model to create the entire storyboard as one 3x2 grid.
+
+Here is the prompt structure I used:
+"Create one cinematic 3x2 storyboard grid with six equal frames. Overall output aspect ratio: 16:9. Read the frames from left to right, top to bottom.
+
+Use @Sarah as the character reference and @store as the environment and visual-style reference. Keep Sarah's identity, hairstyle, clothing, proportions, and shoulder bag consistent throughout the sequence. Keep the store layout, lighting, color palette, and red umbrella consistent.
+
+Frame 1 — Wide establishing frame: Sarah enters the convenience store through the glass entrance on the left. Show the checkout counter on the right and grocery aisles in the center. The red umbrella is visible near the counter but is not yet the visual focus.
+
+Frame 2 — Medium-wide frame: Sarah walks farther into the store toward the checkout counter. Keep the same spatial direction and store layout.
+
+Frame 3 — Insert frame: Close view of the bright red closed umbrella leaning against the end of the checkout counter. Make the umbrella the clear visual focus.
+
+Frame 4 — Close-up frame: Sarah notices the umbrella and looks toward it with a quiet, curious expression.
+
+Frame 5 — Medium frame: Sarah bends slightly and reaches down to pick up the red umbrella. Show her hand gripping the umbrella handle clearly.
+
+Frame 6 — Wide final frame: Sarah walks out through the glass entrance and into the rainy night holding the now-open red umbrella. Show her from behind as she moves away from the store.
+
+Maintain cinematic realism, cool fluorescent store lighting, subtle warm light around the checkout counter, wet blue and amber reflections, muted colors, restrained contrast, and subtle 35mm film texture.
+
+Six equal rectangular frames only. Clear grid boundaries. No overlapping panels, comic-book layouts, captions, text, or logos."
+
+The result was better than I expected from a free workflow. Nano Banana 2 followed all six story beats while keeping Sarah recognizable across different framing distances. The store also remained coherent, including the glass entrance, checkout counter, aisles, and the cool-blue and warm-orange lighting. The red umbrella stayed consistent as the main story prop. It is already visible near the counter in the establishing frame, becomes the subject of the insert, and is then picked up before appearing open in the final frame. That small progression made the sequence easier to read. The umbrella did not suddenly appear when the story needed it. More importantly, the six images did not feel like six random variations of the same prompt. They worked as a sequence. For this test, generating the sequence together gave me a strong first-pass board without building six separate generations.
+
+Step 4: Split the Storyboard with Grid Crop
+At this point, I had a good storyboard, but it was still one image. That is useful for reviewing the sequence. It is less useful when you want to work on a specific frame. In Astorie, I connected the generated storyboard to a Tool node, opened Image Cropping, and selected Grid Crop. Because my storyboard used three columns and two rows, I set the crop to 3x2. After the grid was detected, I checked the order of the frames and selected the panels I wanted to output. Then I clicked Create. Astorie turned the selected panels into separate image nodes. This is the part of the workflow I found especially useful. I could generate and judge the story as one visual sequence first, then turn that sequence into individual assets. The result is a simple workflow: References -> Storyboard Grid -> Grid Crop -> Individual Frames. Once the frames become separate nodes, you can work on one image without rebuilding the entire storyboard. This separates two jobs: build the sequence together for continuity, then refine individual frames only where they need more control.
+
+Step 5: Review and Refine the Individual Frames
+A visually impressive storyboard can still fail if the frames do not connect. I review five things before treating the board as finished:
+- Character consistency: Face, hair, clothing, body proportions, accessories
+- Scene consistency: Store layout, lighting, environment
+- Prop consistency: Umbrella color, design, and role in the scene
+- Frame readability: The intended action is clear at a glance
+- Narrative progression: Each frame moves the story forward
+
+My six-frame result passed these checks without requiring a major correction. Sarah remained recognizable from the establishing frame through the close-up. The rainy convenience store also retained the same visual language. The red umbrella was especially important because it connects the whole scene. It begins as a background object, becomes the focus, and ends up changing Sarah's action. You should still perform this check even when the first generation looks good. If one frame does fail, work on that individual node rather than automatically generating the entire storyboard again.
+
+How to Write a Better AI Storyboard Prompt
+A good storyboard prompt needs more structure than a normal image prompt. You are asking the model to control both the content inside each frame and the relationship between frames.
+
+Define the Grid First: Tell the model how the final image should be organized before describing the story. For example: "Create one 3x2 storyboard grid with six equal frames. Read left to right, top to bottom." This reduces ambiguity about the number and order of panels. It also makes the result easier to split with Grid Crop later.
+
+Give Each Frame One Job: Avoid putting an entire chain of actions into one frame. A prompt such as "Sarah notices the umbrella, reacts, picks it up, turns around, and leaves" gives the model too many moments to represent at once. Instead, divide the action: "Frame 4: Sarah notices the umbrella." Then: "Frame 5: Sarah reaches down and picks it up." The storyboard becomes easier to understand because each image represents one clear beat.
+
+Change the Framing with the Story: Shot variety should have a purpose. In my test, the wide frame established the store. The insert revealed the umbrella. The close-up showed Sarah's reaction. The final wide frame showed the outcome. You do not need a different camera angle just to make every frame look different. Change the framing when it helps communicate new information.
+
+Separate Continuity Rules from Frame Instructions: Think of the prompt as four layers: References + Continuity Rules + Frame-by-Frame Actions + Grid Instructions. References define the character and environment. Continuity rules tell the model what cannot drift. Individual frame instructions describe what changes. Grid instructions control how the final storyboard is arranged. This structure is easier to reuse than rewriting a full visual description for every panel.
+
+Common Problems with AI Storyboard Frames
+- Character changes between frames | Likely cause: Character is defined only in text or too loosely | Fix: Add a clear character reference and reuse it across the sequence
+- Every frame looks similar | Likely cause: The prompt changes the action but not the framing | Fix: Define a framing purpose for each frame
+- Grid is difficult to crop | Likely cause: Panels have irregular sizes or overlap | Fix: Specify equal panels and an exact grid layout
+- Important props change or disappear | Likely cause: The prop is treated as a local detail | Fix: Include story-critical props in the continuity rules
+
+Do not solve every problem by adding more adjectives. A more structured prompt is often more useful than a longer one.
+
+Can You Turn AI Storyboard Frames into Video?
+Yes. Once the grid has been split into individual image nodes, selected frames can become references for an image-to-video workflow. For example, you can use individual storyboard frames as visual references for a video model such as Seedance 2.5.
+
+FAQ
+Can AI generate multiple storyboard frames at once? Yes. In my test, Nano Banana 2 generated six storyboard frames together as one 3x2 grid. The important part was defining the grid structure, reading order, references, continuity rules, and purpose of each frame in the prompt.
+
+How many frames should an AI storyboard have? There is no single correct number. Use enough frames to communicate the important changes in your scene. I used six because the scene had six useful beats: entering, approaching, revealing the umbrella, reacting, picking it up, and leaving. Adding more frames would only make sense if they communicated something new.
+
+How do I keep the same character across AI storyboard frames? Start with a clear character reference and use it across the entire sequence. Then specify which details should stay unchanged. In my test, @Sarah anchored the character while the individual frame instructions changed her position, framing, and action.
+
+Can I create AI storyboard frames for free? Yes. I created the six-frame example in this guide with Nano Banana 2, which was available as a free image model in Astorie during my test. The full image workflow was reference Elements -> Nano Banana 2 -> 3x2 storyboard grid -> Grid Crop -> individual image nodes. This gave me a complete storyboard sequence without generating and managing every frame separately.

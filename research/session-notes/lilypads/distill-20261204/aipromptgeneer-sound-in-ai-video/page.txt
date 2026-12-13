@@ -1,0 +1,148 @@
+Source: https://aipromptgeneer.com/craft/sound-in-ai-video/
+Fetched 2026-12-05 via browser text fetch. Page: "Sound in AI Video: How to Prompt Dialogue, Effects and Music" — AI Prompt Geneer. READ 12 min, WORDS 2,475, TYPE GUIDE, CHECKED 12 OCT 26, page updated 2026-11-04.
+
+---
+
+To get sound in an AI video, write it into the prompt as its own lines: who speaks, then a colon and the exact words they say, then the sound effects, then the background noise, then any music, each tied to the moment it should happen.
+
+This only works on video models that generate audio, such as Veo 3.1, Kling, Seedance and Grok Imagine. If yours does not, make the clip silent and add the sound in an editor.
+
+TL;DR — THE SHORT VERSION
+
+- Four layers: dialogue, sound effects, ambience (the background), and music. Write each one on purpose, or the model fills the gap with its own guess.
+- Name the speaker, add a colon, then the words, with no quotation marks: `A woman says: My name is Clara.` Google's newest Veo guide asks for this so the words are not written on screen, and Kling's guide writes dialogue the same way. Some older Google pages still show quotation marks.
+- Tie each sound to an action or a time. "The door slams as she leaves" beats "door slam sound".
+- Say what you do not want: "no background music", "no dialogue". Music you did not ask for is baked into the clip.
+- Keep lines short. A clip is a few seconds long. One or two short sentences is usually all that fits.
+- No audio in your model? Generate silent video and add effects, voice and music afterwards.
+
+IN PLAIN TERMS
+
+A film's soundtrack is built from layers that a sound team mixes together: the actors' lines, the footsteps and doors, the hum of the room or the street, and the score. A video model that makes sound is trying to do the whole team's job from one paragraph. Give it the layers separately and it has far less to guess.
+
+## Which AI video models make their own sound?
+
+The plain point: several of the major video models now generate sound together with the picture, often called native audio. The details differ, and some of these features were still in preview or early access on 12 October 2026.
+
+VIDEO MODELS WITH NATIVE AUDIO · VENDOR DOCS READ 12 OCT 2026
+
+- Veo 3.1 (Google) preview models in the Gemini API: Dialogue, effects, ambience; always on in the Gemini API. Google lists native audio as always on for its Veo 3 models and gives a prompt syntax for speech, effects and background. Google says the Veo 3.1 previews in the Gemini API were shut down on 22 October 2026, with `gemini-omni-1.1-flash` as the replacement (read 3 November 2026). Veo 3.1 stays generally available on Google Cloud's Gemini Enterprise Agent Platform.
+- Kling 3.0 / 4.0 (Kuaishou): Dialogue, ambience, effects, lip-sync. Kling says 3.0 has native audio in a single channel; 4.0, which Kling says rolled out to all users on 15 October 2026, moves to stereo and adds languages.
+- Seedance 2.5 (ByteDance): Dialogue, ambience, effects, music. ByteDance describes it as a joint audio and video model, and its prompt template ends with an audio line.
+- Grok Imagine Video (xAI) API: Audio track by default; lip-synced speech on 1.5. xAI says videos come with sound unless you switch it off.
+
+Other models may make sound too, and features move quickly. If your tool's documentation does not mention audio, assume the clip will be silent.
+
+TAKEAWAY: Check the vendor's page before you write a single line of dialogue. On a model with no audio, a quoted line does nothing, and on some models sound is on unless you turn it off.
+
+## The four layers of a sound prompt
+
+The plain point: write dialogue, effects, ambience and music as separate pieces. Google's Veo documentation sets out the first three with a label for each.
+
+Google's Veo 3.1 prompting guide shows the labels written straight into the prompt, as `SFX:` and `Ambient noise:`.
+
+For dialogue, Google's own pages now disagree. Its newest Veo guide, updated on 9 October 2026, says to put a colon after the speaker and leave out quotation marks, because quotation marks can make the model write the words into the picture as text. Its example is "A woman says: My name is Clara." Its Gemini API page (updated 8 October 2026) and its October 2025 prompting guide still put spoken words in quotation marks. This page uses the colon style: it is Google's most recent advice, it gives a reason, and Kling's guide writes dialogue the same way. (Reasoning, 13 Oct 2026 — choosing the colon style is this site's own reading of the three Google pages; Google has not said which page replaces which.)
+
+- Dialogue: the name or description of who speaks, a colon, then the exact words, without quotation marks.
+- Sound effects: the specific sounds that belong to actions on screen. Footsteps on gravel, a cup set down on a saucer, a car door.
+- Ambience: the bed of sound under everything. Rain on a window, a busy cafe, wind in tall grass, the hum of a fridge. It is what makes a scene sound like a real place.
+- Music: say whether you want it at all. If you do, say the style, the instruments and whether it rises, holds or ends. If you do not, say "no music".
+
+USE WHEN: you want a short scene with one spoken line on a model that generates audio (written in Google's labelled style)
+
+"Medium close-up, a woman in her sixties sits at a kitchen table at dawn, holding a mug with both hands. She looks up at someone off camera and says quietly: You came back. She smiles slightly. SFX: the mug is set down softly on the wooden table. Ambient noise: a clock ticking, faint birdsong outside the window. No music."
+
+TAKEAWAY: Four layers, four lines. If you leave a layer out, the model decides it for you, and music is the layer it most often adds when nobody asked.
+
+## How to write dialogue: who speaks, and what they say
+
+The plain point: say who is speaking, how they say it, and the exact words. With two or more people, pair each line with its speaker so the model knows whose mouth to move.
+
+Kling's 3.0 guide shows this pattern: the character, then the way they speak in brackets, then the line.
+
+- Name or describe each speaker the same way every time. "The man in the grey coat" in the description and "the man in the grey coat says" in the line. A new description can read as a new person.
+- Give the delivery, briefly. "Whispering", "laughing", "tired", "firmly".
+- Keep it short enough to say in the clip. Read the line aloud with a timer. If it does not fit comfortably in the clip length, the model may rush it, cut it off or speed up the mouth.
+- Name the language or accent if it matters. Kling says 3.0 speaks five languages and translates others into English.
+- Spell hard names the way they sound. Models mispronounce names, brands and acronyms just as text-to-speech voices do.
+
+USE WHEN: two people speak in one clip (speaker paired with each line)
+
+"Two-shot, a narrow hallway in an old apartment, evening light. A tall man in a grey coat stands at the open door; a young woman in a yellow sweater stands inside.
+
+The man in the grey coat (out of breath, apologetic): I missed the last train.
+
+The young woman in the yellow sweater (dry, half smiling): You always do.
+
+SFX: keys jingle as he lowers them. Ambient noise: rain on the stairwell window, a distant TV. No music."
+
+USE WHEN: someone speaks to camera, like a vlog or an advert
+
+"Handheld selfie-style medium close-up, a man in his thirties walking along a quiet beach at sunset, talking to the camera. He says, warmly and casually: This is the first evening off I've had in a month. Light wind noise on the microphone, waves breaking softly behind him. No music. One continuous shot."
+
+TAKEAWAY: Speaker, delivery, a colon, then the words, with no quotation marks. One short line per person per clip is the safe default.
+
+## Effects, ambience and music: tie each sound to a moment
+
+The plain point: a sound attached to an action lands in the right place; a list of sounds floats. ByteDance's Seedance guide puts it as a rule.
+
+The same guide asks you to state the sound you want rather than hoping for "good sound", including telling the model what to leave out.
+
+Saying no matters more for sound than for pictures, because sound generated with a clip is mixed into it. Stray music cannot easily be pulled out afterwards. If you plan to add your own music in the edit, ask the model for "no music" every time.
+
+### Timing sound across several shots
+
+Google's Veo 3.1 guide shows a timestamp method: split the clip into timed sections and give each its own picture and sound.
+
+USE WHEN: you want sound to change on cue across an 8-second clip (timestamp style)
+
+"[00:00-00:03] Wide shot, an empty train platform at night, fog under the lights. Ambient noise: a low electrical hum, distant traffic. No music.
+
+[00:03-00:06] Medium shot, a train pulls in from the left and stops. SFX: brakes squeal, then a hiss as the doors open.
+
+[00:06-00:08] Close-up, an old woman steps off the train and looks around. SFX: her cane taps once on the concrete. A single soft piano note begins and holds."
+
+TAKEAWAY: Attach every sound to something that happens, and say "no music" unless you want the model's music in your final cut.
+
+## What to do when your video model has no audio
+
+The plain point: generate the picture silent, then build the sound separately: a voice from a text-to-speech tool or a real recording, effects from a sound-effects generator or a library, and music from a music tool. You then line them up in any video editor. Working this way is slower, but you can change one layer without regenerating the whole clip.
+
+- Switch generated audio off when you plan to replace it. xAI's API has `generate_audio=False`, and Runway's API has an audio switch for the Veo 3.1 it hosts.
+- Sound effects: a sound-effects generator turns a text description into a short clip. ElevenLabs' documentation is one example.
+- Voice: a text-to-speech voice, or a real person's recording. To make a face move to a separate voice track you need a lip-sync tool.
+- Music: structure first, mood last, and ask for a real ending.
+
+One more reason to keep a silent version: Google says Veo 3.1 sometimes refuses a clip because of its audio. If a prompt with dialogue keeps failing, try it without the spoken line and add the voice afterwards.
+
+TAKEAWAY: Silent picture plus separate sound is the slow, controllable route. Use it when your model has no audio, when you need a specific voice, or when the generated sound keeps getting in the way.
+
+(The page also has a short section noting that making a character speak in a real person's voice is a consent and disclosure question, pointing to its voice-and-likeness law page.)
+
+## Questions people ask
+
+### Why does my AI video have music I did not ask for?
+Because you left the music layer empty and the model filled it. Say "no music" or "ambience only", as ByteDance's Seedance guide advises.
+
+### How do I make an AI video character say exact words?
+Name the speaker, add a colon, then write the exact words, on a model that generates speech. Google's newest Veo guide gives the example "A woman says: My name is Clara." and says to avoid quotation marks so the words do not appear as text in the video. Google's Gemini API page still says "Use quotes for specific speech", so if the words turn up written in the picture, switch to the colon style.
+
+### Can I turn the sound off?
+On some models. xAI's API takes `generate_audio=False`, while Google's Gemini API lists Veo 3 audio as always on, so there you would remove the track in an editor.
+
+SOURCES (the page's own list, condensed)
+1. Google AI for Developers, "Generate videos with Veo 3.1 in Gemini API", last updated 8 Oct 2026: "Natively generates audio with video", listed as "Always on"; "Dialogue: Use quotes for specific speech."; "Sound Effects (SFX): Explicitly describe sounds."; "Ambient Noise: Describe the environment's soundscape."; also: "Veo 3.1 will sometimes block a video from generating because of safety filters or other processing issues with the audio."
+2. Google, "Gemini API deprecations", last updated 12 Oct 2026: veo-3.1-generate-preview, veo-3.1-fast-generate-preview and veo-3.1-lite-generate-preview shutdown "October 22, 2026", recommended replacement "gemini-omni-1.1-flash".
+3. Google, "Video generation in the Gemini API", read 3 Nov 2026: Veo 3.1 Preview in the Gemini API was shut down on October 22, 2026; migrate to Gemini Omni Flash (gemini-omni-1.1-flash) or the GA models through the Gemini Enterprise Agent Platform.
+4. Google Cloud, "Veo 3.1", Gemini Enterprise Agent Platform docs, last updated 10 Oct 2026: veo-3.1-generate-001 and veo-3.1-fast-generate-001, "Launch stage: GA", retirement date "November 17, 2026 or later"; veo-3.1-lite-generate-001, "Launch stage: Preview".
+5. Kling AI, "Kling 4.0 vs 3.0", 30 Sep 2026: "Kling 3.0 already supports Native Audio, including dialogue, ambience, sound effects, multilingual speech, and lip-sync." and "Kling 4.0 expands the audiovisual side with two-channel stereo audio and improved lip-sync accuracy." Kling AI, "Kling 4.0 at Work", 27 Oct 2026: "Since Kling 4.0 rolled out to all users on October 15..."
+6. ByteDance Seed, "Seedance 2.5": "a next-generation audio-video joint generation model".
+7. Dreamina (ByteDance), "Seedance 2.5 prompt guide", 18 Aug 2026: template audio options "dialogue/ambience/SFX/music"; "Attach each sound cue to an action or timecode and define whether music rises, holds, or resolves"; "For audio: no background music, no dialogue, or ambience only—state the intended audio behavior instead of simply asking for 'good sound'."
+8. xAI, "Video generation" docs: "Generated videos include an audio track by default, with lip-synced speech on `grok-imagine-video-1.5`" and "Pass `generate_audio=False` to request a silent video".
+9. Google Cloud Blog, "The ultimate prompting guide for Veo 3.1", 16 Oct 2025: "Sound effects (SFX): Describe sounds with clarity (e.g., SFX: thunder cracks in the distance)." and "Ambient noise: Define the background soundscape (e.g., Ambient noise: the quiet hum of a starship bridge)." Note: this guide uses "Dialogue: Use quotation marks for specific speech", example: A woman says, "We have to leave now." Also: "By assigning actions to timed segments, you can efficiently create a full scene with multiple distinct shots..."
+10. Google Cloud, "Best practices for generating videos", last updated 9 Oct 2026: "To prevent the model from rendering text in the video, use a colon ( : ) after the speaker's action to denote speech and avoid using quotation marks"; recommended example "A woman says: My name is Clara."
+11. Kling AI, "Kling VIDEO 3.0 Model User Guide", 6 Feb 2026: "When inputting instructions, you can pair character directly with their respective dialogue." Example: "Mom (softly, in a surprised tone): Wow, I didn't expect this plot at all." Also: "Video 3.0 supports dialogue output in five languages: Chinese, English, Japanese, Korean, and Spanish." and "If dialogue is entered in a language other than those listed above, the model will translate it into English."
+12. Runway, API reference, image to video, model `veo3.1`: audio "Whether to generate audio for the video." (default on).
+13. ElevenLabs, "Sound effects": the API "turns text descriptions into high-quality audio effects with precise control over timing, style and complexity", up to "30 seconds per generation", with an option to "Enable seamless looping for sound effects longer than 30 seconds".
+
+The sound-team comparison and the example prompts are the site's own, not claims from these sources.

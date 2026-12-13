@@ -1,0 +1,3591 @@
+{
+ "segments": [
+  {
+   "seg": 1,
+   "scene": "S01-A1",
+   "kind": "PLAIN",
+   "take": "mv33_s01_a1_t1.mp4",
+   "take_span": [
+    0.0,
+    4.21
+   ],
+   "song_span": [
+    0.0,
+    4.208333333333333
+   ],
+   "method": "constant-ratio",
+   "ratio": 0.9996,
+   "word_drifts": []
+  },
+  {
+   "seg": 2,
+   "scene": "S01-A2",
+   "kind": "PLAIN",
+   "take": "mv33_s01_a2_t1.mp4",
+   "take_span": [
+    0.0,
+    4.21
+   ],
+   "song_span": [
+    4.208333333333333,
+    8.416666666666666
+   ],
+   "method": "constant-ratio",
+   "ratio": 0.9996,
+   "word_drifts": []
+  },
+  {
+   "seg": 3,
+   "scene": "S01-B",
+   "kind": "PLAIN",
+   "take": "mv33_s01_b_t1.mp4",
+   "take_span": [
+    0.0,
+    4.22
+   ],
+   "song_span": [
+    8.416666666666666,
+    12.625
+   ],
+   "method": "constant-ratio",
+   "ratio": 0.9972,
+   "word_drifts": []
+  },
+  {
+   "seg": 4,
+   "scene": "S02",
+   "kind": "WARP",
+   "take": "mv33_s02_t1.mp4",
+   "take_span": [
+    0.0,
+    9.599
+   ],
+   "song_span": [
+    12.625,
+    21.708333333333332
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    3.172,
+    1.136,
+    0.667,
+    0.324,
+    0.481,
+    1.648,
+    0.481,
+    0.611,
+    1.2,
+    1.113
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 375.0
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 375.0
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 375.0
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 375.0
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "coal",
+    "song_onset": 13.64,
+    "take_onset": 0.32,
+    "carried": false,
+    "drift_ms": -375.0
+   },
+   "word_drifts": [
+    {
+     "word": "The",
+     "song_onset": 12.64,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": -15.0
+    },
+    {
+     "word": "coal",
+     "song_onset": 13.64,
+     "take_onset": 0.32,
+     "carried": false,
+     "drift_ms": -375.0
+    },
+    {
+     "word": "mines",
+     "song_onset": 14.14,
+     "take_onset": 0.76,
+     "carried": false,
+     "drift_ms": -4.9
+    },
+    {
+     "word": "are",
+     "song_onset": 14.58,
+     "take_onset": 1.42,
+     "carried": false,
+     "drift_ms": -93.2
+    },
+    {
+     "word": "calling",
+     "song_onset": 14.82,
+     "take_onset": 2.16,
+     "carried": false,
+     "drift_ms": 36.8
+    },
+    {
+     "word": "good,",
+     "song_onset": 15.34,
+     "take_onset": 3.24,
+     "carried": false,
+     "drift_ms": 56.8
+    },
+    {
+     "word": "sir",
+     "song_onset": 16.02,
+     "take_onset": 3.6,
+     "carried": false,
+     "drift_ms": -51.0
+    },
+    {
+     "word": "It",
+     "song_onset": 17.68,
+     "take_onset": 4.66,
+     "carried": false,
+     "drift_ms": -20.0
+    },
+    {
+     "word": "is",
+     "song_onset": 18.68,
+     "take_onset": 6.74,
+     "carried": false,
+     "drift_ms": 20.0
+    },
+    {
+     "word": "not",
+     "song_onset": 18.9,
+     "take_onset": 7.1,
+     "carried": false,
+     "drift_ms": 0.3
+    },
+    {
+     "word": "over",
+     "song_onset": 19.26,
+     "take_onset": 7.4,
+     "carried": false,
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 5,
+   "scene": "S03",
+   "kind": "WARP",
+   "take": "mv33_s03_t1.mp4",
+   "take_span": [
+    1.45,
+    6.872
+   ],
+   "song_span": [
+    21.708333333333332,
+    30.083333333333332
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.0,
+    3.271,
+    0.403,
+    0.767,
+    0.781,
+    3.25,
+    2.0
+   ],
+   "capped": {
+    "ratio_min": 0.773,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 631.7
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 631.7
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 631.7
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 631.7
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "glue",
+    "song_onset": 23.54,
+    "take_onset": 2.05,
+    "carried": false,
+    "drift_ms": -631.7
+   },
+   "word_drifts": [
+    {
+     "word": "Pray,",
+     "song_onset": 21.708333333333332,
+     "take_onset": 1.49,
+     "carried": false,
+     "drift_ms": 80.0
+    },
+    {
+     "word": "glue",
+     "song_onset": 23.54,
+     "take_onset": 2.05,
+     "carried": false,
+     "drift_ms": -631.7
+    },
+    {
+     "word": "your",
+     "song_onset": 24.04,
+     "take_onset": 3.29,
+     "carried": false,
+     "drift_ms": -2.5
+    },
+    {
+     "word": "shit",
+     "song_onset": 24.5,
+     "take_onset": 3.89,
+     "carried": false,
+     "drift_ms": 3.0
+    },
+    {
+     "word": "Smooth",
+     "song_onset": 25.0,
+     "take_onset": 4.53,
+     "carried": false,
+     "drift_ms": 399.3
+    },
+    {
+     "word": "on",
+     "song_onset": 26.04,
+     "take_onset": 4.85,
+     "carried": false,
+     "drift_ms": -0.7
+    }
+   ]
+  },
+  {
+   "seg": 6,
+   "scene": "S04",
+   "kind": "WARP",
+   "take": "mv33_s04_t1.mp4",
+   "take_span": [
+    0.0,
+    4.296
+   ],
+   "song_span": [
+    30.083333333333332,
+    34.25
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    1.592,
+    0.808,
+    0.417,
+    0.983,
+    0.923,
+    0.5,
+    0.875,
+    1.0,
+    1.25
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.5878
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 22.8
+    }
+   ],
+   "penalty_extra_words": 2,
+   "worst_word_drift": {
+    "word": "depart",
+    "song_onset": 33.72,
+    "take_onset": 3.78,
+    "carried": false,
+    "drift_ms": -107.9
+   },
+   "word_drifts": [
+    {
+     "word": "They",
+     "song_onset": 30.083333333333332,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "declared",
+     "song_onset": 30.72,
+     "take_onset": 0.4,
+     "carried": false,
+     "drift_ms": -5.3
+    },
+    {
+     "word": "the",
+     "song_onset": 31.14,
+     "take_onset": 0.92,
+     "carried": false,
+     "drift_ms": -17.2
+    },
+    {
+     "word": "matter",
+     "song_onset": 31.34,
+     "take_onset": 1.4,
+     "carried": false,
+     "drift_ms": 22.8
+    },
+    {
+     "word": "finished,",
+     "song_onset": 31.78,
+     "take_onset": 1.76,
+     "carried": false,
+     "drift_ms": -66.3
+    },
+    {
+     "word": "they",
+     "song_onset": 32.5,
+     "take_onset": 2.58,
+     "carried": false,
+     "drift_ms": 3.4
+    },
+    {
+     "word": "bid",
+     "song_onset": 32.74,
+     "take_onset": 2.84,
+     "carried": false,
+     "drift_ms": 0.9
+    },
+    {
+     "word": "me",
+     "song_onset": 32.86,
+     "take_onset": 3.08,
+     "carried": false,
+     "drift_ms": 1.3
+    },
+    {
+     "word": "pack",
+     "song_onset": 33.0,
+     "take_onset": 3.24,
+     "carried": false,
+     "drift_ms": 1.6
+    },
+    {
+     "word": "and",
+     "song_onset": 33.28,
+     "take_onset": 3.52,
+     "carried": false,
+     "drift_ms": 3.5
+    },
+    {
+     "word": "depart",
+     "song_onset": 33.72,
+     "take_onset": 3.78,
+     "carried": false,
+     "drift_ms": -107.9
+    }
+   ]
+  },
+  {
+   "seg": 7,
+   "scene": "S05a",
+   "kind": "WARP",
+   "take": "mv33_s05a_t1.mp4",
+   "take_span": [
+    0.0,
+    4.42
+   ],
+   "song_span": [
+    34.25,
+    39.083333333333336
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    5.3,
+    0.529,
+    0.6,
+    1.133,
+    1.385,
+    2.0,
+    1.2,
+    0.585,
+    0.875,
+    0.812,
+    0.937,
+    1.409
+   ],
+   "capped": {
+    "ratio_min": 0.5854,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 330.0
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 330.0
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 330.0
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 330.0
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "pressed",
+    "song_onset": 34.78,
+    "take_onset": 0.1,
+    "carried": false,
+    "drift_ms": -330.0
+   },
+   "word_drifts": [
+    {
+     "word": "I",
+     "song_onset": 34.25,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "pressed",
+     "song_onset": 34.78,
+     "take_onset": 0.1,
+     "carried": false,
+     "drift_ms": -330.0
+    },
+    {
+     "word": "the",
+     "song_onset": 34.96,
+     "take_onset": 0.44,
+     "carried": false,
+     "drift_ms": -4.7
+    },
+    {
+     "word": "tube",
+     "song_onset": 35.08,
+     "take_onset": 0.64,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "to",
+     "song_onset": 35.42,
+     "take_onset": 0.94,
+     "carried": false,
+     "drift_ms": -0.1
+    },
+    {
+     "word": "the",
+     "song_onset": 35.78,
+     "take_onset": 1.2,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "forehead",
+     "song_onset": 35.98,
+     "take_onset": 1.3,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "and",
+     "song_onset": 36.58,
+     "take_onset": 1.8,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "glued",
+     "song_onset": 37.06,
+     "take_onset": 2.62,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "that",
+     "song_onset": 37.34,
+     "take_onset": 2.94,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "shit",
+     "song_onset": 37.6,
+     "take_onset": 3.26,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "smooth",
+     "song_onset": 37.9,
+     "take_onset": 3.58,
+     "carried": false,
+     "drift_ms": 0.2
+    },
+    {
+     "word": "on",
+     "song_onset": 38.44,
+     "take_onset": 3.84,
+     "carried": false,
+     "drift_ms": -166.0
+    }
+   ]
+  },
+  {
+   "seg": 8,
+   "scene": "S05b-c1",
+   "kind": "COVER",
+   "take": "mv33_s05a_t1.mp4",
+   "take_span": [
+    4.45,
+    5.0
+   ],
+   "song_span": [
+    39.083333333333336,
+    39.958333333333336
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.5909,
+   "word_drifts": []
+  },
+  {
+   "seg": 9,
+   "scene": "S05b-c2",
+   "kind": "COVER",
+   "take": "mv33_s02_t1.mp4",
+   "take_span": [
+    8.1,
+    10.0
+   ],
+   "song_span": [
+    39.958333333333336,
+    42.75
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.4693,
+   "word_drifts": []
+  },
+  {
+   "seg": 10,
+   "scene": "S06",
+   "kind": "WARP",
+   "take": "mv33_s06_t2.mp4",
+   "take_span": [
+    0.17,
+    9.591
+   ],
+   "song_span": [
+    42.75,
+    47.916666666666664
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.583,
+    0.556,
+    0.615,
+    0.609,
+    0.533,
+    0.252,
+    0.593,
+    0.481,
+    1.0,
+    1.087,
+    0.611
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.0418
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 282.5
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 287.8
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 288.0
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 287.8
+    }
+   ],
+   "penalty_extra_words": 4,
+   "worst_word_drift": {
+    "word": "coal",
+    "song_onset": 45.48,
+    "take_onset": 6.11,
+    "carried": false,
+    "drift_ms": 287.8
+   },
+   "word_drifts": [
+    {
+     "word": "Kindly",
+     "song_onset": 42.76,
+     "take_onset": 0.21,
+     "carried": false,
+     "drift_ms": 11.3
+    },
+    {
+     "word": "place",
+     "song_onset": 43.32,
+     "take_onset": 1.15,
+     "carried": false,
+     "drift_ms": -45.6
+    },
+    {
+     "word": "your",
+     "song_onset": 43.66,
+     "take_onset": 1.73,
+     "carried": false,
+     "drift_ms": -82.2
+    },
+    {
+     "word": "booty",
+     "song_onset": 43.86,
+     "take_onset": 2.09,
+     "carried": false,
+     "drift_ms": -102.2
+    },
+    {
+     "word": "hole",
+     "song_onset": 44.18,
+     "take_onset": 2.61,
+     "carried": false,
+     "drift_ms": -162.2
+    },
+    {
+     "word": "in",
+     "song_onset": 44.46,
+     "take_onset": 3.07,
+     "carried": false,
+     "drift_ms": -212.2
+    },
+    {
+     "word": "the",
+     "song_onset": 44.7,
+     "take_onset": 3.77,
+     "carried": false,
+     "drift_ms": -102.2
+    },
+    {
+     "word": "coal,",
+     "song_onset": 44.94,
+     "take_onset": 3.97,
+     "carried": false,
+     "drift_ms": -242.2
+    },
+    {
+     "word": "this",
+     "song_onset": 45.3,
+     "take_onset": 4.77,
+     "carried": false,
+     "drift_ms": -202.2
+    },
+    {
+     "word": "coal",
+     "song_onset": 45.48,
+     "take_onset": 6.11,
+     "carried": false,
+     "drift_ms": 287.8
+    },
+    {
+     "word": "shall",
+     "song_onset": 45.8,
+     "take_onset": 6.65,
+     "carried": false,
+     "drift_ms": 237.8
+    },
+    {
+     "word": "not",
+     "song_onset": 46.06,
+     "take_onset": 7.19,
+     "carried": false,
+     "drift_ms": 247.8
+    },
+    {
+     "word": "mine",
+     "song_onset": 46.5,
+     "take_onset": 7.63,
+     "carried": false,
+     "drift_ms": 27.8
+    },
+    {
+     "word": "itself",
+     "song_onset": 47.0,
+     "take_onset": 8.09,
+     "carried": false,
+     "drift_ms": 0.3
+    }
+   ]
+  },
+  {
+   "seg": 11,
+   "scene": "S07",
+   "kind": "WARP",
+   "take": "mv33_s07_t1.mp4",
+   "take_span": [
+    1.93,
+    10.0
+   ],
+   "song_span": [
+    47.916666666666664,
+    55.5
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    1.34,
+    1.12,
+    0.437,
+    0.348,
+    0.457,
+    0.9,
+    1.167,
+    1.807
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.7957
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 179.2
+    }
+   ],
+   "penalty_extra_words": 2,
+   "worst_word_drift": {
+    "word": "are",
+    "song_onset": 49.5,
+    "take_onset": 3.59,
+    "carried": false,
+    "drift_ms": -219.2
+   },
+   "word_drifts": [
+    {
+     "word": "The",
+     "song_onset": 47.92,
+     "take_onset": 1.97,
+     "carried": false,
+     "drift_ms": 45.7
+    },
+    {
+     "word": "coal",
+     "song_onset": 48.56,
+     "take_onset": 2.41,
+     "carried": false,
+     "drift_ms": -49.9
+    },
+    {
+     "word": "mines",
+     "song_onset": 49.12,
+     "take_onset": 2.91,
+     "carried": false,
+     "drift_ms": -179.2
+    },
+    {
+     "word": "are",
+     "song_onset": 49.5,
+     "take_onset": 3.59,
+     "carried": false,
+     "drift_ms": -219.2
+    },
+    {
+     "word": "called",
+     "song_onset": 49.74,
+     "take_onset": 4.33,
+     "carried": false,
+     "drift_ms": -89.2
+    },
+    {
+     "word": "It",
+     "song_onset": 50.2,
+     "take_onset": 5.65,
+     "carried": false,
+     "drift_ms": 110.8
+    },
+    {
+     "word": "is",
+     "song_onset": 50.84,
+     "take_onset": 7.05,
+     "carried": false,
+     "drift_ms": 170.8
+    },
+    {
+     "word": "not",
+     "song_onset": 51.2,
+     "take_onset": 7.45,
+     "carried": false,
+     "drift_ms": 61.3
+    },
+    {
+     "word": "over",
+     "song_onset": 51.76,
+     "take_onset": 7.93,
+     "carried": false,
+     "drift_ms": 22.9
+    }
+   ]
+  },
+  {
+   "seg": 12,
+   "scene": "S08",
+   "kind": "WARP",
+   "take": "mv33_s08_t1.mp4",
+   "take_span": [
+    0.0,
+    3.55
+   ],
+   "song_span": [
+    55.5,
+    59.708333333333336
+   ],
+   "method": "chunk (already in cap)",
+   "chunk_ratios": [
+    1.243,
+    1.245,
+    1.243,
+    1.163,
+    1.269,
+    1.06
+   ],
+   "capped": {
+    "ratio_min": 1.0598,
+    "ratio_max": 1.2687
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 2,
+   "worst_word_drift": {
+    "word": "glue",
+    "song_onset": 57.8,
+    "take_onset": 1.95,
+    "carried": false,
+    "drift_ms": 78.2
+   },
+   "word_drifts": [
+    {
+     "word": "Glue",
+     "song_onset": 55.5,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "song_onset": 56.14,
+     "take_onset": 0.515,
+     "carried": false,
+     "drift_ms": 0.3
+    },
+    {
+     "word": "shit",
+     "song_onset": 56.44,
+     "take_onset": 0.756,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "smooth",
+     "song_onset": 56.76,
+     "take_onset": 1.013,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "on,",
+     "song_onset": 57.2,
+     "take_onset": 1.367,
+     "carried": false,
+     "drift_ms": -0.2
+    },
+    {
+     "word": "glue",
+     "song_onset": 57.8,
+     "take_onset": 1.95,
+     "carried": false,
+     "drift_ms": 78.2
+    },
+    {
+     "word": "your",
+     "song_onset": 58.06,
+     "take_onset": 2.155,
+     "carried": false,
+     "drift_ms": 56.7
+    },
+    {
+     "word": "shit",
+     "song_onset": 58.52,
+     "take_onset": 2.518,
+     "carried": false,
+     "drift_ms": 19.0
+    },
+    {
+     "word": "smooth",
+     "song_onset": 58.76,
+     "take_onset": 2.708,
+     "carried": false,
+     "drift_ms": 0.1
+    },
+    {
+     "word": "on",
+     "song_onset": 59.1,
+     "take_onset": 2.976,
+     "carried": false,
+     "drift_ms": -0.3
+    }
+   ]
+  },
+  {
+   "seg": 13,
+   "scene": "S09",
+   "kind": "WARP",
+   "take": "mv33_s09_t1.mp4",
+   "take_span": [
+    0.17,
+    3.811
+   ],
+   "song_span": [
+    59.708333333333336,
+    61.708333333333336
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.905,
+    1.0,
+    0.5,
+    0.154,
+    0.625,
+    0.614
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 0.7495
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 242.2
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "directly",
+    "song_onset": 60.62,
+    "take_onset": 1.15,
+    "carried": false,
+    "drift_ms": -242.2
+   },
+   "word_drifts": [
+    {
+     "word": "Apply",
+     "song_onset": 59.708333333333336,
+     "take_onset": 0.21,
+     "carried": false,
+     "drift_ms": 29.7
+    },
+    {
+     "word": "it",
+     "song_onset": 60.36,
+     "take_onset": 0.89,
+     "carried": false,
+     "drift_ms": -112.7
+    },
+    {
+     "word": "directly",
+     "song_onset": 60.62,
+     "take_onset": 1.15,
+     "carried": false,
+     "drift_ms": -242.2
+    },
+    {
+     "word": "to",
+     "song_onset": 60.92,
+     "take_onset": 1.75,
+     "carried": false,
+     "drift_ms": -242.2
+    },
+    {
+     "word": "the",
+     "song_onset": 61.08,
+     "take_onset": 2.79,
+     "carried": false,
+     "drift_ms": 117.8
+    },
+    {
+     "word": "forehead",
+     "song_onset": 61.18,
+     "take_onset": 2.95,
+     "carried": false,
+     "drift_ms": 97.8
+    }
+   ]
+  },
+  {
+   "seg": 14,
+   "scene": "S10",
+   "kind": "WARP",
+   "take": "mv33_s10_t1.mp4",
+   "take_span": [
+    0.0,
+    7.87
+   ],
+   "song_span": [
+    61.708333333333336,
+    67.91666666666667
+   ],
+   "method": "chunk (already in cap)",
+   "chunk_ratios": [
+    0.943,
+    1.217,
+    1.08,
+    0.806,
+    0.619,
+    1.136,
+    0.722,
+    0.609,
+    0.727,
+    0.619,
+    0.857
+   ],
+   "capped": {
+    "ratio_min": 0.6087,
+    "ratio_max": 1.2174
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "glue",
+    "song_onset": 66.34,
+    "take_onset": 5.9,
+    "carried": false,
+    "drift_ms": 136.2
+   },
+   "word_drifts": [
+    {
+     "word": "Smooth",
+     "song_onset": 61.708333333333336,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "on,",
+     "song_onset": 62.18,
+     "take_onset": 0.5,
+     "carried": false,
+     "drift_ms": 0.1
+    },
+    {
+     "word": "smooth",
+     "song_onset": 62.74,
+     "take_onset": 0.96,
+     "carried": false,
+     "drift_ms": -0.2
+    },
+    {
+     "word": "on",
+     "song_onset": 63.28,
+     "take_onset": 1.46,
+     "carried": false,
+     "drift_ms": -0.5
+    },
+    {
+     "word": "Blow",
+     "song_onset": 63.78,
+     "take_onset": 2.08,
+     "carried": false,
+     "drift_ms": -0.3
+    },
+    {
+     "word": "your",
+     "song_onset": 64.3,
+     "take_onset": 2.92,
+     "carried": false,
+     "drift_ms": 1.3
+    },
+    {
+     "word": "shit,",
+     "song_onset": 64.8,
+     "take_onset": 3.36,
+     "carried": false,
+     "drift_ms": -0.8
+    },
+    {
+     "word": "smooth",
+     "song_onset": 65.06,
+     "take_onset": 3.72,
+     "carried": false,
+     "drift_ms": -0.3
+    },
+    {
+     "word": "off",
+     "song_onset": 65.34,
+     "take_onset": 4.18,
+     "carried": false,
+     "drift_ms": 0.3
+    },
+    {
+     "word": "Then",
+     "song_onset": 65.82,
+     "take_onset": 4.84,
+     "carried": false,
+     "drift_ms": -0.1
+    },
+    {
+     "word": "glue",
+     "song_onset": 66.34,
+     "take_onset": 5.9,
+     "carried": false,
+     "drift_ms": 136.2
+    },
+    {
+     "word": "that",
+     "song_onset": 66.62,
+     "take_onset": 6.24,
+     "carried": false,
+     "drift_ms": 66.7
+    },
+    {
+     "word": "shit",
+     "song_onset": 66.88,
+     "take_onset": 6.58,
+     "carried": false,
+     "drift_ms": 17.1
+    },
+    {
+     "word": "back",
+     "song_onset": 67.12,
+     "take_onset": 6.94,
+     "carried": false,
+     "drift_ms": 0.6
+    },
+    {
+     "word": "on",
+     "song_onset": 67.44,
+     "take_onset": 7.24,
+     "carried": false,
+     "drift_ms": -63.0
+    }
+   ]
+  },
+  {
+   "seg": 15,
+   "scene": "S11-cov",
+   "kind": "COVER",
+   "take": "mv33_s11_t1.mp4",
+   "take_span": [
+    6.85,
+    10.0
+   ],
+   "song_span": [
+    67.91666666666667,
+    71.95833333333333
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.2831,
+   "word_drifts": []
+  },
+  {
+   "seg": 16,
+   "scene": "S11",
+   "kind": "WARP",
+   "take": "mv33_s11_t1.mp4",
+   "take_span": [
+    1.81,
+    6.22
+   ],
+   "song_span": [
+    71.95833333333333,
+    74.16666666666667
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    2.722,
+    0.5,
+    0.636,
+    0.5,
+    0.266,
+    0.588,
+    1.217
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 0.5084
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 316.7
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 313.3
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 313.3
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 313.3
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "the",
+    "song_onset": 73.48,
+    "take_onset": 5.48,
+    "carried": false,
+    "drift_ms": 313.3
+   },
+   "word_drifts": [
+    {
+     "word": "Get",
+     "song_onset": 72.04,
+     "take_onset": 1.84,
+     "carried": false,
+     "drift_ms": -66.7
+    },
+    {
+     "word": "your",
+     "song_onset": 72.36,
+     "take_onset": 2.48,
+     "carried": false,
+     "drift_ms": -66.7
+    },
+    {
+     "word": "booty",
+     "song_onset": 72.64,
+     "take_onset": 2.92,
+     "carried": false,
+     "drift_ms": -126.7
+    },
+    {
+     "word": "hole",
+     "song_onset": 72.98,
+     "take_onset": 3.6,
+     "carried": false,
+     "drift_ms": -126.7
+    },
+    {
+     "word": "in",
+     "song_onset": 73.22,
+     "take_onset": 4.34,
+     "carried": false,
+     "drift_ms": 3.3
+    },
+    {
+     "word": "the",
+     "song_onset": 73.48,
+     "take_onset": 5.48,
+     "carried": false,
+     "drift_ms": 313.3
+    },
+    {
+     "word": "cold",
+     "song_onset": 73.68,
+     "take_onset": 5.82,
+     "carried": false,
+     "drift_ms": 283.3
+    }
+   ]
+  },
+  {
+   "seg": 17,
+   "scene": "S12",
+   "kind": "WARP",
+   "take": "mv33_s12_t1.mp4",
+   "take_span": [
+    2.96,
+    6.1
+   ],
+   "song_span": [
+    74.16666666666667,
+    76.375
+   ],
+   "method": "chunk (already in cap)",
+   "chunk_ratios": [
+    0.752,
+    0.664
+   ],
+   "capped": {
+    "ratio_min": 0.6638,
+    "ratio_max": 0.7524
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "is",
+    "song_onset": 74.8,
+    "take_onset": 3.86,
+    "carried": false,
+    "drift_ms": 43.8
+   },
+   "word_drifts": [
+    {
+     "word": "It",
+     "song_onset": 74.18,
+     "take_onset": 3.0,
+     "carried": false,
+     "drift_ms": 16.8
+    },
+    {
+     "word": "is",
+     "song_onset": 74.8,
+     "take_onset": 3.86,
+     "carried": false,
+     "drift_ms": 43.8
+    },
+    {
+     "word": "not",
+     "song_onset": 75.22,
+     "take_onset": 4.36,
+     "carried": false,
+     "drift_ms": -0.2
+    },
+    {
+     "word": "over",
+     "song_onset": 75.74,
+     "take_onset": 5.14,
+     "carried": false,
+     "drift_ms": -2.2
+    }
+   ]
+  },
+  {
+   "seg": 18,
+   "scene": "S12-tail",
+   "kind": "PLAIN",
+   "take": "mv33_s12_t1.mp4",
+   "take_span": [
+    6.1,
+    9.78
+   ],
+   "song_span": [
+    76.375,
+    79.875
+   ],
+   "method": "constant-ratio",
+   "ratio": 0.9511,
+   "word_drifts": []
+  },
+  {
+   "seg": 19,
+   "scene": "S13",
+   "kind": "WARP",
+   "take": "mv33_s13_t1.mp4",
+   "take_span": [
+    0.0,
+    7.11
+   ],
+   "song_span": [
+    79.875,
+    86.625
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.703,
+    1.2,
+    1.5,
+    0.833,
+    0.565,
+    1.895,
+    0.422,
+    1.143,
+    1.722,
+    1.135
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.8336
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 72.7
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "shift",
+    "song_onset": 85.94,
+    "take_onset": 6.4,
+    "carried": false,
+    "drift_ms": -105.4
+   },
+   "word_drifts": [
+    {
+     "word": "Fries",
+     "song_onset": 79.875,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "in",
+     "song_onset": 80.62,
+     "take_onset": 1.06,
+     "carried": false,
+     "drift_ms": 0.4
+    },
+    {
+     "word": "the",
+     "song_onset": 80.86,
+     "take_onset": 1.26,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "bag",
+     "song_onset": 81.1,
+     "take_onset": 1.42,
+     "carried": false,
+     "drift_ms": -2.5
+    },
+    {
+     "word": "as",
+     "song_onset": 81.6,
+     "take_onset": 2.02,
+     "carried": false,
+     "drift_ms": -6.3
+    },
+    {
+     "word": "before",
+     "song_onset": 81.86,
+     "take_onset": 2.48,
+     "carried": false,
+     "drift_ms": -14.8
+    },
+    {
+     "word": "The",
+     "song_onset": 83.3,
+     "take_onset": 3.24,
+     "carried": false,
+     "drift_ms": -72.7
+    },
+    {
+     "word": "same",
+     "song_onset": 84.06,
+     "take_onset": 5.04,
+     "carried": false,
+     "drift_ms": 68.1
+    },
+    {
+     "word": "as",
+     "song_onset": 84.7,
+     "take_onset": 5.6,
+     "carried": false,
+     "drift_ms": 19.5
+    },
+    {
+     "word": "every",
+     "song_onset": 85.32,
+     "take_onset": 5.96,
+     "carried": false,
+     "drift_ms": 10.0
+    },
+    {
+     "word": "shift",
+     "song_onset": 85.94,
+     "take_onset": 6.4,
+     "carried": false,
+     "drift_ms": -105.4
+    }
+   ]
+  },
+  {
+   "seg": 20,
+   "scene": "S14",
+   "kind": "WARP",
+   "take": "mv33_s14_t2.mp4",
+   "take_span": [
+    0.0,
+    10.0
+   ],
+   "song_span": [
+    86.625,
+    95.25
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    2.99,
+    0.529,
+    0.359,
+    0.609,
+    0.531,
+    1.739,
+    1.158,
+    1.063,
+    1.667,
+    3.286,
+    1.203
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 476.0
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 475.7
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 475.0
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 475.0
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "advised",
+    "song_onset": 88.06,
+    "take_onset": 0.48,
+    "carried": false,
+    "drift_ms": -475.0
+   },
+   "word_drifts": [
+    {
+     "word": "They",
+     "song_onset": 86.625,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "advised",
+     "song_onset": 88.06,
+     "take_onset": 0.48,
+     "carried": false,
+     "drift_ms": -475.0
+    },
+    {
+     "word": "me",
+     "song_onset": 88.8,
+     "take_onset": 1.88,
+     "carried": false,
+     "drift_ms": -207.0
+    },
+    {
+     "word": "to",
+     "song_onset": 89.36,
+     "take_onset": 3.14,
+     "carried": false,
+     "drift_ms": -137.0
+    },
+    {
+     "word": "go",
+     "song_onset": 89.72,
+     "take_onset": 4.44,
+     "carried": false,
+     "drift_ms": 153.0
+    },
+    {
+     "word": "home,",
+     "song_onset": 90.28,
+     "take_onset": 5.36,
+     "carried": false,
+     "drift_ms": 53.0
+    },
+    {
+     "word": "I",
+     "song_onset": 91.48,
+     "take_onset": 7.62,
+     "carried": false,
+     "drift_ms": 0.2
+    },
+    {
+     "word": "glued",
+     "song_onset": 92.28,
+     "take_onset": 8.08,
+     "carried": false,
+     "drift_ms": -0.1
+    },
+    {
+     "word": "that",
+     "song_onset": 92.72,
+     "take_onset": 8.46,
+     "carried": false,
+     "drift_ms": 0.7
+    },
+    {
+     "word": "shit",
+     "song_onset": 93.06,
+     "take_onset": 8.78,
+     "carried": false,
+     "drift_ms": 53.6
+    },
+    {
+     "word": "Smooth",
+     "song_onset": 93.56,
+     "take_onset": 9.08,
+     "carried": false,
+     "drift_ms": 153.6
+    },
+    {
+     "word": "on,",
+     "song_onset": 94.48,
+     "take_onset": 9.36,
+     "carried": false,
+     "drift_ms": -206.4
+    }
+   ]
+  },
+  {
+   "seg": 21,
+   "scene": "S15-cov",
+   "kind": "COVER",
+   "take": "mv33_s15_t2.mp4",
+   "take_span": [
+    1.85,
+    5.0
+   ],
+   "song_span": [
+    95.25,
+    98.16666666666667
+   ],
+   "method": "constant-ratio",
+   "ratio": 0.9259,
+   "word_drifts": []
+  },
+  {
+   "seg": 22,
+   "scene": "S15a",
+   "kind": "WARP",
+   "take": "mv33_s15_t2.mp4",
+   "take_span": [
+    0.0,
+    1.77
+   ],
+   "song_span": [
+    98.16666666666667,
+    100.0
+   ],
+   "method": "chunk (already in cap)",
+   "chunk_ratios": [
+    0.725,
+    1.2,
+    1.85,
+    0.732
+   ],
+   "capped": {
+    "ratio_min": 0.7246,
+    "ratio_max": 1.85
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "wide,",
+    "song_onset": 99.48,
+    "take_onset": 1.06,
+    "carried": false,
+    "drift_ms": -1.8
+   },
+   "word_drifts": [
+    {
+     "word": "Spread",
+     "song_onset": 98.16666666666667,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "them",
+     "song_onset": 98.5,
+     "take_onset": 0.46,
+     "carried": false,
+     "drift_ms": 0.7
+    },
+    {
+     "word": "cheeks,",
+     "song_onset": 98.74,
+     "take_onset": 0.66,
+     "carried": false,
+     "drift_ms": 1.6
+    },
+    {
+     "word": "wide,",
+     "song_onset": 99.48,
+     "take_onset": 1.06,
+     "carried": false,
+     "drift_ms": -1.8
+    }
+   ]
+  },
+  {
+   "seg": 23,
+   "scene": "S15b",
+   "kind": "WARP",
+   "take": "mv33_s15_t2.mp4",
+   "take_span": [
+    5.02,
+    8.28
+   ],
+   "song_span": [
+    100.0,
+    102.45833333333333
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.36,
+    0.377,
+    1.3,
+    1.625,
+    1.692,
+    0.831
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.6261
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 220.5
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "It",
+    "song_onset": 100.64,
+    "take_onset": 6.74,
+    "carried": false,
+    "drift_ms": 220.5
+   },
+   "word_drifts": [
+    {
+     "word": "cold",
+     "song_onset": 100.0,
+     "take_onset": 5.0600000000000005,
+     "carried": false,
+     "drift_ms": 20.0
+    },
+    {
+     "word": "inside",
+     "song_onset": 100.18,
+     "take_onset": 5.5200000000000005,
+     "carried": false,
+     "drift_ms": 70.0
+    },
+    {
+     "word": "It",
+     "song_onset": 100.64,
+     "take_onset": 6.74,
+     "carried": false,
+     "drift_ms": 220.5
+    },
+    {
+     "word": "is",
+     "song_onset": 101.16,
+     "take_onset": 7.14,
+     "carried": false,
+     "drift_ms": 65.7
+    },
+    {
+     "word": "not",
+     "song_onset": 101.42,
+     "take_onset": 7.3,
+     "carried": false,
+     "drift_ms": 34.7
+    },
+    {
+     "word": "over",
+     "song_onset": 101.86,
+     "take_onset": 7.56,
+     "carried": false,
+     "drift_ms": 15.7
+    }
+   ]
+  },
+  {
+   "seg": 24,
+   "scene": "S16",
+   "kind": "WARP",
+   "take": "mv33_s16_t1.mp4",
+   "take_span": [
+    0.9,
+    9.746
+   ],
+   "song_span": [
+    102.45833333333333,
+    109.83333333333333
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    1.003,
+    1.471,
+    0.588,
+    0.282,
+    1.214,
+    0.514,
+    1.174
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.4262
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 88.0
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "is",
+    "song_onset": 105.22,
+    "take_onset": 6.08,
+    "carried": true,
+    "drift_ms": 739.1
+   },
+   "word_drifts": [
+    {
+     "word": "The",
+     "song_onset": 102.46,
+     "take_onset": 0.94,
+     "carried": false,
+     "drift_ms": 37.4
+    },
+    {
+     "word": "coal",
+     "song_onset": 102.96,
+     "take_onset": 1.4,
+     "carried": false,
+     "drift_ms": -9.0
+    },
+    {
+     "word": "mines",
+     "song_onset": 103.46,
+     "take_onset": 1.74,
+     "carried": false,
+     "drift_ms": -24.7
+    },
+    {
+     "word": "are",
+     "song_onset": 103.86,
+     "take_onset": 2.42,
+     "carried": false,
+     "drift_ms": -82.0
+    },
+    {
+     "word": "calling",
+     "song_onset": 104.08,
+     "take_onset": 3.2,
+     "carried": false,
+     "drift_ms": 88.0
+    },
+    {
+     "word": "It",
+     "song_onset": 104.76,
+     "take_onset": 3.76,
+     "carried": false,
+     "drift_ms": 30.0
+    },
+    {
+     "word": "is",
+     "song_onset": 105.22,
+     "take_onset": 6.08,
+     "carried": true,
+     "drift_ms": 739.1
+    },
+    {
+     "word": "not",
+     "song_onset": 105.6,
+     "take_onset": 6.28,
+     "carried": true,
+     "drift_ms": 459.8
+    },
+    {
+     "word": "over",
+     "song_onset": 106.28,
+     "take_onset": 6.72,
+     "carried": false,
+     "drift_ms": 2.9
+    }
+   ]
+  },
+  {
+   "seg": 25,
+   "scene": "S17",
+   "kind": "WARP",
+   "take": "mv33_s17_t1.mp4",
+   "take_span": [
+    0.3,
+    8.081
+   ],
+   "song_span": [
+    109.83333333333333,
+    116.08333333333333
+   ],
+   "method": "chunk (already in cap)",
+   "chunk_ratios": [
+    1.038,
+    0.708,
+    0.561,
+    0.763,
+    1.211,
+    0.667,
+    1.737,
+    1.357,
+    0.668
+   ],
+   "capped": {
+    "ratio_min": 0.5614,
+    "ratio_max": 1.7368
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "on",
+    "song_onset": 113.52,
+    "take_onset": 4.84,
+    "carried": false,
+    "drift_ms": -200.0
+   },
+   "word_drifts": [
+    {
+     "word": "Glue",
+     "song_onset": 109.83333333333333,
+     "take_onset": 0.34,
+     "carried": false,
+     "drift_ms": 41.5
+    },
+    {
+     "word": "your",
+     "song_onset": 110.56,
+     "take_onset": 1.0,
+     "carried": false,
+     "drift_ms": -0.6
+    },
+    {
+     "word": "shit,",
+     "song_onset": 110.86,
+     "take_onset": 1.58,
+     "carried": false,
+     "drift_ms": 110.8
+    },
+    {
+     "word": "smooth",
+     "song_onset": 111.24,
+     "take_onset": 1.96,
+     "carried": false,
+     "drift_ms": -0.4
+    },
+    {
+     "word": "on",
+     "song_onset": 111.4,
+     "take_onset": 2.28,
+     "carried": false,
+     "drift_ms": 19.6
+    },
+    {
+     "word": "Glue",
+     "song_onset": 111.88,
+     "take_onset": 3.1,
+     "carried": false,
+     "drift_ms": 0.3
+    },
+    {
+     "word": "your",
+     "song_onset": 112.46,
+     "take_onset": 3.86,
+     "carried": false,
+     "drift_ms": 0.8
+    },
+    {
+     "word": "shit,",
+     "song_onset": 112.92,
+     "take_onset": 4.24,
+     "carried": false,
+     "drift_ms": -1.1
+    },
+    {
+     "word": "smooth",
+     "song_onset": 113.3,
+     "take_onset": 4.58,
+     "carried": false,
+     "drift_ms": -153.3
+    },
+    {
+     "word": "on",
+     "song_onset": 113.52,
+     "take_onset": 4.84,
+     "carried": false,
+     "drift_ms": -200.0
+    },
+    {
+     "word": "Apply",
+     "song_onset": 114.0,
+     "take_onset": 5.86,
+     "carried": false,
+     "drift_ms": 1.9
+    },
+    {
+     "word": "it",
+     "song_onset": 114.66,
+     "take_onset": 6.24,
+     "carried": false,
+     "drift_ms": -0.8
+    },
+    {
+     "word": "directly",
+     "song_onset": 115.04,
+     "take_onset": 6.52,
+     "carried": false,
+     "drift_ms": -0.9
+    },
+    {
+     "word": "to",
+     "song_onset": 115.34,
+     "take_onset": 6.72,
+     "carried": true,
+     "drift_ms": -166.3
+    },
+    {
+     "word": "the",
+     "song_onset": 115.52,
+     "take_onset": 7.42,
+     "carried": false,
+     "drift_ms": 121.5
+    },
+    {
+     "word": "forehead",
+     "song_onset": 115.64,
+     "take_onset": 7.54,
+     "carried": false,
+     "drift_ms": 81.7
+    }
+   ]
+  },
+  {
+   "seg": 26,
+   "scene": "S18",
+   "kind": "WARP",
+   "take": "mv33_s18_t1.mp4",
+   "take_span": [
+    0.0,
+    9.612
+   ],
+   "song_span": [
+    116.08333333333333,
+    122.41666666666667
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.728,
+    0.85,
+    0.545,
+    1.2,
+    0.493,
+    0.6,
+    0.81,
+    1.103,
+    0.161,
+    0.889,
+    0.8,
+    0.813,
+    0.843
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.1948
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 353.9
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 370.0
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 374.1
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 374.0
+    }
+   ],
+   "penalty_extra_words": 2,
+   "worst_word_drift": {
+    "word": "then",
+    "song_onset": 120.46,
+    "take_onset": 5.78,
+    "carried": false,
+    "drift_ms": -374.0
+   },
+   "word_drifts": [
+    {
+     "word": "Smooth",
+     "song_onset": 116.08333333333333,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "on,",
+     "song_onset": 116.68,
+     "take_onset": 0.82,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "smooth",
+     "song_onset": 117.36,
+     "take_onset": 1.62,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "on,",
+     "song_onset": 117.72,
+     "take_onset": 2.28,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "blow",
+     "song_onset": 118.56,
+     "take_onset": 2.98,
+     "carried": false,
+     "drift_ms": -5.2
+    },
+    {
+     "word": "your",
+     "song_onset": 118.8,
+     "take_onset": 4.08,
+     "carried": false,
+     "drift_ms": 304.8
+    },
+    {
+     "word": "shit,",
+     "song_onset": 119.3,
+     "take_onset": 4.48,
+     "carried": false,
+     "drift_ms": 4.8
+    },
+    {
+     "word": "smooth",
+     "song_onset": 119.48,
+     "take_onset": 4.78,
+     "carried": false,
+     "drift_ms": -0.2
+    },
+    {
+     "word": "off,",
+     "song_onset": 119.82,
+     "take_onset": 5.2,
+     "carried": false,
+     "drift_ms": -24.0
+    },
+    {
+     "word": "then",
+     "song_onset": 120.46,
+     "take_onset": 5.78,
+     "carried": false,
+     "drift_ms": -374.0
+    },
+    {
+     "word": "blow",
+     "song_onset": 120.76,
+     "take_onset": 7.64,
+     "carried": false,
+     "drift_ms": 256.0
+    },
+    {
+     "word": "that",
+     "song_onset": 121.08,
+     "take_onset": 8.0,
+     "carried": false,
+     "drift_ms": 116.0
+    },
+    {
+     "word": "shit",
+     "song_onset": 121.32,
+     "take_onset": 8.3,
+     "carried": false,
+     "drift_ms": 26.0
+    },
+    {
+     "word": "back",
+     "song_onset": 121.58,
+     "take_onset": 8.62,
+     "carried": false,
+     "drift_ms": 0.5
+    },
+    {
+     "word": "on,",
+     "song_onset": 121.9,
+     "take_onset": 8.86,
+     "carried": false,
+     "drift_ms": -112.1
+    }
+   ]
+  },
+  {
+   "seg": 27,
+   "scene": "S19-c1",
+   "kind": "COVER",
+   "take": "mv33_s19_t1.mp4",
+   "take_span": [
+    4.42,
+    6.22
+   ],
+   "song_span": [
+    122.41666666666667,
+    124.66666666666667
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.25,
+   "word_drifts": []
+  },
+  {
+   "seg": 28,
+   "scene": "S19-c2",
+   "kind": "COVER",
+   "take": "mv33_s19_t1.mp4",
+   "take_span": [
+    8.46,
+    10.0
+   ],
+   "song_span": [
+    124.66666666666667,
+    126.58333333333333
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.2446,
+   "word_drifts": []
+  },
+  {
+   "seg": 29,
+   "scene": "S19a",
+   "kind": "WARP",
+   "take": "mv33_s19_t1.mp4",
+   "take_span": [
+    0.0,
+    4.6
+   ],
+   "song_span": [
+    126.58333333333333,
+    129.0
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.189,
+    0.684,
+    0.531,
+    0.5,
+    0.351,
+    0.667,
+    1.222
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 0.6625
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 443.3
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 443.3
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 443.3
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 443.3
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "the",
+    "song_onset": 127.96,
+    "take_onset": 3.64,
+    "carried": false,
+    "drift_ms": 443.3
+   },
+   "word_drifts": [
+    {
+     "word": "get",
+     "song_onset": 126.62,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": -36.7
+    },
+    {
+     "word": "your",
+     "song_onset": 126.84,
+     "take_onset": 1.36,
+     "carried": false,
+     "drift_ms": 423.3
+    },
+    {
+     "word": "booty",
+     "song_onset": 127.1,
+     "take_onset": 1.74,
+     "carried": false,
+     "drift_ms": 353.3
+    },
+    {
+     "word": "hole",
+     "song_onset": 127.44,
+     "take_onset": 2.38,
+     "carried": false,
+     "drift_ms": 333.3
+    },
+    {
+     "word": "in",
+     "song_onset": 127.7,
+     "take_onset": 2.9,
+     "carried": false,
+     "drift_ms": 333.3
+    },
+    {
+     "word": "the",
+     "song_onset": 127.96,
+     "take_onset": 3.64,
+     "carried": false,
+     "drift_ms": 443.3
+    },
+    {
+     "word": "cold,",
+     "song_onset": 128.12,
+     "take_onset": 3.88,
+     "carried": false,
+     "drift_ms": 403.3
+    }
+   ]
+  },
+  {
+   "seg": 30,
+   "scene": "S19b",
+   "kind": "WARP",
+   "take": "mv33_s19_t1.mp4",
+   "take_span": [
+    6.18,
+    8.587
+   ],
+   "song_span": [
+    129.0,
+    130.70833333333334
+   ],
+   "method": "chunk (already in cap)",
+   "chunk_ratios": [
+    0.514,
+    0.981
+   ],
+   "capped": {
+    "ratio_min": 0.5143,
+    "ratio_max": 0.9815
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "is",
+    "song_onset": 129.36,
+    "take_onset": 7.3,
+    "carried": true,
+    "drift_ms": 216.0
+   },
+   "word_drifts": [
+    {
+     "word": "it",
+     "song_onset": 129.02,
+     "take_onset": 6.22,
+     "carried": false,
+     "drift_ms": 0.6
+    },
+    {
+     "word": "is",
+     "song_onset": 129.36,
+     "take_onset": 7.3,
+     "carried": true,
+     "drift_ms": 216.0
+    },
+    {
+     "word": "not",
+     "song_onset": 129.72,
+     "take_onset": 7.58,
+     "carried": false,
+     "drift_ms": 0.3
+    },
+    {
+     "word": "over.",
+     "song_onset": 130.2,
+     "take_onset": 7.92,
+     "carried": false,
+     "drift_ms": -146.3
+    }
+   ]
+  },
+  {
+   "seg": 31,
+   "scene": "S20",
+   "kind": "WARP",
+   "take": "mv33_s20_t1.mp4",
+   "take_span": [
+    0.0,
+    8.44
+   ],
+   "song_span": [
+    130.70833333333334,
+    137.125
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.658,
+    0.468,
+    1.059,
+    0.609,
+    0.615,
+    0.5,
+    1.136,
+    0.871
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.1351
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 16.1
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "on,",
+    "song_onset": 131.34,
+    "take_onset": 0.8,
+    "carried": false,
+    "drift_ms": -101.6
+   },
+   "word_drifts": [
+    {
+     "word": "Smooth",
+     "song_onset": 130.70833333333334,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "on,",
+     "song_onset": 131.34,
+     "take_onset": 0.8,
+     "carried": false,
+     "drift_ms": -101.6
+    },
+    {
+     "word": "smooth",
+     "song_onset": 131.8,
+     "take_onset": 1.66,
+     "carried": false,
+     "drift_ms": -14.5
+    },
+    {
+     "word": "on,",
+     "song_onset": 132.24,
+     "take_onset": 2.6,
+     "carried": false,
+     "drift_ms": 16.1
+    },
+    {
+     "word": "do",
+     "song_onset": 132.96,
+     "take_onset": 3.28,
+     "carried": false,
+     "drift_ms": 3.4
+    },
+    {
+     "word": "your",
+     "song_onset": 133.24,
+     "take_onset": 3.74,
+     "carried": false,
+     "drift_ms": 0.9
+    },
+    {
+     "word": "shit,",
+     "song_onset": 133.56,
+     "take_onset": 4.26,
+     "carried": false,
+     "drift_ms": -0.9
+    },
+    {
+     "word": "smooth",
+     "song_onset": 133.82,
+     "take_onset": 4.78,
+     "carried": false,
+     "drift_ms": 1.2
+    },
+    {
+     "word": "on,",
+     "song_onset": 134.32,
+     "take_onset": 5.22,
+     "carried": false,
+     "drift_ms": 0.4
+    }
+   ]
+  },
+  {
+   "seg": 32,
+   "scene": "S20-cov",
+   "kind": "COVER",
+   "take": "mv33_s20_t1.mp4",
+   "take_span": [
+    8.44,
+    9.86
+   ],
+   "song_span": [
+    137.125,
+    138.58333333333334
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.027,
+   "word_drifts": []
+  },
+  {
+   "seg": 33,
+   "scene": "S21-cov",
+   "kind": "COVER",
+   "take": "mv33_s21_t1.mp4",
+   "take_span": [
+    0.0,
+    1.06
+   ],
+   "song_span": [
+    138.58333333333334,
+    140.125
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.4544,
+   "word_drifts": []
+  },
+  {
+   "seg": 34,
+   "scene": "S21",
+   "kind": "WARP",
+   "take": "mv33_s21_t1.mp4",
+   "take_span": [
+    1.02,
+    10.0
+   ],
+   "song_span": [
+    140.125,
+    146.66666666666666
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.623,
+    1.5,
+    0.629,
+    1.079,
+    0.435,
+    1.025
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.4883
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 115.4
+    }
+   ],
+   "penalty_extra_words": 2,
+   "worst_word_drift": {
+    "word": "is",
+    "song_onset": 143.46,
+    "take_onset": 7.3,
+    "carried": true,
+    "drift_ms": 1004.7
+   },
+   "word_drifts": [
+    {
+     "word": "Smooth",
+     "song_onset": 140.125,
+     "take_onset": 1.06,
+     "carried": false,
+     "drift_ms": 24.5
+    },
+    {
+     "word": "off,",
+     "song_onset": 140.76,
+     "take_onset": 2.04,
+     "carried": false,
+     "drift_ms": -2.9
+    },
+    {
+     "word": "then",
+     "song_onset": 141.6,
+     "take_onset": 2.6,
+     "carried": false,
+     "drift_ms": -9.6
+    },
+    {
+     "word": "smooth",
+     "song_onset": 141.82,
+     "take_onset": 3.3,
+     "carried": false,
+     "drift_ms": 182.6
+    },
+    {
+     "word": "on,",
+     "song_onset": 142.48,
+     "take_onset": 4.0,
+     "carried": false,
+     "drift_ms": -31.9
+    },
+    {
+     "word": "it",
+     "song_onset": 143.3,
+     "take_onset": 4.76,
+     "carried": false,
+     "drift_ms": -105.3
+    },
+    {
+     "word": "is",
+     "song_onset": 143.46,
+     "take_onset": 7.3,
+     "carried": true,
+     "drift_ms": 1004.7
+    },
+    {
+     "word": "not",
+     "song_onset": 144.16,
+     "take_onset": 7.72,
+     "carried": true,
+     "drift_ms": 514.7
+    },
+    {
+     "word": "over",
+     "song_onset": 144.78,
+     "take_onset": 8.16,
+     "carried": false,
+     "drift_ms": 115.4
+    }
+   ]
+  },
+  {
+   "seg": 35,
+   "scene": "S22",
+   "kind": "PLAIN",
+   "take": "mv33_s22_t1.mp4",
+   "take_span": [
+    0.75,
+    9.25
+   ],
+   "song_span": [
+    146.66666666666666,
+    155.16666666666666
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.0,
+   "word_drifts": []
+  },
+  {
+   "seg": 36,
+   "scene": "S23a",
+   "kind": "WARP",
+   "take": "mv33_s23_t2.mp4",
+   "take_span": [
+    0.0,
+    2.21
+   ],
+   "song_span": [
+    155.16666666666666,
+    157.125
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    2.548,
+    0.567,
+    0.628,
+    0.777
+   ],
+   "capped": {
+    "ratio_min": 0.6166,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 153.3
+    },
+    {
+     "round": 1,
+     "weight": 6000.0,
+     "worst_anchor_drift_ms": 153.3
+    },
+    {
+     "round": 2,
+     "weight": 24000.0,
+     "worst_anchor_drift_ms": 153.3
+    },
+    {
+     "round": 3,
+     "weight": 96000.0,
+     "worst_anchor_drift_ms": 153.3
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "your",
+    "song_onset": 155.88,
+    "take_onset": 0.28,
+    "carried": false,
+    "drift_ms": -153.3
+   },
+   "word_drifts": [
+    {
+     "word": "Glue",
+     "song_onset": 155.18,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": -13.3
+    },
+    {
+     "word": "your",
+     "song_onset": 155.88,
+     "take_onset": 0.28,
+     "carried": false,
+     "drift_ms": -153.3
+    },
+    {
+     "word": "shit",
+     "song_onset": 156.22,
+     "take_onset": 0.88,
+     "carried": false,
+     "drift_ms": -0.3
+    },
+    {
+     "word": "smooth",
+     "song_onset": 156.44,
+     "take_onset": 1.44,
+     "carried": false,
+     "drift_ms": 125.4
+    },
+    {
+     "word": "on",
+     "song_onset": 156.76,
+     "take_onset": 1.74,
+     "carried": false,
+     "drift_ms": -0.0
+    }
+   ]
+  },
+  {
+   "seg": 37,
+   "scene": "S23b",
+   "kind": "WARP",
+   "take": "mv33_s23_t2.mp4",
+   "take_span": [
+    4.81,
+    7.54
+   ],
+   "song_span": [
+    157.125,
+    159.29166666666666
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    1.862,
+    0.348,
+    0.444,
+    0.915
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.6555
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 100.8
+    }
+   ],
+   "penalty_extra_words": 2,
+   "worst_word_drift": {
+    "word": "your",
+    "song_onset": 158.0,
+    "take_onset": 5.28,
+    "carried": false,
+    "drift_ms": -100.8
+   },
+   "word_drifts": [
+    {
+     "word": "Glue",
+     "song_onset": 157.14,
+     "take_onset": 4.85,
+     "carried": false,
+     "drift_ms": 50.7
+    },
+    {
+     "word": "your",
+     "song_onset": 158.0,
+     "take_onset": 5.28,
+     "carried": false,
+     "drift_ms": -100.8
+    },
+    {
+     "word": "shit",
+     "song_onset": 158.32,
+     "take_onset": 6.2,
+     "carried": false,
+     "drift_ms": 39.2
+    },
+    {
+     "word": "smooth",
+     "song_onset": 158.56,
+     "take_onset": 6.74,
+     "carried": false,
+     "drift_ms": 69.2
+    },
+    {
+     "word": "on",
+     "song_onset": 158.86,
+     "take_onset": 7.02,
+     "carried": false,
+     "drift_ms": 0.9
+    }
+   ]
+  },
+  {
+   "seg": 38,
+   "scene": "S24",
+   "kind": "WARP",
+   "take": "mv33_s24_t1.mp4",
+   "take_span": [
+    0.0,
+    9.29
+   ],
+   "song_span": [
+    159.29166666666666,
+    167.625
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    3.701,
+    1.071,
+    0.65,
+    0.304,
+    0.5,
+    0.491,
+    0.706,
+    0.667,
+    1.059,
+    1.379,
+    1.368,
+    1.048,
+    0.824,
+    0.824,
+    0.944,
+    0.75,
+    0.964,
+    0.676
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 408.3
+    },
+    {
+     "round": 1,
+     "weight": 6000.0,
+     "worst_anchor_drift_ms": 408.3
+    },
+    {
+     "round": 2,
+     "weight": 24000.0,
+     "worst_anchor_drift_ms": 408.3
+    },
+    {
+     "round": 3,
+     "weight": 96000.0,
+     "worst_anchor_drift_ms": 408.3
+    }
+   ],
+   "penalty_extra_words": 3,
+   "worst_word_drift": {
+    "word": "it",
+    "song_onset": 160.18,
+    "take_onset": 0.24,
+    "carried": false,
+    "drift_ms": -408.3
+   },
+   "word_drifts": [
+    {
+     "word": "Apply",
+     "song_onset": 159.29166666666666,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "it",
+     "song_onset": 160.18,
+     "take_onset": 0.24,
+     "carried": false,
+     "drift_ms": -408.3
+    },
+    {
+     "word": "directly",
+     "song_onset": 160.48,
+     "take_onset": 0.52,
+     "carried": false,
+     "drift_ms": -148.3
+    },
+    {
+     "word": "to",
+     "song_onset": 160.74,
+     "take_onset": 0.92,
+     "carried": false,
+     "drift_ms": -70.1
+    },
+    {
+     "word": "the",
+     "song_onset": 160.88,
+     "take_onset": 1.38,
+     "carried": false,
+     "drift_ms": 19.9
+    },
+    {
+     "word": "forehead",
+     "song_onset": 161.0,
+     "take_onset": 1.62,
+     "carried": false,
+     "drift_ms": 19.9
+    },
+    {
+     "word": "Smooth",
+     "song_onset": 161.52,
+     "take_onset": 2.68,
+     "carried": false,
+     "drift_ms": 29.9
+    },
+    {
+     "word": "on",
+     "song_onset": 162.0,
+     "take_onset": 3.36,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "Smooth",
+     "song_onset": 162.48,
+     "take_onset": 4.08,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "on",
+     "song_onset": 162.84,
+     "take_onset": 4.42,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "Glue",
+     "song_onset": 163.64,
+     "take_onset": 5.0,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "song_onset": 164.16,
+     "take_onset": 5.38,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "shit",
+     "song_onset": 164.6,
+     "take_onset": 5.8,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "smooth",
+     "song_onset": 164.88,
+     "take_onset": 6.14,
+     "carried": false,
+     "drift_ms": 0.0
+    },
+    {
+     "word": "on",
+     "song_onset": 165.16,
+     "take_onset": 6.48,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "Then",
+     "song_onset": 165.6,
+     "take_onset": 7.06,
+     "carried": false,
+     "drift_ms": 96.6
+    },
+    {
+     "word": "glue",
+     "song_onset": 166.12,
+     "take_onset": 7.58,
+     "carried": false,
+     "drift_ms": 70.4
+    },
+    {
+     "word": "that",
+     "song_onset": 166.5,
+     "take_onset": 7.9,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "shit",
+     "song_onset": 166.74,
+     "take_onset": 8.22,
+     "carried": false,
+     "drift_ms": -0.0
+    },
+    {
+     "word": "back",
+     "song_onset": 167.0,
+     "take_onset": 8.56,
+     "carried": false,
+     "drift_ms": 65.7
+    },
+    {
+     "word": "on",
+     "song_onset": 167.28,
+     "take_onset": 8.78,
+     "carried": false,
+     "drift_ms": -0.0
+    }
+   ]
+  },
+  {
+   "seg": 39,
+   "scene": "S25-c1",
+   "kind": "COVER",
+   "take": "mv33_s25_t1.mp4",
+   "take_span": [
+    0.0,
+    0.78
+   ],
+   "song_span": [
+    167.625,
+    169.04166666666666
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.8162,
+   "word_drifts": []
+  },
+  {
+   "seg": 40,
+   "scene": "S25-c2",
+   "kind": "COVER",
+   "take": "mv33_s25_t1.mp4",
+   "take_span": [
+    4.48,
+    4.9
+   ],
+   "song_span": [
+    169.04166666666666,
+    169.79166666666666
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.7857,
+   "word_drifts": []
+  },
+  {
+   "seg": 41,
+   "scene": "S25-c3",
+   "kind": "COVER",
+   "take": "mv33_s25_t1.mp4",
+   "take_span": [
+    8.85,
+    10.0
+   ],
+   "song_span": [
+    169.79166666666666,
+    171.95833333333334
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.8841,
+   "word_drifts": []
+  },
+  {
+   "seg": 42,
+   "scene": "S25",
+   "kind": "WARP",
+   "take": "mv33_s25_t1.mp4",
+   "take_span": [
+    0.74,
+    8.8
+   ],
+   "song_span": [
+    171.95833333333334,
+    176.29166666666666
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.627,
+    0.5,
+    0.388,
+    0.571,
+    0.511,
+    0.485,
+    1.049
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 0.9355
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 95.0
+    }
+   ],
+   "penalty_extra_words": 3,
+   "worst_word_drift": {
+    "word": "is",
+    "song_onset": 174.78,
+    "take_onset": 7.26,
+    "carried": true,
+    "drift_ms": 465.0
+   },
+   "word_drifts": [
+    {
+     "word": "Get",
+     "song_onset": 171.95833333333334,
+     "take_onset": 0.78,
+     "carried": false,
+     "drift_ms": 21.0
+    },
+    {
+     "word": "your",
+     "song_onset": 172.28,
+     "take_onset": 1.3,
+     "carried": false,
+     "drift_ms": -24.7
+    },
+    {
+     "word": "booty",
+     "song_onset": 172.56,
+     "take_onset": 1.7,
+     "carried": false,
+     "drift_ms": -95.0
+    },
+    {
+     "word": "hole",
+     "song_onset": 172.88,
+     "take_onset": 2.34,
+     "carried": false,
+     "drift_ms": -95.0
+    },
+    {
+     "word": "in",
+     "song_onset": 173.14,
+     "take_onset": 2.96,
+     "carried": false,
+     "drift_ms": -45.0
+    },
+    {
+     "word": "the",
+     "song_onset": 173.4,
+     "take_onset": 3.68,
+     "carried": false,
+     "drift_ms": 55.0
+    },
+    {
+     "word": "cold",
+     "song_onset": 173.56,
+     "take_onset": 3.96,
+     "carried": false,
+     "drift_ms": 35.0
+    },
+    {
+     "word": "It",
+     "song_onset": 174.04,
+     "take_onset": 4.9,
+     "carried": false,
+     "drift_ms": 25.0
+    },
+    {
+     "word": "is",
+     "song_onset": 174.78,
+     "take_onset": 7.26,
+     "carried": true,
+     "drift_ms": 465.0
+    },
+    {
+     "word": "not",
+     "song_onset": 175.24,
+     "take_onset": 7.76,
+     "carried": true,
+     "drift_ms": 255.0
+    },
+    {
+     "word": "over",
+     "song_onset": 175.62,
+     "take_onset": 8.16,
+     "carried": false,
+     "drift_ms": 75.0
+    }
+   ]
+  },
+  {
+   "seg": 43,
+   "scene": "S26a",
+   "kind": "WARP",
+   "take": "mv33_s26_t1.mp4",
+   "take_span": [
+    0.0,
+    3.704
+   ],
+   "song_span": [
+    176.29166666666666,
+    179.16666666666666
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    1.322,
+    1.0,
+    0.5,
+    0.351,
+    0.922
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.3011
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 73.7
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "calling,",
+    "song_onset": 178.02,
+    "take_onset": 2.46,
+    "carried": false,
+    "drift_ms": 73.7
+   },
+   "word_drifts": [
+    {
+     "word": "The",
+     "song_onset": 176.3,
+     "take_onset": 0.0,
+     "carried": false,
+     "drift_ms": -8.3
+    },
+    {
+     "word": "coal",
+     "song_onset": 176.9,
+     "take_onset": 0.46,
+     "carried": false,
+     "drift_ms": -10.6
+    },
+    {
+     "word": "mines",
+     "song_onset": 177.36,
+     "take_onset": 0.92,
+     "carried": false,
+     "drift_ms": -37.5
+    },
+    {
+     "word": "are",
+     "song_onset": 177.76,
+     "take_onset": 1.72,
+     "carried": false,
+     "drift_ms": -37.5
+    },
+    {
+     "word": "calling,",
+     "song_onset": 178.02,
+     "take_onset": 2.46,
+     "carried": false,
+     "drift_ms": 73.7
+    }
+   ]
+  },
+  {
+   "seg": 44,
+   "scene": "S26b",
+   "kind": "WARP",
+   "take": "mv33_s26_t1.mp4",
+   "take_span": [
+    6.56,
+    8.85
+   ],
+   "song_span": [
+    179.16666666666666,
+    181.625
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.452,
+    1.935,
+    0.905
+   ],
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.9262
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 26.7
+    }
+   ],
+   "penalty_extra_words": 2,
+   "worst_word_drift": {
+    "word": "not",
+    "song_onset": 180.06,
+    "take_onset": 7.4,
+    "carried": false,
+    "drift_ms": -77.0
+   },
+   "word_drifts": [
+    {
+     "word": "it",
+     "song_onset": 179.18,
+     "take_onset": 6.6,
+     "carried": false,
+     "drift_ms": 6.7
+    },
+    {
+     "word": "is",
+     "song_onset": 179.42,
+     "take_onset": 7.12,
+     "carried": false,
+     "drift_ms": 26.7
+    },
+    {
+     "word": "not",
+     "song_onset": 180.06,
+     "take_onset": 7.4,
+     "carried": false,
+     "drift_ms": -77.0
+    },
+    {
+     "word": "over",
+     "song_onset": 180.62,
+     "take_onset": 7.74,
+     "carried": false,
+     "drift_ms": 7.3
+    }
+   ]
+  },
+  {
+   "seg": 45,
+   "scene": "S27-A",
+   "kind": "WARP",
+   "take": "mv33_s27_a_t1.mp4",
+   "take_span": [
+    0.06,
+    3.196
+   ],
+   "song_span": [
+    181.625,
+    187.58333333333334
+   ],
+   "method": "capped warp",
+   "chunk_ratios": [
+    0.0,
+    3.594,
+    1.941,
+    2.091,
+    3.524,
+    1.191
+   ],
+   "capped": {
+    "ratio_min": 1.7746,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 815.0
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 815.0
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 815.0
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 815.0
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "on",
+    "song_onset": 185.92,
+    "take_onset": 1.8,
+    "carried": false,
+    "drift_ms": -815.0
+   },
+   "word_drifts": [
+    {
+     "word": "Glue",
+     "song_onset": 181.625,
+     "take_onset": 0.1,
+     "carried": false,
+     "drift_ms": 80.0
+    },
+    {
+     "word": "your",
+     "song_onset": 182.2,
+     "take_onset": 0.26,
+     "carried": false,
+     "drift_ms": -175.0
+    },
+    {
+     "word": "shit",
+     "song_onset": 183.52,
+     "take_onset": 0.94,
+     "carried": false,
+     "drift_ms": -135.0
+    },
+    {
+     "word": "smooth",
+     "song_onset": 184.44,
+     "take_onset": 1.38,
+     "carried": false,
+     "drift_ms": -175.0
+    },
+    {
+     "word": "on",
+     "song_onset": 185.92,
+     "take_onset": 1.8,
+     "carried": false,
+     "drift_ms": -815.0
+    }
+   ]
+  },
+  {
+   "seg": 46,
+   "scene": "S27-B",
+   "kind": "PLAIN",
+   "take": "mv33_s27_b_t1.mp4",
+   "take_span": [
+    0.0,
+    10.0
+   ],
+   "song_span": [
+    187.58333333333334,
+    197.625
+   ],
+   "method": "constant-ratio",
+   "ratio": 1.0042,
+   "word_drifts": []
+  }
+ ]
+}

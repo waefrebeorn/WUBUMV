@@ -1,0 +1,107 @@
+{
+ "seg": 34,
+ "scene": "S21",
+ "kind": "WARP",
+ "take": "mv33_s21_t1.mp4",
+ "take_span": [
+  1.02,
+  10.0
+ ],
+ "song_span": [
+  140.125,
+  146.66666666666666
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  0.623,
+  1.5,
+  0.629,
+  1.079,
+  0.435,
+  1.025
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.4883
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 115.4
+  }
+ ],
+ "penalty_extra_words": 2,
+ "worst_word_drift": {
+  "word": "is",
+  "song_onset": 143.46,
+  "take_onset": 7.3,
+  "carried": true,
+  "drift_ms": 1004.7
+ },
+ "word_drifts": [
+  {
+   "word": "Smooth",
+   "song_onset": 140.125,
+   "take_onset": 1.06,
+   "carried": false,
+   "drift_ms": 24.5
+  },
+  {
+   "word": "off,",
+   "song_onset": 140.76,
+   "take_onset": 2.04,
+   "carried": false,
+   "drift_ms": -2.9
+  },
+  {
+   "word": "then",
+   "song_onset": 141.6,
+   "take_onset": 2.6,
+   "carried": false,
+   "drift_ms": -9.6
+  },
+  {
+   "word": "smooth",
+   "song_onset": 141.82,
+   "take_onset": 3.3,
+   "carried": false,
+   "drift_ms": 182.6
+  },
+  {
+   "word": "on,",
+   "song_onset": 142.48,
+   "take_onset": 4.0,
+   "carried": false,
+   "drift_ms": -31.9
+  },
+  {
+   "word": "it",
+   "song_onset": 143.3,
+   "take_onset": 4.76,
+   "carried": false,
+   "drift_ms": -105.3
+  },
+  {
+   "word": "is",
+   "song_onset": 143.46,
+   "take_onset": 7.3,
+   "carried": true,
+   "drift_ms": 1004.7
+  },
+  {
+   "word": "not",
+   "song_onset": 144.16,
+   "take_onset": 7.72,
+   "carried": true,
+   "drift_ms": 514.7
+  },
+  {
+   "word": "over",
+   "song_onset": 144.78,
+   "take_onset": 8.16,
+   "carried": false,
+   "drift_ms": 115.4
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "take_span": [
+  6.43,
+  8.52
+ ],
+ "song_span": [
+  66.94,
+  68.68
+ ],
+ "anchors": [
+  {
+   "take_time": 6.43,
+   "song_time": 66.94,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 7.46,
+   "song_time": 67.84,
+   "kind": "deviant_word",
+   "word": "smoove",
+   "deviant_frames": 1.02
+  },
+  {
+   "take_time": 8.1,
+   "song_time": 68.42,
+   "kind": "deviant_word",
+   "word": "off",
+   "deviant_frames": 2.15
+  },
+  {
+   "take_time": 8.52,
+   "song_time": 68.68,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 42,
+ "mode": "nearest"
+}

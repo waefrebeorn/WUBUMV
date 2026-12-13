@@ -1,0 +1,41 @@
+{
+ "take_span": [
+  0.0,
+  4.78
+ ],
+ "song_span": [
+  10.292,
+  14.8
+ ],
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 10.292,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.72,
+   "song_time": 11.1,
+   "kind": "deviant_word",
+   "word": "left",
+   "deviant_frames": 3.1
+  },
+  {
+   "take_time": 2.4,
+   "song_time": 12.34,
+   "kind": "deviant_word",
+   "word": "gta",
+   "deviant_frames": 5.17
+  },
+  {
+   "take_time": 4.78,
+   "song_time": 14.8,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 108,
+ "mode": "nearest"
+}

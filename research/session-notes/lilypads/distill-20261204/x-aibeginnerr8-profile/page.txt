@@ -1,0 +1,52 @@
+RETRIEVAL LOG — https://x.com/AibeginnerR8 — retrieved 2026-12-05
+Route 1: plain fetch of the profile URL via browser fetch tool — BLOCKED by domain policy (x.com not fetchable that way). Not retried.
+Route 2: FxTwitter API (api.fxtwitter.com/<handle>) — FLAKY: the exact-case path /AibeginnerR8 returned 404 "User not found" twice; the lowercase path /aibeginnerr8 returned the full profile record (code 200) twice. The successful record is saved below.
+Route 3: Internet Archive — availability API shows NO snapshot of x.com/AibeginnerR8 or twitter.com/AibeginnerR8; CDX query returned no captures.
+Route 4: linked profile — bio links note.com/aibeginnerr8; that page WAS fetched (HTTP 200). Its profile self-description reads: "2026年6月から生成AI学習スタート！🐣
+AIの世界に飛び込みました。
+まずはいろいろ触って、試して、楽しみながら学んでいきます！" (started generative-AI learning June 2026; dove into the AI world; will touch and try many things and learn while having fun). Article titles on note.com were NOT extractable — the profile page HTML is a client-rendered shell.
+No individual X posts were retrieved on any route.
+
+=== FxTwitter API profile record (api.fxtwitter.com/aibeginnerr8, code 200) ===
+{
+  "code": 200,
+  "message": "OK",
+  "user": {
+    "screen_name": "AibeginnerR8",
+    "url": "https://x.com/AibeginnerR8",
+    "id": "2061658569897111553",
+    "followers": 389,
+    "following": 245,
+    "likes": 2569,
+    "media_count": 178,
+    "tweets": 415,
+    "name": "AIひよこ@レベル上げ中🐣",
+    "description": "2026年6月から生成AI学習スタート🐣\nSeedance 2.0,ローカルのMinimaxH3を主軸にAI動画(アニメ・実写)を制作中📹\nトランジションを1話1技ずつ学ぶ\n短編シリーズ「ワンカット・ワントランジション」連載中\n試行錯誤の過程も記録中\nhttps://note.com/aibeginnerr8",
+    "raw_description": {
+      "text": "2026年6月から生成AI学習スタート🐣\nSeedance 2.0,ローカルのMinimaxH3を主軸にAI動画(アニメ・実写)を制作中📹\nトランジションを1話1技ずつ学ぶ\n短編シリーズ「ワンカット・ワントランジション」連載中\n試行錯誤の過程も記録中\nhttps://t.co/nws5u3VFGb",
+      "facets": [
+        {
+          "type": "url",
+          "indices": [
+            126,
+            149
+          ],
+          "original": "https://t.co/nws5u3VFGb",
+          "replacement": "https://note.com/aibeginnerr8",
+          "display": "note.com/aibeginnerr8"
+        }
+      ]
+    },
+    "location": "AIの世界",
+    "banner_url": "https://pbs.twimg.com/profile_banners/2061658569897111553/1780375105",
+    "avatar_url": "https://pbs.twimg.com/profile_images/2102788021678686208/aQrimCwU_normal.jpg",
+    "joined": "Tue Jun 02 04:00:12 +0000 2026",
+    "protected": false,
+    "website": null,
+    "verification": {
+      "verified": true,
+      "verified_at": null,
+      "type": "individual"
+    }
+  }
+}

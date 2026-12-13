@@ -1,0 +1,32 @@
+RETRIEVAL LOG — https://x.com/VibeEverything (item 135)
+Retrieved 2026-12-05.
+
+Route 1 — FxTwitter API profile endpoint (https://api.fxtwitter.com/VibeEverything):
+WORKED on the first attempt. Full profile record returned (HTTP code 200 in body).
+The verbatim JSON is saved below.
+
+Route 2 — Internet Archive snapshot of the profile URL:
+NOT TRIED — route 1 returned the full record, so no fallback was needed.
+
+Route 3 — other public profiles linked from the bio:
+The bio links no website (website field is null). It gives a contact email only
+(vibeeverything@naver.com — a Naver address, consistent with the Korean-language bio).
+No YouTube or other public profile is linked, so there was nothing further to fetch.
+
+Not retrievable on any route used: individual posts / the feed itself. Everything
+about this creator's output in the distill comes from the profile record itself
+(display name, bio, counts), not from reading posts.
+
+--- VERBATIM FXTWITTER PROFILE RECORD ---
+{"code":200,"message":"OK","user":{"screen_name":"VibeEverything","url":"https://x.com/VibeEverything","id":"1664115584236425220","followers":17465,"following":2611,"likes":46835,"media_count":1639,"tweets":37476,"name":"LOOPY","description":"AI🧑‍💻creator\n돈 버는거 맛있는거 재밌는거 예쁜거 좋아함\n✉️ DM · vibeeverything@naver.com","raw_description":{"text":"AI🧑‍💻creator\n돈 버는거 맛있는거 재밌는거 예쁜거 좋아함\n✉️ DM · vibeeverything@naver.com","facets":[]},"location":"","banner_url":"https://pbs.twimg.com/profile_banners/1664115584236425220/1780743015","avatar_url":"https://pbs.twimg.com/profile_images/2053897145498161152/21sjtifJ_normal.jpg","joined":"Thu Jun 01 03:44:11 +0000 2023","protected":false,"website":null,"verification":{"verified":true,"verified_at":null,"type":"individual"}}}
+
+Field notes (transcribed from the record above):
+- Display name: LOOPY
+- Handle: @VibeEverything
+- Joined: June 1, 2023
+- Followers: 17,465 · Following: 2,611
+- Posts (tweets): 37,476 · Media posts: 1,639 · Likes given: 46,835
+- Verified: yes (individual)
+- Bio (verbatim): "AI🧑‍💻creator / 돈 버는거 맛있는거 재밌는거 예쁜거 좋아함 / ✉️ DM · vibeeverything@naver.com"
+- Bio line 2 translated from Korean: "I like making money, tasty things, fun things, pretty things."
+- Location: blank. Website: none.

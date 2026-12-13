@@ -1,0 +1,70 @@
+{
+ "label": "seg082",
+ "take": "mv32_s19_t1.mp4",
+ "hero": true,
+ "take_span_plan": [
+  0.0,
+  0.98
+ ],
+ "take_span_used": [
+  0.0,
+  0.799
+ ],
+ "song_span": [
+  107.66,
+  108.06
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 0.98,
+   "to": 0.8,
+   "tail_k_before": 0.408
+  }
+ ],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 0.8,
+   "to": 0.799,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.5
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 107.66,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.7992007992008107,
+   "song_time": 108.06,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Spread",
+   "song_start": 107.66,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  82
+ ],
+ "fix1_worst_ratio": 2.45
+}

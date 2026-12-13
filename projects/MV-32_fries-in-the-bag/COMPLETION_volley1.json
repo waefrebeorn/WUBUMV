@@ -1,0 +1,170 @@
+{
+ "project": "MV-32 'Fries In The Bag'",
+ "phase": "Volley 1 firing (stills + fires + QC)",
+ "completed_utc": "2026-11-23T00:12Z",
+ "fire_order": [
+  "S03",
+  "S01",
+  "S02",
+  "S04",
+  "S05",
+  "S06"
+ ],
+ "stills": {
+  "attempted": 6,
+  "passed": 4,
+  "refused": 2,
+  "results": {
+   "S03": {
+    "file": "work/stills/stack/stb_s03.webp",
+    "md5": "7bdf93e53f88c6ca6a040cb65f1d3050",
+    "size": "2048x1152",
+    "grade": "PASS"
+   },
+   "S01": {
+    "grade": "REFUSED",
+    "error": "integrity_check_failed at image generation; not retried per refusal doctrine"
+   },
+   "S02": {
+    "grade": "REFUSED",
+    "error": "integrity_check_failed at image generation; not retried per refusal doctrine"
+   },
+   "S04": {
+    "file": "work/stills/stack/stb_s04.webp",
+    "md5": "6a60272269f5b7f7f22cfe9d8d1a3571",
+    "size": "2048x1152",
+    "grade": "PASS"
+   },
+   "S05": {
+    "file": "work/stills/stack/stb_s05.webp",
+    "md5": "95a883dececeff2de25e21441e703b06",
+    "size": "1920x1080 (conformed from 1920x1280)",
+    "grade": "PASS",
+    "note": "Singer reads 3/4-profile in the still; vehicle text governs video staging"
+   },
+   "S06": {
+    "file": "work/stills/stack/stb_s06.webp",
+    "md5": "8d8c58119f4d669868289bd5921c338a",
+    "size": "1920x1080 (conformed from 1920x1280)",
+    "grade": "PASS"
+   }
+  }
+ },
+ "fires": {
+  "attempted": 4,
+  "landed": 1,
+  "refused": 3,
+  "not_fired": 2,
+  "budget_429": false,
+  "results": {
+   "S03": {
+    "vehicle": "mv32_s03_vehicle_v1.txt",
+    "result": "REFUSED",
+    "error": "integrity_check_failed",
+    "fired_utc": "2026-11-23T00:05:05Z",
+    "latency_s": 26,
+    "frames": 0,
+    "conditioning": "panel sheet + storyboard still"
+   },
+   "S01": {
+    "vehicle": "mv32_s01_vehicle_v1.txt",
+    "result": "NOT FIRED",
+    "reason": "storyboard still refused at generation; vehicle mandates the storyboard frame attachment"
+   },
+   "S02": {
+    "vehicle": "mv32_s02_vehicle_v1.txt",
+    "result": "NOT FIRED",
+    "reason": "storyboard still refused at generation; vehicle mandates the storyboard frame attachment"
+   },
+   "S04": {
+    "vehicle": "mv32_s04_vehicle_v1.txt",
+    "result": "REFUSED",
+    "error": "integrity_check_failed",
+    "fired_utc": "2026-11-23T00:05:43Z",
+    "latency_s": 27,
+    "frames": 0,
+    "conditioning": "panel sheet + storyboard still"
+   },
+   "S05": {
+    "vehicle": "mv32_s05_vehicle_v1.txt",
+    "result": "REFUSED",
+    "error": "integrity_check_failed",
+    "fired_utc": "2026-11-23T00:06:18Z",
+    "latency_s": 27,
+    "frames": 0,
+    "conditioning": "panel sheet + storyboard still"
+   },
+   "S06": {
+    "vehicle": "mv32_s06_vehicle_v1.txt",
+    "result": "LANDED",
+    "fired_utc": "2026-11-23T00:06:53Z",
+    "latency_s": 60,
+    "frames": 240,
+    "conditioning": "storyboard still only (original characters, no panel sheet)",
+    "take": {
+     "file": "takes/mv32_s06_t1.mp4",
+     "md5": "1e7e1902383709cda6ee972803f4d616",
+     "duration_s": 10.0,
+     "fps": 24,
+     "size": "1248x704",
+     "codec": "h264+AAC"
+    }
+   }
+  }
+ },
+ "qc": {
+  "S06": {
+   "verdict": "KEEP WITH DISCLOSURE",
+   "probe": "1248x704 (size flag \u2014 not 1280x720; conform at assembly, same class as MV-31 S01), 24fps, 240f, 10.000s, h264+AAC",
+   "freezedetect": "CLEAN \u2014 no freeze events",
+   "asr": {
+    "engine": "faster-whisper large-v3-turbo int8 (Checkpoint A)",
+    "file": "work/qc/s06/asr_s06.json",
+    "L16 'Put the fries in the bag'": "verbatim 0.00-2.02s",
+    "L17 'They hired the kid'": "verbatim ~2.02-4.74s (performed early vs vehicle window 3.7-7.0s)",
+    "L18 'Lied to your face'": "PERFORMED-BUT-UNVERIFIED \u2014 ASR silent after 4.74s, RMS ~-33 dB at 7-10s; visual performance complete (grin-slip burning mid-air at 7.5s grab, deadpan end state)"
+   },
+   "eye_check": "Boss + Kid match the bank designs; grin-slip event on camera; end state matches vehicle; no corner bug in take (assembly adds it)",
+   "defects": [
+    "1248x704 size flag",
+    "L18 performed-but-unverified (audio too low for ASR)",
+    "lines 1-2 performed early/compressed (0-4.74s); back half is reaction hold \u2014 swing maps from take ASR"
+   ]
+  }
+ },
+ "cumulative": {
+  "keeps": [
+   "S06"
+  ],
+  "scenes_total": 24,
+  "keeps_count": 1,
+  "refused_scenes": [
+   "S03",
+   "S04",
+   "S05"
+  ],
+  "not_fired_scenes": [
+   "S01",
+   "S02"
+  ]
+ },
+ "window_reading": "Panel-sheet-conditioned Singer fires went 0/3 in this window and 2 of 3 Singer stills were also refused at the image stage; the one still-only, original-character fire (S06) landed first try \u2014 the same discriminator as MV-30 S19 and the MV-30/31 telemetry set. No 429 at any point.",
+ "next_volley_owed": {
+  "re_attempt_with_new_input_class": [
+   "S01 (still first)",
+   "S02 (still first)",
+   "S03",
+   "S04",
+   "S05"
+  ],
+  "vehicles_to_write": [
+   "S07",
+   "S08",
+   "S09",
+   "S10",
+   "S11",
+   "S12 (and onward per plan)"
+  ],
+  "note": "No refused scene may be refired with an unchanged input. S06's swing stage maps from the take ASR in work/qc/s06/asr_s06.json."
+ }
+}

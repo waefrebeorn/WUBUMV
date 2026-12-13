@@ -1,0 +1,71 @@
+{
+ "label": "seg001_s01_L02",
+ "take": "mv29_s01_fix2.mp4",
+ "take_span_plan": [
+  5.52,
+  6.92
+ ],
+ "take_span_used": [
+  5.52,
+  6.686
+ ],
+ "song_span": [
+  2.3333333333333335,
+  2.9166666666666665
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 6.92,
+   "to": 6.713,
+   "tail_k_before": 0.426
+  }
+ ],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 6.713,
+   "to": 6.686,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.5
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 5.52,
+   "song_time": 2.3333333333333335,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 6.685501165501165,
+   "song_time": 2.9166666666666665,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Yeah!",
+   "song_start": 2.32,
+   "take_start": 5.52,
+   "reachable": true,
+   "residual_ms": 13.3,
+   "beat_offset_song_ms": 50.8,
+   "beat_offset_realized_ms": 64.1
+  }
+ ],
+ "idx": 1,
+ "scene": 1,
+ "line": "L02",
+ "pairing": "positional (count-verified)"
+}

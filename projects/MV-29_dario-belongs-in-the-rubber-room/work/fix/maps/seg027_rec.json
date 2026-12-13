@@ -1,0 +1,148 @@
+{
+ "label": "seg027_s10_L18",
+ "take": "mv29_s10_fix2.mp4",
+ "take_span_plan": [
+  4.8,
+  8.06
+ ],
+ "take_span_used": [
+  4.8,
+  8.06
+ ],
+ "song_span": [
+  70.33333333333333,
+  73.875
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  1.843,
+  1.0,
+  0.588,
+  0.455,
+  1.0,
+  0.917
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 1.8434
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 5.3
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 4.8,
+   "song_time": 70.33333333333333,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 5.52,
+   "song_time": 71.66,
+   "kind": "deviant_word",
+   "word": "belongs",
+   "deviant_frames": 13.07
+  },
+  {
+   "take_time": 6.24,
+   "song_time": 72.38,
+   "kind": "deviant_word",
+   "word": "in",
+   "deviant_frames": 11.57
+  },
+  {
+   "take_time": 6.58,
+   "song_time": 72.58,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 7.51
+  },
+  {
+   "take_time": 6.8,
+   "song_time": 72.68,
+   "kind": "deviant_word",
+   "word": "rubber",
+   "deviant_frames": 4.17
+  },
+  {
+   "take_time": 7.28,
+   "song_time": 73.16,
+   "kind": "deviant_word",
+   "word": "room",
+   "deviant_frames": 3.18
+  },
+  {
+   "take_time": 8.06,
+   "song_time": 73.875,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Dario",
+   "song_start": 70.34,
+   "take_start": 4.8,
+   "reachable": true,
+   "residual_ms": -6.7,
+   "beat_offset_song_ms": -10.8,
+   "beat_offset_realized_ms": -17.5
+  },
+  {
+   "word": "belongs",
+   "song_start": 71.66,
+   "take_start": 5.52,
+   "reachable": true,
+   "residual_ms": -0.5,
+   "beat_offset_song_ms": -160.2,
+   "beat_offset_realized_ms": -160.7
+  },
+  {
+   "word": "in",
+   "song_start": 72.38,
+   "take_start": 6.24,
+   "reachable": true,
+   "residual_ms": -2.3,
+   "beat_offset_song_ms": 70.0,
+   "beat_offset_realized_ms": 67.7
+  },
+  {
+   "word": "the",
+   "song_start": 72.58,
+   "take_start": 6.58,
+   "reachable": true,
+   "residual_ms": -5.0,
+   "beat_offset_song_ms": -219.8,
+   "beat_offset_realized_ms": -224.8
+  },
+  {
+   "word": "Rubber",
+   "song_start": 72.68,
+   "take_start": 6.8,
+   "reachable": true,
+   "residual_ms": 5.3,
+   "beat_offset_song_ms": -119.8,
+   "beat_offset_realized_ms": -114.5
+  },
+  {
+   "word": "Room",
+   "song_start": 73.16,
+   "take_start": 7.28,
+   "reachable": true,
+   "residual_ms": 1.7,
+   "beat_offset_song_ms": -129.6,
+   "beat_offset_realized_ms": -127.9
+  }
+ ],
+ "idx": 27,
+ "scene": 10,
+ "line": "L18",
+ "pairing": "positional (count-verified)"
+}

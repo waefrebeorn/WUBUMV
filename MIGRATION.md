@@ -1,5 +1,10 @@
 # WUBUMV migration record
 
+> **Historical record — completed 2026-11-13.** This file documents
+> how the repo was founded and filled. It is kept as history, not
+> as a guide; current orientation lives in `README.md`,
+> `ONBOARDING.md` and `MIND_PALACE.md`.
+
 Decree: Telegram msg 340, 2026-11-13 ~02:45 EST — "you can commit all work
 to WuBuMV you are wubuMV". Blanket authorization; WUBUMV is the music-room
 identity. Repo: `waefrebeorn/WUBUMV`, PUBLIC, code/text only.

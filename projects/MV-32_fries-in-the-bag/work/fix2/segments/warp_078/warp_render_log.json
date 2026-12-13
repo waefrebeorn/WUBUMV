@@ -1,0 +1,62 @@
+{
+ "segment": {
+  "take_span": [
+   0.7,
+   1.02
+  ],
+  "song_span": [
+   101.98,
+   102.14
+  ],
+  "n_out_frames": 4,
+  "method": "chunk-slip"
+ },
+ "per_frame_ratio_min": 0.5004,
+ "per_frame_ratio_max": 0.5006,
+ "per_word_realized_onset_error": [
+  {
+   "word": "your",
+   "song_onset_frame_exact": 0.0,
+   "realized_out_frame": 0,
+   "error_frames": 0.0
+  }
+ ],
+ "frames": [
+  {
+   "out_frame": 0,
+   "song_time": 101.98,
+   "src_time": 0.7,
+   "src_pos_frames": 16.8,
+   "src_frame": 17,
+   "rule": "nearest",
+   "local_ratio": 0.5005
+  },
+  {
+   "out_frame": 1,
+   "song_time": 102.0217,
+   "src_time": 0.7833,
+   "src_pos_frames": 18.798,
+   "src_frame": 19,
+   "rule": "nearest",
+   "local_ratio": 0.5006
+  },
+  {
+   "out_frame": 2,
+   "song_time": 102.0633,
+   "src_time": 0.8665,
+   "src_pos_frames": 20.796,
+   "src_frame": 21,
+   "rule": "nearest",
+   "local_ratio": 0.5004
+  },
+  {
+   "out_frame": 3,
+   "song_time": 102.105,
+   "src_time": 0.9498,
+   "src_pos_frames": 22.794,
+   "src_frame": 23,
+   "rule": "nearest",
+   "local_ratio": 0.5004
+  }
+ ]
+}

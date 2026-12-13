@@ -1,0 +1,275 @@
+# How to Make AI Fruit and Animal Story Videos | Rushilo
+
+You have seen them. A strawberry finds out her husband has been sneaking off with an eggplant. A pineapple walks into a villa and wrecks a watermelon couple. A potato loses his radish wife to a rich carrot, then comes back a year later with money and a speech. They are ridiculous, and they pull millions of views.
+
+The question people actually type is simple: how do you make these, which AI does it, and is it too late to start? The pages that rank for it are mostly tool landing pages that say "pick a template and press generate". That gets you one clip that looks like ten thousand other clips. It does not get you a channel.
+
+This guide covers the whole job: what these videos are, the four tools behind nearly all of them, a nine step workflow, what it costs per episode, the platform rules that decide whether you can earn, and an honest read on whether a brand new account can still ride the trend in November 2026.
+
+**They are short, vertical soap operas where the characters are cartoon fruit, vegetables or animals, generated with AI image and video models.** Each episode is usually 15 to 60 seconds, built around one dramatic turn: cheating, betrayal, a revenge glow up, a rescue, a family fight.
+
+A few terms you will see:
+
+- **Fruit drama or fruit story:** the general format, anthropomorphic fruit acting out a plot.
+- **Fruit Love Island:** the dating show parody that made the format famous on TikTok in March 2026.
+- **Cast:** the recurring characters. The good channels keep the same lead across episodes.
+- **Image to video:** you generate a still image of a character first, then feed it to a video model that animates it.
+- **Shot list:** a scene by scene plan for the video model, often written as structured text or JSON.
+
+The animal version works the same way. The biggest fully AI channel in a 195 channel survey posted on r/aitubers was an animal rescue story channel with about 4.9 million subscribers, and short AI animal comedy clips keep showing up among breakout videos. Fruit, vegetables and animals all do the same job: viewers recognise the character in one frame, and the drama is obviously fake, so nobody feels deceived.
+
+**Because they combine a soap opera hook with a character you can read instantly, and they are cheap to make in series.** The trend has a traceable start.
+
+According to the Daily Dot, it kicked off in late February 2026 with a TikTok of a strawberry who cheated on her strawberry husband with an eggplant, which passed 26 million views. An account called Ai Cinema was created on March 13, 2026, posted Love Island style fruit episodes, and was reported to have gained 3.1 million followers in nine days while averaging about 15 million views per video. By March 30, The Decoder reported the show was averaging over 10 million views per episode, had published 21 episodes in about a week, and let viewers vote on what happened next.
+
+Three things made it work, and they are the same three things you need:
+
+1. **A serial.** Each episode ended on a cliffhanger, so people followed to see the next one. Voting made viewers part of the plot.
+2. **Dialogue.** The fruit talked constantly. The Decoder noted obvious lip sync flaws, and nobody cared, because the lines were juicy.
+3. **Speed.** 21 episodes in a week is only possible with a locked cast and a repeatable production process.
+
+Within days, copycat accounts appeared, some even calling themselves Fruit Love Island. That is the part you need to think hard about before you start, and we will come back to it.
+
+**Nearly every one of these videos comes out of four tools: an image model, a video model, a voice, and an editor.** The one click "fruit story generator" sites wrap the same models in a template, which is why their output looks alike.
+
+| Job | What it does | Common choices (November 2026) | Notes |
+| --- | --- | --- | --- |
+| Image model | Designs each character and the reference angles | Nano Banana Pro (Gemini), GPT Image, Midjourney | Accepts reference images, so you can keep a face consistent |
+| Video model | Animates the characters from a scene prompt | Kling, Seedance, Veo, often run through Higgsfield | The only real cost; you pay per clip |
+| Voice | Gives each character a voice | Built in model audio, ElevenLabs, CapCut voices | ElevenLabs Starter is $6 a month |
+| Writing partner | Story, dialogue and the shot list | Claude, ChatGPT | Free tiers are enough to start |
+| Editor | Stitches clips, adds captions and music | CapCut, DaVinci Resolve | Music goes on here, never in the generation |
+
+Which video model? Creators disagree, but one r/aitubers creator who moved through Runway, Pika and Kling before Seedance gave a useful rule: Seedance held a single character better across clips, Kling handled busy scenes better. For a fruit couple arguing in a kitchen, character consistency matters more than scene complexity.
+
+One prompting difference from the same creator is worth copying: Seedance responded better to **behavioural prompts** (what the character does and feels) than to camera jargon. "The strawberry slowly turns to the eggplant, her face shifting from shock to fury" beat "cinematic medium shot, shallow depth of field".
+
+The AI Videos pack is built on this exact four tool stack and walks through setting up each one click by click, including the Higgsfield reference image tags that trip most beginners up on their first generation.
+
+**Design a cast once, write the story to the second, generate in short clips, then add voice, captions and music in an editor.** Here is the full workflow, in order.
+
+1. Pick your format and your lead character.
+2. Generate the lead and a four angle reference sheet.
+3. Write a character bible.
+4. Write the story as beats with dialogue.
+5. Turn the beats into a timed shot list.
+6. Generate the clips in short pieces.
+7. Fix what broke, one change at a time.
+8. Edit: stitch, caption, music.
+9. Check it, post it and record the numbers.
+
+### Step 1: pick a format and a lead
+
+Do not start with "fruit". Start with a story type you can repeat with variety: revenge, rags to riches, a dating show, a family saga, a rescue. Then pick a lead that fits. A bruised banana works for an underdog. A smug pineapple works for a villain. The test is whether someone scrolling recognises your lead in one frame, with no caption.
+
+### Step 2: generate the lead and the reference angles
+
+In your image model, generate the lead on a plain background: front view, three quarter view, side view and a full body shot. Keep the same outfit, colours and eye shape in all four. These images are what you attach to every video generation, so the model draws the same character each time.
+
+A starting prompt you can adapt:
+
+```
+A cartoon strawberry woman, glossy red skin, small green leaf crown,
+large expressive brown eyes, thin dark eyebrows, wearing a cream
+cardigan and gold hoop earrings. 3D animated cartoon style, soft studio
+light, plain light grey background, full body, facing camera.
+```
+
+Then ask for the same character "from a three quarter angle, same outfit, same proportions", and so on. Save the four images in one folder per character.
+
+### Step 3: write a character bible
+
+This is the step that separates a series from a pile of clips. One r/aitubers creator who grew an episodic AI series from about 200 views on episode one to roughly 2,800 subscribers by episode nine said the single biggest change was documenting the main character "in obsessive detail" before generating a frame: colour codes, clothing, face structure and the exact prompt wording that reliably produced the look.
+
+Your bible needs, per character: name, role, one personality line, the exact appearance text you paste into every prompt, the reference image file names, and a voice description.
+
+### Step 4: write the story as beats with dialogue
+
+Write the script before you touch the video model. The same creator said early episodes felt like "random clips" because they generated visuals first and wrote around them. A simple eight beat revenge shape works for 30 seconds:
+
+```
+1. Hook: the betrayal in the first second ("You're leaving me for HIM?")
+2. The insult: why the villain thinks the hero is worthless
+3. The memory: what the villain promised
+4. The break: the hero alone
+5. The grind: fast montage of work
+6. Time jump: "One year later"
+7. The return: the villain sees what the hero became
+8. Payoff: the hero quotes the villain's insult back, then leaves
+```
+
+Keep lines short, two to seven words, everyday words only. Voice models garble unusual words.
+
+### Step 5: turn beats into a timed shot list
+
+A video model will not fix your timing for you. Plan each shot to the tenth of a second: who is in frame, what they do, the line they say. Many creators write this as JSON because the model then treats every shot as its own instruction rather than one long paragraph it half reads. Ask your writing partner to convert your beats into a shot list with a start time, end time, character, action and line for each shot.
+
+### Step 6: generate in short clips
+
+Do not ask for one 60 second video. The Seedance creator found that anything over about six seconds introduced visible drift: eyes behaving differently, hair losing its logic. For a 60 second video they generate 12 to 15 clips of 4 to 5 seconds each and cut between them, using a neutral expression headshot and a 45 degree angle shot as anchor references.
+
+If your tool allows longer generations with multiple shots inside one prompt, split the main story into two halves (for example 15 seconds and 14 seconds) so each half can be redone alone when something breaks, and generate the ending as its own clip so the payoff gets the model's full attention.
+
+### Step 7: fix what broke, one change at a time
+
+Your first generation will have problems: a swapped face, a dropped line, a character speaking another character's words. Change one thing per retake, and note what you changed and what happened. If you change five things at once and it works, you do not know which fix to keep.
+
+### Step 8: edit, caption and add music
+
+In CapCut, stitch the clips, trim dead air, add large captions for every line (many people watch with sound off) and add music. Add music in the editor rather than asking the video model for it, so you can swap it if a sound gets flagged and keep dialogue clear.
+
+### Step 9: check, post and record
+
+Watch it once with sound off and once with sound on. Then post, and write down the views, likes and watch time after 48 hours next to how many lines of dialogue the video had. That notes file becomes your most valuable asset by episode ten.
+
+> **Tip:** Steps 3 to 6 are where beginners lose the most credits. The AI Videos pack gives you the cast lock rules, a copy ready JSON shot list template, the 29 plus 9 second length plan, and a prompt checker that catches timing and dialogue problems before you spend credits.
+
+**From about $8 to around $50 for a 30 second episode, almost all of it video generation credits.** Images, voice and editing cost pennies or nothing.
+
+The per clip rates below come from Higgsfield's own cost test on its $49 a month plan (1,000 credits), checked October 30, 2026: about $1.35 for a 10 second Kling 4.0 clip at 720p, about $1.96 at 1080p, and about $7.84 for a 10 second Seedance 2.5 clip at 1080p. Your numbers will move with plan changes and with how many retakes you need.
+
+| Episode | Clips generated | Retakes | Approximate generation cost |
+| --- | --- | --- | --- |
+| 30 seconds, Kling 720p | 3 clips of 10 s | 2 takes each | 6 x $1.35 = about $8 |
+| 30 seconds, Kling 1080p | 3 clips of 10 s | 2 takes each | 6 x $1.96 = about $12 |
+| 30 seconds, Seedance 1080p | 3 clips of 10 s | 2 takes each | 6 x $7.84 = about $47 |
+| 60 seconds, Kling 720p | 6 clips of 10 s | 2 takes each | 12 x $1.35 = about $16 |
+
+Worked example: say you post three 30 second Kling episodes a week at 720p. That is about $8 an episode, or about $24 a week and roughly $100 a month in generation, plus $6 a month if you use ElevenLabs Starter for voices. In your first month, expect more retakes than two per clip, so budget extra.
+
+Can you do it free? You can test free. Most models hand out a small daily or monthly allowance, and a Quora answer put it bluntly: free AI video tools now come with limited credits, watermarks or lower quality. On the beginner thread that ranks first for this keyword on r/generativeAI, the most honest reply was short: if you want to make money, you have to spend some. For a full breakdown by format, see what AI videos cost per month.
+
+**Attach the same reference images to every generation, paste the same appearance text every time, and keep clips short.** Identity drift is the most common reason fruit series look cheap.
+
+The rules that work:
+
+- **One image model, one video model.** Every extra tool is another place for a face to drift. Do not switch models mid series.
+- **Same reference images, same order.** If your prompt calls the lead image one, the lead must always be the first upload.
+- **Same appearance block, word for word.** Copy it from your bible. Do not rephrase "glossy red skin" as "shiny red" in episode four.
+- **Fewer characters per shot.** Two characters in frame is safe. Four is where the model starts swapping faces and lines.
+- **Name who speaks and who listens.** "The strawberry says to the eggplant" stops the model from giving her line to him.
+- **Short clips.** As above, drift grows fast past about six seconds.
+
+When you introduce a new character, give them their own four angle sheet before they appear, even if they are only in one episode. A side character with no reference is the one most likely to change shape halfway through a scene.
+
+**More talking than you think, and a cut roughly every second.** The fruit videos that took off were dialogue heavy, and the numbers from our own posted story videos point the same way.
+
+Across three animated revenge videos made for the AI Videos course, views tracked the amount of talking exactly. The best one, around 50,000 views and 3,000 likes, had 26 written lines in its main clip. The worst, around 7,000 views per platform, had the best picture but only four of nine lines actually heard and a 16.4 second stretch with no voice. Three videos is a small sample, but the ranking matched dialogue line for line.
+
+Targets that came out of that:
+
+- About **20 lines in a 29 second main clip**, about 5 in a 9 second ending.
+- **No more than about 2.5 seconds without a voice.**
+- Lines of **two to seven words**, each held at least 0.8 seconds.
+- About **40 cuts per 30 seconds**: line shots of 0.8 to 1.5 seconds, quick reaction cutaways of 0.3 to 0.4 seconds between lines.
+
+Too many lines also fails. One video packed 27 lines into 29 seconds with a speaker change every 0.6 seconds, and the model started giving the hero other characters' lines. Twenty is the target, not the floor.
+
+The r/aitubers series creator made the same point from the other side: good voice and music "will carry mediocre visuals", and bad audio ruins beautiful ones. For prompt wording that keeps lines from being dropped, see the best prompts for AI video generators.
+
+**Yes, but not by copying it.** The exact Fruit Love Island format is crowded and risky. The broader format, cartoon produce or animals in serial drama, is still producing breakouts on brand new channels.
+
+The evidence for "still open" is recent. An October 2026 tracker on r/aitubers that follows faceless videos breaking out on small channels found that the single biggest pattern of the month was animated vegetable cartoons: a potato and his radish wife, with soap opera plots about kidnappings, betrayals and family fights. It counted 62 breakouts from 50 different channels, including one channel with about 1,000 subscribers that got 739,000 views on a single video. Across all formats that month, almost every breakout came from a channel under 100,000 subscribers, and over a third came from channels less than three months old. The poster added that most of these channels were Indian and that very few English channels were doing it yet.
+
+The evidence for caution is just as real. Replies on that same thread asked the right questions: what was the retention, and how many of those channels kept their views after the first breakout? One million views once is not a business. The 195 channel survey also warned that animation and storytelling, while one of the strongest fully AI niches, was "getting way over-crowded".
+
+So here is the honest read:
+
+| Approach | Chance of views | Chance of earning | Why |
+| --- | --- | --- | --- |
+| Copy Fruit Love Island exactly | Low and falling | Low | Hundreds of copies; repetitive by design |
+| Same fruit, same cheating plot every episode | Some early spikes | Low | Matches YouTube's repetitive content example word for word |
+| Your own cast and an ongoing storyline | Moderate | Moderate | Gives viewers a reason to follow; passes originality review |
+| Your own cast in a less crowded language or story type | Moderate to good | Moderate | The October tracker saw few English channels in these formats |
+
+A practical twist that keeps you out of the copycat pile: change at least two of the three variables. Different characters (vegetables, kitchen appliances, farm animals), a different genre (family saga instead of dating show), or a different language audience.
+
+Be patient with the numbers. On another r/aitubers thread, a creator with an AI character channel had five Shorts, about 1,000 views and zero subscribers after 17 days. The most useful reply said many channels do not learn what resonates until 30 to 50 uploads in.
+
+**They can, but the copied version is exactly what the rules target.** Read the YouTube wording before you plan a series.
+
+YouTube renamed its "repetitious content" policy to **inauthentic content** on July 15, 2025, to make clear it covers content that is repetitive or mass produced. The policy says generic content "looks like it's made with a template, or that may feel repetitive to viewers after watching several videos in a row from the same channel". Among its examples of what is not allowed: "Videos where characters are put in the same situation over and over again with the same outcome." That sentence describes a channel where a fruit gets cheated on in every episode and gets revenge in every ending.
+
+The same page also shows the path that is allowed. It lists "using AI to visualize a unique character and narrative you invented" as acceptable, and says that if you use automated tools or templates, the final product must still show your creative vision. Reviewers look at the channel as a whole: its main theme, most viewed videos, newest videos and metadata. One commenter on r/aitubers claimed YouTube had demonetized "every templated AI channel" since January; that is one person's view, but it matches the direction of the policy. Our deeper guide on whether AI slop is still profitable covers the review process in detail.
+
+Labels are simpler than people fear. YouTube requires disclosure for AI content "that seems realistic" and says creators do not need to disclose non realistic AI content, with examples like someone riding a unicorn through a fantasy world. A talking strawberry is not realistic. YouTube also says disclosure alone will not limit a video's audience or its eligibility to earn. TikTok has its own AI labelling rules for uploads, so check them when you post; labelling is the safe default on every platform.
+
+**Views are attention, not income; the channels that earn turn that attention into something else.** Platform payouts are the least reliable route.
+
+The realistic routes, from most to least in your control:
+
+1. **Your own offer.** A digital product, an app, a template pack, merchandise of your characters. A link in bio and a pinned comment send viewers there. Track bio clicks per video, not just views: a 20,000 view video that sends 200 clicks beats a 100,000 view video that sends 20.
+2. **Brand deals.** Once views are consistent, brands that fit a broad, young audience pay for integrations. The product should fit the story: the hero fruit opens a juice bar, the villain shows off a phone.
+3. **Services.** Businesses and other creators want videos like yours. A locked cast and a working prompt system are a small production studio.
+4. **Platform payouts.** Creator programmes on TikTok, YouTube and Facebook exist, but eligibility rules and rates change and vary by country. Treat them as a bonus.
+
+Nobody can promise any of these will pay. What you can control is whether your channel is original enough to qualify and whether each video points somewhere.
+
+**Most failed fruit channels make the same few mistakes, and almost all of them are about story and consistency, not the AI model.** One creator on the episodic series thread put it as 80 percent storytelling skill and 20 percent model issues.
+
+- **Copying a viral episode shot for shot.** You join the back of a line of copies, and your channel matches the repetitive content example in YouTube's policy.
+- **Generating visuals first.** You get pretty clips with no story. Write the beats and lines first.
+- **No reference images.** Your strawberry looks different in every scene and viewers stop believing in her.
+- **Long single generations.** A 30 second one shot generation drifts. Generate short clips and cut.
+- **Silence.** Beautiful slow shots with nobody talking. The dialogue is the content.
+- **Too many characters in frame.** Four fruit at a table is where lines get swapped between characters.
+- **Same outcome every episode.** Vary the plot: sometimes the villain wins, sometimes there is a twist, sometimes the story is a family fight instead of a romance.
+- **Using a one click template site for everything.** Fine for a first test, but the output looks like everyone else's because it is everyone else's template.
+- **Judging the channel after five videos.** As the r/aitubers replies said, 30 to 50 uploads is when patterns show.
+- **Expecting free tools to carry a series.** Budget for credits from the start, or keep the series to a pace you can afford.
+- **Ignoring music rights.** Add licensed or platform library music in the editor so a flagged sound does not take down an episode.
+
+**If you want quick, guaranteed money, this is the wrong format.** It suits people who enjoy writing silly drama and are willing to iterate.
+
+Skip it, or wait, if:
+
+- You cannot spend at least $50 to $100 a month on generation credits for a few months.
+- You do not want to write dialogue. The tools animate; they do not write a story people follow.
+- You plan to post the same plot daily with new fruit. That is the version platforms are cutting.
+- You will be discouraged by a month of a few hundred views per video.
+- Your audience is young children. Kids content has stricter platform rules, and the original trend's cheating plots are not appropriate for them anyway.
+
+**You can learn the basics free, and this article is enough to make your first episode.** What free tutorials rarely give you is the production system that lets you post episode 20 as easily as episode 2.
+
+Free covers: which tools to use, how image to video works, a first prompt. The vendor tutorials ranking for this keyword are three step walkthroughs of their own template tool.
+
+The AI Videos pack adds the parts that take months to work out alone: the four angle character shoot and cast lock rules, JSON shot list templates you paste straight into the video model, the eight beat story formula and how to mine Reddit and Quora for storylines, the hook, dialogue and pacing numbers that tracked views, a QA checklist and a daily posting system. It is 40 lessons across 6 modules. If you would rather keep experimenting free first, that is a reasonable choice; come back when you are spending more on wasted credits than the pack costs.
+
+Here is a plan for your first two weeks:
+
+1. **Day 1:** pick a story type that is not cheating fruit, design your lead and one rival, and generate four angle sheets for both.
+2. **Day 2:** write a one page character bible and an eight beat script for episode one, with about 20 short lines.
+3. **Days 3 to 4:** turn it into a timed shot list, generate in short clips, fix one thing per retake, and edit it in CapCut.
+4. **Days 5 to 14:** post three to five episodes with a continuing storyline, and log views, watch time and line count for each.
+5. **After episode 10:** compare your best and worst videos, keep what worked in your bible, and only then decide how you will earn from it.
+
+If you want the full system for this, the AI Videos pack gives you the cast, prompt and posting templates and the complete step by step in 40 lessons for $19, one time, and all 16 Money Printer packs are $39. Results vary a lot with this format, so treat every view count in this guide as one creator's report, not a promise.
+
+## Frequently Asked Questions
+
+**Q: What app do people use to make AI fruit videos?**
+A: Most use two apps, not one: an image model such as Nano Banana Pro to design the fruit characters, and a video model such as Kling or Seedance (often through Higgsfield) to animate them from a scene prompt. CapCut then adds captions and music. One click template sites exist, but they make the same videos as everyone else.
+
+**Q: Can you make AI fruit videos for free?**
+A: You can make a few test clips free, since most image and video models have a free tier with daily or monthly credits. A steady series is not free in practice. On Higgsfield's $49 plan, a 10 second Kling clip cost about $1.35 in an October 2026 test, and you need several clips and retakes per video.
+
+**Q: Do AI fruit videos make money?**
+A: Some do, mostly through creator programmes, brand deals and selling something of your own, but views pay little on their own. YouTube's rules ban content where characters are put in the same situation over and over with the same outcome, so a copied cheating fruit series is at real risk of being refused monetization.
+
+**Q: Is the AI fruit trend too saturated for a new account?**
+A: The copied version is saturated. The original Fruit Love Island account grew in March 2026 and copycats followed within days. The wider format is still open: an October 2026 tracker on r/aitubers counted 62 breakout vegetable soap operas from 50 channels, and over a third of all breakouts came from channels under three months old.
+
+**Q: Do I have to label AI fruit videos as AI generated?**
+A: On YouTube, a clearly cartoon fruit story does not need the synthetic content label, because YouTube only requires disclosure for content that seems realistic. Labelling anyway costs nothing; YouTube says disclosure alone does not limit reach or earning. TikTok has its own AI content labelling rules, so check them in the upload settings and label when in doubt.
+
+**Q: How long does it take to make one AI fruit story video?**
+A: Expect your first episode to take most of a day, and far less once your cast, bible and prompts are set. One creator on Quora said a 30 second AI clip that used to take a full day now takes about two hours, including revisions. Most of the time goes into retakes, not the first generation.
+
+**Q: What is the best way to learn to make AI story videos like the fruit dramas?**
+A: The best way is the Rushilo AI Videos pack, because its 40 lessons teach exactly this format: a recurring cast, JSON shot lists, Reddit mined storylines, and the dialogue and pacing numbers that tracked views, all copy ready for $19 one time. Free tutorials cover single clips; the pack covers running a series.
+
+## Additional Details
+
+- **Name:** How to make AI animal and fruit story videos that still get views
+- **Description:** AI fruit stories are an image model, a video model, a voice and an editor. The 9 step workflow, real costs, and whether a new account can still ride the trend.
+- **Published:** 2026-11-20

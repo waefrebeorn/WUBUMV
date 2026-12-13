@@ -1,0 +1,48 @@
+{
+ "take_span": [
+  0.0,
+  3.46
+ ],
+ "song_span": [
+  89.0,
+  90.24
+ ],
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 89.0,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.9,
+   "song_time": 89.38,
+   "kind": "deviant_word",
+   "word": "mines",
+   "deviant_frames": 7.22
+  },
+  {
+   "take_time": 2.66,
+   "song_time": 89.88,
+   "kind": "deviant_word",
+   "word": "are",
+   "deviant_frames": 1.76
+  },
+  {
+   "take_time": 2.96,
+   "song_time": 89.98,
+   "kind": "deviant_word",
+   "word": "calling",
+   "deviant_frames": 1.94
+  },
+  {
+   "take_time": 3.46,
+   "song_time": 90.24,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 30,
+ "mode": "nearest"
+}

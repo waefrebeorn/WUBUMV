@@ -1,0 +1,1499 @@
+{
+ "gate": {
+  "cap": [
+   0.5,
+   2.0
+  ],
+  "deriv_global": [
+   0.5004,
+   2.0
+  ],
+  "frame_speed_global": [
+   0.5,
+   1.9981
+  ],
+  "realized_global": [
+   0.5004,
+   2.0
+  ],
+  "verdict": "PASS \u2014 every local ratio inside [0.50, 2.00] on all three measures"
+ },
+ "histogram_frame_speed": {
+  "measure": "per-output-frame speed (continuous inverse map), all warp spans",
+  "frames": 1123,
+  "min": 0.5,
+  "max": 1.9981,
+  "out_of_cap": 0,
+  "bins": {
+   "0.50-0.55": 76,
+   "0.55-0.60": 0,
+   "0.60-0.65": 7,
+   "0.65-0.70": 1,
+   "0.70-0.75": 12,
+   "0.75-0.80": 26,
+   "0.80-0.85": 2,
+   "0.85-0.90": 64,
+   "0.90-0.95": 13,
+   "0.95-1.00": 73,
+   "1.00-1.05": 8,
+   "1.05-1.10": 36,
+   "1.10-1.15": 147,
+   "1.15-1.20": 27,
+   "1.20-1.25": 91,
+   "1.25-1.30": 2,
+   "1.30-1.35": 2,
+   "1.35-1.40": 105,
+   "1.40-1.45": 23,
+   "1.45-1.50": 7,
+   "1.50-1.55": 33,
+   "1.55-1.60": 10,
+   "1.60-1.65": 69,
+   "1.65-1.70": 3,
+   "1.70-1.75": 33,
+   "1.75-1.80": 18,
+   "1.80-1.85": 17,
+   "1.85-1.90": 1,
+   "1.90-1.95": 0,
+   "1.95-2.00": 217,
+   "2.00-2.05": 0
+  }
+ },
+ "spans": [
+  {
+   "label": "run000_S02",
+   "shot": "S02",
+   "members": [
+    10,
+    11
+   ],
+   "method": "capped warp",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.8916,
+   "frame_speed_min": 1.1217,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.8916,
+   "words": [
+    {
+     "word": "Get",
+     "song_start": 25.82,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "your",
+     "song_start": 26.04,
+     "take_start": 0.44,
+     "reachable": true,
+     "residual_ms": 0.3
+    },
+    {
+     "word": "bootyhole",
+     "song_start": 26.24,
+     "take_start": 0.8,
+     "reachable": true,
+     "residual_ms": -3.1
+    },
+    {
+     "word": "in",
+     "song_start": 27.12,
+     "take_start": 1.96,
+     "reachable": true,
+     "residual_ms": -70.5
+    },
+    {
+     "word": "the",
+     "song_start": 27.26,
+     "take_start": 2.5,
+     "reachable": true,
+     "residual_ms": 59.8
+    },
+    {
+     "word": "coal",
+     "song_start": 27.44,
+     "take_start": 2.7,
+     "reachable": true,
+     "residual_ms": 14.1
+    }
+   ]
+  },
+  {
+   "label": "seg013",
+   "shot": null,
+   "members": [
+    13
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.5555,
+   "deriv_max": 0.8247,
+   "frame_speed_min": 1.2128,
+   "frame_speed_max": 1.8,
+   "realized_min": 0.5555,
+   "realized_max": 0.8247,
+   "words": [
+    {
+     "word": "Blow",
+     "song_start": 35.26,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "your",
+     "song_start": 35.7,
+     "take_start": 0.64,
+     "reachable": true,
+     "residual_ms": -43.2
+    },
+    {
+     "word": "shit",
+     "song_start": 35.88,
+     "take_start": 1.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "smoove",
+     "song_start": 36.2,
+     "take_start": 1.38,
+     "reachable": true,
+     "residual_ms": -6.7
+    },
+    {
+     "word": "off",
+     "song_start": 36.82,
+     "take_start": 2.14,
+     "reachable": true,
+     "residual_ms": -0.7
+    }
+   ]
+  },
+  {
+   "label": "seg014",
+   "shot": null,
+   "members": [
+    14
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "Blow",
+     "song_start": 37.06,
+     "take_start": 3.22,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg015",
+   "shot": null,
+   "members": [
+    15
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "your",
+     "song_start": 37.3,
+     "take_start": 4.06,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg022",
+   "shot": null,
+   "members": [
+    22
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 1.1538,
+   "deriv_max": 1.8846,
+   "frame_speed_min": 0.5306,
+   "frame_speed_max": 0.8667,
+   "realized_min": 1.1538,
+   "realized_max": 1.8846,
+   "words": [
+    {
+     "word": "Smoove",
+     "song_start": 41.3,
+     "take_start": 6.76,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "off",
+     "song_start": 42.38,
+     "take_start": 7.6,
+     "reachable": true,
+     "residual_ms": -0.2
+    },
+    {
+     "word": "your",
+     "song_start": 42.68,
+     "take_start": 7.86,
+     "reachable": true,
+     "residual_ms": 0.8
+    },
+    {
+     "word": "shoulders",
+     "song_start": 43.0,
+     "take_start": 8.06,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg024",
+   "shot": null,
+   "members": [
+    24
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.5714,
+   "deriv_max": 1.0245,
+   "frame_speed_min": 0.9762,
+   "frame_speed_max": 1.75,
+   "realized_min": 0.5714,
+   "realized_max": 1.0245,
+   "words": [
+    {
+     "word": "Spread",
+     "song_start": 44.78,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "them",
+     "song_start": 45.26,
+     "take_start": 0.84,
+     "reachable": true,
+     "residual_ms": 0.8
+    },
+    {
+     "word": "cheeks",
+     "song_start": 45.62,
+     "take_start": 1.14,
+     "reachable": true,
+     "residual_ms": -52.7
+    },
+    {
+     "word": "wide",
+     "song_start": 46.1,
+     "take_start": 1.66,
+     "reachable": true,
+     "residual_ms": -0.9
+    }
+   ]
+  },
+  {
+   "label": "run003_S06",
+   "shot": "S06",
+   "members": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.5454,
+   "deriv_max": 2.0,
+   "frame_speed_min": 0.5,
+   "frame_speed_max": 1.8334,
+   "realized_min": 0.5454,
+   "realized_max": 2.0,
+   "words": [
+    {
+     "word": "Put",
+     "song_start": 51.18,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "the",
+     "song_start": 51.54,
+     "take_start": 0.66,
+     "reachable": true,
+     "residual_ms": 0.8
+    },
+    {
+     "word": "fries",
+     "song_start": 51.7,
+     "take_start": 0.84,
+     "reachable": true,
+     "residual_ms": 1.3
+    },
+    {
+     "word": "in",
+     "song_start": 52.24,
+     "take_start": 1.22,
+     "reachable": true,
+     "residual_ms": -1.0
+    },
+    {
+     "word": "the",
+     "song_start": 52.36,
+     "take_start": 1.44,
+     "reachable": true,
+     "residual_ms": 2.8
+    },
+    {
+     "word": "bag",
+     "song_start": 52.52,
+     "take_start": 1.52,
+     "reachable": true,
+     "residual_ms": -0.8
+    },
+    {
+     "word": "They",
+     "song_start": 52.96,
+     "take_start": 2.02,
+     "reachable": true,
+     "residual_ms": -0.1
+    }
+   ]
+  },
+  {
+   "label": "seg033",
+   "shot": null,
+   "members": [
+    33
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5005,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5005,
+   "words": [
+    {
+     "word": "Coal",
+     "song_start": 57.64,
+     "take_start": 1.64,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg035",
+   "shot": null,
+   "members": [
+    35
+   ],
+   "method": "both",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "are",
+     "song_start": 58.54,
+     "take_start": 3.66,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "calling",
+     "song_start": 58.64,
+     "take_start": 4.2,
+     "reachable": true,
+     "residual_ms": 170.3
+    }
+   ]
+  },
+  {
+   "label": "run005_S09",
+   "shot": "S09",
+   "members": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ],
+   "method": "capped warp",
+   "deriv_min": 0.5004,
+   "deriv_max": 1.2042,
+   "frame_speed_min": 0.8662,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 1.1546,
+   "words": [
+    {
+     "word": "Get",
+     "song_start": 59.06,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "your",
+     "song_start": 59.16,
+     "take_start": 0.92,
+     "reachable": true,
+     "residual_ms": 360.5
+    },
+    {
+     "word": "bootyhole",
+     "song_start": 59.62,
+     "take_start": 1.62,
+     "reachable": true,
+     "residual_ms": 250.8
+    },
+    {
+     "word": "in",
+     "song_start": 61.3,
+     "take_start": 2.86,
+     "reachable": true,
+     "residual_ms": 0.2
+    },
+    {
+     "word": "coal",
+     "song_start": 62.2,
+     "take_start": 3.74,
+     "reachable": true,
+     "residual_ms": -0.0
+    }
+   ]
+  },
+  {
+   "label": "seg043",
+   "shot": null,
+   "members": [
+    43
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.6296,
+   "deriv_max": 0.9501,
+   "frame_speed_min": 1.0526,
+   "frame_speed_max": 1.5883,
+   "realized_min": 0.6296,
+   "realized_max": 0.9501,
+   "words": [
+    {
+     "word": "Spread",
+     "song_start": 64.26,
+     "take_start": 1.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "them",
+     "song_start": 64.6,
+     "take_start": 1.54,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "cheeks",
+     "song_start": 64.8,
+     "take_start": 1.82,
+     "reachable": true,
+     "residual_ms": 0.2
+    },
+    {
+     "word": "wide",
+     "song_start": 65.22,
+     "take_start": 2.3,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg044",
+   "shot": null,
+   "members": [
+    44
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.8544,
+   "deriv_max": 0.8546,
+   "frame_speed_min": 1.1702,
+   "frame_speed_max": 1.1702,
+   "realized_min": 0.8544,
+   "realized_max": 0.8546,
+   "words": [
+    {
+     "word": "Coal",
+     "song_start": 65.98,
+     "take_start": 3.32,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "inside",
+     "song_start": 66.28,
+     "take_start": 3.64,
+     "reachable": true,
+     "residual_ms": -26.5
+    }
+   ]
+  },
+  {
+   "label": "seg045",
+   "shot": null,
+   "members": [
+    45
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.619,
+   "deriv_max": 0.9063,
+   "frame_speed_min": 1.1034,
+   "frame_speed_max": 1.6154,
+   "realized_min": 0.6191,
+   "realized_max": 0.9063,
+   "words": [
+    {
+     "word": "Blow",
+     "song_start": 66.94,
+     "take_start": 6.43,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "your",
+     "song_start": 67.3,
+     "take_start": 6.88,
+     "reachable": true,
+     "residual_ms": 33.2
+    },
+    {
+     "word": "shit",
+     "song_start": 67.5,
+     "take_start": 7.14,
+     "reachable": true,
+     "residual_ms": 60.4
+    },
+    {
+     "word": "smoove",
+     "song_start": 67.84,
+     "take_start": 7.46,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "off",
+     "song_start": 68.42,
+     "take_start": 8.1,
+     "reachable": true,
+     "residual_ms": -0.7
+    }
+   ]
+  },
+  {
+   "label": "seg047",
+   "shot": null,
+   "members": [
+    47
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.6665,
+   "deriv_max": 1.091,
+   "frame_speed_min": 0.9166,
+   "frame_speed_max": 1.5,
+   "realized_min": 0.6666,
+   "realized_max": 1.091,
+   "words": [
+    {
+     "word": "Money",
+     "song_start": 76.38,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "job",
+     "song_start": 76.74,
+     "take_start": 0.54,
+     "reachable": true,
+     "residual_ms": 0.5
+    },
+    {
+     "word": "ain't",
+     "song_start": 77.22,
+     "take_start": 0.98,
+     "reachable": true,
+     "residual_ms": -0.5
+    },
+    {
+     "word": "real",
+     "song_start": 77.54,
+     "take_start": 1.46,
+     "reachable": true,
+     "residual_ms": 33.2
+    }
+   ]
+  },
+  {
+   "label": "seg048",
+   "shot": null,
+   "members": [
+    48
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5005,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5005,
+   "words": [
+    {
+     "word": "Clock",
+     "song_start": 78.06,
+     "take_start": 2.22,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg049",
+   "shot": null,
+   "members": [
+    49
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "in",
+     "song_start": 78.72,
+     "take_start": 5.88,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg052",
+   "shot": null,
+   "members": [
+    52
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.5651,
+   "deriv_max": 1.0,
+   "frame_speed_min": 1.0,
+   "frame_speed_max": 1.7692,
+   "realized_min": 0.5651,
+   "realized_max": 1.0,
+   "words": [
+    {
+     "word": "Spread",
+     "song_start": 79.6,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "them",
+     "song_start": 79.86,
+     "take_start": 0.46,
+     "reachable": true,
+     "residual_ms": 0.9
+    },
+    {
+     "word": "cheeks",
+     "song_start": 80.12,
+     "take_start": 0.72,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "wide",
+     "song_start": 80.64,
+     "take_start": 1.24,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg053",
+   "shot": null,
+   "members": [
+    53
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.9981,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "Coal",
+     "song_start": 81.56,
+     "take_start": 2.16,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg056",
+   "shot": null,
+   "members": [
+    56
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "It'll",
+     "song_start": 84.24,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg059",
+   "shot": null,
+   "members": [
+    59
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.5714,
+   "deriv_max": 0.8198,
+   "frame_speed_min": 1.22,
+   "frame_speed_max": 1.75,
+   "realized_min": 0.5714,
+   "realized_max": 0.8198,
+   "words": [
+    {
+     "word": "Fries",
+     "song_start": 85.84,
+     "take_start": 3.94,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "in",
+     "song_start": 86.56,
+     "take_start": 4.88,
+     "reachable": true,
+     "residual_ms": 50.5
+    },
+    {
+     "word": "the",
+     "song_start": 86.66,
+     "take_start": 5.06,
+     "reachable": true,
+     "residual_ms": 98.0
+    },
+    {
+     "word": "bag",
+     "song_start": 86.84,
+     "take_start": 5.16,
+     "reachable": true,
+     "residual_ms": -0.4
+    }
+   ]
+  },
+  {
+   "label": "seg061",
+   "shot": null,
+   "members": [
+    61
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "Blow",
+     "song_start": 87.4,
+     "take_start": 7.08,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg065",
+   "shot": null,
+   "members": [
+    65
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "off",
+     "song_start": 88.72,
+     "take_start": 8.4,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg066",
+   "shot": null,
+   "members": [
+    66
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.9981,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "Coal",
+     "song_start": 89.0,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg067",
+   "shot": null,
+   "members": [
+    67
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.6579,
+   "deriv_max": 0.658,
+   "frame_speed_min": 1.52,
+   "frame_speed_max": 1.52,
+   "realized_min": 0.6579,
+   "realized_max": 0.658,
+   "words": [
+    {
+     "word": "mines",
+     "song_start": 89.38,
+     "take_start": 1.9,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg068",
+   "shot": null,
+   "members": [
+    68
+   ],
+   "method": "both",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5005,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5005,
+   "words": [
+    {
+     "word": "are",
+     "song_start": 89.88,
+     "take_start": 2.66,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "calling",
+     "song_start": 89.98,
+     "take_start": 2.96,
+     "reachable": true,
+     "residual_ms": 50.2
+    }
+   ]
+  },
+  {
+   "label": "seg070",
+   "shot": null,
+   "members": [
+    70
+   ],
+   "method": "both",
+   "deriv_min": 0.5005,
+   "deriv_max": 1.9997,
+   "frame_speed_min": 0.5001,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5005,
+   "realized_max": 1.9997,
+   "words": [
+    {
+     "word": "Get",
+     "song_start": 90.6,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "your",
+     "song_start": 90.8,
+     "take_start": 0.64,
+     "reachable": true,
+     "residual_ms": 120.3
+    },
+    {
+     "word": "bootyhole",
+     "song_start": 90.98,
+     "take_start": 1.1,
+     "reachable": true,
+     "residual_ms": 370.3
+    },
+    {
+     "word": "in",
+     "song_start": 93.8,
+     "take_start": 2.14,
+     "reachable": true,
+     "residual_ms": -370.2
+    },
+    {
+     "word": "the",
+     "song_start": 93.92,
+     "take_start": 2.62,
+     "reachable": true,
+     "residual_ms": -30.2
+    },
+    {
+     "word": "coal",
+     "song_start": 93.98,
+     "take_start": 2.8,
+     "reachable": true,
+     "residual_ms": -0.1
+    }
+   ]
+  },
+  {
+   "label": "seg077",
+   "shot": null,
+   "members": [
+    77
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5005,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "Blow",
+     "song_start": 101.76,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg078",
+   "shot": null,
+   "members": [
+    78
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "your",
+     "song_start": 101.98,
+     "take_start": 0.7,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg079",
+   "shot": null,
+   "members": [
+    79
+   ],
+   "method": "capped warp",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5005,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5005,
+   "words": [
+    {
+     "word": "shit",
+     "song_start": 102.14,
+     "take_start": 1.14,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "smoove",
+     "song_start": 102.26,
+     "take_start": 1.74,
+     "reachable": true,
+     "residual_ms": 180.3
+    },
+    {
+     "word": "off",
+     "song_start": 102.4,
+     "take_start": 2.12,
+     "reachable": false,
+     "residual_ms": null
+    }
+   ]
+  },
+  {
+   "label": "seg080",
+   "shot": null,
+   "members": [
+    80
+   ],
+   "method": "both",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5005,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5005,
+   "words": [
+    {
+     "word": "Off",
+     "song_start": 102.5,
+     "take_start": 2.9,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "your",
+     "song_start": 102.6,
+     "take_start": 4.18,
+     "reachable": true,
+     "residual_ms": 540.6
+    },
+    {
+     "word": "shoulders",
+     "song_start": 102.78,
+     "take_start": 4.46,
+     "reachable": true,
+     "residual_ms": 500.8
+    }
+   ]
+  },
+  {
+   "label": "seg082",
+   "shot": null,
+   "members": [
+    82
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5005,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5004,
+   "realized_max": 0.5005,
+   "words": [
+    {
+     "word": "Spread",
+     "song_start": 107.66,
+     "take_start": 0.0,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg083",
+   "shot": null,
+   "members": [
+    83
+   ],
+   "method": "chunk-slip",
+   "deriv_min": 0.5004,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5005,
+   "realized_max": 0.5005,
+   "words": [
+    {
+     "word": "them",
+     "song_start": 108.06,
+     "take_start": 0.98,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg084",
+   "shot": null,
+   "members": [
+    84
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.5881,
+   "deriv_max": 0.5883,
+   "frame_speed_min": 1.7,
+   "frame_speed_max": 1.7,
+   "realized_min": 0.5882,
+   "realized_max": 0.5883,
+   "words": [
+    {
+     "word": "cheeks",
+     "song_start": 108.26,
+     "take_start": 1.66,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg086",
+   "shot": null,
+   "members": [
+    86
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.8318,
+   "deriv_max": 0.832,
+   "frame_speed_min": 1.2021,
+   "frame_speed_max": 1.2021,
+   "realized_min": 0.8318,
+   "realized_max": 0.832,
+   "words": [
+    {
+     "word": "Wide",
+     "song_start": 108.94,
+     "take_start": 2.34,
+     "reachable": true,
+     "residual_ms": 0.0
+    }
+   ]
+  },
+  {
+   "label": "seg088",
+   "shot": null,
+   "members": [
+    88
+   ],
+   "method": "chunk (already in cap)",
+   "deriv_min": 0.5833,
+   "deriv_max": 1.1396,
+   "frame_speed_min": 0.8775,
+   "frame_speed_max": 1.7143,
+   "realized_min": 0.5833,
+   "realized_max": 1.1396,
+   "words": [
+    {
+     "word": "Coal",
+     "song_start": 111.16,
+     "take_start": 4.6,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "inside",
+     "song_start": 111.86,
+     "take_start": 5.8,
+     "reachable": true,
+     "residual_ms": 1.3
+    }
+   ]
+  },
+  {
+   "label": "seg092",
+   "shot": null,
+   "members": [
+    92
+   ],
+   "method": "both",
+   "deriv_min": 0.5005,
+   "deriv_max": 0.5006,
+   "frame_speed_min": 1.998,
+   "frame_speed_max": 1.998,
+   "realized_min": 0.5005,
+   "realized_max": 0.5006,
+   "words": [
+    {
+     "word": "Spread",
+     "song_start": 113.94,
+     "take_start": 6.66,
+     "reachable": true,
+     "residual_ms": 0.0
+    },
+    {
+     "word": "them",
+     "song_start": 114.34,
+     "take_start": 7.92,
+     "reachable": true,
+     "residual_ms": 230.6
+    },
+    {
+     "word": "cheeks",
+     "song_start": 114.54,
+     "take_start": 8.56,
+     "reachable": true,
+     "residual_ms": 350.9
+    }
+   ]
+  }
+ ],
+ "words_total": 92,
+ "words_over_120ms": [
+  {
+   "word": "calling",
+   "song_start": 58.64,
+   "take_start": 4.2,
+   "reachable": true,
+   "residual_ms": 170.3,
+   "span": "seg035",
+   "placed_start": 58.81,
+   "beat_cell_song": 74,
+   "beat_cell_placed": 74,
+   "rhythm_cell_miss": false
+  },
+  {
+   "word": "your",
+   "song_start": 59.16,
+   "take_start": 0.92,
+   "reachable": true,
+   "residual_ms": 360.5,
+   "span": "run005_S09",
+   "placed_start": 59.52,
+   "beat_cell_song": 75,
+   "beat_cell_placed": 75,
+   "rhythm_cell_miss": false
+  },
+  {
+   "word": "bootyhole",
+   "song_start": 59.62,
+   "take_start": 1.62,
+   "reachable": true,
+   "residual_ms": 250.8,
+   "span": "run005_S09",
+   "placed_start": 59.871,
+   "beat_cell_song": 75,
+   "beat_cell_placed": 76,
+   "rhythm_cell_miss": true
+  },
+  {
+   "word": "your",
+   "song_start": 90.8,
+   "take_start": 0.64,
+   "reachable": true,
+   "residual_ms": 120.3,
+   "span": "seg070",
+   "placed_start": 90.92,
+   "beat_cell_song": 115,
+   "beat_cell_placed": 115,
+   "rhythm_cell_miss": false
+  },
+  {
+   "word": "bootyhole",
+   "song_start": 90.98,
+   "take_start": 1.1,
+   "reachable": true,
+   "residual_ms": 370.3,
+   "span": "seg070",
+   "placed_start": 91.35,
+   "beat_cell_song": 115,
+   "beat_cell_placed": 116,
+   "rhythm_cell_miss": true
+  },
+  {
+   "word": "in",
+   "song_start": 93.8,
+   "take_start": 2.14,
+   "reachable": true,
+   "residual_ms": -370.2,
+   "span": "seg070",
+   "placed_start": 93.43,
+   "beat_cell_song": 119,
+   "beat_cell_placed": 119,
+   "rhythm_cell_miss": false
+  },
+  {
+   "word": "smoove",
+   "song_start": 102.26,
+   "take_start": 1.74,
+   "reachable": true,
+   "residual_ms": 180.3,
+   "span": "seg079",
+   "placed_start": 102.44,
+   "beat_cell_song": 130,
+   "beat_cell_placed": 130,
+   "rhythm_cell_miss": false
+  },
+  {
+   "word": "your",
+   "song_start": 102.6,
+   "take_start": 4.18,
+   "reachable": true,
+   "residual_ms": 540.6,
+   "span": "seg080",
+   "placed_start": 103.141,
+   "beat_cell_song": 130,
+   "beat_cell_placed": 131,
+   "rhythm_cell_miss": true
+  },
+  {
+   "word": "shoulders",
+   "song_start": 102.78,
+   "take_start": 4.46,
+   "reachable": true,
+   "residual_ms": 500.8,
+   "span": "seg080",
+   "placed_start": 103.281,
+   "beat_cell_song": 131,
+   "beat_cell_placed": 131,
+   "rhythm_cell_miss": false
+  },
+  {
+   "word": "them",
+   "song_start": 114.34,
+   "take_start": 7.92,
+   "reachable": true,
+   "residual_ms": 230.6,
+   "span": "seg092",
+   "placed_start": 114.571,
+   "beat_cell_song": 145,
+   "beat_cell_placed": 146,
+   "rhythm_cell_miss": true
+  },
+  {
+   "word": "cheeks",
+   "song_start": 114.54,
+   "take_start": 8.56,
+   "reachable": true,
+   "residual_ms": 350.9,
+   "span": "seg092",
+   "placed_start": 114.891,
+   "beat_cell_song": 146,
+   "beat_cell_placed": 146,
+   "rhythm_cell_miss": false
+  }
+ ],
+ "words_unreachable": [
+  {
+   "word": "off",
+   "song_start": 102.4,
+   "take_start": 2.12,
+   "reachable": false,
+   "residual_ms": null,
+   "span": "seg079",
+   "placed_start": null,
+   "beat_cell_song": null,
+   "beat_cell_placed": null,
+   "rhythm_cell_miss": null
+  }
+ ],
+ "rhythm_cell_misses": [
+  {
+   "word": "bootyhole",
+   "song_start": 59.62,
+   "take_start": 1.62,
+   "reachable": true,
+   "residual_ms": 250.8,
+   "span": "run005_S09",
+   "placed_start": 59.871,
+   "beat_cell_song": 75,
+   "beat_cell_placed": 76,
+   "rhythm_cell_miss": true
+  },
+  {
+   "word": "bootyhole",
+   "song_start": 90.98,
+   "take_start": 1.1,
+   "reachable": true,
+   "residual_ms": 370.3,
+   "span": "seg070",
+   "placed_start": 91.35,
+   "beat_cell_song": 115,
+   "beat_cell_placed": 116,
+   "rhythm_cell_miss": true
+  },
+  {
+   "word": "your",
+   "song_start": 102.6,
+   "take_start": 4.18,
+   "reachable": true,
+   "residual_ms": 540.6,
+   "span": "seg080",
+   "placed_start": 103.141,
+   "beat_cell_song": 130,
+   "beat_cell_placed": 131,
+   "rhythm_cell_miss": true
+  },
+  {
+   "word": "them",
+   "song_start": 114.34,
+   "take_start": 7.92,
+   "reachable": true,
+   "residual_ms": 230.6,
+   "span": "seg092",
+   "placed_start": 114.571,
+   "beat_cell_song": 145,
+   "beat_cell_placed": 146,
+   "rhythm_cell_miss": true
+  }
+ ],
+ "fix1_comparison": {
+  "warp_segments": 39,
+  "within_cap": 7,
+  "worst_ratio": 20.323
+ }
+}

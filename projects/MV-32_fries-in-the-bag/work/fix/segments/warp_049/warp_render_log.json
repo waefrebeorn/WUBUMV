@@ -1,0 +1,93 @@
+{
+ "segment": {
+  "take_span": [
+   5.88,
+   6.22
+  ],
+  "song_span": [
+   78.72,
+   78.88
+  ],
+  "n_out_frames": 4
+ },
+ "anchors_used": [
+  {
+   "take_time": 5.88,
+   "song_time": 78.72,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 6.22,
+   "song_time": 78.88,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "cap_violations_pre_render": [
+  {
+   "type": "local_speed_below_slow_floor",
+   "floor": 0.5,
+   "take_time_range": [
+    5.88,
+    6.22
+   ],
+   "min_speed": 0.4706,
+   "note": "PCHIP map demands sub-floor local speed; shipped constant-k hid this. Structural finding per L12/L15 \u2014 rendered anyway for prototype measurement."
+  }
+ ],
+ "per_frame_speed_min": 0.4706,
+ "per_frame_speed_max": 0.4706,
+ "slope_steps_over_0.25": [],
+ "per_word_realized_onset_error": [
+  {
+   "word": "in",
+   "song_onset_frame_exact": 0.0,
+   "realized_out_frame": 0,
+   "error_frames": 0.0
+  }
+ ],
+ "rife_jobs": [],
+ "frames": [
+  {
+   "out_frame": 0,
+   "song_time": 78.72,
+   "src_time": 5.88,
+   "src_pos_frames": 141.12,
+   "src_frame": 141,
+   "rule": "nearest",
+   "local_speed": 0.4706,
+   "synthesized": false
+  },
+  {
+   "out_frame": 1,
+   "song_time": 78.7617,
+   "src_time": 5.9685,
+   "src_pos_frames": 143.245,
+   "src_frame": 143,
+   "rule": "nearest",
+   "local_speed": 0.4706,
+   "synthesized": false
+  },
+  {
+   "out_frame": 2,
+   "song_time": 78.8033,
+   "src_time": 6.0571,
+   "src_pos_frames": 145.37,
+   "src_frame": 145,
+   "rule": "nearest",
+   "local_speed": 0.4706,
+   "synthesized": false
+  },
+  {
+   "out_frame": 3,
+   "song_time": 78.845,
+   "src_time": 6.1456,
+   "src_pos_frames": 147.495,
+   "src_frame": 147,
+   "rule": "nearest",
+   "local_speed": 0.4706,
+   "synthesized": false
+  }
+ ]
+}

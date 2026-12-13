@@ -1,0 +1,285 @@
+
+- MiniMax H3 Prompt Guide: The Official Structure, Camera Moves and Examples | MiniMax H3 AI
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
+MiniMax H3AI
+- Models
+
+- Tools
+
+- Pricing
+
+- Blog
+Toggle themeSwitch language
+Start creating
+Back to BlogGuides
+October 23, 2026Updated October 24, 20268 min read
+MiniMax H3 Prompt Guide: The Official Structure, Camera Moves and Examples
+How to prompt MiniMax H3 (Hailuo 3): a simple five-part structure, the three-field format from MiniMax's own prompting guide, camera-move vocabulary, multi-shot timing, dialogue and sound — with examples you can copy.
+
+MiniMax H3 (also called Hailuo 3) follows plain, specific sentences better than lists of keywords. It also generates the sound together with the picture, so a good prompt describes what you should hear, not only what you should see.
+
+The five parts of a good prompt
+
+Write one or two sentences that cover, in this order:
+
+- Subject — who or what is on screen: "a golden retriever in a tiny yellow raincoat".
+
+- Action — what happens, with a verb: "splashes through puddles on a city street".
+
+- Camera — how it's filmed: "slow motion", "the camera circles her", "drone shot gliding over".
+
+- Light and mood — "at dusk", "warm morning light", "neon reflections".
+
+- Sound — "cheerful ukulele music", "birdsong and a gentle breeze", "sizzling kitchen sounds".
+
+Example: A street dancer spins on a rooftop at dusk, the camera circles her, city lights flicker on below, a punchy hip-hop beat.
+
+Describe one moment, or a short sequence
+
+H3 can render several shots in one clip (up to 15 seconds), but each extra shot needs room. For a 5-second video, describe one moment. For 10–15 seconds, you can add a second beat with "then": …mist rolling between the hills, then a slow tilt up to the glowing sky.
+
+The official format: three fields
+
+MiniMax publishes its own prompt-writing guide for H3 on GitHub. For text-to-video it splits a prompt into three fields, in this order:
+
+- integrated_multimodal_description — everything that happens on screen along the timeline: shots, action, camera moves, who speaks and what they say.
+
+- overall_soundscape — one to four sentences of ambience and physical sounds across the whole clip (rain, footsteps, fabric, breathing). Dialogue and singing stay in the first field.
+
+- non_diegetic_music — one to three sentences about background music only the audience hears: instruments, tempo, rhythm, dynamics. No mood words; write N/A for none.
+
+This is MiniMax's own example, shortened:
+
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium-wide shot frames a baker opening the shutters of a small street bakery before sunrise. The camera pushes in with small amplitude at slow speed as the middle-aged baker with a calm, slightly raspy voice (S1) places a fresh loaf on the wooden counter and says: <d>[English] First batch of the morning.</d> [Shot 2] At 00:05.000, the camera cuts to a close-up of steam rising from the sliced bread while the baker's final words carry over from the previous shot.
+
+overall_soundscape: Wooden shutters scrape open over a quiet street as trays clink softly inside the bakery. The doorbell rings once, followed by light footsteps and the crisp sound of bread being sliced.
+
+non_diegetic_music: A soft acoustic-guitar pattern at a moderate tempo, joined by sparse upright-bass notes and a gentle fade at the end.
+
+You can paste a prompt in this format straight into the generator. Plain sentences work too — the fields just make long, multi-shot or dialogue-heavy prompts more reliable.
+
+Shots and timing
+
+- The first shot has no timestamp. Each later shot starts with its cut time, increasing and inside the video length: [Shot 2] At 00:03.500, the camera cuts to…
+
+- Cut only when something new appears — a new place, subject, viewpoint or moment. If you only want to get closer, use a camera move instead.
+
+Dialogue
+
+- Give each speaker a stable ID, like (S1), and put only the spoken words inside <d>…</d>, with a language tag: <d>[English] First batch of the morning.</d>
+
+- Keep the words exactly as you want them said; don't paraphrase them elsewhere in the prompt.
+
+- For a voiceover, write that the character "says in an off-screen voiceover" and that their lips stay closed.
+
+Camera moves H3 understands
+
+MiniMax's guide describes a camera move with a type, and optionally an amplitude and speed, written as a normal sentence: "The camera pushes in with small amplitude at slow speed toward the folded letter in her hands."
+
+MoveWhat it does
+Push in / Pull outThe camera moves toward or away from the subject
+Zoom in / Zoom outThe lens zooms; the camera stays put
+Pan left / rightThe camera turns horizontally in place
+Tilt up / downThe camera tilts vertically in place
+Truck left / rightThe camera slides sideways
+Pedestal up / downThe whole camera rises or lowers
+Arc shotThe camera circles the subject
+Tracking shotThe camera follows a moving subject
+Static shotNothing moves
+Shake slightly / strongly, POV, RollHandheld feel, point of view, rotation around the lens
+
+Amplitude: with small amplitude or with large amplitude. Speed: at slow speed or at fast speed. Leave them out for a normal move.
+
+Starting from your own image
+
+In Image mode, your picture becomes the first frame, so don't describe what it already shows. MiniMax's guide suggests the order first frame → action starts → continuous development → result. With a last frame too, describe the path between them: first frame → visible changes → closing in → last frame. Describe what changes: The camera slowly pushes in while she turns and smiles; wind in her hair. Add a last frame if you want the video to end on a specific shot. The video takes the shape of your first image.
+
+Using references
+
+In Reference mode, images, clips and audio guide the character, style, motion or voice without becoming frames. Each upload gets a name in order — Image 1, Image 2, Video 1, Audio 1 — and the prompt should say which file does what: Image 1 is the main character; follow the camera move in Video 1; Audio 1 is her voice. Type @ in the prompt box to insert a name. You can add up to 9 images, 3 clips and 3 audio files, 12 files in total; audio needs at least one image or clip with it.
+
+Common mistakes
+
+- Keyword soup. "4k, cinematic, masterpiece, epic" adds little; one concrete detail adds more.
+
+- Too many subjects. Two or three people or objects is the comfortable maximum for a short clip.
+
+- Forgetting sound. Without a sound cue you get a generic soundtrack; name the music or ambience you want.
+
+- Asking for real people or brands. Prompts and images of public figures or copyrighted characters are rejected by the content check, and those attempts cost nothing.
+
+Try it
+
+Running H3 on your own GPU? These prompts work the same in ComfyUI — see how to run MiniMax H3 locally.
+
+Want a starting point? The MiniMax H3 prompt library has real renders with their prompts and templates by subject, each one click from the generator.
+
+Start with H3 Max at 480P to test ideas cheaply, then render the one you like on H3 at 2K. Open the generator.
+
+Read more
+Where to Use MiniMax H3 Online: 6 Ways Compared (No GPU Needed)
+Every way to use MiniMax H3 (Hailuo 3) today — the official Hailuo AI app and MiniMax Design, APIs, multi-model apps, a rented GPU, or a pay-per-second site — and which one fits what you want to make.
+October 24, 2026
+How to Run MiniMax H3 Locally: ComfyUI, VRAM and GGUF — or Online
+What it really takes to run the open-weight MiniMax H3 (Hailuo 3) on your own GPU: the files, ComfyUI and other runtimes, VRAM by quantization, and when the online version is the cheaper choice.
+October 24, 2026
+MiniMax H3 vs H3 Max: Which One Should You Use?
+Resolution, length, speed and price of MiniMax H3 and its fast variant H3 Max, and when to pick each.
+October 23, 2026
+
+The Team
+Editorial
+We build the video templates and write about getting the most out of them.
+
+MiniMax H3AIWrite a prompt or add a picture or reference clips, and get a video with sound. Pay per second; failed renders give the credits back.
+support@minimax-h3.ai
+Product
+
+- Create
+
+- Pricing
+
+- How it works
+
+- FAQ
+
+Models & tools
+
+- Hailuo AI (Hailuo 3)
+
+- MiniMax H3 Max
+
+- Text to video
+
+- Image to video
+
+- Reference to video
+
+Resources
+
+- Examples
+
+- Blog
+
+- Terms of Service
+
+- Privacy Policy
+
+- Refund Policy
+
+- Cookie Policy
+
+Guides
+
+- H3 prompt library
+
+- H3 prompt guide
+
+- H3 vs H3 Max
+
+- Where to use MiniMax H3 online
+
+- Run MiniMax H3 locally
+
+Company
+
+- About
+
+- Contact
+
+MiniMax H3 AI is an independent creative tool. Only upload photos of people who agreed to appear. Videos are generated by AI and may contain imperfections.
+Ask AI about MiniMax H3 AI:ChatGPTClaudePerplexityGoogle AI ModeGrokllms.txt
+
+© 2026 MiniMax H3 AI. All rights reserved.

@@ -1,0 +1,4 @@
+# Joint audio-video generation — index + primary
+- DeepMind V2A, https://deepmind.google/blog/generating-audio-for-video/ — read 2026-11-03, index/open verified. Diffusion audio from video pixels + text prompt; video model may not be conditioned on transcript, causing lip-sync mismatch.
+- Talker-T2AV arXiv, https://arxiv.org/html/2604.23586 — index. Joint models: duration/rhythm/prosody must be inferred by model itself when both audio+video generated from text; no timing input available.
+- Prompt Architects survey, https://prompt-architects.com/blog/310-dialogue-and-lip-sync-in-ai-video — opened 2026-11-03. Three routes: native speech (Veo 3.1, Sora 2, Seedance, LTX, Grok), audio-driven separate endpoint (Kling, Vidu, wan2.2-s2v), replacement (Dub-It). Veo lip sync not published; Kling shot grammar, no dialogue syntax.

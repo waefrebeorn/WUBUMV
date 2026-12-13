@@ -1,0 +1,103 @@
+{
+ "segment": {
+  "take_span": [
+   0.98,
+   1.66
+  ],
+  "song_span": [
+   108.06,
+   108.26
+  ],
+  "n_out_frames": 5
+ },
+ "anchors_used": [
+  {
+   "take_time": 0.98,
+   "song_time": 108.06,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.66,
+   "song_time": 108.26,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "cap_violations_pre_render": [
+  {
+   "type": "local_speed_below_slow_floor",
+   "floor": 0.5,
+   "take_time_range": [
+    0.98,
+    1.66
+   ],
+   "min_speed": 0.2941,
+   "note": "PCHIP map demands sub-floor local speed; shipped constant-k hid this. Structural finding per L12/L15 \u2014 rendered anyway for prototype measurement."
+  }
+ ],
+ "per_frame_speed_min": 0.2941,
+ "per_frame_speed_max": 0.2941,
+ "slope_steps_over_0.25": [],
+ "per_word_realized_onset_error": [
+  {
+   "word": "them",
+   "song_onset_frame_exact": 0.0,
+   "realized_out_frame": 0,
+   "error_frames": 0.0
+  }
+ ],
+ "rife_jobs": [],
+ "frames": [
+  {
+   "out_frame": 0,
+   "song_time": 108.06,
+   "src_time": 0.98,
+   "src_pos_frames": 23.52,
+   "src_frame": 24,
+   "rule": "nearest",
+   "local_speed": 0.2941,
+   "synthesized": false
+  },
+  {
+   "out_frame": 1,
+   "song_time": 108.1017,
+   "src_time": 1.1217,
+   "src_pos_frames": 26.92,
+   "src_frame": 27,
+   "rule": "nearest",
+   "local_speed": 0.2941,
+   "synthesized": false
+  },
+  {
+   "out_frame": 2,
+   "song_time": 108.1433,
+   "src_time": 1.2633,
+   "src_pos_frames": 30.32,
+   "src_frame": 30,
+   "rule": "nearest",
+   "local_speed": 0.2941,
+   "synthesized": false
+  },
+  {
+   "out_frame": 3,
+   "song_time": 108.185,
+   "src_time": 1.405,
+   "src_pos_frames": 33.72,
+   "src_frame": 34,
+   "rule": "nearest",
+   "local_speed": 0.2941,
+   "synthesized": false
+  },
+  {
+   "out_frame": 4,
+   "song_time": 108.2267,
+   "src_time": 1.5467,
+   "src_pos_frames": 37.12,
+   "src_frame": 37,
+   "rule": "nearest",
+   "local_speed": 0.2941,
+   "synthesized": false
+  }
+ ]
+}

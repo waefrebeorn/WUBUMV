@@ -1,0 +1,803 @@
+                                                                              Deep Exemplar-based Video Colorization
+
+                                          Bo Zhang1 ∗, Mingming He1,5 , Jing Liao2 , Pedro V. Sander1 , Lu Yuan3,4 , Amine Bermak1,6 , Dong Chen3
+                                                  1
+                                                    Hong Kong University of Science and Technology 2 City University of Hong Kong
+                                                         3
+                                                           Microsoft Research Asia 4 Microsoft AI Perception and Mixed Reality
+                                                       5
+                                                         USC Institute for Creative Technologies 6 Hamad Bin Khalifa University
+arXiv:1906.09909v1 [cs.CV] 24 Jun 2019
+
+
+
+
+                                                                       Abstract                                       frames using optical flow [1, 2, 23, 24, 25]. However, scrib-
+                                                                                                                      bles propagation may be not perfect due to flow error, which
+                                             This paper presents the first end-to-end network for                     will induce some visual artifacts. The most recent methods
+                                         exemplar-based video colorization. The main challenge                        assume that the first frame is colorized and then propagate
+                                         is to achieve temporal consistency while remaining faith-                    its colors to the following frames [26, 27, 28, 29]. This is
+                                         ful to the reference style. To address this issue, we intro-                 effective to colorize a short video clip, but the errors will
+                                         duce a recurrent framework that unifies the semantic cor-                    progressively accumulate when the video is long. These ex-
+                                         respondence and color propagation steps. Both steps al-                      isting techniques are generally based on color propagation
+                                         low a provided reference image to guide the colorization                     and do not consider the content of all frames when deter-
+                                         of every frame, thus reducing accumulated propagation er-                    mining the colors.
+                                         rors. Video frames are colorized in sequence based on the                        We instead propose a method to colorize video frames
+                                         colorization history, and its coherency is further enforced                  jointly considering three aspects, instead of solely relying
+                                         by the temporal consistency loss. All of these components,                   on the previous frame. First, our method takes the result
+                                         learned end-to-end, help produce realistic videos with good                  of the previous frame as input to preserve temporal consis-
+                                         temporal stability. Experiments show our result is superior                  tency. Second, our method performs colorization using an
+                                         to the state-of-the-art methods both quantitatively and qual-                exemplar, allowing a provided reference image to guide the
+                                         itatively.                                                                   colorization of every frame and reduce accumulation error.
+                                                                                                                      Thus, finding semantic correspondence between the refer-
+                                                                                                                      ence and every frame is essential to our method. Finally,
+                                         1. Introduction                                                              our method leverages large-scale data from learning, so that
+                                                                                                                      it can predict natural colors based on the semantics of the in-
+                                             Prior to the advent of automatic colorization algorithms,                put grayscale image when no proper matching is available
+                                         artists revived legacy images or videos through a careful                    in either the reference image or the previous frame.
+                                         manual process. Early image colorization methods relied on
+                                         user-guided scribbles [1, 2, 3, 4, 5] or a sample reference [6,                  To achieve the above objectives, we present the first end-
+                                         7, 8, 9, 10, 11, 12, 13] to address this ill-posed problem, and              to-end convolutional network for exemplar-based video col-
+                                         more recent deep-learning works [14, 15, 16, 17, 18, 19, 20]                 orization. It is a recurrent structure that allows history in-
+                                         directly predict colors by learning color-semantic relation-                 formation for maintaining temporal consistency. Each state
+                                         ships from a large database.                                                 consists of two major modules: a correspondence subnet to
+                                                                                                                      align the reference to the input frame based on dense seman-
+                                             A more challenging task is to colorize legacy videos. In-
+                                                                                                                      tic correspondences, and a colorization subnet to colorize a
+                                         dependently applying image colorization (e.g., [15, 16, 17])
+                                                                                                                      frame guided by both the colorized result of its previous
+                                         on each frame often leads to flickering and false discontinu-
+                                                                                                                      frame and the aligned reference. All subnets are jointly
+                                         ities. Therefore there have been some attempts to impose
+                                                                                                                      trained, yielding multiple benefits. First, the jointly trained
+                                         temporal constraints on video colorization. A naı̈ve ap-
+                                                                                                                      correspondence subnet is tailored for the colorization task,
+                                         proach is to run a temporal filter on the per-frame coloriza-
+                                                                                                                      thus achieving higher quality. Second, it is two orders of
+                                         tion results during post-processing [21, 22], which can alle-
+                                                                                                                      magnitude faster than the state-of-the-art exemplar-based
+                                         viate the flickering but cause color fading and blurring. An-
+                                                                                                                      colorization method [30] where the reference is aligned in
+                                         other set of approaches propagate the color scribbles across
+                                                                                                                      a pre-processing step using a slow iterative optimization al-
+                                           ∗ Author did this work during the internship at Microsoft Research Asia.   gorithm [31]. Moreover, the joint training allows adding
+                                         Email: zhangboknight@gmail.com                                               temporal constraints on the alignment as well, which is es-
+sential to consistent video colorization. This entire net-       methods have been proposed to learn a parametric map-
+work is trained with novel loss functions considering nat-       ping from grayscale to color using large datasets [14, 15,
+ural occurrence of colors, faithfulness to the reference, spa-   16, 17, 18, 19, 20]. These methods predict the color by
+tial smoothness and temporal coherence.                          incorporating the low and high-level cues and have shown
+    The experiments demonstrate that our video colorization      compelling results. However, these methods lack the mod-
+network outperforms existing methods quantitatively and          elling of color ambiguity and thus cannot generate multi-
+qualitatively. Moreover, our video colorization allows two       modal results. In order to address these issues, diverse col-
+modes. If the reference is a colorized frame in the video, our   orization methods have been proposed using the generative
+network will perform the same function as previous color         models [34, 35, 36, 37, 38]. However, all of these automatic
+propagation methods but in a more robust way. More im-           methods are prone to produce visual artifacts such as color
+portantly, our network supports colorizing a video with a        bleeding and color washout, and the quality may signifi-
+color reference of a different scene. This allows the user to    cantly deteriorate when colorizing objects out of the scope
+achieve customizable multimodal results by simply feeding        of the training data.
+various references, which cannot be accomplished in previ-
+ous video colorization methods.                                  Video Colorization. Comparatively, there has been much
+                                                                 less research effort focused on video colorization. Exist-
+2. Related work                                                  ing video colorization can be classified into three categories.
+                                                                 The first is to post-process the framewise colorization with
+Interactive Colorization. Early colorization methods fo-         a general temporal filter [21, 22], but these works tend to
+cus on using local user hints in the form of color points        wash out the colors. Another class of methods propagate
+or strokes [1, 2, 3, 4, 5]. The local color hints are propa-     the color scribbles to other frames by explicitly calculat-
+gated to the entire image according to the assumption that       ing the optical flow [1, 2, 23, 24, 25]. However, scribbles
+coherent neighborhoods should have similar colors. These         drawn from one specific image may not be suitable for other
+pioneering works rely on the hand-crafted low-level fea-         frames. Another category of video colorization methods use
+tures for the color propagation. Recently, Zhang and Zhu et      one colored frame as an example and colorize the follow-
+al. [32] proposed to employ deep neural networks to prop-        ing frames in sequence. While conventional methods rely
+agate the user edits by incorporating semantic information       on hand-crafted low-level features to find the temporal cor-
+and achieve remarkable quality. However, all of these user-      respondence [39, 40, 41], a recent trend is to use a deep
+guided methods require significant manual interactions and       neural network to learn the temporal propagation in a data-
+aesthetic skills to generate plausible colorful images, mak-     driven manner [26, 27, 28, 29]. These approaches generally
+ing them unsuitable for colorizing images massively.             achieve better quality. However, a common issue of these
+                                                                 video color propagation methods is that the color propaga-
+Exemplar-based Colorization. Another category of
+                                                                 tion will be problematic if it fails on a particular frame.
+work colorizes the grayscale images by transferring the
+                                                                 Moreover, these methods require a good colored frame to
+color from the reference image in a similar content. The
+                                                                 bootstrap, which can be challenging in some scenes, par-
+pioneering work [6] transfers the chromatic information to
+                                                                 ticularly when it is dynamic and with significant variations.
+the corresponding regions by matching the luminance and
+                                                                 By contrast, our work refers to an example reference image
+texture. In order to achieve a more accurate local transfer,
+                                                                 during the entire process, thus not relying solely on color
+various correspondence techniques have been proposed by
+                                                                 propagation from previous frames. It therefore yields more
+matching low-level hand-crafted features [7, 8, 9, 10, 11,
+                                                                 robust results, particularly for longer video clips.
+12, 13]. Still, these correspondence methods are not ro-
+bust to complex appearance variations of the same object
+because low-level features do not capture semantic infor-
+                                                                 3. Method
+mation. More recent works [33, 30] rely on the Deep Anal-        3.1. Overall framework
+ogy method [31] to establish the semantic correspondence
+and then refine the colorization by solving Markov random            We denote the grayscale video frame at time t as xlt ∈
+field model [33] or a neural network [30]. In those works,       RH×W ×1 , and the reference image as y lab ∈ RH×W ×3 .
+the correspondence and the color propagation are optimized       Here, l and ab represent the luminance and chrominance in
+independently, therefore visual artifacts tend to arise due to   LAB color space, respectively. In order to generate tempo-
+correspondence error. On the contrary, we unify the two          rally consistent videos, we let the network, denoted by GV ,
+stages within one network, which is trained end-to-end and       colorize video frames based on the history. Formally, we
+produces more coherent colorization results.                     formulate the colorization for the frame x̃lt to be conditional
+                                                                 on both the colorized last frame x̃lab
+                                                                                                    t−1 and the reference y
+                                                                                                                             lab
+                                                                                                                                 :
+Fully Automatic Colorization. With the advent of deep
+learning techniques, various fully automatic colorization                          x̃ab       l lab
+                                                                                     t = GV (xt |x̃t−1 , y
+                                                                                                           lab
+                                                                                                               )              (1)
+                                                                      the features of xlt and y ab . Formally, we compute a correla-
+                                                                      tion matrix M ∈ RHW ×HW whose elements characterize
+                                                                      the similarity of Fx at position i and Fy at j:
+
+                                                                                           (Fx (i) − µFx ) · (Fy (j) − µFy )
+                                                                             M(i, j) =                                          (3)
+                                                                                          kFx (i) − µFx k2 kFy (j) − µFy k2
+
+                                                                      where µFx and µFy represent mean feature vectors. We em-
+         𝑙𝑎𝑏
+        𝑥𝑡−2                          𝑙𝑎𝑏
+                                    𝑥෤𝑡−1                             pirically find such normalization makes the learning more
+                 𝑎𝑏
+               𝑊𝑡−1     𝑎𝑏
+                       𝑆𝑡−1                 𝑊𝑡𝑎𝑏 𝑆𝑡𝑎𝑏                 stable. Then we can warp the reference color y ab towards
+                                                                      xlt according to the correlation matrix. We propose to cal-
+                                                                      culate the weighted sum of y ab to approximate the color
+                                                                      sampling from y ab :
+                                                                                          X
+               𝑦 𝑙𝑎𝑏     𝑙
+                        𝑥𝑡−1                𝑦 𝑙𝑎𝑏   𝑥𝑡𝑙
+                                                                             W ab (i) =        softmax(M(i, j)/τ ) · y ab (j)   (4)
+                                                                                                  j
+                                                                                           j
+Figure 1. The framework of our video colorization network. The
+network consists of two subnets: correspondence subnet and col-       We set τ = 0.01 so that the row vector M(i, ·) approaches
+orization subnet. The colorization for the frame xlt is conditional
+                                                                      to one-hot vector and weighted color W ab approximates
+on the previous colorized frame xlt−1
+                                                                      selecting the pixel in the reference with largest similarity
+                                .
+                                                                      score. The resulting vector W ab serves as an aligned color
+   The pipeline for video colorization is shown in Figure 1.          reference to guide the colorization in the next step. Note
+We propose a two-stage network which consists of two sub-             that Equation 4 has a close relationship with the non-local
+nets - correspondence network N and colorization network              operator proposed by Wang et al. [43]. The major difference
+C. At time t, first N aligns the reference color y ab to xlt          is that the non-local operator computes the pairwise similar-
+based on their semantic correspondences, and yields two in-           ity within the same feature map so as to incorporate global
+termediate outputs: the warped color W ab and a confidence            information, whereas we compute the pairwise similarity
+map S measuring the correspondence reliability. Then C                between features of different images and use it to warp the
+uses the warped intermediate results along with the col-              corresponding color from the reference.
+orized last frame x̃lab               l
+                    t−1 to colorize x̃t . Thus, the network               Given that the color warping is not accurate everywhere,
+colorizes the video frames in sequence and Eq. 1 can be               we output the matching confidence map S indicating the
+expressed as:                                                         reliability of sampling the reference color for each position
+                                                                      i of xlt :
+               x̃ab     l       l
+                 t = C(xt , N (xt , y
+                                      lab
+                                          )|x̃lab
+                                              t−1 )            (2)
+                                                                                          S(i) = max M(i, j)                    (5)
+                                                                                                      j
+
+3.2. Network architecture                                                In summary, our correspondence network generates two
+                                                                      outputs: warped color W ab and confidence map S:
+  Figure 2 illustrates the two-stage network architecture.
+Next we describe these two sub networks.                                             (W ab , S) = N (xlt , y lab ; θN )         (6)
+Correspondence Subnet. We build the semantic cor-
+resondence between xlt and y ab using the deep features ex-           Colorization Subnet. The correspondence is not accu-
+tracted from the VGG19 [42] pretrained on image classifi-             rate everywhere, so we employ the colorization network C
+cation. In N , we extract the feature maps from layers of             which is parameterized by θC , to select the well-matched
+relu2 2, relu3 2, relu4 2 and relu5 2 for both xl and y ab .          colors and propagate them properly. The network receives
+The multi-layer feature maps are concatenated to form fea-            four inputs: the grayscale input xlt , the warped color map
+tures Φx , Φy ∈ RH×W ×C for xlt , y ab respectively. Features         W ab and the confidence map S, and the colorized previous
+Φx and Φy are fed into several residual blocks to better ex-          frame x̃lab
+                                                                              t−1 . Given these, this network outputs the predicted
+ploit the features from different layers, and the outputs are         color map x̃ab
+                                                                                   t for the current frame at t:
+reshaped into two feature vectors: Fx , Fy ∈ RHW ×C for
+xlt and y ab respectively. The residual blocks, parameterized                        x̃ab     l    ab     lab
+                                                                                       t = C(xt , W , S|x̃t−1 ; θC )            (7)
+by θN , share the same weights for xlt and y ab .
+    Given the feature representation, we can find dense cor-          Along with the luminance channel xlt , we obtain the col-
+respondence by calculating the pairwise similarity between            orized image x̃lab
+                                                                                     t , also denoted as x̃t .
+Figure 2. The detailed diagram of the proposed network. The correspondence subnet finds the correspondence of source image xlt and
+reference image y lab in the deep feature domain, and aligns the reference color accordingly. Based on the intermediate result of the
+correspondence map along with the last colorized frame, the colorization subnet predicts the color for the current frame.
+
+
+3.3. Loss                                                            where we set the bandwidth parameter h = 0.1 as a rec-
+                                                                     ommendation. The affinities Al (i, j) range within [0, 1] and
+   Our network is supposed to produce realistic video col-
+                                                                     measure the similarity of x̃t (i) and y(j) with the Lth layer
+orization without temporal flickering. Furthermore, the col-
+                                                                     features. Contrary to the backward matching in [45], we
+orization style should resemble the reference in the corre-
+                                                                     use forward matching where for each feature Φlx̃,i we find
+sponding regions. To accomplish these objectives, we im-
+pose the following losses.                                           the closest feature Φly,j in y. This is because some objects
+                                                                     in xlt may not exist in y. Consequently, the contextual loss
+Perceptual Loss. First, to encourage the output to be per-           is defined to maximize the affinities between the result and
+ceptually plausible, we adopt the perceptual loss [44] which         the reference:
+measures the semantic difference between the output x̃ and                                  "                                !#
+the ground truth image x:                                                           X                   1 X
+                                                                       Lcontext =       wL − log               max AL (i, j)    .
+                                                                                                      NL i j
+                     Lperc = kΦL     L 2
+                               x̃ − Φx k2                   (8)                      l
+                                                                                                                              (10)
+          L
+where Φ represent the feature maps extracted at the                  Here we use multiple feature maps: L = 2 to 5. NL denotes
+reluL 2 layer from the VGG19 network. Here we set                    the feature number of layer L. We set higher weights wL for
+L = 5 since the top layer captures mostly semantic in-               higher level features as the correspondence is proven more
+formation. This loss encourages the network to select the            reliable using the coarse-to-fine searching strategy [31].
+confident colors from W ab and propagate them properly.
+                                                                     Smoothness Loss. We introduce a smoothness loss to en-
+Contextual Loss. We introduce a contextual loss, to en-              courage spatial smoothness. We assume that neighboring
+courage colors in the output to be close to those in the refer-      pixels of x̃t should be similar if they have similar chromi-
+ence. The contextual loss is proposed in [45] to measure the         nance in the ground truth image xt . The smoothness loss is
+local feature similarity while considering the context of the        defined as the difference between the color of current pixel
+entire image, so it is suitable for transferring the color from      and the weighted color of its 8-connected neighborhoods:
+the semantically related regions. Our work is the first to                                                                     
+apply the contextual loss into exemplar-based colorization.
+                                                                                     1 X X c                 X
+The cosine distances dL (i, j) are first computed between              Lsmooth =                    x̃t (i) −      wi,j x̃ct (j)
+each pair of feature points ΦL             L                                        N
+                               x̃ (i) and Φy (j), and then nor-                        c∈{a,b} i              j∈N(i)
+malized as d˜ (i, j) = d (i, j)/(mink dL (i, k) + ),  =
+              L             L                                                                                                   (11)
+1e − 5. The pairwise affinities AL (i, j) between features
+are defined as:                                                      where wi,j is the WLS weight [46] which measures the
+                                                                     neighborhood correlations. This edge-aware weight helps
+              AL (i, j) = softmax(1 − d˜L (i, j)/h)         (9)      to produce edge-preserving colorization and alleviate color
+                             j                                       bleeding artifacts.
+Adversarial Loss. We also employ an adversarial loss to
+constrain the colorization video frames to remain realistic.
+Instead of using image discriminator, a video discrimina-
+tor is used to evaluate consecutive video frames. We as-
+sume that flickering and defective videos can be easily dis-
+                                                                         Figure 3. Augmented training images from ImageNet dataset.
+tinguished from real ones, so the colorization network can
+learn to generate coherent natural results during the adver-
+sarial training.                                                         where λ controls the relative importance of terms. With the
+   It is difficult to stabilize the adversarial training espe-           guidance of these losses, we successfully unify the corre-
+cially on a large-scale dataset like ImageNet. In this work              spondence and color propagation within a single network,
+we adopt the relativistic discriminator [47] which estimates             which learns to generate plausible results based on the ex-
+the extent in which the real frames (denoted as zt−1 and zt )            emplar image.
+look more realistic than the colorized ones x̃t−1 and x̃t . We
+adopt the least squares GAN in its relativistic format and
+                                                                         4. Implementation
+the loss for the generator G is defined as:
+                                                                         Network Structure. The correspondence network in-
+     LG
+      adv = E(x̃t−1 ,x̃t )∼Px̃ [(D(x̃t−1 , x̃t )                         volves 4 residual blocks each with 2 conv layers. The col-
+               − E(zt−1 zt )∼Pz D(zt−1 , zt ) − 1)2 ]                    orization subnet adopts an auto-encoder structure with skip-
+                                                                 (12)    connections to reuse the low-level features. There are 3 con-
+               + E(zt−1 zt )∼Pz [(D(zt−1 , zt )
+                                                                         volutional blocks in the contractive encoder and 3 convolu-
+               − E(x̃t−1 ,x̃t )∼Px̃ D(x̃t−1 , x̃t ) + 1)2 ]              tional blocks in the decoder which recovers the resolution;
+The relative discriminator loss can be defined in a similar              each convolutional block contains 2∼3 conv layers. The
+way. From our experiments, this GAN is better to stabilize               tanh serves as the last layer to bound the chrominance out-
+training than a standard GAN.                                            put within the color space. The video discriminator consists
+                                                                         of 7 conv layers where the first six layers halve the input
+Temporal Consistency Loss. To efficiently consider tem-
+                                                                         resolution progressively. Also, we insert the self-attention
+poral coherency, we also impose a temporal consistency
+                                                                         block [49] after the second conv layer to let the discrimi-
+loss [48] which explicitly penalizes the color change along
+                                                                         nator examine the global consistency. We use instance nor-
+the flow trajectory:
+                                                                         malization since colorization should not be affected by the
+  Ltemporal = kmt−1          Wt−1,t (x̃ab
+                                       t−1 ) − mt−1           x̃ab
+                                                                t k
+                                                                         samples in the same batch. To further improve training sta-
+                                                                  (13)   bility we apply spectral normalization [50] on both genera-
+                                                                         tor and discriminator as suggested in [49].
+where Wt−1,t is the forward flow from the last frame xt−1
+to xt and mt−1 is the binary mask which excludes the oc-
+clusion, and represents the Hadamard product.                            Training. In order to cover a wide range of scenes, we use
+                                                                         multiple datasets for training. First, we collect 1052 videos
+L1 Loss. With the above loss functions, the network can                  from Videvo stock [51] which mainly contains animals and
+already generate high quality plausible colorized results                landscapes. Furthermore, we include more portraits videos
+given a customized reference. Still, we want the network                 using the Hollywood2 dataset [52]. We filter out the videos
+degenerate to the case where the reference comes from the                that are either too dark or too faded in color, leaving 768
+same scene as the video frames. This is a common case for                videos for training. For each video clip we provide refer-
+video colorization applications. In this case, we have the               ence candidates by inquiring the five most similar images
+ground truth of the predicted frame, so add one more L1                  from the corresponding class in the ImageNet dataset. We
+loss term to measure the color difference between output x̃t             extract 25 frames from each video and use FlowNet2 [53] to
+and the ground truth xt :                                                compute the optical flow required for the temporal consis-
+                                                                         tency loss and use the method [54] for the occlusion mask.
+                     LL1 = kx̃ab   ab
+                              t − xt k 1                         (14)    To further expand the data category, we include images in
+                                                                         the ImageNet and apply random geometric distortion and
+Objective Function. Combining all the above losses, and                  luminance noises to generate augmented video frames as
+the overall objective we aim to optimize is:                             shown in Figure 3. Thus, we get 70k augmented videos in
+                                                                         diverse categories. To suit the standard aspect ratio 16:9, we
+ LI =λperc Lperc + λcontext Lcontext + λsmooth Lsmooth                   crop all the training images to 384 × 216. We occasionally
+       + λadv Ladv + λtemporal Ltemporal + λL1 LL1                       provide the reference which is the ground truth image itself
+                                                                 (15)    but insert Gaussian noise, or feature noise to the VGG19
+     Input images     Warped color image     Colorized result                   Top-5      Top-1       FID      Colorful    Flicker
+                                                                                Acc(%)     Acc(%)
+                                                                       GT        90.27      71.19      0.00      19.1        5.22
+                                                                       [15]      85.03      62.94      7.04      11.17     7.19/5.69+
+                                                                       [16]      84.76      62.53      7.26      10.47     6.76/5.42+
+                                                                       [17]      83.88      60.34      8.38      20.16     7.93/5.89+
+                                                                       [30]      85.08      64.05      4.78      15.63       NA
+                                                                       Ours      85.82      64.64      4.02      17.90       5.84
+                                                                    Table 1. Comparison with image and per-frame video colorization
+                                                                    methods (image test dataset: ImageNet 10k and video test dataset:
+                                                                    Videvo.)
+
+                                                                    appears washed out and unrealistic. This is because color
+                                                                    warping is not accurate and the final output becomes the lo-
+Figure 4. First row: nearest neighbor matching. Second row:
+with learning parameters in the correspondence network. The first
+                                                                    cal color average of the warping colors. In comparison, our
+columns are the grayscale image and reference image respectively.   full model produces vivid colorization with fewer artifacts.
+
+                                                                    5.2. Comparisons
+features before feeding them into the correspondence net-
+work. We deliberately cripple the color matching during             Comparison with Image Colorization. We compare our
+training, so the colorization network better learns the color       method against recent learning based image colorization
+propagation even when the correspondence is inaccurate.             methods both quantitatively and qualitatively. The base-
+    We set λperc = 0.001, λcontext = 0.2, λsmooth = 5.0,            line methods include three automatic colorization methods
+λadv = 0.2, λf low = 0.02 and λL1 = 2.0. We use a                   (Iizuka et al. [15], Larsson et al. [16] and Zhang et al. [17])
+learning rate of 2 × 10−4 for both generator and discrim-           and one exemplar based method (He and Chen et al. [30])
+inator without any decay schedule and train the network             since these methods are regarded as state-of-the-art.
+using the AMSGrad solver with parameters β1 = 0.5 and                   For the quantitative comparison, we test these methods
+β2 = 0.999. We train the network for 10 epochs with a               on 10k subset of the ImageNet dataset, as shown in Table 1.
+batch size of 40 pairs of video frames.                             For exemplar based methods, we take the Top-1 recommen-
+                                                                    dation from ImageNet as the reference. First, we measure
+5. Experiments                                                      the classification accuracy using the VGG19 pre-trained on
+                                                                    color images. Our method gives the best Top-5 and Top-1
+   In this section, we first study the effectiveness of indi-       class accuracy, indicating that our method produces seman-
+vidual components in our method. Then, we compare our               tically meaningful results. Second, we employ the Fréchet
+method with state-of-the-art approaches.                            Inception Distance (FID) [55] to measure the semantic dis-
+                                                                    tance between the colorized output and the realistic natural
+5.1. Ablation Studies                                               images. Our method achieves the lowest FID, showing that
+Correspondence Learning. To demonstrate the impor-                  our method provides the most realistic results. In addition,
+tance of learning parameters in the correspondence subnet,          we measure the colorfulness using the psychophysics metric
+we compare our method with nearest neighbor (NN) match-             from [56] due to the fact that the users usually prefer col-
+ing, in which each feature point of the input image will be         orful images. Table 1 shows that Zhang et al.’s work [17]
+matched to the nearest neighbor of the reference feature.           produces the most vivid color since it encourages rare col-
+Figure 4 shows that our learning-based method matches               ors in the loss function; however their method tends to pro-
+mostly correct colors from the reference and eases color            duce visual artifacts, which are also reflected in FID score
+propagation for the colorization subnet.                            and the user study. Overall, the results of our method,
+                                                                    though slightly less vibrant, exhibit similar colorfulness to
+Analysis of Loss Functions. We ablate the loss functions            the ground truth. The qualitative comparison (in Figure 6)
+individually and evaluate their importance, as shown in Fig-        also indicates that our method produces the most realistic,
+ure 5. When we remove Lperc , the colorization fully adopts         vibrant colorization results.
+the color from the reference, but tends to produce more ar-
+tifacts since there is no loss function to constrain the output     Comparison with Automatic Video Colorization. In
+to be semantically similar to the input. When we remove             this experiment, we test video colorization on 116 video
+Lcontext , the output does not resemble the reference style.        clips collected from Videvo. We apply the learning based
+When Lsmooth is ablated, colors may not be fully propa-             methods for video colorization. It is too costly to use the
+gated to the whole coherent region. Without Ladv , the color        method in [30] (90s/frame compared to 0.61s/frame in our
+        Input image                                 Reference                                w/o Lperc                  w/o Lcontext           w/o Lsmooth         w/o Ladv            Full
+
+
+
+
+        Figure 5. Ablation study for different loss functions. Please refer to the supplementary material for the quantitative comparisons.
+
+             Input                                Reference                                       Ours                          [30]               [15]              [16]              [17]
+
+
+
+
+                                                                   Figure 6. Comparison with image colorization with state-of-the-art methods.
+
+        38
+                                                                                                                                       method), so we exclude it in this comparison. The quan-
+                                                                                                            Ours w/ L1
+                                                                                                            Ours w/o L1                titative comparison is included in Table 1. We also ap-
+        34                                                                                                  Optical flow               ply the method proposed in [22] which post-processes per-
+                                                                                                            STN
+                                                                                                            VPN
+                                                                                                                                       frame colorized videos and generates temporally consistent
+                                                                                                                                       results. We denote these post-processed outputs with ‘+’ in
+ PSNR
+
+
+
+
+        30
+
+                                                                                                                                       Table 1. We measure the temporal stability using Eq. 13
+        26                                                                                                                             averaged over all adjacent frame pairs in the results. A
+                                                                                                                                       smaller temporal error represents less flickering. The post-
+        22                                                                                                                             processing method [22] significantly reduces the temporal
+         0               5               10               15              20         25
+                                                                                                                                       flickering while our method produces a comparably stable
+                                         Frame number                                                                                  result. However, their method [22] degrades the visual qual-
+Figure 7. Quantitative comparison with video color propagation.                                                                        ity since the temporal filtering introduces blurriness. As
+                                                                                                                                       shown in the example in Figure 10, our method exhibits vi-
+               Video Colorization (%)                                                        Video Propagation (%)                     brant colors in each frame with significantly fewer artifacts
+Ours                 50.66                19.16      11.81        18.37
+                                                                                                                                       compared to other methods. Meanwhile, the successively
+                                                                           Ours                     79.67           16.673.66
+                                                                                                                                       colorized frames demonstrate good temporal consistency.
+ [17]    14.25       17.94       26.12                    41.69
+                                                                               VPN   7    17.33             75.67
+ [15]    13.09        28.53               35.86                22.51
+                                                                                                                                       Comparison with Color Propagation Methods. In or-
+ [16]        21.96            34.39               26.19           17.46
+                                                                               STN   13.33             66           20.67
+                                                                                                                                       der to show that our method can degenerate to the case
+                 Top 1        Top 2       Top 3            Top 4                              Top 1    Top 2    Top 3                  where the reference is a colored frame for the video it-
+                                      Figure 8. User study results.                                                                    self, we compare it with two recent color propagation meth-
+                                                                                                                                       ods: VPN [26] and STN [28]. We also include optical flow
+                                                                                                                                       based color propagation as a baseline. Figure 7 shows the
+                                                                                                                                       PSNR curve with frame propagation tested on the DAVIS
+                         T =0                          T = 15                 T = 30                       T = 45
+Ground truth
+VPN
+STN
+Ours
+
+
+
+
+Figure 9. Comparison with video color propagation. With a given color frame as start, colors are propagated to the succeeding video
+frames. While other methods purely rely on color propagation, our method takes the initial color frame as a reference and is able to
+propagate colors for longer interval.
+
+
+                                                                          tion: Larsson et al. [16], Zhang et al. [17] and Iizuka et
+[16]
+
+
+
+
+                                                                          al. [15]. We used 19 videos randomly selected from the
+                                                                          Videvo test dataset. For each video, we ask the user to rank
+                                                                          the results generated by the four methods in terms of tem-
+                                                                          poral consistency and visual photorealism. Figure 8 (left)
+[15]
+
+
+
+
+                                                                          shows the results based on the feedback from 20 users. Our
+                                                                          approach is 50.66% more likely to be chosen as the 1st-
+                                                                          rank result. We also compare against two video propagation
+                                                                          methods: VPN [26] and STN [28] on 15 randomly selected
+[17]
+
+
+
+
+                                                                          videos from the DAVIS test dataset. For a fair compari-
+                                                                          son, we initialize all three methods with the same coloriza-
+                                                                          tion result of the first frame (using the ground truth). Fig-
+Ours
+
+
+
+
+                                                                          ure 8 (right) shows the survey results. Again, our method
+                                                                          achieves the highest 1st-rank percentage at 79.67%.
+
+               Figure 10. Comparison with automatic video colorization.   6. Conclusion
+                                                                             In this work, we propose the first exemplar-based video
+dataset [57]. Optical flow based methods provides the high-               colorization algorithm. We unify the semantic correspon-
+est PSNR in the initial frames but deteriorates significantly             dence and colorization into a single network, training it end-
+thereafter. The methods STN and VPN also suffer from                      to-end. Our method produces temporal consistent video
+PNSR degradation. Our method with L1 loss attains a most                  colorization with realistic effects. Readers could refer to
+stable curve, showing the capability for propagating to more              our supplementary material for more quantitative results.
+frames.
+                                                                          Acknowledgements: This work was partly supported by
+User Studies. We first compare our video colorization                     Hong Kong GRF Grant No. 16208814 and CityU of Hong
+with three methods of per-frame automatic video coloriza-                 Kong Startup Grant No. 7200607/CS.
+References                                                             [16] G. Larsson, M. Maire, and G. Shakhnarovich, “Learning rep-
+                                                                            resentations for automatic colorization,” in European Con-
+ [1] A. Levin, D. Lischinski, and Y. Weiss, “Colorization us-               ference on Computer Vision, pp. 577–593, Springer, 2016.
+     ing optimization,” in ACM transactions on graphics (TOG),              1, 2, 6, 7, 8, 14
+     vol. 23, pp. 689–694, ACM, 2004. 1, 2
+                                                                       [17] R. Zhang, P. Isola, and A. A. Efros, “Colorful image col-
+ [2] L. Yatziv and G. Sapiro, “Fast image and video colorization
+                                                                            orization,” in European Conference on Computer Vision,
+     using chrominance blending,” 2004. 1, 2
+                                                                            pp. 649–666, Springer, 2016. 1, 2, 6, 7, 8, 14
+ [3] Y.-C. Huang, Y.-S. Tung, J.-C. Chen, S.-W. Wang, and J.-
+     L. Wu, “An adaptive edge detection based colorization algo-       [18] A. Deshpande, J. Rock, and D. Forsyth, “Learning large-
+     rithm and its applications,” in Proceedings of the 13th annual         scale automatic image colorization,” in Proceedings of
+     ACM international conference on Multimedia, pp. 351–354,               the IEEE International Conference on Computer Vision,
+     ACM, 2005. 1, 2                                                        pp. 567–575, 2015. 1, 2
+ [4] Y. Qu, T.-T. Wong, and P.-A. Heng, “Manga colorization,” in       [19] J. Zhao, L. Liu, C. G. Snoek, J. Han, and L. Shao, “Pixel-
+     ACM Transactions on Graphics (TOG), vol. 25, pp. 1214–                 level semantics guided image colorization,” arXiv preprint
+     1220, ACM, 2006. 1, 2                                                  arXiv:1808.01597, 2018. 1, 2
+ [5] Q. Luan, F. Wen, D. Cohen-Or, L. Liang, Y.-Q. Xu, and H.-         [20] F. Baldassarre, D. G. Morı́n, and L. Rodés-Guirao, “Deep
+     Y. Shum, “Natural image colorization,” in Proceedings of               koalarization: Image colorization using cnns and inception-
+     the 18th Eurographics conference on Rendering Techniques,              resnet-v2,” arXiv preprint arXiv:1712.03400, 2017. 1, 2
+     pp. 309–320, Eurographics Association, 2007. 1, 2
+                                                                       [21] N. Bonneel, J. Tompkin, K. Sunkavalli, D. Sun, S. Paris, and
+ [6] T. Welsh, M. Ashikhmin, and K. Mueller, “Transferring                  H. Pfister, “Blind video temporal consistency,” ACM Trans-
+     color to greyscale images,” in ACM Transactions on Graph-              actions on Graphics (TOG), vol. 34, no. 6, p. 196, 2015. 1,
+     ics (TOG), vol. 21, pp. 277–280, ACM, 2002. 1, 2                       2
+ [7] A. Bugeau, V.-T. Ta, and N. Papadakis, “Variational
+                                                                       [22] W.-S. Lai, J.-B. Huang, O. Wang, E. Shechtman, E. Yumer,
+     exemplar-based image colorization,” IEEE Transactions on
+                                                                            and M.-H. Yang, “Learning blind video temporal consis-
+     Image Processing, vol. 23, no. 1, pp. 298–307, 2014. 1, 2
+                                                                            tency,” arXiv preprint arXiv:1808.00449, 2018. 1, 2, 7
+ [8] X. Liu, L. Wan, Y. Qu, T.-T. Wong, S. Lin, C.-S. Leung, and
+     P.-A. Heng, “Intrinsic colorization,” in ACM Transactions on      [23] B. Sheng, H. Sun, M. Magnor, and P. Li, “Video colorization
+     Graphics (TOG), vol. 27, p. 152, ACM, 2008. 1, 2                       using parallel optimization in feature space,” IEEE Transac-
+                                                                            tions on Circuits and Systems for Video Technology, vol. 24,
+ [9] A. Y.-S. Chia, S. Zhuo, R. K. Gupta, Y.-W. Tai, S.-Y. Cho,
+                                                                            no. 3, pp. 407–417, 2014. 1, 2
+     P. Tan, and S. Lin, “Semantic colorization with internet im-
+     ages,” in ACM Transactions on Graphics (TOG), vol. 30,            [24] P. Doğan, T. O. Aydın, N. Stefanoski, and A. Smolic, “Key-
+     p. 156, ACM, 2011. 1, 2                                                frame based spatiotemporal scribble propagation,” in Pro-
+[10] R. K. Gupta, A. Y.-S. Chia, D. Rajan, E. S. Ng, and H. Zhiy-           ceedings of the Eurographics Workshop on Intelligent Cin-
+     ong, “Image colorization using similar images,” in Proceed-            ematography and Editing, pp. 13–20, Eurographics Associ-
+     ings of the 20th ACM international conference on Multime-              ation, 2015. 1, 2
+     dia, pp. 369–378, ACM, 2012. 1, 2                                 [25] S. Paul, S. Bhattacharya, and S. Gupta, “Spatiotemporal
+[11] G. Charpiat, M. Hofmann, and B. Schölkopf, “Automatic im-             colorization of video using 3d steerable pyramids,” IEEE
+     age colorization via multimodal predictions,” in European              Transactions on Circuits and Systems for Video Technology,
+     conference on computer vision, pp. 126–139, Springer, 2008.            vol. 27, no. 8, pp. 1605–1619, 2017. 1, 2
+     1, 2                                                              [26] V. Jampani, R. Gadde, and P. V. Gehler, “Video propagation
+[12] R. Ironi, D. Cohen-Or, and D. Lischinski, “Colorization by             networks,” in Proc. CVPR, vol. 6, p. 7, 2017. 1, 2, 7, 8, 14
+     example.,” in Rendering Techniques, pp. 201–210, Citeseer,
+                                                                       [27] C. Vondrick, A. Shrivastava, A. Fathi, S. Guadarrama, and
+     2005. 1, 2
+                                                                            K. Murphy, “Tracking emerges by colorizing videos,” in
+[13] Y.-W. Tai, J.-Y. Jia, and C.-K. Tang, “Local color transfer via        Proc. ECCV, 2018. 1, 2
+     probabilistic segmentation by expectation-maximization,” in
+     IEEE Conference on Computer Vision & Pattern Recognition          [28] S. Liu, G. Zhong, S. De Mello, J. Gu, V. Jampani, M.-H.
+     (CVPR), 2005. 1, 2                                                     Yang, and J. Kautz, “Switchable temporal propagation net-
+                                                                            work,” arXiv preprint arXiv:1804.08758, 2018. 1, 2, 7, 8,
+[14] Z. Cheng, Q. Yang, and B. Sheng, “Deep colorization,” in               14
+     Proceedings of the IEEE International Conference on Com-
+     puter Vision, pp. 415–423, 2015. 1, 2                             [29] S. Meyer, V. Cornillère, A. Djelouah, C. Schroers, and
+                                                                            M. Gross, “Deep video color propagation,” arXiv preprint
+[15] S. Iizuka, E. Simo-Serra, and H. Ishikawa, “Let there be
+                                                                            arXiv:1808.03232, 2018. 1, 2
+     color!: joint end-to-end learning of global and local im-
+     age priors for automatic image colorization with simultane-       [30] M. He, D. Chen, J. Liao, P. V. Sander, and L. Yuan, “Deep
+     ous classification,” ACM Transactions on Graphics (TOG),               exemplar-based colorization,” ACM Transactions on Graph-
+     vol. 35, no. 4, p. 110, 2016. 1, 2, 6, 7, 8, 14                        ics (TOG), vol. 37, no. 4, p. 47, 2018. 1, 2, 6, 7
+[31] J. Liao, Y. Yao, L. Yuan, G. Hua, and S. B. Kang, “Visual at-   [47] A. Jolicoeur-Martineau, “The relativistic discriminator: a
+     tribute transfer through deep image analogy,” arXiv preprint         key element missing from standard gan,” arXiv preprint
+     arXiv:1705.01088, 2017. 1, 2, 4                                      arXiv:1807.00734, 2018. 5
+[32] R. Zhang, J.-Y. Zhu, P. Isola, X. Geng, A. S. Lin, T. Yu,       [48] D. Chen, J. Liao, L. Yuan, N. Yu, and G. Hua, “Coherent
+     and A. A. Efros, “Real-time user-guided image colorization           online video style transfer,” in Proceedings of the IEEE In-
+     with learned deep priors,” arXiv preprint arXiv:1705.02999,          ternational Conference on Computer Vision, pp. 1105–1114,
+     2017. 2, 11                                                          2017. 5
+[33] M. He, J. Liao, L. Yuan, and P. V. Sander, “Neural color        [49] H. Zhang, I. Goodfellow, D. Metaxas, and A. Odena, “Self-
+     transfer between images,” arXiv preprint arXiv:1710.00756,           attention generative adversarial networks,” arXiv preprint
+     2017. 2                                                              arXiv:1805.08318, 2018. 5
+[34] P. Isola, J.-Y. Zhu, T. Zhou, and A. A. Efros, “Image-          [50] T. Miyato, T. Kataoka, M. Koyama, and Y. Yoshida, “Spec-
+     to-image translation with conditional adversarial networks,”         tral normalization for generative adversarial networks,”
+     arXiv preprint, 2017. 2                                              arXiv preprint arXiv:1802.05957, 2018. 5
+[35] A. Deshpande, J. Lu, M.-C. Yeh, M. J. Chong, and D. A.          [51] “Videvo.” https://www.videvo.net/. 5
+     Forsyth, “Learning diverse image colorization.,” in CVPR,
+     pp. 2877–2885, 2017. 2                                          [52] M. Marszałek, I. Laptev, and C. Schmid, “Actions in con-
+                                                                          text,” in IEEE Conference on Computer Vision & Pattern
+[36] S. Messaoud, D. Forsyth, and A. G. Schwing, “Struc-                  Recognition, 2009. 5
+     tural consistency and controllability for diverse coloriza-
+     tion,” arXiv preprint arXiv:1809.02129, 2018. 2                 [53] E. Ilg, N. Mayer, T. Saikia, M. Keuper, A. Dosovitskiy, and
+                                                                          T. Brox, “Flownet 2.0: Evolution of optical flow estimation
+[37] S. Guadarrama, R. Dahl, D. Bieber, M. Norouzi, J. Shlens,
+                                                                          with deep networks,” in IEEE conference on computer vision
+     and K. Murphy, “Pixcolor: Pixel recursive colorization,”
+                                                                          and pattern recognition (CVPR), vol. 2, p. 6, 2017. 5
+     arXiv preprint arXiv:1705.07208, 2017. 2
+                                                                     [54] M. Ruder, A. Dosovitskiy, and T. Brox, “Artistic style trans-
+[38] A. Royer, A. Kolesnikov, and C. H. Lampert, “Probabilistic
+                                                                          fer for videos,” in German Conference on Pattern Recogni-
+     image colorization,” arXiv preprint arXiv:1705.04258, 2017.
+                                                                          tion, pp. 26–36, Springer, 2016. 5
+     2
+                                                                     [55] M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and
+[39] V. G. Jacob and S. Gupta, “Colorization of grayscale images
+                                                                          S. Hochreiter, “Gans trained by a two time-scale update rule
+     and videos using a semiautomatic approach,” in Image Pro-
+                                                                          converge to a local nash equilibrium,” in Advances in Neural
+     cessing (ICIP), 2009 16th IEEE International Conference
+                                                                          Information Processing Systems, pp. 6626–6637, 2017. 6
+     on, pp. 1653–1656, IEEE, 2009. 2
+[40] N. Ben-Zrihem and L. Zelnik-Manor, “Approximate nearest         [56] D. Hasler and S. E. Suesstrunk, “Measuring colorfulness in
+     neighbor fields in video,” in Proceedings of the IEEE Confer-        natural images,” in Human vision and electronic imaging
+     ence on Computer Vision and Pattern Recognition, pp. 5233–           VIII, vol. 5007, pp. 87–96, International Society for Optics
+     5242, 2015. 2                                                        and Photonics, 2003. 6
+
+[41] S. Xia, J. Liu, Y. Fang, W. Yang, and Z. Guo, “Robust and au-   [57] F. Perazzi, J. Pont-Tuset, B. McWilliams, L. Van Gool,
+     tomatic video colorization via multiframe reordering refine-         M. Gross, and A. Sorkine-Hornung, “A benchmark dataset
+     ment,” in Image Processing (ICIP), 2016 IEEE International           and evaluation methodology for video object segmentation,”
+     Conference on, pp. 4017–4021, IEEE, 2016. 2                          in Proceedings of the IEEE Conference on Computer Vision
+                                                                          and Pattern Recognition, pp. 724–732, 2016. 8
+[42] K. Simonyan and A. Zisserman, “Very deep convolutional
+     networks for large-scale image recognition,” arXiv preprint
+     arXiv:1409.1556, 2014. 3
+[43] X. Wang, R. Girshick, A. Gupta, and K. He, “Non-local
+     neural networks,” arXiv preprint arXiv:1711.07971, vol. 10,
+     2017. 3
+[44] J. Johnson, A. Alahi, and L. Fei-Fei, “Perceptual losses for
+     real-time style transfer and super-resolution,” in European
+     Conference on Computer Vision, pp. 694–711, Springer,
+     2016. 4
+[45] R. Mechrez, I. Talmi, and L. Zelnik-Manor, “The contextual
+     loss for image transformation with non-aligned data,” arXiv
+     preprint arXiv:1803.02077, 2018. 4
+[46] Z. Farbman, R. Fattal, D. Lischinski, and R. Szeliski, “Edge-
+     preserving decompositions for multi-scale tone and detail
+     manipulation,” in ACM Transactions on Graphics (TOG),
+     vol. 27, p. 67, ACM, 2008. 4
+Appendix A. Details of network architecture
+   The overall network consists of two sub-modules: the correspondence subnet and the colorization subnet. The correspon-
+dence network receives the VGG features for both input image and the reference image. The multi-level features are fused
+through multiple residual blocks for the two images, then the warped reference color and the similarity map can be calculated
+from the correlation matrix using the features from two images. We use reflective padding to reduce the boundary artifact
+and employ PReLU as activation function within the residual blocks. Instance normalization is used after each convolutional
+layer. The architecture of the correspondence subnet is detailed in Table A.
+
+                            input image                                                       reference image
+       relu2-2           relu3-2       relu4-2         relu5-2            relu2-2            relu3-2       relu4-2      relu5-2
+      conv, 128         conv, 128     conv, 256      conv up, 256        conv, 128          conv, 128     conv, 256   conv up, 256
+  conv, stride 2, 256   conv, 256 conv up, 256       conv up, 256    conv, stride 2, 256    conv, 256 conv up, 256    conv up, 256
+                            concatenate                                                         concatenate
+                           Resblock, 256                                                       Resblock, 256
+                           Resblock, 256                                                       Resblock, 256
+                           Resblock, 256                                                       Resblock, 256
+                                                          correlation matrix
+                                                               softmax
+                                                   color warping & similarity map
+                                         Table 2. The architecture of correspondence subnet.
+
+    The colorization subnet receives four inputs - the luminance of the current frame xlt , the warped reference color W ab , the
+similarity map S and the colorized last frame x̃abt−1 . We adopt an architecture similar as [32], which is an auto-encoder with
+skip-connections to reuse the low-level features. The encoder hierarchically captures the multi-level features and the decode
+predicts the chrominance of the current frame by utilizing the multi-level features. The network consists of several convo-
+lutional block, each of them containing 2∼3 convolutional layers. Still, we add instance normalize after each convolutional
+block. At the bottleneck, we also introduce local skip connections in addition to the global skip connections between the
+encoder and decoder, which helps ease the gradient flow within the network. The structure details are shown in Table 3.
+    We train a discriminator network in an adversarial manner. The structure of the discriminator is shown in Table 4. To take
+the global information into account, we insert the self-attention layer at the second layer of the discriminator. At the start of
+the training, we first exclude the adversarial loss since the colorized images can be easily identified to be fake. After training
+several epochs, we include the adversarial loss and the colorized result become more vivid and realistic.
+
+                         current frame xt , warped color W ab , similarity map S and colorized last frame xab
+                                                                                                           t−1
+                         conv block1                         conv*2, channel=64, downscale 1/2
+                         conv block2                        conv*2, channel=128, downscale 1/2
+                         conv block3                        conv*3, channel=256, downscale 1/2
+                        Residual block1                            conv*3, channel=512
+                        Residual block2                            conv*3, channel=512
+                        Residual block3                            conv*3, channel=512
+                         conv block 7       skip connection from conv block 3, conv*3, channel=256, upscale x2
+                         conv block 8       skip connection from conv block 2, conv*2, channel=128, upscale x2
+                         conv block 9        skip connection from conv block 1, conv*2, channel=64, upscale x2
+                             conv                                    conv*1, channel=2
+                             tanh
+                                          Table 3. The architecture of the colorization subnet.
+
+
+
+Appendix B. Multimodal colorization
+   Our method allows users to customize the colorization result by providing a reference. Figure 11-14 shows more exam-
+ples. Our methods demonstrates realistic quality by properly propagating the colors from the corresponding regions in the
+reference.
+                                                  video frames {x̃t , x̃t−1 }
+                                            conv, kernel=4, stride=2, channel=64
+                                                        self-attention
+                                            conv, kernel=4, stride=2, channel=64
+                                           conv, kernel=4, stride=2, channel=128
+                                           conv, kernel=4, stride=2, channel=256
+                                           conv, kernel=4, stride=2, channel=512
+                                          conv, kernel=4, stride=2, channel=1024
+                                                 conv, kernel=3, channel=1
+                                                      average pooling
+                                               Table 4. The discriminator architecture
+
+          ground truth             reference                   result                    reference         result
+
+
+
+
+                               Figure 11. Multi-modal colorization according to the user reference.
+
+          ground truth             reference                   result                    reference         result
+
+
+
+
+                               Figure 12. Multi-modal colorization according to the user reference.
+
+
+Appendix C. Colorization on legacy video
+  Though our model is trained on imagenet and downloaded vidoes, it can colorize real legacy videos with impressive
+quality as well. As shown in Fig. 15, our method revives the legacy videos with vivid color faithfully to the given reference.
+          ground truth            reference                    result                   reference        result
+
+
+
+
+                               Figure 13. Multi-modal colorization according to the user reference.
+
+
+          ground truth            reference                    result                   reference        result
+
+
+
+
+                               Figure 14. Multi-modal colorization according to the user reference.
+
+
+                                          Table 5. Quantitative result for ablation study.
+                                                 Top-5 Acc(%) Top-1 Acc(%) FID Colorful
+                                  w/o Lsmooth        85.28        64.48    4.12 17.12
+                                  w/o Lperc          83.96        63.29    5.23 18.44
+                                  w/o Lcontext       84.67        62.96    6.06 18.94
+                                  w/o Ladv           86.30        65.46    4.33 14.93
+                                  Full               85.82        64.64    4.02 17.90
+
+
+
+
+Appendix D. Quantitative ablation study
+   The quantitative results are provided in Table 5. The full model achieves the best perceptual quality with the lowest FID
+score. Ladv greatly improves the saturation though it sacrifices the recognition accuracy by a small amount. Note that the
+effects of Lperc and Lcontext are contradictory (Lperc → input semantics, Lcontext → reference style), so the result using
+the full model is slightly less saturated.
+                   legacy video frame                        reference                               output
+
+
+
+
+                                              Figure 15. Colorization on legacy videos.
+
+
+Appendix E. User study
+    We conduct two user studies: one to measure the video colorization quality and another for video propagation. For the
+first study, we first compare our video colorization with three methods of per-frame automatic video colorization: Larsson
+et al. [16], Zhang et al. [17] and Iizuka et al. [15]. We use 19 videos randomly selected from the video test dataset. For
+each video, we ask the user to rank the results generated by these four methods in terms of temporal consistency and visual
+photorealism. Table 6 shows details of the user study result on this task. Our approach is 50.66% more likely to be chosen as
+the 1st-rank result which significantly outperforms all three in terms of average rank: 1.98 ± 1.36 vs. 2.39 ± 1.03 for [16],
+2.68 ± 0.93 for [15], and 2.95 ± 1.16 for [17].
+    In the second study, we compare against two video propagation methods: VPN [26] and STN [28] on 15 randomly selected
+videos from the DAVIS test dataset. For a fair comparison, we initialize all three methods with the same colorization result of
+the first frame (using the ground truth video). Users are then asked to rank these results with the same evaluation criteria as in
+the first study. Table 7 shows these results. Again, our method achieves the highest 1st-rank percentage at 79.67%. Overall,
+it achieves the highest average rank: 1.24 ± 0.156 vs. 2.07 ± 0.33 for STN, and 2.69 ± 0.36 for VPN.
+    In summary, users prefer the quality of our video colorization methods than other state-of-the-art methods in both cases.
+
+                                            Larsson et al. Iizuka et al. Zhang et al. Ours
+                                     Top1       0.152          0.13         0.14      0.51
+                                     Top2        0.34         0.159         0.18      0.19
+                                     Top3       0.156          0.36        0.156      0.12
+                                     Top4        0.17         0.153         0.42      0.18
+                                   Avg. rank 2.39±1.03 2.68±0.93 2.95±1.16 1.98±1.36
+                           Table 6. User study result on comparison with the automatic video colorization
+
+
+                                                        STN       VPN       Ours
+                                             Top1        0.13     0.07       0.8
+                                             Top2        0.66     0.17       0.17
+                                             Top3       0.151     0.76       0.05
+                                           Avg. rank 2.07±0.33 2.69±0.36 1.24±0.156
+                              Table 7. User study result on comparison with the video color propagation
+
+
+Appendix F. Failure case
+   During the training we constrain the temporal consistency of adjacent two frames. However, our method may suffer from
+long-term temporal inconsistency. As shown in Figure 16 the object color gradually changes due to the mismatch of the
+correspondence. This is because we find the dense correspondence frame by frame and only consider the temporal effect
+within the colorization subnet. To deal with this issue, the temporal consistency must be incorporated as well when finding
+the dense correspondence. We leave this work for future exploration.
+
+
+
+
+Figure 16. Limitation: our method cannot assure long-term temporal consistency. The color of the train gradually changes (from red to
+blue and back to red) as the matching error accumulates.
+

@@ -1,0 +1,813 @@
+Skip to main content
+Veo 3 Guide: Prompts, Audio & Google Flow (2026)
+JESI WICKS
+·
+Veo 3
+☀️
+Light mode
+What It Is
+How It Thinks
+Your Toolkit
+The Playbook
+Reality Check
+FAQ
+Veo 3
+The AI video model that sounds like a movie
+Google DeepMind
+Native Audio
+8-sec clips
+Google Flow + Gemini
+Veo 3.1 is Google DeepMind's AI video generation model - the first to generate dialogue, sound effects, and ambient audio in the same pass as the visuals, and still the leader on synchronized spoken dialogue and lip-sync. Every clip comes back with audio already in it. This guide covers how it works, how to prompt it, how to access it through Google Flow and the Gemini app, what it costs, and how it fits alongside the other top models.
+🎬
+Start Here
+How It Thinks
+Why audio and video generate together - and what Google Flow adds on top
+🛠
+Inputs & Access
+Your Toolkit
+Where to access it, what it costs, what it accepts
+📋
+Make Something
+The Playbook
+3 skill levels with copy-paste cinematic prompts
+⚠️
+Before You Waste Credits
+Reality Check
+The honest version - what breaks and when to use something else
+Veo 3.1 in 90 Seconds
+Where it wins.
+And where it doesn't.
+Veo 3.1 is the quality bar for AI video - the most lifelike footage and the best native audio of any model, inside Google Flow's real editing workspace. The trade is short, premium hero clips: 8 seconds at a time, slower and pricier than the field, with less hands-on reference control than Seedance .
+What works
+✓ Best realism and physics
+Drop a glass and it shatters right; close-up faces and lighting hold up where rivals wobble
+✦ Best native audio
+Dialogue, music, and ambient in one pass, with lip-sync convincing enough to pass for real footage (48kHz, the dialogue benchmark)
+✦ Google Flow is a real workspace
+Scenebuilder, Ingredients (lock a character), first-and-last-frame, Jump To, and Extend to chain 8s clips to ~2.5 minutes
+✓ 1080p base with 4K upscaling
+Reference images, and the widest ecosystem (Google Flow, Gemini API, Vertex, AI Studio)
+What doesn't
+8-second clips are the real ceiling
+A Reel is 60s; you chain extensions, each a fresh generation with drift, and extended segments often drop to 720p
+Slow and pricey
+3-5 minutes per render and premium rates (a 5s clip with audio runs about $2); Seedance and Kling cost far less per second
+Less reference control than Seedance
+3 reference images, not a 12-file stack
+Character consistency isn't solved
+Recurring faces can drift across scenes
+Gemini app now defaults to Omni
+For Veo specifically you work in Google Flow or the API
+Audio, Head to Head
+If it has to sound real, this is the model.
+Each guide in this series leads with what its model does best, and for Veo 3.1 that is audio. It is the only model generating 48kHz spoken dialogue in a single pass, and it ranks at the top for audio-video alignment. The other models make their case on resolution, reference control, and speed; sound gets its head-to-head here. If your work hinges on a voice sounding real, this is the comparison that decides it.
+Veo 3.1 Seedance 2.0 Kling 3.0 Grok Imagine
+One-pass native audio Yes Yes Yes Yes
+Sample rate 48kHz , only one published Not published Not published Not published (720p)
+Lip-sync Strong, sub-120ms Phoneme-level, best-in-class Smoother at 4K/60fps Multilingual, vendor-reported
+Dialogue languages English strongest, rest narrower 8+ (EN ZH JA KO ES FR DE PT) 5 (EN ZH JA KO ES) Multilingual (count not published)
+Standout edge Only 48kHz dialogue, best audio-video cohesion Bring your own audio (@Audio x3), most languages Audio synced at native 4K/60fps Fastest and cheapest, plus music and singing
+Native audio is now standard across all four. Veo 3.1 leads on fidelity, the only 48kHz model with the best audio-video cohesion, while Seedance has the most accurate multilingual lip-sync. Pick Veo when dialogue has to sound real.
+Community tip
+When your prompt includes dialogue, Veo 3.1 often generates on-screen subtitles automatically. Add No subtitles. to the end of any prompt with spoken lines to prevent it.
+Who Gets the Most Out of This
+Built for creators who
+want sound in the prompt.
+Veo 3.1 is at its best when audio is part of your creative vision from the start - not an afterthought you handle in post. If you're producing silent B-roll at volume or need 4K output on a budget, something else will serve you better.
+✓ Perfect fit for
+Social media creators and TikTok producers Your clips come back with dialogue, ambience, and sound effects already in them - ready to post without a separate audio step
+Marketers testing video concepts Generate a complete audio-visual clip from a brief in minutes and evaluate the whole thing before committing budget to a shoot
+Filmmakers and pre-vis teams Write camera angle, lighting, and dialogue in one prompt - Veo 3.1 reads cinematic language and executes it the way a brief would on set
+YouTube creators who want cinematic B-roll Generate footage with matching ambient sound already built in - no stock library, no audio hunting in post
+✗ Pick a different model when
+You need clips longer than 8 seconds Veo 3.1 hard-caps at 8 seconds per generation. Every additional second is a new generation and more credits. For long-form, Kling 3.0 handles continuous clip extensions. This is a firm technical limit - not a setting you can change
+Budget is your primary constraint → Kling 3.0 or Seedance 2.0 Veo 3.1 Fast runs ~$1.50 per 10 seconds on the Gemini API. That adds up quickly at production volume - both Kling and Seedance come in well under that per clip
+You need native 4K output → Kling 3.0 Veo 3.1 tops out at 1080p on consumer plans. Kling produces true 4K on premium tiers
+You're in the EEA, Switzerland, or UK Photo-to-video is currently unavailable in these regions due to privacy regulations. Text-to-video still works, but image inputs are blocked
+You need consistent characters across many scenes Character consistency is Veo 3.1's known limitation. Ingredients to Video helps, but it's not solved. Seedance 2.0 's reference system gives you more precise control here
+Back to guide
+A free resource by Jesiwicks · AI education for creators · Last updated: June 2026
+© 2026 Jesiwicks. All rights reserved.
+Research & Sources
+Jesiwicks AI Video Series:
+Seedance 2.0
+·
+Kling 3.0
+·
+Veo 3
+·
+Grok Imagine (coming soon)
+Veo 3
+Get specific and Veo 3 will rock your gens
+Prompt as Blueprint
+Cinematic Language
+Google Flow
+Veo 3 is trained to understand cinematic language - camera angles, lighting, shot composition, dialogue, sound design. The more precisely you describe the scene like a director writing a brief, the more accurately it executes your vision. Your prompt is not a wish. It is a film instruction.
+The Concept That Changes Your Results
+Vague prompts guess.
+Directed prompts execute.
+Most people treat Veo 3 like a search engine - type what you want and hope for the best. It responds to something more specific: the same language a director uses on set. Shot size, lens, camera move, lighting motivation, audio cues. The more precisely you describe those elements, the less the model has to guess - and the closer your output is to what you envisioned.
+Vague - the model guesses
+"A person walking in a rainy city at night. Cinematic."
+What person? Which city? What camera angle? What does "cinematic" mean here? The model fills every gap with its own interpretation. You get a result - just not necessarily yours.
+Directed - the model executes
+Medium shot. A tired office worker, shoulders hunched, walking slowly under a neon sign. Cold rain. Camera holds steady, then slow push-in. Audio: rain on concrete, distant traffic. No subtitles.
+Each element removes a decision the model would otherwise make on its own. Shot size tells it how much of the frame the subject occupies. The camera move is explicit rather than implied. Audio cues are named, not left to inference. The model executes the brief rather than writing one.
+The official Google formula
+Cinematography
++
+Subject
++
+Action
++
+Context
++
+Style & Ambiance
+Cinematography first. It sets tone and emotion for everything that follows.
+Google Flow | Your Veo 3 Filmmaking Workspace
+Four generation modes.
+Pick the right one for the shot.
+Google Flow is Google's dedicated AI filmmaking workspace built around Veo 3. Every generation starts in one of four modes - which one you choose determines how much of the visual direction you control vs. what you leave to the model. Start in Text to Video and move to the other modes as your workflow develops.
+Mode 01
+Text to Video
+Describe the scene. Veo builds it with audio.
+The default mode. Type your prompt using the cinematic formula - Cinematography, Subject, Action, Context, Style - and Veo generates the clip complete with synchronized audio. The best place to start every project and test your prompt before committing to reference-based workflows.
+Use when → building from scratch, testing a scene concept, establishing shots
+Mode 02
+Ingredients to Video
+Pin characters, objects, or styles across shots.
+Upload up to 3 reference images - a character, an object, a location - and describe how they interact in your prompt. Veo anchors its generation to those references, including audio. The primary tool for character continuity across multiple clips.
+Use when → recurring characters, branded products, consistent visual style
+Mode 03
+Frames to Video
+Lock the start and end. Veo fills the middle.
+Supply a start image, an end image, or both. Veo generates the motion between them with audio. You own both endpoints - the model only controls the transition. Strong for scene reveals, smooth shot transitions, and keeping a character's appearance locked at the frame level.
+Use when → product reveals, scene transitions, character accuracy matters most
+Mode 04
+Extend
+Continue any clip. Chain up to 148 seconds.
+Take any generated clip and continue it forward. Each Scenebuilder extension adds approximately 7 seconds. Starting from an 8-second clip, chaining 20 extensions gives you up to 148 seconds total.
+⚠ Use Scenebuilder Extend only - the Extend button under a generated clip uses Veo 2, no audio
+Use when → a shot needs more time, building long sequences, chaining scenes
+Keeping Characters Consistent | What Actually Works
+Veo 3 doesn't drift randomly.
+It drifts predictably.
+Character consistency is Veo 3's most cited limitation - and it's real. But it follows patterns. Understanding those patterns means you can work around them deliberately rather than regenerating and hoping. These are the fixes that practitioners have verified across extended production use.
+Fix 01
+Use 2-3 reference images with consistent lighting
+Upload clear character references from different angles but keep lighting temperature the same across all of them. Mixing warm and cool references causes the model to alternate between interpretations. If the character drifts, swap the weakest reference image first.
+Fix 02
+State camera movement explicitly - or the model improvises
+If you don't specify movement, Veo defaults to whatever it infers from training data for that scene type. Write it as a standalone sentence: The camera holds steady. or Slow dolly push-in. This reduces the model's degrees of freedom and keeps identity stable.
+Fix 03
+One dominant action per clip
+Practitioners consistently find that prompting multiple simultaneous actions - walking, speaking, and gesturing in one clip - produces less stable identity results than giving each clip one clear action. Build the sequence by chaining single-action clips in Scenebuilder rather than packing complexity into one generation.
+Fix 04
+Use Frames to Video to lock both endpoints
+When character accuracy matters most, supply both a start and end frame from your reference set. With both endpoints pinned, the model only generates the motion between them - dramatically reducing how much it can reinterpret the character mid-clip.
+The verbatim rule - repeat character descriptions exactly
+When the same character appears across multiple clips, copy and paste their description word-for-word into every prompt. Don't summarize or rephrase - only change the action and camera. Practitioner testing shows that using complete, identical character descriptions versus simplified ones can improve consistency by up to 40%. The model needs the same wording in the same form to hold the same identity.
+Back to guide
+A free resource by Jesiwicks · AI education for creators · Last updated: June 2026
+© 2026 Jesiwicks. All rights reserved.
+Research & Sources
+Jesiwicks AI Video Series:
+Seedance 2.0
+·
+Kling 3.0
+·
+Veo 3
+·
+Grok Imagine (coming soon)
+Veo 3
+Get the most out of every generation
+Inputs & Limits
+How to Access Veo 3
+Pricing
+Knowing how to access Veo 3 and what it costs before you start saves wasted credits. Veo 3 pricing runs from free to $100–$200/month depending on your route - and the right route depends on how you work. Every limit below has a reason. Understanding it helps you work with the model instead of against it.
+What You Can Input
+Four input types.
+Audio is in the prompt.
+Veo 3 accepts four input types: text prompts, reference images, frame images, and audio direction. That last one is different from every other AI video model - there is no audio file upload field. Audio is generated natively from words you write in the prompt. Describe the sound, and Veo builds it alongside the video in a single pass.
+📝
+Text prompt
+Required
+Describe the scene using the cinematic formula: Cinematography, Subject, Action, Context, Style. Include audio cues in plain language - "rain on concrete, distant traffic" is a valid audio instruction. Veo 3 generates sound from these words.
+📷
+Reference images
+≤ 3
+PNG or JPG. Upload via Ingredients to Video to anchor characters, objects, or visual style. Use consistent lighting across all references. Clear, well-lit images against plain backgrounds give the model the cleanest signal.
+🖼
+Frame images
+1–2
+Start frame, end frame, or both. Used via Frames to Video to lock the composition at either end of the clip. Veo generates the motion between your frames, including audio. Strong for product reveals and scene transitions.
+🔊
+Audio direction
+In prompt
+Audio is generated from words in your text prompt. Describe it directly: dialogue using the says: format (see The Playbook), SFX as named labels (footsteps, glass breaking), ambience as descriptions (quiet office hum, rain on leaves). There is no audio file upload field.
+Parameter Value Why This Limit Exists
+Output duration 4, 6, or 8 seconds Each generation is a single coherent clip. Longer single-shot outputs lose consistency - chain clips in Google Flow's Scenebuilder instead. Extend adds ~7 seconds per hop, up to 148 seconds total.
+Resolution 720p or 1080p 1080p was added September 2025. Both options available via API and Google Flow.
+Aspect ratio 16:9 or 9:16 9:16 vertical support added September 2025. Use 9:16 for TikTok, Reels, and Shorts. Use 16:9 for YouTube, presentations, and widescreen content.
+Frame rate ~24fps Matches standard cinematic frame rate. Not adjustable - the model generates at 24fps by default across all plans and access methods.
+Max reference images 3 via Ingredients More references means more variation for the model to reconcile. Three well-chosen consistent images outperform six mixed ones. Use the strongest references only.
+SynthID watermark On all outputs Every Veo 3 generation carries a SynthID digital watermark - an invisible cryptographic marker identifying it as AI-generated. It is embedded in the file, not visible in the video itself.
+EEA / UK restriction Image input blocked Photo-to-video (Ingredients to Video, Frames to Video) is currently unavailable in the EEA, Switzerland, and the UK due to privacy regulations. Text-to-video still works in these regions.
+How to Access Veo 3 | All Routes
+Same model.
+Different routes for different needs.
+Veo 3 is available through Google's own products and a growing number of third-party platforms. The model is the same across all of them - what changes is the interface, the credit system, and the workflow fit. Choose the route that matches how you actually work.
+Platform Type Best For Pricing Notes
+Google Flow (labs.google/flow)
+Official
+Creators wanting the full filmmaking workspace
+Free · AI Plus $4.99/mo · AI Pro $19.99/mo · AI Ultra $100–$200/mo
+The primary interface for Veo 3.1. Scenebuilder, Ingredients, Frames, Extend, camera controls. Free accounts get 50 daily credits (no Ingredients feature). Available in 149+ countries.
+Gemini App (gemini.google.com)
+Official
+Quick one-off generations, no workspace needed
+Free · AI Plus $4.99/mo · AI Pro $19.99/mo · AI Ultra $100–$200/mo
+Paid Google AI plans include Veo 3.1. As of June 2026 the app's in-chat video defaults to Google's newer Omni model; Veo 3.1 runs through the linked Flow studio. No Scenebuilder, no Extend, no asset library here - for production work, use Google Flow.
+Freepik/Magnific (magnific.com)
+Consumer
+Creators already using Freepik/Magnific for stock assets
+Premium from $14.50/mo (annual). Veo 3.1 included.
+Veo 3.1 integrated alongside Freepik/Magnific 's image library, audio, and design tools. No separate account needed if you're already a subscriber.
+Leonardo.Ai
+Consumer
+Creators wanting Veo 3.1 alongside other AI models in one place
+Token-based, from $10/mo
+Most cost-effective third-party route for occasional use. Veo 3.1 alongside image generation and other video models. Global availability including regions where Google's own plans have restrictions.
+Canva Pro
+Consumer
+Creators who design and publish in Canva
+$12.99/mo (Veo via shared AI credits)
+Lowest cost entry point if you already have Canva Pro. Veo runs on Canva's shared monthly AI-credit pool (8-second clips), so the usable count depends on your plan's allowance - workable for light use, not production volume.
+Gemini API / AI Studio
+Developer
+Developers building apps or automating video workflows
+$0.15/sec (Fast) · $0.40/sec (Standard)
+Pay per second of output. No subscription required. Veo 3.1 Fast at $0.15/sec = ~$1.20 per 8-second clip. Clean API, scriptable retries, transparent cost tracking. Best for programmatic use.
+Vertex AI (Google Cloud)
+Enterprise
+Enterprises needing IAM controls and regional deployment
+Same as Gemini API ($0.15–$0.40/sec)
+Same model and pricing as the Gemini API, plus Google Cloud infrastructure: IAM roles, regional control, consolidated billing, Cloud Storage output. Use for production workloads at scale.
+✓ Which route should I start with?
+First time: Google Flow free tier (100 credits, no card required). Regular creator workflow: Google AI Pro at $19.99/mo. Heavy production or full feature access: Google AI Ultra at $100–$200/mo. Developer or automation: Gemini API. US students: Google AI Pro is free for 12 months - verify current eligibility at gemini.google/students.
+Veo 3 Pricing vs the Competition
+Veo 3 vs the field.
+What 10 seconds actually costs.
+Costs shown are approximate API pricing per 10 seconds of output - the most consistent basis for comparison across models. Subscription plans vary by platform and can be higher or lower depending on your volume. These figures are verified as of June 2026 but always confirm current pricing before committing to a workflow.
+Model ~Per 10s (API) Audio Max Res Max Duration Max Inputs
+Seedance 2.0 ~$1.10–$1.40 ✓ Native 2K 15s 9 images + 3 video + 3 audio
+Kling 3.0 ~$0.75–$1.26 ✓ Native 4K 15s 1–4 images
+Veo 3.1 ~$1.50–$4.00 ✓ Native 1080p (4K preview) 8s (+Extend) 3 images
+Grok Imagine 1.5 ~$0.80–$1.40 ✓ Native 720p 15s (+Extend) 7 images
+Sora 2 Pro API only · sunsets Sep 2026 ~$3.00–$5.00 ✓ Native 1080p 25s 1 image
+Hailuo 02 ~$0.45–$0.80 ✗ No 1080p 10s 1 image
+Runway Gen-4.5 ~$2.50 ✓ Native 720p (4K upscale) 10s (+Extend) 1 image
+💡 Fast vs Quality | always start with Fast
+Veo 3 Fast costs 20 credits per clip in Google Flow. Veo 3 Quality costs 100 credits - five times as much. For prompt testing, drafts, and anything you're iterating on, use Fast. The visual difference is real but not worth paying for until your prompt is locked. Switch to Quality only for your final output. On the API, Fast is $0.15/sec vs $0.40/sec for Standard - the same logic applies.
+Back to guide
+A free resource by Jesiwicks · AI education for creators · Last updated: June 2026
+© 2026 Jesiwicks. All rights reserved.
+Research & Sources
+Jesiwicks AI Video Series:
+Seedance 2.0
+·
+Kling 3.0
+·
+Veo 3
+·
+Grok Imagine (coming soon)
+Veo 3
+Three levels.
+Start anywhere.
+3 Skill Levels
+Copy-Paste Prompts
+Veo 3 for TikTok
+Three levels of Veo 3 prompts - from your first text-to-video generation to chaining multi-shot sequences in Google Flow. Level 1 needs nothing but a prompt. Level 2 is where Veo 3 gets unique: making characters talk with native audio. Level 3 is multi-shot production. Every template is copy-paste ready and tested against the model.
+The Prompt Formula
+Five parts.
+In this order.
+Every effective Veo 3 prompt follows Google's official structure. The order matters - Cinematography comes first because it sets tone and emotional direction for everything that follows. Learn this once and every template below will make immediate sense.
+The Official Google Veo 3 Prompt Structure
+Cinematography
++
+Subject
++
+Action
++
+Context
++
+Style & Ambiance
+Lead with the camera - shot size, lens, movement. Then describe the subject, what they're doing, where they are, and how it should feel. Audio lives in Style & Ambiance: describe sounds in plain language, dialogue after a colon. One camera move per prompt. Be specific about speed: "slow dolly" not "dramatic."
+Level 1 | First Generation
+Level 1
+Text to Video | no uploads needed
+5 minutes · Free tier · Goal: generate your first clip with audio and see it work
+Type a prompt, get back a video with audio already in it. No uploads, no extra steps. Whatever sounds you name in the prompt - rain, traffic, a music bed, ambient chatter - Veo 3 generates alongside the visuals. Template 1 is widescreen cinematic B-roll. Template 2 is a vertical social shot. Paste either one as-is, then swap in your own details.
+Template 1 - Cinematic B-roll
+Prompt - copy and paste Copy
+Slow tracking shot following from behind. A man in a dark coat walks out of a glass office building onto a rain-soaked street at night. Neon signs reflect in puddles ahead of him. Film noir atmosphere, high contrast, 35mm grain. Audio: rain on concrete, distant traffic, no dialogue. No subtitles.
+Mode: Text to Video
+Duration: 8 seconds
+Model: Veo 3 Fast
+Aspect: 16:9
+Template 2 - Veo 3 for TikTok | vertical social shot
+Prompt - copy and paste Copy
+Handheld close-up, slightly low angle. A barista pours a slow stream of oat milk into a dark espresso in a ceramic cup. Steam rises gently. Morning coffee shop - soft chatter, espresso machine hiss, smooth lo-fi instrumental underneath. Warm golden tones, shallow depth of field. No subtitles.
+Mode: Text to Video
+Duration: 8 seconds
+Model: Veo 3 Fast
+Aspect: 9:16
+💡 What to check after your first generation
+Two things to look at: did the camera move execute, and does the audio match the scene? If the camera move is wrong, put it first in your prompt as its own sentence before you describe anything else - the model executes the first instruction most reliably. If the audio is missing or off, name specific sounds ("espresso machine hiss," "rain on concrete") rather than describing a mood ("atmospheric") - Veo 3 responds to named sounds, not adjectives.
+Level 2 | Dialogue & Audio Direction
+Level 2
+Make Veo 3 talk | Veo 3's unique capability
+10 minutes · Gemini app or Google Flow · Goal: generate a clip where a character speaks with synced audio
+No other AI video model generates synchronized dialogue and audio natively. When Veo 3 renders your clip, the character's voice, lip movement, and every ambient sound in the scene are all generated together in the same pass - not added afterwards. The one catch: how you write the dialogue line in the prompt determines whether you get clean synced speech or unwanted burnt-in subtitles. One punctuation rule fixes that entirely.
+The dialogue rules - read before generating
+Write dialogue after a colon, not in quotes: She says: Your line here. Quotes tell Veo 3 to render on-screen text. A colon tells it to generate spoken audio. Always add No subtitles. at the end of any prompt with speech. Keep lines to 20 words or fewer - a clip is 8 seconds, and more than 20 words means the character has to rush to fit it in.
+Template 3 - Talking head | direct to camera
+Prompt - copy and paste Copy
+Medium close-up, static tripod. A woman in her early 30s, dark hair, olive skin, wearing a cream linen shirt, seated at a minimal desk with soft window light from the left. She looks directly into camera. She says: This changed how I think about the whole thing. Quiet room ambience, no music. No subtitles.
+Mode: Text to Video
+Duration: 8 seconds
+Model: Veo 3 Quality
+Aspect: 9:16
+Template 4 - Cinematic scene with spoken line
+Prompt - copy and paste Copy
+Slow dolly-in, medium shot. A weathered man in his 50s with short grey hair stands at a ship's railing, facing the ocean. Stormy sea, overcast sky. He glances at the horizon and says: The ocean teaches you respect, one wave at a time. Wind, distant waves, no background music. Cinematic, desaturated. No subtitles.
+Mode: Text to Video
+Duration: 8 seconds
+Model: Veo 3 Quality
+Aspect: 16:9
+💡 If subtitles are still appearing
+Write No subtitles. twice in the prompt - once after the dialogue line, once at the very end. The model was trained on a lot of captioned video and will default to subtitles when it's uncertain. Repetition overrides that. Also confirm your dialogue line uses a colon, not quotes - even one set of quotes anywhere in the prompt can be enough to trigger captions.
+Level 3 | Multi-Shot Production
+Level 3
+Chaining clips in Google Flow Scenebuilder
+30–45 minutes · Requires Google Flow · Goal: a 3-shot sequence with a consistent character and matched audio
+Veo 3 caps every generation at 8 seconds. To make something longer, you build a sequence - multiple clips chained together in Google Flow's Scenebuilder tool, where each new shot starts from the last frame of the previous one. The result looks continuous even though it's separate generations. The only thing that breaks it: letting your character description change between shots. Keep it identical and the sequence holds. Change a single word and the character starts to drift.
+Phase A — Before you generate
+Step 1
+Write a character block and don't change it
+A character block is a single sentence describing your character's age, hair color and length, skin tone, and what they're wearing. Write it once, copy it word-for-word to the top of every prompt in your sequence. Never paraphrase it - the model treats even minor wording changes as a different person.
+Maya: early 30s, short dark hair, olive skin, cream linen shirt. Keep all features unchanged.
+Verbatim reuse improves consistency up to 40%
+Step 2
+Generate Shot 1 on Veo 3 Fast until the look is exactly right
+Use Veo 3 Fast (20 credits per generation) for all draft work. Run 2–3 variations, tweaking one thing per run - prompt wording, lighting description, camera direction. Change only one thing at a time so you know what caused the improvement. Shot 1 sets the visual template for the whole sequence - the lighting, color grade, and character look established here carry through to every shot that follows.
+Model: Veo 3 Fast
+20 credits / gen
+Phase B — Building the sequence
+Step 3
+Pin the last frame of Shot 1 as the start of Shot 2
+In Google Flow Scenebuilder, hover over the very last frame of Shot 1 and click the + icon - this saves that frame as a reusable asset. You'll use it as the opening frame for Shot 2 in the next step. Connecting shots this way means Shot 2 picks up visually exactly where Shot 1 left off - same lighting, same environment, same character position.
+Step 4
+Generate Shot 2 using Frames to Video
+In Scenebuilder, select Frames to Video and set the saved frame from Step 3 as your start frame. Write the prompt with your character block first, then the new action for this shot only - don't re-describe anything already established by the start frame.
+[Character block]. [New action + camera move]. Match color grade and lighting from start frame. No subtitles.
+Repeat Steps 3 and 4 for every additional shot in the sequence.
+Step 5
+Re-render the full sequence on Veo 3 Quality
+Once you're happy with the full sequence at Fast quality, re-render each shot individually on Veo 3 Quality (100 credits per generation) for the final output. Render one shot at a time - if a shot comes out wrong on Quality, you only need to redo that one shot rather than the whole sequence.
+Model: Veo 3 Quality
+100 credits / gen
+⚠ There are two Extend options - only one uses Veo 3
+The Extend button that appears directly under a generated clip uses Veo 2 Fast - no audio, lower quality. To extend a clip with full Veo 3 quality and audio, use the Extend option inside Scenebuilder instead, or use Frames to Video with the last frame saved as your start asset. Each Scenebuilder extension adds approximately 7 seconds, up to 148 seconds total.
+Back to guide
+A free resource by Jesiwicks · AI education for creators · Last updated: June 2026
+© 2026 Jesiwicks. All rights reserved.
+Research & Sources
+Jesiwicks AI Video Series:
+Seedance 2.0
+·
+Kling 3.0
+·
+Veo 3
+·
+Grok Imagine (coming soon)
+Veo 3
+Before you waste
+another credit.
+5 Common Mistakes
+Hard Limits
+When to Switch
+These are the five mistakes Veo 3 users make in the first two weeks. None of them are obvious from the documentation. They come from people burning through credits and posting what went wrong.
+The Five Mistakes
+Known failure modes.
+Preventable every time.
+These are documented from real community experience - not hypothetical edge cases. Every one has a specific fix.
+01
+Your clip comes back silent
+This is the most-reported Veo 3 issue. The model generates audio from words - if you don't describe specific sounds, it often defaults to silence. Describing mood ("atmospheric," "cinematic") doesn't trigger audio generation. Neither does a visual-only prompt with no audio cues. Ingredients to Video and Scenebuilder modes are especially prone to dropping audio entirely.
+✓ Fix: Name every sound you want by label - "rain on concrete," "espresso machine hiss," "soft lo-fi instrumental." Mood adjectives don't generate audio. Named sounds do. If you're using Scenebuilder, confirm audio is present in the preview before upscaling or extending - audio drops on upscale if it wasn't captured in the original generation.
+02
+Subtitles appearing on dialogue clips
+Veo 3 was trained on a large volume of captioned video - YouTube, TikToks, gaming content. When it sees dialogue in a prompt, its default is often to burn in subtitles. Dialogue written in quotes ("She says 'hello'") is especially likely to trigger this, because quoted text looks like on-screen text to the model. Users have reported wasted credits from generations that are visually correct but subtitled over.
+✓ Fix: Write dialogue after a colon, not in quotes: She says: Your line here. Add No subtitles. at the end of every prompt with speech. If subtitles persist, write it twice - once after the dialogue line, once at the very end. Repetition overrides the training bias.
+03
+Hitting the wrong Extend button
+There are two Extend options in Google Flow and they use different models. The Extend button that appears directly under a generated clip defaults to Veo 2 Fast - no audio, lower quality. It's the obvious button and the wrong one. Users who extend from here get a clip that doesn't match the quality or audio of the original, burning Quality credits on a Fast output.
+✓ Fix: For full Veo 3 quality and audio on extensions, always use the Extend option inside Scenebuilder - not the button under the clip. If you're already in Scenebuilder, use Frames to Video with the last frame saved as your start asset. Check the model shown on the generation before confirming.
+04
+Stacking camera movements
+"Pan left while zooming in as the camera tracks the subject" produces a jittery mess that looks like a broken gimbal. Veo 3 can execute one camera movement well. It cannot execute three simultaneously. This is not a prompt wording problem - it is a model constraint. The same applies to combining slow motion with complex tracking.
+✓ Fix: One camera move per prompt, written as its own sentence at the start of the prompt. "Slow dolly-in." "Static tripod." "Gentle pan left." If you need multiple moves, they go in separate clips chained in Scenebuilder.
+05
+Over-specifying audio conflicts with visuals
+Writing a full sound design brief in the prompt ("dramatic orchestral swell building to a crescendo with low brass and percussion throughout the clip as the camera moves") causes the model to prioritize audio generation over visual coherence. The clip looks wrong. Practitioners consistently find that detailed audio directives degrade visual output quality.
+✓ Fix: Keep audio cues sparse - one ambient description and one music or dialogue cue maximum. "Soft rain and distant traffic" works. A three-sentence sound design note does not. Handle detailed audio polishing in post-production.
+Hard Limits | Not Prompt Problems
+Things Veo 3
+genuinely cannot do.
+These aren't things that can be fixed with better prompting. They are architectural limits or policy decisions. Knowing them before you try saves credits and frustration.
+✗
+Clips longer than 8 seconds per generation
+8 seconds is the hard cap per generation - on all plans, at all resolutions, on every access route. This is the firmest limit in the entire model. For longer content, chain clips in Google Flow's Scenebuilder using Frames to Video (Level 3 Playbook). Each Scenebuilder extension adds approximately 7 seconds, up to 148 seconds total from a single starting clip.
+✗
+Character memory between generations
+Each Veo 3 generation is independent. The model has no memory of what a character looked like in a previous clip. Without Ingredients to Video (up to 3 reference images) or a verbatim character description block in every prompt, your character will look different in every generation. This is Veo 3's most cited production limitation and the reason the verbatim character rule (Playbook Level 3) is non-negotiable.
+✗
+Audio is not guaranteed - it's marked experimental
+Google's own Flow changelog flags audio as a beta feature that "may not always return sound." This is not a prompt problem or a user error - the model can produce a visually correct clip with no audio even from a well-written prompt. Regenerating sometimes resolves it. If audio consistently drops on a specific mode (Ingredients, Scenebuilder), verify audio is present in the preview before committing to a Quality render.
+✗
+Image input in the EEA, Switzerland, or UK
+Photo-to-video (Ingredients to Video, Frames to Video) is currently unavailable in the European Economic Area, Switzerland, and the UK due to privacy regulations. Text-to-video still works in these regions - you can still generate clips from text prompts. But Levels 2 and 3 of the Playbook require image input and are partially blocked for users in these locations.
+✗
+Reliable on-screen text
+Generating readable text within a video frame - signs, labels, titles, product names - is unreliable. Veo 3 will attempt it but misspellings, garbled characters, and incorrect fonts are common. If your content requires legible on-screen text, add it in post-production rather than prompting for it. This applies to product names, signs, branded overlays, and any text that needs to be accurate.
+When to Switch Models
+Veo 3 is not
+always the right tool.
+Most production workflows in 2026 use multiple models. Here is when a different model is the better call - and which one.
+Switch to Seedance 2.0 when
+You need reference-based control Seedance's @ reference system accepts up to 12 files - images, video clips, and audio. If your workflow involves replicating motion from a reference clip, syncing to a specific audio track, or controlling complex multi-asset compositions, Seedance has no equal here
+You need clips longer than 8 seconds at scale Seedance generates up to 15 seconds per clip natively. For long-form content where chaining multiple 8-second Veo 3 clips adds up fast in time and credits, Seedance is the more practical route
+Volume is your priority On a subscription basis, Seedance is significantly cheaper per clip than Veo 3 - Dreamina starts at ~$18/month vs $19.99/month for Google AI Pro. At production volume, that difference compounds quickly
+You need beat-synced music video content Seedance is the only model that accepts an audio file as a reference input and syncs visual cuts to the beat. Veo 3 cannot replicate this
+Switch to Kling 3.0 when
+You need native 4K output Veo 3 tops out at 1080p. Kling 3.0 generates true native 4K on premium tiers - not upscaled. For broadcast, film, or any deliverable where 1080p is a ceiling not a finish line, Kling is the only current option
+Budget is the primary constraint Kling 3.0 is roughly half the per-clip cost of Veo 3 Fast at production volume, with a free tier that resets daily. For high-volume social content where cinematic quality matters less than throughput, Kling is the better value
+Switch to Runway Gen-4.5 when You need video editing workflows - Runway lets you edit, cut, extend, and do video-to-video transformation inside the same tool you generate with. Veo 3 is generation-only. If you need to modify existing footage or build an editing pipeline around your generations, Runway Gen-4.5 is built for that
+Before You Hit Generate
+A 30-second
+quality check.
+Run through this list before every generation. Most wasted credits come from one of these being missed.
+✓ Check these before generating
+Audio cues are named sounds, not mood adjectives
+Dialogue uses says: format, not quotes
+No subtitles. is at the end of any prompt with speech
+Only one camera movement, written as its own sentence first
+Using Veo 3 Fast for drafts, Quality for final output only
+If chaining clips: character block is verbatim from Shot 1
+If extending: using Scenebuilder Extend, not the button under the clip
+✗ If the result fails, check these
+Clip is silent - Replace mood words with named sounds. Check you're not in a mode that drops audio (Scenebuilder, Ingredients). Regenerate - audio failure is sometimes server-side
+Subtitles appeared - Switch from quotes to the says: format. Add No subtitles. twice. Check for any quoted text anywhere in the prompt
+Camera move wrong or jittery - Move the camera instruction to its own first sentence. Remove all but one movement. "Static tripod" is always the safest reset
+Character drifted between clips - Copy character block verbatim from Shot 1 into every subsequent prompt. Check reference image lighting is consistent across all uploads
+Extension used Veo 2 - Check the model shown on the generation card. If it shows Veo 2, you used the wrong Extend. Switch to Scenebuilder Extend for the next attempt
+Back to guide
+A free resource by Jesiwicks · AI education for creators · Last updated: June 2026
+© 2026 Jesiwicks. All rights reserved.
+Research & Sources
+Jesiwicks AI Video Series:
+Seedance 2.0
+·
+Kling 3.0
+·
+Veo 3
+·
+Grok Imagine (coming soon)
+Veo 3
+Frequently Asked Questions
+Quick answers.
+No fluff.
+10 Questions
+Verified June 2026
+Real problems, real answers. These are the questions Veo 3 users actually run into - not the ones covered in the marketing.
+Q1 Why is there no audio in my Veo 3 video?
+▾
+The most common Veo 3 problem. Audio is generated from words in your prompt - if you describe mood instead of specific sounds, the model often produces silence. "Atmospheric" and "cinematic" don't generate audio. Named sounds do.
+Replace mood adjectives with explicit sound labels: rain on concrete , espresso machine hiss , soft lo-fi instrumental . If audio is still missing, it may be a server-side issue - regenerating the same prompt sometimes resolves it. Audio generation is still marked as a beta feature by Google, meaning it can fail even with a well-written prompt.
+Two modes are especially prone to dropping audio: Ingredients to Video and Scenebuilder . If you're using either, confirm audio is present in the preview before committing to a Quality render.
+See Mistake 01 in Reality Check
+Q2 Why do subtitles keep appearing on my Veo 3 clips?
+▾
+Veo 3 was trained on huge volumes of captioned video - YouTube, TikTok, gaming content. When it sees dialogue, it defaults to burning in subtitles. The fix is one punctuation change: write dialogue after a colon, not in quotes.
+Triggers subtitles: She says "hello"
+Prevents subtitles: She says: hello
+Also add No subtitles. at the end of any prompt with speech. If they still appear, write it twice - once after the dialogue line and once at the very end. Repetition overrides the training bias. Even a single set of quotes elsewhere in the prompt can be enough to trigger captions.
+See Level 2 in The Playbook
+Q3 How do I make Veo 3 videos longer than 8 seconds?
+▾
+The 8-second cap is firm - it applies on all plans, at all resolutions, on every access route. You cannot generate a longer clip in a single pass. For longer content you chain clips in Google Flow's Scenebuilder : each new shot starts from the last frame of the previous one, so the sequence looks continuous.
+Starting from an 8-second clip, you can chain up to 20 Scenebuilder extensions of approximately 7 seconds each - up to 148 seconds total . Use the Extend option inside Scenebuilder specifically. The Extend button that appears directly under a generated clip uses Veo 2 Fast - no audio, lower quality.
+See Level 3 in The Playbook for the full chaining workflow
+Q4 Can I monetize YouTube videos made with Veo 3? Do I own them?
+▾
+Ownership Google's terms grant you usage rights to content you generate. You can publish, monetize, and use videos in client work. Google does not claim ownership of your output. However, US copyright law currently does not protect purely AI-generated content - copyright protection on AI-generated video is not fully established. If you're building commercial work with significant IP value, consult a lawyer before assuming full copyright.
+Commercial use Permitted on paid plans (Google AI Pro and Ultra) and through third-party platforms on their paid tiers. YouTube monetization is allowed on paid plans - apply YouTube's altered content label during upload to disclose AI generation, as required. Free-tier outputs may have restrictions - check the specific platform's terms before publishing client or monetized work.
+What you cannot do Generate realistic depictions of identifiable real people without consent. Generate content that replicates copyrighted footage or characters. Attempt to remove the SynthID watermark. Content that violates Google's Generative AI Prohibited Use Policy will be refused and repeat attempts can result in account restrictions.
+Q5 What is SynthID and does it affect my videos?
+▾
+SynthID is Google DeepMind's invisible watermarking technology. Every Veo 3 generation carries it - it's embedded in the file data, not visible as a logo or overlay in the video itself. It survives common editing operations like cropping, color grading, and compression.
+Does it affect your videos visually? No. Viewers cannot see it. It does not degrade quality.
+Does it affect YouTube or social media publishing? No. Platforms that implement SynthID detection can identify the content as AI-generated, but this does not block publishing or monetization. YouTube's current policy requires you to disclose AI-generated content using their altered content label - SynthID doesn't do that automatically, you still need to self-disclose.
+Is there also a visible watermark? Sometimes. On lower subscription tiers (Free, Pro), a small "veo" text appears in the bottom-right corner. This is separate from SynthID. Ultra subscribers generating through Google Flow avoid the visible watermark, except in regions where local regulations require it. SynthID is always present regardless of tier or region.
+See the limits table in Your Toolkit
+Q6 I'm using Veo 3.1 - does this guide still apply?
+▾
+Yes - this guide applies fully to Veo 3.1 Every technique, prompt format, and workflow here works identically on both versions. The cinematic formula, dialogue syntax, audio naming, and character consistency rules are the same. The version is not user-selectable - if you're on Google Flow or the Gemini app today, you're most likely already on 3.1.
+Veo 3.1 was released October 15, 2025 - five months after Veo 3. It runs on the same underlying architecture. The improvements come from better training data and post-processing, not a different model design. The core workflow, prompt syntax, and 8-second clip limit are identical.
+What actually changed in 3.1: Richer audio with tighter audio-video sync. Stronger prompt adherence on complex directions. More stable character consistency across clip duration. Native 9:16 vertical video was added. Ingredients to Video and Frames to Video were introduced with 3.1 - if you're using those features, you're on 3.1 by definition.
+Q7 Is Veo 3 available in my country?
+▾
+Google Flow and Gemini app: Available in 149+ countries via Google AI Pro ($19.99/mo) and Ultra ($100–$200/mo). This covers the US, UK, Canada, most of Europe, India, Australia, Japan, Brazil, and more. If you can subscribe to Google AI Pro in your country, you can use Veo 3.
+One important restriction for EEA, Switzerland, and UK users: Photo-to-video is currently unavailable in these regions due to privacy regulations. Text-to-video still works. Ingredients to Video and Frames to Video - which require image uploads - are blocked. Level 1 of The Playbook works fully; Levels 2 and 3 are partially affected.
+Third-party platforms: Freepik/Magnific , Leonardo.Ai, and Canva provide Veo 3 access globally including regions where Google's own subscription plans may have restrictions. These are the recommended routes if your country is not included in Google Flow's coverage.
+See the full access table in Your Toolkit
+Q8 Veo 3 vs Kling 3.0 - which should I use?
+▾
+They solve different problems. Veo 3 is the right choice when audio is part of the creative vision - dialogue, sound effects, ambient audio generated alongside the visuals in one pass. It also leads on cinematic polish and prompt faithfulness for complex scene direction.
+Kling 3.0 is the right choice when you need native 4K output, clips longer than 8 seconds at production volume, or a lower cost per clip at scale. It also has a generous free tier that resets daily.
+Most production workflows use both. Veo 3 for audio-native content and premium cinematic work. Kling 3.0 for high-volume social content, 4K deliverables, and anything where the 8-second cap becomes a budget problem.
+See the full When to Switch section in Reality Check
+Q9 Sora shut down - can I use my existing prompts in Veo 3?
+▾
+OpenAI shut down the Sora app on April 26, 2026 . Veo 3 is the strongest like-for-like replacement for short cinematic work - and unlike Sora, it generates native audio in the same pass. Your existing Sora prompts will mostly work, but Veo 3 interprets them differently and a few adjustments make a significant difference.
+The key difference: Sora was trained to interpret abstract, expressive language and fill in the gaps creatively. Veo 3 is more literal - it follows specific cinematic directions precisely, but underperforms on vague prompts. "A lonely figure walks through a desolate cityscape" works well in Sora. In Veo 3, it tends to produce flat results. The fix is simple: add a camera move, lighting description, and shot type.
+What to add to any Sora prompt you're porting to Veo 3 A camera instruction as its own sentence: Slow dolly-in. or Static wide shot.
+A lighting description: overcast diffused light or warm golden hour side light
+Named audio cues if you want sound: distant traffic hum, soft wind - Sora never generated audio, so this is new territory
+If dialogue is involved: write it after a colon not in quotes, and add No subtitles. at the end
+What Veo 3 does better than Sora: Native audio. Multi-shot chaining via Google Flow Scenebuilder. Stronger prompt adherence when you use specific cinematic language. Where Sora had an edge: Abstract and surreal prompts. Sora was more expressive with unusual creative briefs - Veo 3 handles those less predictably.
+See the full prompt formula in The Playbook
+Q10 My generation failed or was refused - what do I do?
+▾
+There are two different failure types and they have different fixes.
+Content policy refusal Google's filters blocked your prompt. The generation fails immediately with a specific message. This happens with realistic depictions of real people, copyrighted characters, violence, explicit content, or certain sensitive topics.
+Fix: rephrase using neutral, professional language. Replace subjective terms like "beautiful" with descriptive ones like "woman in her 30s in a grey jacket." Replace violent framing with neutral action framing. Replace character names with appearance descriptions. Avoid any trademark or brand name in the prompt.
+Technical failure ("Something went wrong") A server-side error unrelated to your prompt. Takes the full generation time before returning a generic error - this is what distinguishes it from a policy block. Veo 3 experiences these during peak demand.
+Fix: wait 5-10 minutes and regenerate the same prompt without changing it. If it fails repeatedly, try a simpler version of the prompt first to confirm the issue is not content-related. Note on credits: Google's official Flow Help states that failed generations due to low-quality audio are automatically refunded. Policy blocks are not automatically refunded - those require manual deletion of the failed generation card.
+Back to guide
+A free resource by Jesiwicks · AI education for creators · Last updated: June 2026
+© 2026 Jesiwicks. All rights reserved.
+Research & Sources
+Veo 3
+Research & Sources
+38 Sources
+Accuracy Audit 2026
+Every factual claim in this guide is sourced to one of the documents below. Sources are grouped as Tier 1 (primary - official Google documentation and announcements used to build core content) and Tier 2 (supporting - used to verify specific claims, cross-check pricing, and confirm competitor data). More sources will be added as additional guide tabs are built out.
+Tier 1
+Primary
+sources.
+Official Google documentation and announcements. Used to build core content - model specifications, feature descriptions, pricing, and availability.
+01
+Google DeepMind | Veo Model Page
+Official model page. Confirms native audio generation (sound effects, ambient noise, dialogue), physics and realism claims, SynthID watermarking on all outputs.
+deepmind.google/models/veo/
+02
+Google Keyword Blog | Meet Flow: AI-powered filmmaking with Veo 3
+Official launch announcement, May 20 2025. Confirms Google Flow launched same day as Veo 3, available to Google AI Pro and Ultra subscribers, includes Scenebuilder, Extend, and asset management. Confirms Pro gets 100 generations/month and Ultra gets highest limits with native audio access.
+blog.google/innovation-and-ai/products/google-flow-veo-ai-filmmaking-tool/
+03
+Google Flow | Official Product Page
+Current pricing tiers (Free, Pro at $19.99/mo, Ultra at $100–$200/mo), credit allocations, and availability. Source for the "available in over 149 countries" claim.
+labs.google/flow/about
+04
+Google Cloud Blog | Ultimate Prompting Guide for Veo 3.1
+Official Google Cloud guide. Confirms output specs: 720p or 1080p, 16:9 or 9:16, clip lengths of 4, 6, or 8 seconds. Confirms Ingredients to Video, Frames to Video, and the official five-part prompt formula (Cinematography, Subject, Action, Context, Style & Ambiance). Source for audio direction syntax - audio cues described in plain language within the prompt.
+cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1
+05
+Google DeepMind | How to Create Effective Prompts with Veo 3
+Official prompt guide. Confirms Veo 3 can generate specific spoken dialogue, understands cinematic language, and produces audio-visual scenes from a single prompt.
+deepmind.google/models/veo/prompt-guide/
+06
+Google Workspace Updates | Convert Images to Video with Veo 3 in Google Vids
+Official Workspace blog, September 2025. Primary source for the EEA/Switzerland/UK image-to-video restriction: "the ability to generate a video from an image is not available in the European Economic Area, Switzerland, or the United Kingdom."
+workspaceupdates.googleblog.com/2025/08/convert-images-to-videos-vids-veo-3.html
+07
+OpenAI Help Center | What to Know About the Sora Discontinuation
+Official OpenAI source. Confirms Sora app and web shut down April 26, 2026. API discontinued September 24, 2026. Used to set the Sora status badge date and verify the shutdown timeline.
+help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation
+Tier 2
+Supporting &
+verification sources.
+Used to verify specific claims, cross-check pricing, and confirm details not covered in official documentation.
+08
+AI Free API | Veo 3.1 Pricing Guide 2026
+Confirms Gemini API pricing: Veo 3.1 Fast $0.15/sec, Veo 3.1 Standard $0.40/sec (verified March 2, 2026). Veo 3 and Veo 3.1 share the same API pricing. Used to confirm the $0.15/sec (Fast) and $0.40/sec (Standard) figures in the pricing table and the ~$1.50 per 10 seconds figure in the budget comparison row.
+aifreeapi.com/en/posts/veo-3-1-pricing
+09
+Google AI Developers Forum | Veo 3 8-Second Limit Thread
+Community thread confirming the 8-second hard cap per generation is a firm technical limit, not a plan restriction. Confirms it cannot be changed via settings or prompt.
+discuss.ai.google.dev/t/veo-3-unable-to-generate-videos-longer-than-8-seconds/90343
+10
+Wikipedia | Veo (Text-to-Video Model)
+Launch history, model family timeline (Veo 1 through Veo 3.1), and confirmation that Veo 3 was released at Google I/O May 2025 with native audio generation.
+en.wikipedia.org/wiki/Veo_(text-to-video_model)
+11
+Segmind | Mastering Google Veo 3: Beyond Prompting
+Community research blog. Source for the "No subtitles." tip - confirms this is a widely-reported community workaround for automatic subtitle generation when dialogue is included in prompts.
+blog.segmind.com/mastering-google-veo-3-beyond-prompting/
+12
+Miguel Ivanov / Medium | Mastering Veo 3: Prompt Structure and Cinematic Camera Control
+Practitioner research. Source for the "prompt as blueprint" framing and the negative prompting rule - confirms Veo 3 responds poorly to "don't show X" commands and that positive rephrasing is required.
+medium.com/@miguelivanov/mastering-veo-3-prompt-structure
+13
+Leonardo.Ai | Mastering Prompts for Veo 3
+Creator testing guide. Source for the camera movement separation rule - confirms that writing camera movement as a standalone sentence produces more reliable results than embedding it within subject descriptions. Confirms Veo defaults to inferred movement if none is specified.
+leonardo.ai/news/mastering-prompts-for-veo-3/
+14
+AI Free API | How to Extend Veo 3.1 Videos Beyond 8 Seconds
+Technical guide, December 2025. Source for Extend specifications - each extension hop adds approximately 7 seconds, maximum 20 extensions, up to 148 seconds total. Confirms that the quick Extend button defaults to Veo 2 Fast and that Scenebuilder Extend uses the selected Veo model.
+aifreeapi.com/en/posts/veo-3-extend-video-length
+15
+DataCamp | Veo 3.1 Complete Guide with Examples
+Hands-on practitioner testing, October 2025. Source for the Frames to Video workflow for character consistency - confirms using start and end frames from a reference set constrains the model's reinterpretation mid-clip. Also documents the Ingredients to Video workflow in Google Flow.
+datacamp.com/tutorial/veo-3-1-complete-guide-with-examples
+16
+Google Flow Help | Stay Up-to-Date with Changes in Flow
+Official Google Flow changelog. Confirms the Extend button defaults to Veo 2 Fast ("We're working on bringing extend... to Veo 3 soon. If you select one of these Veo 2 features we'll suggest switching to the corresponding model"). Also confirms Veo 3 Fast costs 20 credits (1/5th of Veo 3 Quality) and that audio is a beta feature that may not always return sound.
+support.google.com/labs/answer/16358089
+17
+Skywork.ai | Veo 3.1 Multi-Prompt Storytelling Best Practices
+Practitioner research, October 2025. Source for character consistency workflow: gathering 2-3 reference images in neutral lighting, front/three-quarter/profile angles, stable vocabulary across shots, and camera movement reducing model degrees of freedom at transitions.
+skywork.ai/blog/multi-prompt-multi-shot-consistency-veo-3-1-best-practices/
+18
+BetterLink Blog | Complete Guide to Veo 3 Character Consistency with Scenebuilder
+Practitioner guide, December 2025. Primary source for the verbatim rule - confirms that using complete, identical character descriptions versus simplified versions improves consistency by up to 40%. Also confirms that sudden lighting changes affect the model's character recognition across clips.
+eastondev.com/blog/en/posts/ai/20251207-veo3-character-consistency-guide/
+19
+Scenario.com | Veo 3.1 - The Essentials
+Technical reference, December 2025. Source for the important constraint that Frames to Video and Ingredients to Video cannot be used simultaneously in Veo 3.1 - users must choose one or the other per generation. Also confirms Extend adds 7-8 seconds per hop, maximum 148 seconds total, and that Veo 3.1 Fast does not support reference-to-video (Ingredients).
+help.scenario.com/en/articles/veo-3-1-the-essentials/
+20
+Google Developers Blog | Veo 3 and Veo 3 Fast - New Pricing, Configurations and Better Resolution
+Official Google announcement, September 8, 2025. Primary source confirming 1080p HD output was added to Veo 3 in September 2025, alongside 9:16 vertical aspect ratio support. Confirms both options are available via the Gemini API and marks the move to stable production status.
+developers.googleblog.com/veo-3-and-veo-3-fast-new-pricing-new-configurations
+21
+Google Flow Help | Manage Your AI Credits in Flow
+Official Google Flow Help page. Confirms free non-subscriber accounts receive 50 Google Flow credits per day. Confirms free tier credits can only be used for Veo 3.1 Fast and Veo 3.1 Quality generations. Confirms AI Pro subscribers receive 1,000 monthly AI credits and AI Ultra subscribers receive 25,000 monthly AI credits. Confirms Ingredients feature is not available on the free tier.
+support.google.com/flow/answer/16526234
+22
+Google One Help | Get Google AI Ultra Benefits
+Official Google One Help page. Confirms AI Ultra subscribers receive 25,000 AI Credits per month. Source for the Ultra credit allocation used in the platforms table and the tip box credit math.
+support.google.com/googleone/answer/16286513
+23
+Google Developers Blog | Build with Veo 3, Now Available in the Gemini API
+Official Google announcement, February 19, 2026. Confirms Veo 3 is available via the Gemini API in Google AI Studio, to Google AI subscribers in the Gemini app and Google Flow, and to enterprise customers via Vertex AI. Source for the four official access routes in the platforms table.
+developers.googleblog.com/veo-3-now-available-gemini-api/
+24
+Canva Newsroom | Introducing Create a Video Clip
+Official Canva announcement. Confirms Veo 3 is available in Canva on paid plans (Pro, Teams, Enterprise, Nonprofit) with an initial limit of 5 video generations per month. Confirms the feature also rolled out to Leonardo.Ai for paid users simultaneously.
+canva.com/newsroom/news/veo3-canva-ai-video/
+25
+Runway Help Center | How Do Credits Work
+Official Runway source. Confirms Gen-4 uses 12 credits per second of generated video at $0.01 per credit = $0.12/sec. Gen-4.5 uses 25 credits/sec = $0.25/sec. Basis for the ~$2.50 per 10 seconds figure in the pricing comparison table.
+help.runwayml.com/hc/en-us/articles/15124877443219
+26
+Google Developers Blog | Introducing Veo 3.1 and New Creative Capabilities in the Gemini API
+Official Google announcement, October 15, 2025. Primary source confirming Veo 3.1 reference image support of "up to 3 reference images" for Ingredients to Video - used to confirm the 3-image limit in the parameters table and pricing comparison. Also confirms Veo 3.1 pricing is the same as Veo 3.
+developers.googleblog.com/introducing-veo-3-1-and-new-creative-capabilities
+27
+Google Flow Help | Stay Up-to-Date with Changes in Flow (Changelog)
+Official Google Flow product changelog. Confirms Veo 3 Fast costs 20 credits per generation (1/5th of Veo 3 Quality at 100 credits) - used in the Fast vs Quality tip box. Also confirms Extend and Ingredients features were originally Veo 2 only before being added to Veo 3.
+support.google.com/labs/answer/16358089
+28
+Google One Help | Get Google AI Pro Student Trial
+Official Google source. Confirms the Google AI Pro student trial is now exclusively available to students in the US - the multi-country offer ended March 11, 2026. Used to correct the student offer copy in the Your Toolkit tab, which previously listed six countries.
+support.google.com/googleone/answer/16417758
+29
+fal.ai | Hailuo-02 Pro Text-to-Video API Pricing
+Developer API platform. Confirms Hailuo 02 Pro (1080p) costs $0.08 per second of video generated = ~$0.80 per 10-second clip. Used to verify the Hailuo 02 pricing figure in the competitor pricing table. The Wan 2.6 figure (~$0.70/10s) in the same table is estimated from the Wan model family API price range and marked accordingly.
+fal.ai/models/fal-ai/minimax/hailuo-02/pro/text-to-video
+30
+TechIssues Today | Google Veo 3 Users Report No Audio and Generation Limit Bugs
+Community report, June 2025. Primary source for Mistake 01 (silent clips). Confirms silent video is the most-reported Veo 3 issue, that Ingredients to Video and Scenebuilder modes are especially prone to dropping audio, and that audio failure is sometimes server-side rather than prompt-related. Source for the community fix of verifying audio in preview before committing to Quality render.
+techissuestoday.com/google-veo-3-no-audio-and-generation-limit-bugs/
+31
+MIT Technology Review | Google's Generative Video Model Veo 3 Has a Subtitles Problem
+Investigative journalism, July 15, 2025. Primary source for Mistake 02 (subtitles on dialogue clips). Confirms subtitles are a known, widely-reported issue; documents the training data hypothesis (captioned YouTube/TikTok/gaming video); confirms Google Labs Discord team acknowledged the problem. Source for the statement that wasted credits from subtitle failures are a documented real-world issue.
+technologyreview.com/2025/07/15/1120156/
+32
+Kling AI Official Press Release | Kling AI Launches 3.0 Model
+Official Kuaishou press release via PR Newswire, February 5, 2026. Confirms Kling 3.0 native 4K output, multi-shot storyboarding, and audio generation. Used to verify the "Switch to Kling 3.0" claims in the When to Switch section: native 4K on premium tiers (confirmed), up to 15-second clips (confirmed), and audio support (confirmed).
+finance.yahoo.com/news/kling-ai-launches-3-0-080000425.html
+33
+Skywork.ai | Veo 3.1 Multi-Prompt Storytelling Best Practices - Audio Section
+Practitioner research, October 2025. Primary source for Mistake 05 (over-specifying audio conflicts with visuals). Confirms that sparse audio cues outperform detailed sound design briefs in Veo 3 prompts: "Provide sparse ambience and motif guidance... Over-specifying audio can conflict with visuals." Source for the one-ambient-plus-one-music-cue maximum rule.
+skywork.ai/blog/multi-prompt-multi-shot-consistency-veo-3-1-best-practices/
+34
+Google Terms of Service | Your Content Section + Summary of Changes
+Official Google ToS. Primary source for the FAQ Q4 ownership claim. Google's summary of changes explicitly states: "we won't claim ownership in original content generated by our services, including our generative AI services." Also confirms users retain intellectual property rights in their content. Used to verify the statement that Google does not claim ownership of Veo 3 generated videos.
+policies.google.com/terms/changes
+35
+Google | Generative AI Prohibited Use Policy
+Official Google policy page. Primary source for FAQ Q4 prohibited content section. Confirms restrictions on: content violating privacy and intellectual property rights, non-consensual intimate imagery, content misrepresenting AI-generated content as human-created. Used to verify the "what you cannot do" claims in Q4 and the content policy refusal description in Q10.
+policies.google.com/terms/generative-ai/use-policy
+36
+Google DeepMind | SynthID Official Page
+Official Google DeepMind product page for SynthID. Primary source for FAQ Q5 SynthID claims. Confirms: watermark does not change image or video quality, is added at the moment of creation, and is "designed to stand up to modifications like cropping, adding filters, changing frame rates, or lossy compression." Confirms SynthID is embedded in all Veo-generated content. Used to verify the survival-of-editing claims and invisibility claims in Q5.
+deepmind.google/models/synthid/
+37
+Google Flow Help | Get Started with Flow (FAQ Page)
+Official Google Flow Help page. Primary source for two FAQ claims: (1) Credit refund policy - confirms "Sometimes Veo can produce low-quality audio, in which case your video will not be generated. Instead, your credits will be refunded." Used to correct the Q10 claim about refunds. (2) Visible watermark tiers - confirms "videos generated in Google One Free, Plus, and Pro tiers contain a visible watermark" and "Videos generated in the Google One Ultra tier contain a visible watermark if required by local regulations." Used to verify and refine the Q5 visible watermark description.
+support.google.com/flow/answer/16353333
+38
+BGR / Mashable | Google Introduces Small Watermark to Veo 3 Videos
+Tech journalism, June 2025. Reports Josh Woodward's announcement that all Veo 3 videos carry a visible watermark "except for those generated in Google's Flow tool by users with a Google AI Ultra plan." Includes expert commentary from digital forensics expert Hany Farid on watermark visibility. Used to verify the visible watermark behavior described in FAQ Q5 and the dual-layer watermark system (visible + SynthID).
+bgr.com/tech/those-amazing-veo-3-videos-will-finally-tell-you-they-were-made-with-ai/
+Methodology
+How this guide was
+researched and verified
+All pricing figures were cross-referenced across at least two independent sources before inclusion. Where sources conflicted, the more conservative figure was used. Official Google documentation was treated as the primary source for all feature claims, with third-party sources used only to verify or fill gaps where official documentation was silent. The Sora shutdown date was verified against OpenAI's own Help Center, not press reports. The EEA/UK image-to-video restriction was sourced from Google's official Workspace Updates blog. Community tips (such as the "No subtitles." prompt fix) are clearly labeled as community-sourced, not official guidance. This guide covers the What It Is, How It Thinks, Your Toolkit, The Playbook, Reality Check, and FAQ tabs. Sources will expand as the remaining tabs are built out. If you find an error, contact jesiwicks.com.
+Back to guide
+A free resource by Jesiwicks · AI education for creators · Last updated: June 2026
+© 2026 Jesiwicks. All rights reserved.
+Jesiwicks AI Video Series:
+Seedance 2.0
+·
+Kling 3.0
+·
+Veo 3
+·
+Grok Imagine (coming soon)
+⚡ Veo 3 Cheat Sheet
+↓ PDF
+Output Limits
+Clip length 4, 6, or 8 seconds
+Resolution 720p or 1080p
+Aspect ratio 16:9 or 9:16
+Max chained length 148 seconds
+Reference images up to 3 (Ingredients)
+Credits (Google Flow)
+Veo 3 Fast 20 credits
+Veo 3 Quality 100 credits
+Free tier 50/day
+AI Pro 1,000/mo · $19.99
+AI Ultra 10,000–25,000/mo · $100–$200
+Prompt Formula
+Cinematography + Subject + Action + Context + Style
+Cinematography first. One camera move. Own sentence.
+Name sounds explicitly: rain on concrete not atmospheric
+Dialogue Rules
+Write after colon: She says: hello
+Never use quotes: She says "hello"
+Add No subtitles. at end of every speech prompt
+Keep dialogue under ~20 words
+Never Do These
+Stack camera moves (pan + zoom + track)
+Describe mood instead of named sounds
+Use the Extend button under the clip (Veo 2)
+Change character description between clips
+Over-specify audio (one ambient + one music cue max)
+When to Switch Models
+Need 4K native → Kling 3.0
+Clips > 8s at volume → Seedance 2.0
+Beat-synced audio → Seedance 2.0
+Video editing workflow → Runway Gen-4.5
+⚡
+Cheat Sheet
+JESIWICKS · AI Video Guides
+Veo 3 - Cheat Sheet
+jesiwicks.com/veo3
+OUTPUT LIMITS
+Clip length 4, 6, or 8 seconds
+Resolution 720p or 1080p
+Aspect ratio 16:9 or 9:16
+Max chained 148 seconds
+Ingredients refs up to 3 images
+CREDITS (GOOGLE FLOW)
+Veo 3 Fast 20 credits/clip
+Veo 3 Quality 100 credits/clip
+Free tier 50/day
+AI Pro 1,000/mo · $19.99
+AI Ultra 10,000–25,000/mo · $100–$200
+WHEN TO SWITCH
+Need 4K native → Kling 3.0
+Clips > 8s at volume → Seedance 2.0
+Beat-synced audio → Seedance 2.0
+Video editing workflow → Runway Gen-4.5
+Reference control > 3 files → Seedance 2.0
+PROMPT FORMULA
+Cinematography + Subject + Action + Context + Style
+Cinematography first. One camera move. Own sentence.
+Name every sound: rain on concrete not atmospheric
+Dialogue after colon: She says: hello - never quotes
+Add No subtitles. to every speech prompt
+NEVER DO THESE
+✗ Stack camera moves (pan + zoom + track)
+✗ Describe mood instead of named sounds
+✗ Use Extend button under clip (uses Veo 2)
+✗ Change character description between clips
+✗ Over-specify audio (one ambient + one music max)
+✗ Use Ingredients + Frames to Video simultaneously
+jesiwicks.com/veo3 · Full guide with prompts and workflow templates
+Free resource · April 2026

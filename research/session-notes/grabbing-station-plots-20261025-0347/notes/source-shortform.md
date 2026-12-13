@@ -1,0 +1,7 @@
+# Short-form hooks — index + one page opened, read 2026-10-25
+
+- https://eliro.pro/blog/short-form-video-hooks-script-guide-2026 (opened) — TikTok hook window 1.5-2 sec, YouTube Shorts 1-2 sec, Reels 3 sec; 70% decide in first 3 sec (per that guide); curiosity gap = gap between what viewer knows and wants to know; open loops / Zeigarnik effect: unfinished tasks remembered better, open loop "consumes cognitive resources until it's resolved"; script = Hook > Problem > Solution > CTA; 3-5 beats, change scenes every 2-4 sec; deliver on hook promise, no misleading hook.
+- https://gpt.social/blog/how-to-script-short-form-videos-2026 — curiosity gap creates open loop viewer must close; body: one idea per sentence, open loops sustain curiosity, e.g. promise biggest mistake at end; front-load value in first 30% of body.
+- https://www.perceedigital.com/insights/video-hooks-that-convert/ — in first 3 sec viewer is evaluating, thumb hovering; effective hooks open a loop viewer wants closed; static openings (logos, title cards, slow fades) kill retention; cutting pre-roll branding from first 3 sec improves retention 15-30% in their tests.
+- https://www.thrivenvision.com/short-form-video-retention.html — mid-action open, stakes-first, visual question; change something every 2-3 sec; end before it feels finished to drive replays.
+Status: index + text fetch; figures are vendor/guide claims, not independently audited — report as source claims, not settled facts.

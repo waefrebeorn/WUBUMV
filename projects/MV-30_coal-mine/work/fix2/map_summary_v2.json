@@ -1,0 +1,3089 @@
+{
+ "warps": [
+  {
+   "seg": 1,
+   "scene": 2,
+   "take": "mv30_s02_fix2",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    9.22
+   ],
+   "take_span_used": [
+    0.0,
+    9.1
+   ],
+   "song_span": [
+    7.3,
+    16.8
+   ],
+   "frames": 228,
+   "method": "chunk-slip",
+   "cut_moves": [
+    {
+     "edge": "t1",
+     "from": 9.22,
+     "to": 9.1,
+     "tail_k_before": 0.462
+    }
+   ],
+   "chunk_ratios": [
+    1.104,
+    0.692,
+    1.484,
+    1.109,
+    1.857,
+    0.7,
+    1.955,
+    0.5
+   ],
+   "audit_fix1": {
+    "ratio_min": -0.0,
+    "ratio_max": 2.449,
+    "perceived_fast_max": null,
+    "perceived_slow_min": 0.408
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.9545
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "are",
+    "drift_ms": 3.2
+   },
+   "word_drifts": [
+    {
+     "word": "Coal",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "mines",
+     "drift_ms": -0.7
+    },
+    {
+     "word": "are",
+     "drift_ms": 0.8
+    },
+    {
+     "word": "calling",
+     "drift_ms": -0.9
+    },
+    {
+     "word": "Coal",
+     "drift_ms": 1.9
+    },
+    {
+     "word": "mines",
+     "drift_ms": -2.9
+    },
+    {
+     "word": "are",
+     "drift_ms": 3.2
+    },
+    {
+     "word": "calling",
+     "drift_ms": -3.2
+    }
+   ]
+  },
+  {
+   "seg": 3,
+   "scene": 3,
+   "take": "mv30_s03_fix4",
+   "hero_chorus": true,
+   "take_span_plan": [
+    0.0,
+    8.88
+   ],
+   "take_span_used": [
+    0.0,
+    8.88
+   ],
+   "song_span": [
+    18.9,
+    25.6
+   ],
+   "frames": 161,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.889,
+    0.45,
+    0.567,
+    1.0,
+    0.789,
+    0.667,
+    0.586,
+    0.23,
+    0.65,
+    0.625,
+    0.9,
+    1.5,
+    1.706,
+    1.0,
+    1.0,
+    1.15
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.1628,
+    "ratio_max": 2.7155,
+    "perceived_fast_max": 6.14,
+    "perceived_slow_min": 0.368
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.8921
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 328.7
+    },
+    {
+     "round": 1,
+     "weight": 6000.0,
+     "worst_anchor_drift_ms": 329.0
+    },
+    {
+     "round": 2,
+     "weight": 24000.0,
+     "worst_anchor_drift_ms": 328.6
+    },
+    {
+     "round": 3,
+     "weight": 96000.0,
+     "worst_anchor_drift_ms": 328.6
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Get",
+    "drift_ms": 328.6
+   },
+   "word_drifts": [
+    {
+     "word": "Get",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": -10.1
+    },
+    {
+     "word": "booty",
+     "drift_ms": 10.1
+    },
+    {
+     "word": "hole",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "in",
+     "drift_ms": -0.3
+    },
+    {
+     "word": "the",
+     "drift_ms": -201.4
+    },
+    {
+     "word": "coal",
+     "drift_ms": -231.4
+    },
+    {
+     "word": "mine",
+     "drift_ms": -281.4
+    },
+    {
+     "word": "Get",
+     "drift_ms": 328.6
+    },
+    {
+     "word": "your",
+     "drift_ms": 208.6
+    },
+    {
+     "word": "booty",
+     "drift_ms": 168.6
+    },
+    {
+     "word": "hole",
+     "drift_ms": 8.9
+    },
+    {
+     "word": "in",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "mine",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 4,
+   "scene": 4,
+   "take": "mv30_s04_fix1",
+   "hero_chorus": true,
+   "take_span_plan": [
+    0.0,
+    8.77
+   ],
+   "take_span_used": [
+    0.0,
+    8.77
+   ],
+   "song_span": [
+    25.6,
+    31.9
+   ],
+   "frames": 151,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.321,
+    0.71,
+    0.909,
+    1.167,
+    0.966,
+    1.379,
+    0.124,
+    1.0,
+    0.81,
+    0.292,
+    1.917,
+    0.6,
+    0.739,
+    0.825
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.0457,
+    "ratio_max": 2.5393,
+    "perceived_fast_max": 21.86,
+    "perceived_slow_min": 0.394
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.5248
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 691.0
+    },
+    {
+     "round": 1,
+     "weight": 6000.0,
+     "worst_anchor_drift_ms": 690.3
+    },
+    {
+     "round": 2,
+     "weight": 24000.0,
+     "worst_anchor_drift_ms": 690.1
+    },
+    {
+     "round": 3,
+     "weight": 96000.0,
+     "worst_anchor_drift_ms": 690.0
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Get",
+    "drift_ms": -690.0
+   },
+   "word_drifts": [
+    {
+     "word": "The",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "ain't",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "gonna",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "mine",
+     "drift_ms": -0.3
+    },
+    {
+     "word": "itself",
+     "drift_ms": -180.0
+    },
+    {
+     "word": "Get",
+     "drift_ms": -690.0
+    },
+    {
+     "word": "your",
+     "drift_ms": 340.0
+    },
+    {
+     "word": "booty",
+     "drift_ms": 230.0
+    },
+    {
+     "word": "hole",
+     "drift_ms": 100.0
+    },
+    {
+     "word": "In",
+     "drift_ms": 200.0
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.4
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "mine,",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 5,
+   "scene": 5,
+   "take": "mv30_s05_fix1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    7.36
+   ],
+   "take_span_used": [
+    0.0,
+    7.36
+   ],
+   "song_span": [
+    31.9,
+    37.8
+   ],
+   "frames": 142,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    0.96,
+    1.333,
+    0.821,
+    0.3,
+    0.865
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.2305,
+    "ratio_max": 1.4542,
+    "perceived_fast_max": 4.34,
+    "perceived_slow_min": 0.688
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.2852
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 136.8
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "all",
+    "drift_ms": 136.8
+   },
+   "word_drifts": [
+    {
+     "word": "blow",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": -12.2
+    },
+    {
+     "word": "shits,",
+     "drift_ms": -27.4
+    },
+    {
+     "word": "move",
+     "drift_ms": -103.5
+    },
+    {
+     "word": "all",
+     "drift_ms": 136.8
+    }
+   ]
+  },
+  {
+   "seg": 7,
+   "scene": 6,
+   "take": "mv30_s06_t1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    8.2
+   ],
+   "take_span_used": [
+    0.0,
+    8.2
+   ],
+   "song_span": [
+    39.5,
+    46.0
+   ],
+   "frames": 156,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.0,
+    0.826,
+    0.654,
+    1.2,
+    1.062,
+    1.25,
+    0.437,
+    0.883,
+    0.48,
+    0.6,
+    0.87,
+    0.75,
+    0.778,
+    0.895,
+    0.929
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.3286,
+    "ratio_max": 1.4326,
+    "perceived_fast_max": 3.04,
+    "perceived_slow_min": 0.698
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.1901
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 36.0
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Judges",
+    "drift_ms": 36.0
+   },
+   "word_drifts": [
+    {
+     "word": "1",
+     "drift_ms": 0.0
+    },
+    {
+     "word": ".4",
+     "drift_ms": -0.1
+    },
+    {
+     "word": "trillion,",
+     "drift_ms": -0.7
+    },
+    {
+     "word": "they",
+     "drift_ms": -2.8
+    },
+    {
+     "word": "took",
+     "drift_ms": -4.0
+    },
+    {
+     "word": "it",
+     "drift_ms": -11.5
+    },
+    {
+     "word": "clean",
+     "drift_ms": -26.9
+    },
+    {
+     "word": "Judges",
+     "drift_ms": 36.0
+    },
+    {
+     "word": "in",
+     "drift_ms": -3.2
+    },
+    {
+     "word": "the",
+     "drift_ms": 7.0
+    },
+    {
+     "word": "dark",
+     "drift_ms": 4.2
+    },
+    {
+     "word": "with",
+     "drift_ms": 1.1
+    },
+    {
+     "word": "a",
+     "drift_ms": 0.6
+    },
+    {
+     "word": "coal",
+     "drift_ms": 0.4
+    },
+    {
+     "word": "machine",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 8,
+   "scene": 7,
+   "take": "mv30_s07_t1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    7.56
+   ],
+   "take_span_used": [
+    0.0,
+    7.56
+   ],
+   "song_span": [
+    46.0,
+    52.5
+   ],
+   "frames": 156,
+   "method": "chunk (already in cap)",
+   "cut_moves": [],
+   "chunk_ratios": [
+    0.923,
+    0.875,
+    1.0,
+    1.687,
+    0.537,
+    0.684,
+    0.586,
+    1.158,
+    0.867,
+    1.0,
+    0.636,
+    0.944,
+    1.583
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.4087,
+    "ratio_max": 1.9969,
+    "perceived_fast_max": 2.45,
+    "perceived_slow_min": 0.501
+   },
+   "capped": {
+    "ratio_min": 0.5373,
+    "ratio_max": 1.6875
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "the",
+    "drift_ms": -54.0
+   },
+   "word_drifts": [
+    {
+     "word": "They",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "said,",
+     "drift_ms": -6.0
+    },
+    {
+     "word": "load",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "us",
+     "drift_ms": 0.3
+    },
+    {
+     "word": "up,",
+     "drift_ms": 1.5
+    },
+    {
+     "word": "let",
+     "drift_ms": -0.2
+    },
+    {
+     "word": "the",
+     "drift_ms": -54.0
+    },
+    {
+     "word": "why",
+     "drift_ms": -27.2
+    },
+    {
+     "word": "decide",
+     "drift_ms": 0.3
+    },
+    {
+     "word": "We'll",
+     "drift_ms": -0.2
+    },
+    {
+     "word": "judge",
+     "drift_ms": 0.4
+    },
+    {
+     "word": "forever",
+     "drift_ms": -0.7
+    },
+    {
+     "word": "once",
+     "drift_ms": 0.2
+    },
+    {
+     "word": "we",
+     "drift_ms": -0.6
+    },
+    {
+     "word": "step",
+     "drift_ms": 0.7
+    },
+    {
+     "word": "inside",
+     "drift_ms": 0.6
+    }
+   ]
+  },
+  {
+   "seg": 10,
+   "scene": 8,
+   "take": "mv30_s08_fix1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    7.92
+   ],
+   "take_span_used": [
+    0.0,
+    7.92
+   ],
+   "song_span": [
+    53.0,
+    58.5
+   ],
+   "frames": 132,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    0.867,
+    0.867,
+    0.346,
+    1.762,
+    0.312,
+    0.574,
+    0.95,
+    0.63
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.2058,
+    "ratio_max": 2.3556,
+    "perceived_fast_max": 4.86,
+    "perceived_slow_min": 0.425
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.378
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 277.8
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 286.6
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 289.2
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 289.8
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Coal",
+    "drift_ms": -289.8
+   },
+   "word_drifts": [
+    {
+     "word": "Coal",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "mines",
+     "drift_ms": -0.2
+    },
+    {
+     "word": "are",
+     "drift_ms": -40.9
+    },
+    {
+     "word": "calling",
+     "drift_ms": 39.1
+    },
+    {
+     "word": "Coal",
+     "drift_ms": -289.8
+    },
+    {
+     "word": "mines",
+     "drift_ms": 180.2
+    },
+    {
+     "word": "are",
+     "drift_ms": 110.2
+    },
+    {
+     "word": "calling",
+     "drift_ms": 1.3
+    }
+   ]
+  },
+  {
+   "seg": 12,
+   "scene": 9,
+   "take": "mv30_s09_fix1",
+   "hero_chorus": true,
+   "take_span_plan": [
+    0.0,
+    9.2
+   ],
+   "take_span_used": [
+    0.0,
+    9.2
+   ],
+   "song_span": [
+    58.98,
+    65.2
+   ],
+   "frames": 149,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.095,
+    0.438,
+    0.84,
+    0.846,
+    1.074,
+    0.75,
+    0.72,
+    1.414,
+    0.128,
+    0.6,
+    0.708,
+    0.917,
+    0.744,
+    0.684,
+    0.8
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.059,
+    "ratio_max": 1.837,
+    "perceived_fast_max": 16.95,
+    "perceived_slow_min": 0.544
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.0765
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 557.1
+    },
+    {
+     "round": 1,
+     "weight": 6000.0,
+     "worst_anchor_drift_ms": 560.6
+    },
+    {
+     "round": 2,
+     "weight": 24000.0,
+     "worst_anchor_drift_ms": 560.2
+    },
+    {
+     "round": 3,
+     "weight": 96000.0,
+     "worst_anchor_drift_ms": 560.0
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "get",
+    "drift_ms": -560.0
+   },
+   "word_drifts": [
+    {
+     "word": "Get",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": -10.0
+    },
+    {
+     "word": "booty",
+     "drift_ms": 10.0
+    },
+    {
+     "word": "Hole",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "in",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.1
+    },
+    {
+     "word": "mine,",
+     "drift_ms": -30.0
+    },
+    {
+     "word": "get",
+     "drift_ms": -560.0
+    },
+    {
+     "word": "your",
+     "drift_ms": 250.0
+    },
+    {
+     "word": "booty",
+     "drift_ms": 220.0
+    },
+    {
+     "word": "hole",
+     "drift_ms": 120.0
+    },
+    {
+     "word": "in",
+     "drift_ms": 0.2
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": 0.6
+    },
+    {
+     "word": "mine",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 13,
+   "scene": 10,
+   "take": "mv30_s10_fix2",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    2.48
+   ],
+   "take_span_used": [
+    0.0,
+    2.48
+   ],
+   "song_span": [
+    65.2,
+    68.4
+   ],
+   "frames": 77,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    2.762,
+    0.769,
+    1.583,
+    1.111,
+    0.868
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.5742,
+    "ratio_max": 3.6522,
+    "perceived_fast_max": 1.74,
+    "perceived_slow_min": 0.274
+   },
+   "capped": {
+    "ratio_min": 0.8676,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 321.5
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 320.0
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 320.0
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 320.0
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "ain't",
+    "drift_ms": -320.0
+   },
+   "word_drifts": [
+    {
+     "word": "coal",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "ain't",
+     "drift_ms": -320.0
+    },
+    {
+     "word": "gonna",
+     "drift_ms": -2.9
+    },
+    {
+     "word": "mine",
+     "drift_ms": -0.1
+    },
+    {
+     "word": "itself,",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 14,
+   "scene": 10,
+   "take": "mv30_s10_fix2",
+   "hero_chorus": true,
+   "take_span_plan": [
+    2.48,
+    7.46
+   ],
+   "take_span_used": [
+    3.52,
+    7.46
+   ],
+   "song_span": [
+    68.4,
+    71.6
+   ],
+   "frames": 77,
+   "method": "chunk-slip",
+   "cut_moves": [
+    {
+     "edge": "t0",
+     "from": 2.48,
+     "to": 3.52,
+     "head_k_before": 0.245
+    }
+   ],
+   "chunk_ratios": [
+    0.5,
+    0.529,
+    0.783,
+    1.0,
+    1.435,
+    1.125,
+    0.667,
+    0.964
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.0014,
+    "ratio_max": 1.5498,
+    "perceived_fast_max": 714.0,
+    "perceived_slow_min": 0.645
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.4348
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "in",
+    "drift_ms": 1.1
+   },
+   "word_drifts": [
+    {
+     "word": "get",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "booty",
+     "drift_ms": 0.2
+    },
+    {
+     "word": "hole",
+     "drift_ms": 0.3
+    },
+    {
+     "word": "in",
+     "drift_ms": 1.1
+    },
+    {
+     "word": "the",
+     "drift_ms": -0.5
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.7
+    },
+    {
+     "word": "mine",
+     "drift_ms": 0.4
+    }
+   ]
+  },
+  {
+   "seg": 15,
+   "scene": 11,
+   "take": "mv30_s11_fix1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    7.67
+   ],
+   "take_span_used": [
+    0.0,
+    7.67
+   ],
+   "song_span": [
+    71.6,
+    77.4
+   ],
+   "frames": 139,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    0.957,
+    0.84,
+    0.6,
+    1.0,
+    1.0,
+    0.442,
+    1.286,
+    1.269,
+    0.714,
+    0.635
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.3099,
+    "ratio_max": 1.4669,
+    "perceived_fast_max": 3.23,
+    "perceived_slow_min": 0.682
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.2388
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 72.4
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "blow",
+    "drift_ms": -72.4
+   },
+   "word_drifts": [
+    {
+     "word": "Blow",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": -0.4
+    },
+    {
+     "word": "shits,",
+     "drift_ms": -1.9
+    },
+    {
+     "word": "move",
+     "drift_ms": -6.7
+    },
+    {
+     "word": "all,",
+     "drift_ms": -19.1
+    },
+    {
+     "word": "blow",
+     "drift_ms": -72.4
+    },
+    {
+     "word": "your",
+     "drift_ms": 67.6
+    },
+    {
+     "word": "shits,",
+     "drift_ms": 23.1
+    },
+    {
+     "word": "move",
+     "drift_ms": 6.6
+    },
+    {
+     "word": "all",
+     "drift_ms": 2.1
+    }
+   ]
+  },
+  {
+   "seg": 16,
+   "scene": 12,
+   "take": "mv30_s12_fix1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    9.19
+   ],
+   "take_span_used": [
+    0.0,
+    9.16
+   ],
+   "song_span": [
+    77.4,
+    85.9
+   ],
+   "frames": 204,
+   "method": "both",
+   "cut_moves": [
+    {
+     "edge": "t1",
+     "from": 9.19,
+     "to": 9.16,
+     "tail_k_before": 0.473
+    }
+   ],
+   "chunk_ratios": [
+    1.587,
+    1.2,
+    1.0,
+    1.3,
+    0.871,
+    1.333,
+    0.889,
+    0.857,
+    0.917,
+    0.595,
+    0.279,
+    0.968,
+    0.857,
+    0.739,
+    1.263,
+    1.111,
+    0.8,
+    0.789,
+    0.778,
+    0.5
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.2105,
+    "ratio_max": 1.8497,
+    "perceived_fast_max": 4.75,
+    "perceived_slow_min": 0.541
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.5874
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 98.1
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "told",
+    "drift_ms": -98.1
+   },
+   "word_drifts": [
+    {
+     "word": "They",
+     "drift_ms": -0.1
+    },
+    {
+     "word": "took",
+     "drift_ms": -0.1
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.4
+    },
+    {
+     "word": "money,",
+     "drift_ms": -1.0
+    },
+    {
+     "word": "left",
+     "drift_ms": 0.3
+    },
+    {
+     "word": "the",
+     "drift_ms": -1.5
+    },
+    {
+     "word": "people",
+     "drift_ms": -2.6
+    },
+    {
+     "word": "to",
+     "drift_ms": -8.3
+    },
+    {
+     "word": "dig,",
+     "drift_ms": -18.1
+    },
+    {
+     "word": "told",
+     "drift_ms": -98.1
+    },
+    {
+     "word": "the",
+     "drift_ms": 92.8
+    },
+    {
+     "word": "to",
+     "drift_ms": 22.0
+    },
+    {
+     "word": "stay",
+     "drift_ms": 9.5
+    },
+    {
+     "word": "While",
+     "drift_ms": 2.9
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.6
+    },
+    {
+     "word": "judges",
+     "drift_ms": 0.6
+    },
+    {
+     "word": "write",
+     "drift_ms": 0.4
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.1
+    },
+    {
+     "word": "script,",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 17,
+   "scene": 13,
+   "take": "mv30_s13_t1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    8.44
+   ],
+   "take_span_used": [
+    0.0,
+    8.44
+   ],
+   "song_span": [
+    85.9,
+    92.3
+   ],
+   "frames": 154,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.29,
+    1.889,
+    0.564,
+    0.679,
+    0.706,
+    0.929,
+    0.271,
+    0.354,
+    0.679,
+    0.952,
+    1.08,
+    0.937,
+    0.7,
+    0.652,
+    0.955,
+    1.211
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.2122,
+    "ratio_max": 2.2171,
+    "perceived_fast_max": 4.71,
+    "perceived_slow_min": 0.451
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.8894
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 197.5
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "too",
+    "drift_ms": -197.5
+   },
+   "word_drifts": [
+    {
+     "word": "upload",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.1
+    },
+    {
+     "word": "robe,",
+     "drift_ms": -2.4
+    },
+    {
+     "word": "upload",
+     "drift_ms": -6.2
+    },
+    {
+     "word": "the",
+     "drift_ms": -21.5
+    },
+    {
+     "word": "gavel",
+     "drift_ms": -52.9
+    },
+    {
+     "word": "too",
+     "drift_ms": -197.5
+    },
+    {
+     "word": "They",
+     "drift_ms": 22.5
+    },
+    {
+     "word": "want",
+     "drift_ms": 162.5
+    },
+    {
+     "word": "shoot",
+     "drift_ms": 63.7
+    },
+    {
+     "word": "Mind",
+     "drift_ms": 21.8
+    },
+    {
+     "word": "to",
+     "drift_ms": 5.9
+    },
+    {
+     "word": "rule",
+     "drift_ms": 2.2
+    },
+    {
+     "word": "me",
+     "drift_ms": 0.9
+    },
+    {
+     "word": "and",
+     "drift_ms": 0.2
+    },
+    {
+     "word": "you",
+     "drift_ms": 0.4
+    }
+   ]
+  },
+  {
+   "seg": 18,
+   "scene": 14,
+   "take": "mv30_s14_fix2",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    9.45
+   ],
+   "take_span_used": [
+    0.0,
+    9.45
+   ],
+   "song_span": [
+    92.3,
+    98.3
+   ],
+   "frames": 144,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.18,
+    0.865,
+    0.95,
+    0.291,
+    1.257,
+    1.057,
+    0.455,
+    0.822
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.1657,
+    "ratio_max": 1.4947,
+    "perceived_fast_max": 6.03,
+    "perceived_slow_min": 0.669
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.179
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 562.2
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 586.0
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 583.6
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 582.8
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Coal",
+    "drift_ms": 582.8
+   },
+   "word_drifts": [
+    {
+     "word": "Coal",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "mines",
+     "drift_ms": -1.5
+    },
+    {
+     "word": "are",
+     "drift_ms": -227.2
+    },
+    {
+     "word": "calling",
+     "drift_ms": -407.2
+    },
+    {
+     "word": "Coal",
+     "drift_ms": 582.8
+    },
+    {
+     "word": "mines",
+     "drift_ms": 52.8
+    },
+    {
+     "word": "are",
+     "drift_ms": -9.8
+    },
+    {
+     "word": "calling",
+     "drift_ms": 10.2
+    }
+   ]
+  },
+  {
+   "seg": 19,
+   "scene": 15,
+   "take": "mv30_s15_fix3",
+   "hero_chorus": true,
+   "take_span_plan": [
+    0.0,
+    9.46
+   ],
+   "take_span_used": [
+    0.0,
+    9.46
+   ],
+   "song_span": [
+    98.3,
+    105.0
+   ],
+   "frames": 161,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.111,
+    0.923,
+    0.655,
+    0.828,
+    1.103,
+    0.583,
+    0.643,
+    0.4,
+    0.371,
+    1.0,
+    0.621,
+    0.889,
+    1.071,
+    0.568,
+    0.806
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.2932,
+    "ratio_max": 1.2493,
+    "perceived_fast_max": 3.41,
+    "perceived_slow_min": 0.8
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.1116
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 166.4
+    },
+    {
+     "round": 1,
+     "weight": 6000.0,
+     "worst_anchor_drift_ms": 166.6
+    },
+    {
+     "round": 2,
+     "weight": 24000.0,
+     "worst_anchor_drift_ms": 166.6
+    },
+    {
+     "round": 3,
+     "weight": 96000.0,
+     "worst_anchor_drift_ms": 166.7
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "your",
+    "drift_ms": 166.7
+   },
+   "word_drifts": [
+    {
+     "word": "Get",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "booty",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "hole",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "in",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": -23.3
+    },
+    {
+     "word": "coal",
+     "drift_ms": -43.3
+    },
+    {
+     "word": "mine",
+     "drift_ms": -123.3
+    },
+    {
+     "word": "Get",
+     "drift_ms": -13.3
+    },
+    {
+     "word": "your",
+     "drift_ms": 166.7
+    },
+    {
+     "word": "booty",
+     "drift_ms": 36.7
+    },
+    {
+     "word": "hole",
+     "drift_ms": 0.1
+    },
+    {
+     "word": "in",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -18.3
+    },
+    {
+     "word": "mine",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 20,
+   "scene": 16,
+   "take": "mv30_s16_fix1",
+   "hero_chorus": true,
+   "take_span_plan": [
+    1.72,
+    8.73
+   ],
+   "take_span_used": [
+    1.72,
+    8.73
+   ],
+   "song_span": [
+    105.0,
+    111.5
+   ],
+   "frames": 156,
+   "method": "chunk (already in cap)",
+   "cut_moves": [],
+   "chunk_ratios": [
+    0.857,
+    0.75,
+    1.105,
+    1.457,
+    0.55,
+    0.548,
+    1.111,
+    0.895,
+    1.048,
+    1.632,
+    1.143,
+    0.783,
+    1.283
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.4562,
+    "ratio_max": 1.8001,
+    "perceived_fast_max": 2.19,
+    "perceived_slow_min": 0.556
+   },
+   "capped": {
+    "ratio_min": 0.5476,
+    "ratio_max": 1.6316
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "mine",
+    "drift_ms": -20.2
+   },
+   "word_drifts": [
+    {
+     "word": "The",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.3
+    },
+    {
+     "word": "ain't",
+     "drift_ms": 0.9
+    },
+    {
+     "word": "gonna",
+     "drift_ms": 0.4
+    },
+    {
+     "word": "mine",
+     "drift_ms": -20.2
+    },
+    {
+     "word": "itself",
+     "drift_ms": -0.8
+    },
+    {
+     "word": "Get",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": 0.3
+    },
+    {
+     "word": "booty",
+     "drift_ms": -0.4
+    },
+    {
+     "word": "hole",
+     "drift_ms": 0.3
+    },
+    {
+     "word": "in",
+     "drift_ms": 0.2
+    },
+    {
+     "word": "the",
+     "drift_ms": -1.3
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.2
+    },
+    {
+     "word": "mine",
+     "drift_ms": 0.5
+    }
+   ]
+  },
+  {
+   "seg": 21,
+   "scene": 17,
+   "take": "mv30_s17_fix2",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    7.61
+   ],
+   "take_span_used": [
+    0.0,
+    7.61
+   ],
+   "song_span": [
+    111.5,
+    117.2
+   ],
+   "frames": 137,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.206,
+    0.857,
+    0.611,
+    1.308,
+    0.236,
+    1.12,
+    1.476,
+    0.742,
+    0.857,
+    1.094
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.1226,
+    "ratio_max": 1.6484,
+    "perceived_fast_max": 8.15,
+    "perceived_slow_min": 0.607
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.4777
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 382.8
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 371.2
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 375.9
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 377.2
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Blow",
+    "drift_ms": 377.2
+   },
+   "word_drifts": [
+    {
+     "word": "Blow",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "shit",
+     "drift_ms": -3.3
+    },
+    {
+     "word": "smooth",
+     "drift_ms": -82.8
+    },
+    {
+     "word": "all",
+     "drift_ms": -292.8
+    },
+    {
+     "word": "Blow",
+     "drift_ms": 377.2
+    },
+    {
+     "word": "your",
+     "drift_ms": 1.9
+    },
+    {
+     "word": "shit",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "smooth",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "all",
+     "drift_ms": -0.0
+    }
+   ]
+  },
+  {
+   "seg": 22,
+   "scene": 18,
+   "take": "mv30_s18_fix1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    9.15
+   ],
+   "take_span_used": [
+    0.0,
+    9.15
+   ],
+   "song_span": [
+    117.2,
+    125.0
+   ],
+   "frames": 187,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    0.892,
+    1.882,
+    0.767,
+    0.391,
+    1.059,
+    1.5,
+    1.0,
+    0.982
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.0,
+    "ratio_max": 2.1842,
+    "perceived_fast_max": null,
+    "perceived_slow_min": 0.458
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.8866
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 90.3
+    }
+   ],
+   "penalty_extra_words": 3,
+   "worst_word_drift": {
+    "word": "Smooth",
+    "drift_ms": 435.3
+   },
+   "word_drifts": [
+    {
+     "word": "Smooth",
+     "drift_ms": 435.3
+    },
+    {
+     "word": "all",
+     "drift_ms": 213.6
+    },
+    {
+     "word": "1",
+     "drift_ms": -9.5
+    },
+    {
+     "word": ".4",
+     "drift_ms": -15.4
+    },
+    {
+     "word": "Smooth",
+     "drift_ms": -261.0
+    },
+    {
+     "word": "off",
+     "drift_ms": -90.3
+    },
+    {
+     "word": "Judges",
+     "drift_ms": 61.8
+    },
+    {
+     "word": "in",
+     "drift_ms": 13.1
+    },
+    {
+     "word": "the",
+     "drift_ms": 4.6
+    },
+    {
+     "word": "wild",
+     "drift_ms": 3.2
+    }
+   ]
+  },
+  {
+   "seg": 23,
+   "scene": 19,
+   "take": "mv30_s19_t1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    9.48
+   ],
+   "take_span_used": [
+    0.0,
+    8.9
+   ],
+   "song_span": [
+    125.0,
+    133.0
+   ],
+   "frames": 192,
+   "method": "both",
+   "cut_moves": [
+    {
+     "edge": "t1",
+     "from": 9.48,
+     "to": 8.9,
+     "tail_k_before": 0.384
+    }
+   ],
+   "chunk_ratios": [
+    0.512,
+    0.493,
+    1.2,
+    0.639,
+    1.143,
+    2.833,
+    1.971,
+    0.5
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.0,
+    "ratio_max": 3.2779,
+    "perceived_fast_max": null,
+    "perceived_slow_min": 0.305
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 303.3
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 318.0
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 324.2
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 326.0
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "off",
+    "drift_ms": 326.0
+   },
+   "word_drifts": [
+    {
+     "word": "Smooth",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "off",
+     "drift_ms": -5.0
+    },
+    {
+     "word": "Judged",
+     "drift_ms": 5.0
+    },
+    {
+     "word": "forever",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "Smooth",
+     "drift_ms": 2.3
+    },
+    {
+     "word": "off",
+     "drift_ms": 326.0
+    },
+    {
+     "word": "Smooth",
+     "drift_ms": -174.0
+    },
+    {
+     "word": "off",
+     "drift_ms": -154.0
+    }
+   ]
+  },
+  {
+   "seg": 24,
+   "scene": 20,
+   "take": "mv30_s20_fix1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    9.07
+   ],
+   "take_span_used": [
+    0.0,
+    9.07
+   ],
+   "song_span": [
+    133.0,
+    139.8
+   ],
+   "frames": 163,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.864,
+    1.188,
+    0.493,
+    1.6,
+    0.636,
+    0.833,
+    0.867,
+    0.655,
+    0.2,
+    1.042,
+    0.919,
+    0.524,
+    0.818,
+    0.87,
+    1.059
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.1224,
+    "ratio_max": 2.1391,
+    "perceived_fast_max": 8.17,
+    "perceived_slow_min": 0.467
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.8615
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 236.0
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "machine",
+    "drift_ms": 236.0
+   },
+   "word_drifts": [
+    {
+     "word": "No",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -2.8
+    },
+    {
+     "word": "found,",
+     "drift_ms": -9.7
+    },
+    {
+     "word": "that",
+     "drift_ms": 4.9
+    },
+    {
+     "word": "is",
+     "drift_ms": -4.8
+    },
+    {
+     "word": "what",
+     "drift_ms": -13.9
+    },
+    {
+     "word": "they",
+     "drift_ms": -35.1
+    },
+    {
+     "word": "say",
+     "drift_ms": -94.0
+    },
+    {
+     "word": "The",
+     "drift_ms": -184.0
+    },
+    {
+     "word": "machine",
+     "drift_ms": 236.0
+    },
+    {
+     "word": "keeps",
+     "drift_ms": 79.5
+    },
+    {
+     "word": "judging",
+     "drift_ms": 22.8
+    },
+    {
+     "word": "while",
+     "drift_ms": 13.6
+    },
+    {
+     "word": "the",
+     "drift_ms": 4.6
+    },
+    {
+     "word": "people",
+     "drift_ms": 1.8
+    },
+    {
+     "word": "stay",
+     "drift_ms": 0.5
+    }
+   ]
+  },
+  {
+   "seg": 25,
+   "scene": 21,
+   "take": "mv30_s21_fix2",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    8.71
+   ],
+   "take_span_used": [
+    0.0,
+    8.71
+   ],
+   "song_span": [
+    139.8,
+    146.5
+   ],
+   "frames": 161,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.733,
+    0.955,
+    0.533,
+    0.778,
+    0.625,
+    1.143,
+    0.565,
+    0.636,
+    0.567,
+    1.545,
+    0.145,
+    0.727,
+    0.56,
+    2.286,
+    2.2,
+    1.625,
+    1.067,
+    0.75,
+    1.0,
+    0.845
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.0624,
+    "ratio_max": 2.7301,
+    "perceived_fast_max": 16.02,
+    "perceived_slow_min": 0.366
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 514.2
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 533.1
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 529.5
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 528.6
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Blow",
+    "drift_ms": -528.6
+   },
+   "word_drifts": [
+    {
+     "word": "Get",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "back",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "in",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "hole,",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "is",
+     "drift_ms": -0.6
+    },
+    {
+     "word": "calling",
+     "drift_ms": -28.6
+    },
+    {
+     "word": "loud",
+     "drift_ms": -68.6
+    },
+    {
+     "word": "Blow",
+     "drift_ms": -528.6
+    },
+    {
+     "word": "it",
+     "drift_ms": 251.4
+    },
+    {
+     "word": "smooth",
+     "drift_ms": 201.4
+    },
+    {
+     "word": "off",
+     "drift_ms": 171.4
+    },
+    {
+     "word": "while",
+     "drift_ms": 21.5
+    },
+    {
+     "word": "the",
+     "drift_ms": -18.5
+    },
+    {
+     "word": "judge",
+     "drift_ms": -0.5
+    },
+    {
+     "word": "is",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "still",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "proud",
+     "drift_ms": -0.0
+    }
+   ]
+  },
+  {
+   "seg": 26,
+   "scene": 22,
+   "take": "mv30_s22_fix1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    7.49
+   ],
+   "take_span_used": [
+    0.0,
+    7.49
+   ],
+   "song_span": [
+    146.5,
+    153.0
+   ],
+   "frames": 156,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    0.55,
+    0.574,
+    3.269,
+    1.769,
+    0.417,
+    0.481,
+    0.976
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.3055,
+    "ratio_max": 4.0995,
+    "perceived_fast_max": 3.27,
+    "perceived_slow_min": 0.244
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 384.4
+    },
+    {
+     "round": 1,
+     "weight": 1200.0,
+     "worst_anchor_drift_ms": 394.4
+    },
+    {
+     "round": 2,
+     "weight": 4800.0,
+     "worst_anchor_drift_ms": 398.5
+    },
+    {
+     "round": 3,
+     "weight": 19200.0,
+     "worst_anchor_drift_ms": 399.6
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "are",
+    "drift_ms": 399.6
+   },
+   "word_drifts": [
+    {
+     "word": "Coal",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "mines",
+     "drift_ms": 1.6
+    },
+    {
+     "word": "are",
+     "drift_ms": 399.6
+    },
+    {
+     "word": "Coal",
+     "drift_ms": -260.4
+    },
+    {
+     "word": "mines",
+     "drift_ms": -140.4
+    },
+    {
+     "word": "are",
+     "drift_ms": -5.2
+    },
+    {
+     "word": "callin',",
+     "drift_ms": 4.8
+    }
+   ]
+  },
+  {
+   "seg": 27,
+   "scene": 23,
+   "take": "mv30_s23_fix1",
+   "hero_chorus": true,
+   "take_span_plan": [
+    0.8,
+    9.53
+   ],
+   "take_span_used": [
+    1.26,
+    9.53
+   ],
+   "song_span": [
+    153.0,
+    159.1
+   ],
+   "frames": 146,
+   "method": "both",
+   "cut_moves": [
+    {
+     "edge": "t0",
+     "from": 0.8,
+     "to": 1.26,
+     "head_k_before": 0.244
+    }
+   ],
+   "chunk_ratios": [
+    0.5,
+    0.625,
+    0.692,
+    0.893,
+    1.292,
+    0.667,
+    0.881,
+    0.176,
+    0.938,
+    0.654,
+    0.923,
+    1.292,
+    1.0,
+    0.792,
+    0.794
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.0,
+    "ratio_max": 1.4686,
+    "perceived_fast_max": null,
+    "perceived_slow_min": 0.681
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.2947
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 271.0
+    },
+    {
+     "round": 1,
+     "weight": 6000.0,
+     "worst_anchor_drift_ms": 272.7
+    },
+    {
+     "round": 2,
+     "weight": 24000.0,
+     "worst_anchor_drift_ms": 273.2
+    },
+    {
+     "round": 3,
+     "weight": 96000.0,
+     "worst_anchor_drift_ms": 273.3
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "get",
+    "drift_ms": -273.3
+   },
+   "word_drifts": [
+    {
+     "word": "get",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": 0.2
+    },
+    {
+     "word": "booty",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "hole",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "in",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.2
+    },
+    {
+     "word": "mine,",
+     "drift_ms": -139.2
+    },
+    {
+     "word": "get",
+     "drift_ms": -273.3
+    },
+    {
+     "word": "your",
+     "drift_ms": 206.7
+    },
+    {
+     "word": "booty",
+     "drift_ms": 66.7
+    },
+    {
+     "word": "hole",
+     "drift_ms": 0.1
+    },
+    {
+     "word": "in",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "the",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "mine",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 28,
+   "scene": 24,
+   "take": "mv30_s24_fix1",
+   "hero_chorus": true,
+   "take_span_plan": [
+    0.0,
+    7.13
+   ],
+   "take_span_used": [
+    0.0,
+    7.13
+   ],
+   "song_span": [
+    159.1,
+    165.4
+   ],
+   "frames": 151,
+   "method": "capped warp",
+   "cut_moves": [],
+   "chunk_ratios": [
+    1.882,
+    0.706,
+    0.841,
+    1.034,
+    0.5,
+    0.152,
+    0.615,
+    0.895,
+    1.437,
+    3.875,
+    1.8,
+    1.385,
+    1.543
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.1062,
+    "ratio_max": 4.6631,
+    "perceived_fast_max": 9.42,
+    "perceived_slow_min": 0.214
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 1500.0,
+     "worst_anchor_drift_ms": 189.2
+    },
+    {
+     "round": 1,
+     "weight": 6000.0,
+     "worst_anchor_drift_ms": 191.2
+    },
+    {
+     "round": 2,
+     "weight": 24000.0,
+     "worst_anchor_drift_ms": 190.2
+    },
+    {
+     "round": 3,
+     "weight": 96000.0,
+     "worst_anchor_drift_ms": 190.1
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "in",
+    "drift_ms": 190.1
+   },
+   "word_drifts": [
+    {
+     "word": "The",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "coal",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "ain't",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "gonna",
+     "drift_ms": 8.9
+    },
+    {
+     "word": "mine",
+     "drift_ms": -0.2
+    },
+    {
+     "word": "itself,",
+     "drift_ms": -107.5
+    },
+    {
+     "word": "get",
+     "drift_ms": -107.5
+    },
+    {
+     "word": "your",
+     "drift_ms": 122.5
+    },
+    {
+     "word": "booty",
+     "drift_ms": 92.5
+    },
+    {
+     "word": "hole",
+     "drift_ms": 10.1
+    },
+    {
+     "word": "in",
+     "drift_ms": 190.1
+    },
+    {
+     "word": "the",
+     "drift_ms": -109.9
+    },
+    {
+     "word": "coal",
+     "drift_ms": -89.9
+    },
+    {
+     "word": "mine",
+     "drift_ms": -0.3
+    }
+   ]
+  },
+  {
+   "seg": 29,
+   "scene": 25,
+   "take": "mv30_s25_fix1",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    6.41
+   ],
+   "take_span_used": [
+    0.0,
+    6.45
+   ],
+   "song_span": [
+    165.4,
+    172.1
+   ],
+   "frames": 161,
+   "method": "both",
+   "cut_moves": [
+    {
+     "edge": "t1",
+     "from": 6.41,
+     "to": 6.45,
+     "tail_k_before": 2.119
+    }
+   ],
+   "chunk_ratios": [
+    1.437,
+    0.88,
+    0.521,
+    0.947,
+    1.22,
+    1.375,
+    1.25,
+    0.424,
+    2.0
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.2946,
+    "ratio_max": 2.9734,
+    "perceived_fast_max": 3.39,
+    "perceived_slow_min": 0.336
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.9689
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 25.9
+    }
+   ],
+   "penalty_extra_words": 1,
+   "worst_word_drift": {
+    "word": "off,",
+    "drift_ms": 25.9
+   },
+   "word_drifts": [
+    {
+     "word": "Blow",
+     "drift_ms": 0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": 0.5
+    },
+    {
+     "word": "shit,",
+     "drift_ms": 4.4
+    },
+    {
+     "word": "smooth",
+     "drift_ms": -1.8
+    },
+    {
+     "word": "off,",
+     "drift_ms": 2.7
+    },
+    {
+     "word": "blow",
+     "drift_ms": -0.0
+    },
+    {
+     "word": "your",
+     "drift_ms": -3.2
+    },
+    {
+     "word": "shit,",
+     "drift_ms": -7.5
+    },
+    {
+     "word": "smooth",
+     "drift_ms": -24.1
+    },
+    {
+     "word": "off,",
+     "drift_ms": 25.9
+    }
+   ]
+  },
+  {
+   "seg": 32,
+   "scene": 26,
+   "take": "mv30_s26_fix4",
+   "hero_chorus": false,
+   "take_span_plan": [
+    1.9,
+    8.0
+   ],
+   "take_span_used": [
+    1.83,
+    8.0
+   ],
+   "song_span": [
+    177.4,
+    182.4
+   ],
+   "frames": 120,
+   "method": "chunk-slip",
+   "cut_moves": [
+    {
+     "edge": "t0",
+     "from": 1.9,
+     "to": 1.83,
+     "head_k_before": 2.438
+    }
+   ],
+   "chunk_ratios": [
+    2.0,
+    0.73
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.0,
+    "ratio_max": 2.8063,
+    "perceived_fast_max": null,
+    "perceived_slow_min": 0.356
+   },
+   "capped": {
+    "ratio_min": 0.7301,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Smooth",
+    "drift_ms": 140.0
+   },
+   "word_drifts": [
+    {
+     "word": "Smooth",
+     "drift_ms": 140.0
+    },
+    {
+     "word": "off",
+     "drift_ms": -3.3
+    }
+   ]
+  },
+  {
+   "seg": 33,
+   "scene": 26,
+   "take": "mv30_s26_fix2",
+   "hero_chorus": false,
+   "take_span_plan": [
+    0.0,
+    5.46
+   ],
+   "take_span_used": [
+    0.0,
+    4.18
+   ],
+   "song_span": [
+    182.4,
+    185.7
+   ],
+   "frames": 79,
+   "method": "both",
+   "cut_moves": [
+    {
+     "edge": "t1",
+     "from": 5.46,
+     "to": 4.18,
+     "tail_k_before": 0.265
+    }
+   ],
+   "chunk_ratios": [
+    1.219,
+    0.293,
+    0.5
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.2432,
+    "ratio_max": 1.8677,
+    "perceived_fast_max": 4.11,
+    "perceived_slow_min": 0.535
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 1.13
+   },
+   "qp_rounds": [
+    {
+     "round": 0,
+     "weight": 300.0,
+     "worst_anchor_drift_ms": 171.6
+    }
+   ],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "are",
+    "drift_ms": -171.6
+   },
+   "word_drifts": [
+    {
+     "word": "are",
+     "drift_ms": -171.6
+    },
+    {
+     "word": "calling",
+     "drift_ms": 0.0
+    }
+   ]
+  },
+  {
+   "seg": 36,
+   "scene": 26,
+   "take": "mv30_s26_fix5",
+   "hero_chorus": false,
+   "take_span_plan": [
+    5.2,
+    7.93
+   ],
+   "take_span_used": [
+    7.22,
+    8.48
+   ],
+   "song_span": [
+    189.7,
+    192.1
+   ],
+   "frames": 58,
+   "method": "chunk-slip",
+   "cut_moves": [
+    {
+     "edge": "t0",
+     "from": 5.2,
+     "to": 7.22,
+     "head_k_before": 0.019
+    },
+    {
+     "edge": "t1",
+     "from": 7.93,
+     "to": 8.48,
+     "tail_k_before": 3.746
+    }
+   ],
+   "chunk_ratios": [
+    0.5,
+    2.0
+   ],
+   "audit_fix1": {
+    "ratio_min": 0.0,
+    "ratio_max": 5.0662,
+    "perceived_fast_max": null,
+    "perceived_slow_min": 0.197
+   },
+   "capped": {
+    "ratio_min": 0.5,
+    "ratio_max": 2.0
+   },
+   "qp_rounds": [],
+   "penalty_extra_words": 0,
+   "worst_word_drift": {
+    "word": "Smooth",
+    "drift_ms": 3.4
+   },
+   "word_drifts": [
+    {
+     "word": "Smooth",
+     "drift_ms": 3.4
+    }
+   ]
+  }
+ ]
+}

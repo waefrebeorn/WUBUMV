@@ -81,3 +81,20 @@ V7: S15 reroll v2 (+ re-fire slots). After V7, MV-9's plan is fully fired except
   (full-res crop work/qc/s11a/soap_sign_t1.png), v2 vehicle written,
   owed V5/V6. Running total 17 KEEP / 7 REJECT. V5 owed (parent chains):
   S12a/S12b/S13a/S13b/S14a/S14b + S11a reroll placement.
+
+## Q7 FIX BUILD — DONE 2026-11-13 (v2 awaits user verdict)
+Coordinator mv9-q7-fix. NEW master `masters/mv9_gotta_hold_it_16x9_v2.mp4`
+(md5 345e658b…, 4416f, ALL house gates PASS) + chat copy
+`mv9_gotta_hold_it_16x9_v2_chat.mp4` (887c36a7…, 43.2 MB). The approved
+v1 master (7eee36c4…) is untouched and stays the approved master until
+the user rules on v2. Fixes: S08b Box −1.60s → −0.38s via cap-edge
+re-warp (4 replacement fires all failed QC — see TAKE_LEDGER Q7 rows);
+S11a replaced — water now fountains UP out of the basin (new take
+b5d6940c…, event 3.3 Reverse-Time Rebuild); S12a pair drift
++1.13/+0.50 → +0.09/+0.08 via per-pair re-warp; S12b kinetic rebuilt
+on MDX-stem times (the song is vocal-silent 137–141.8 — v1 captioned
+3 phantom pairs there); S04b chant tail re-cut (phase fixed; pair
+count 2-shown vs 4-sung stands disclosed). NOT fired: optional
+S06/S15 takes (cap spent on the priority fixes). Full record:
+work/q7/GATE_LOG_Q7.md, work/q7/VISUAL_GATE_Q7.md, work/q7/Q7_PROGRESS.md.
+NO delivered flag, NO commit (parent verifies/flags/commits/delivers).

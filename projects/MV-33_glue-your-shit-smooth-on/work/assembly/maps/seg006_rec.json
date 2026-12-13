@@ -1,0 +1,124 @@
+{
+ "seg": 6,
+ "scene": "S04",
+ "kind": "WARP",
+ "take": "mv33_s04_t1.mp4",
+ "take_span": [
+  0.0,
+  4.296
+ ],
+ "song_span": [
+  30.083333333333332,
+  34.25
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  1.592,
+  0.808,
+  0.417,
+  0.983,
+  0.923,
+  0.5,
+  0.875,
+  1.0,
+  1.25
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.5878
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 22.8
+  }
+ ],
+ "penalty_extra_words": 2,
+ "worst_word_drift": {
+  "word": "depart",
+  "song_onset": 33.72,
+  "take_onset": 3.78,
+  "carried": false,
+  "drift_ms": -107.9
+ },
+ "word_drifts": [
+  {
+   "word": "They",
+   "song_onset": 30.083333333333332,
+   "take_onset": 0.0,
+   "carried": false,
+   "drift_ms": 0.0
+  },
+  {
+   "word": "declared",
+   "song_onset": 30.72,
+   "take_onset": 0.4,
+   "carried": false,
+   "drift_ms": -5.3
+  },
+  {
+   "word": "the",
+   "song_onset": 31.14,
+   "take_onset": 0.92,
+   "carried": false,
+   "drift_ms": -17.2
+  },
+  {
+   "word": "matter",
+   "song_onset": 31.34,
+   "take_onset": 1.4,
+   "carried": false,
+   "drift_ms": 22.8
+  },
+  {
+   "word": "finished,",
+   "song_onset": 31.78,
+   "take_onset": 1.76,
+   "carried": false,
+   "drift_ms": -66.3
+  },
+  {
+   "word": "they",
+   "song_onset": 32.5,
+   "take_onset": 2.58,
+   "carried": false,
+   "drift_ms": 3.4
+  },
+  {
+   "word": "bid",
+   "song_onset": 32.74,
+   "take_onset": 2.84,
+   "carried": false,
+   "drift_ms": 0.9
+  },
+  {
+   "word": "me",
+   "song_onset": 32.86,
+   "take_onset": 3.08,
+   "carried": false,
+   "drift_ms": 1.3
+  },
+  {
+   "word": "pack",
+   "song_onset": 33.0,
+   "take_onset": 3.24,
+   "carried": false,
+   "drift_ms": 1.6
+  },
+  {
+   "word": "and",
+   "song_onset": 33.28,
+   "take_onset": 3.52,
+   "carried": false,
+   "drift_ms": 3.5
+  },
+  {
+   "word": "depart",
+   "song_onset": 33.72,
+   "take_onset": 3.78,
+   "carried": false,
+   "drift_ms": -107.9
+  }
+ ]
+}

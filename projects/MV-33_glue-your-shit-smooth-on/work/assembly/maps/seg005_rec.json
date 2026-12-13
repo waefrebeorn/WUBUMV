@@ -1,0 +1,102 @@
+{
+ "seg": 5,
+ "scene": "S03",
+ "kind": "WARP",
+ "take": "mv33_s03_t1.mp4",
+ "take_span": [
+  1.45,
+  6.872
+ ],
+ "song_span": [
+  21.708333333333332,
+  30.083333333333332
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  0.0,
+  3.271,
+  0.403,
+  0.767,
+  0.781,
+  3.25,
+  2.0
+ ],
+ "capped": {
+  "ratio_min": 0.773,
+  "ratio_max": 2.0
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 631.7
+  },
+  {
+   "round": 1,
+   "weight": 1200.0,
+   "worst_anchor_drift_ms": 631.7
+  },
+  {
+   "round": 2,
+   "weight": 4800.0,
+   "worst_anchor_drift_ms": 631.7
+  },
+  {
+   "round": 3,
+   "weight": 19200.0,
+   "worst_anchor_drift_ms": 631.7
+  }
+ ],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "glue",
+  "song_onset": 23.54,
+  "take_onset": 2.05,
+  "carried": false,
+  "drift_ms": -631.7
+ },
+ "word_drifts": [
+  {
+   "word": "Pray,",
+   "song_onset": 21.708333333333332,
+   "take_onset": 1.49,
+   "carried": false,
+   "drift_ms": 80.0
+  },
+  {
+   "word": "glue",
+   "song_onset": 23.54,
+   "take_onset": 2.05,
+   "carried": false,
+   "drift_ms": -631.7
+  },
+  {
+   "word": "your",
+   "song_onset": 24.04,
+   "take_onset": 3.29,
+   "carried": false,
+   "drift_ms": -2.5
+  },
+  {
+   "word": "shit",
+   "song_onset": 24.5,
+   "take_onset": 3.89,
+   "carried": false,
+   "drift_ms": 3.0
+  },
+  {
+   "word": "Smooth",
+   "song_onset": 25.0,
+   "take_onset": 4.53,
+   "carried": false,
+   "drift_ms": 399.3
+  },
+  {
+   "word": "on",
+   "song_onset": 26.04,
+   "take_onset": 4.85,
+   "carried": false,
+   "drift_ms": -0.7
+  }
+ ]
+}

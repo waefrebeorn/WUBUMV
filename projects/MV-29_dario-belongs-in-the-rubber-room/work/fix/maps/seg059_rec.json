@@ -1,0 +1,80 @@
+{
+ "label": "seg059_s24_L46",
+ "take": "mv29_s24_fix1.mp4",
+ "take_span_plan": [
+  3.38,
+  5.6
+ ],
+ "take_span_used": [
+  3.38,
+  5.6
+ ],
+ "song_span": [
+  169.375,
+  172.91666666666666
+ ],
+ "method": "capped warp",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  2.089,
+  0.752
+ ],
+ "capped": {
+  "ratio_min": 0.9047,
+  "ratio_max": 1.9995
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 125.7
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 3.38,
+   "song_time": 169.375,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 4.78,
+   "song_time": 172.3,
+   "kind": "deviant_word",
+   "word": "room,",
+   "deviant_frames": 16.6
+  },
+  {
+   "take_time": 5.6,
+   "song_time": 172.91666666666666,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "rubber",
+   "song_start": 169.38,
+   "take_start": 3.38,
+   "reachable": true,
+   "residual_ms": -5.0,
+   "beat_offset_song_ms": 90.4,
+   "beat_offset_realized_ms": 85.4
+  },
+  {
+   "word": "room,",
+   "song_start": 172.3,
+   "take_start": 4.78,
+   "reachable": true,
+   "residual_ms": -125.7,
+   "beat_offset_song_ms": 71.6,
+   "beat_offset_realized_ms": -54.1
+  }
+ ],
+ "idx": 59,
+ "scene": 24,
+ "line": "L46",
+ "pairing": "positional (count-verified)"
+}

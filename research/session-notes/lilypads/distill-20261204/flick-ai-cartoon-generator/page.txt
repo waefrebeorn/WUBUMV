@@ -1,0 +1,163 @@
+AI Cartoon Generator (https://flick.art/tools/ai-cartoon-generator)
+
+To make a cartoon with AI, pick a cartoon style, generate the first frame as a still, then animate that still into a moving shot in the same style.
+
+Katrin Ann Orbeta, director of Mila & Sasa · MiniMax H3
+
+An AI cartoon generator should give you more than one funny picture: the same character, in the same style, moving from shot to shot. We looked at five cartoons made in Flick, three of them from the Flick Filmmaker Residency: Mila & Sasa by Katrin Ann Orbeta, Happy Souls Alive by Simay Ezer Pekcan and Duro by Walter Mauro, plus To My Grandma and Mouse Chef by Zoey Z. from the Flick team. Below are their cartoon clips grouped by style, three steps from prompt to moving cartoon, and what their prompts did to keep each look steady.
+
+## Try a cartoon prompt
+
+Describe your cartoon in the box, or start from one of the four prompts below, and it carries straight into a new Flick project as your first prompt.
+
+## Which cartoon styles can you make with AI?
+
+Flat 2D cartoons with bold shapes, painted storybook animation, hand-drawn cel animation with a moving line, and soft gouache cartoons, each shown below in clips from real Flick films.
+
+### Flat 2D cartoon
+
+Clean outlines, a few flat colours and simple round characters, the look of a Saturday morning show. Mila & Sasa keeps it by giving each character its own design sheet and expression sheet.
+
+### A cook on a spaceship stirs a pot while her small friend watches
+
+The kitchen, the girl and the tiny blue Sasa share one line weight and one palette, so the shot reads as a single drawing even while it moves.
+
+Katrin Ann Orbeta, director of Mila & Sasa
+
+### Two friends on a crashed ship look up at the desert sky
+
+A slow zoom out and a breeze in her hair are all the motion the shot needs, which keeps a flat style from wobbling.
+
+Katrin Ann Orbeta, director of Mila & Sasa
+
+### Painted storybook cartoon
+
+Rich painted light, big noses and expressive faces, closer to a classic animated feature. Happy Souls Alive opens its prompts with `HAND-PAINTED 2D CINEMATIC ANIMATION` and starts many shots on an exact frame.
+
+### A scholar boasts to a crowd at the harbour
+
+The prompt gives the scholar a posture and a mood, a half smirk and eyes flicking sideways, and leaves the crowd's faces softly unresolved.
+
+Simay Ezer Pekcan, director of Happy Souls Alive
+
+### An old tailor tries a red rose against her collar
+
+An over the shoulder shot into a mirror shows the tailor twice, in a workshop the filmmaker set as a separate environment reference.
+
+Simay Ezer Pekcan, director of Happy Souls Alive
+
+### Hand-drawn cel animation
+
+Painted backgrounds with cel-shaded characters on top, and a line that shifts a little every frame. Duro asks for `animated on twos` and `line boil` in each prompt so the motion steps like hand drawing.
+
+### A girl chases a rabbit past a thatched hut
+
+The prompt rules out `CGI smoothness` and `motion blur`, so the choppy, drawn feel survives a full action shot.
+
+Walter Mauro, director of Duro
+
+### A spirit girl with golden eyes sits in a sunset sky
+
+A spirit world is easy to paint and impossible to film, and the shared style prefix makes it match the forest scenes around it.
+
+Walter Mauro, director of Duro
+
+### Soft gouache cartoon
+
+Muted colours, soft edges and quiet motion, the look of a hand-painted picture book. To My Grandma uses short prompts such as `static shot.` on top of carefully painted start frames.
+
+### A grandmother holds a kitten in the cold wind
+
+The painted start frame carries the whole style, so a one line prompt about the wind is enough to bring it to life.
+
+Zoey Z., director of To My Grandma
+
+### A grandmother slips food into her granddaughter's hands
+
+Locking the camera with `static shot.` keeps the painted texture from smearing, and puts the attention on the two faces.
+
+Zoey Z., director of To My Grandma
+
+## How do you make a cartoon with AI?
+
+In three steps: design the character and the style as a still, animate that still into a shot, then cut the shots together on the same canvas.
+
+1. Step 1
+
+    ### Design it as a still.
+
+    Generate your character and your style as an image first, from a prompt or a photo. Keep the image you like as the reference for every later shot, so the face, outfit and proportions stay the same.
+
+   - Image models such as GPT Image 2.5 are on the Free plan.
+
+   Katrin Ann Orbeta, director of Mila & Sasa · Pruna Draft · Image to video
+
+2. Step 2
+
+    ### Animate the still.
+
+    Send the still to a video model and describe the motion. Mouse Chef asked for `really exaggerated, cartoony motion` and comic sound effects, and the motion came back squashy and fast.
+
+   - MiniMax H3 Fast runs on the Free plan for 20 credits a clip.
+
+   Zoey Z., director of Mouse Chef · Seedance 2.5 · Image to video
+
+3. Step 3
+
+    ### Cut it together.
+
+    Trim each clip on the timeline and chain the shots in order, so the cartoon plays as one continuous scene, cut on the same canvas you drew it on.
+
+    Simay Ezer Pekcan, director of Happy Souls Alive · Seedance 2.0 · Reference to video
+
+## What makes a cartoon prompt work?
+
+Name the style in the same words in every prompt, give each character a reference image, keep one clear motion per shot, and rule out the 3D and camera effects that break a drawn look.
+
+- **Repeat one style line:** Duro and Happy Souls Alive open every video prompt with the same style words, so shots made days apart still match.
+
+- **One reference per character:** Mila & Sasa points to a design sheet and an expression sheet for each of its two characters, and says how much smaller Sasa is than Mila.
+
+- **Say what to leave out:** Duro rules out `3D render`, `motion blur` and `photoreal rendering`, the effects a video model tends to add on its own.
+
+- **Let the start frame carry the look:** To My Grandma's prompts are often one line, because the painted start frame already holds the style.
+
+- **Ask for the cartoon energy:** for slapstick, say so in plain words, as Mouse Chef did with `exaggerated, cartoony motion`.
+
+## AI cartoon generator FAQs
+
+**### What is an AI cartoon generator?**
+
+An AI cartoon generator takes a photo or a text prompt and renders it in a cartoon style: flat colour, hand-inked, painted, retro anime or soft 3D. In Flick you can then animate the cartoon still into video on the same canvas.
+
+**### How is this different from a cartoon filter app?**
+
+A filter app applies one look to a photo and stops. In Flick you describe the style yourself, pick it per shot, and turn the result into a moving clip, so a cartoon still becomes a scene.
+
+**### Can I keep the same cartoon character across shots?**
+
+Yes. Use Character Reference to lock your cartoon character from one generated image, then place it in new scenes, backgrounds and angles. Its face, outfit and proportions carry over from shot to shot.
+
+**### Can I animate my cartoon into video?**
+
+Yes. Send any cartoon still to an image to video model from the canvas: MiniMax H3 Fast on the Free plan, or Kling, Seedance and Veo 3.1 on the Standard plan. Then chain the clips into a full scene.
+
+**### Is the AI cartoon generator free?**
+
+Yes, it is free to start: 100 credits at signup, 200 more for joining the Flick Discord, and 100 credits every day, with no credit card. Image models such as GPT Image 2.5 and video models such as MiniMax H3 Fast are on the free plan; Kling, Seedance and Veo 3.1 need the Standard plan ($20 a month), and paid plans start at $5 a month.
+
+**### Can I use the cartoons I make?**
+
+Images and video clips you generate in Flick are yours to use in personal projects, client work or commercial productions. See the terms of service for the full policy.
+
+## More tools for cartoons and animation
+
+### Films on this page
+
+- Katrin Ann Orbeta · Mila & Sasa
+- Simay Ezer Pekcan · Happy Souls Alive
+- Walter Mauro · Duro
+- Zoey Z. · To My Grandma
+- Zoey Z. · Mouse Chef
+
+Source: https://flick.art/tools/ai-cartoon-generator

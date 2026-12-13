@@ -1,0 +1,70 @@
+{
+ "label": "seg066",
+ "take": "mv32_s15_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  0.0,
+  1.9
+ ],
+ "take_span_used": [
+  0.0,
+  0.759
+ ],
+ "song_span": [
+  89.0,
+  89.38
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 1.9,
+   "to": 0.76,
+   "tail_k_before": 0.2
+  }
+ ],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 0.76,
+   "to": 0.759,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.5
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 89.0,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.7592407592407502,
+   "song_time": 89.38,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Coal",
+   "song_start": 89.0,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  66
+ ],
+ "fix1_worst_ratio": 5.6
+}

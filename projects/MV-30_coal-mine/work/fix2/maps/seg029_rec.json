@@ -1,0 +1,103 @@
+{
+ "seg": 29,
+ "scene": 25,
+ "take": "mv30_s25_fix1",
+ "hero_chorus": false,
+ "take_span_plan": [
+  0.0,
+  6.41
+ ],
+ "take_span_used": [
+  0.0,
+  6.45
+ ],
+ "song_span": [
+  165.4,
+  172.1
+ ],
+ "frames": 161,
+ "method": "both",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 6.41,
+   "to": 6.45,
+   "tail_k_before": 2.119
+  }
+ ],
+ "chunk_ratios": [
+  1.437,
+  0.88,
+  0.521,
+  0.947,
+  1.22,
+  1.375,
+  1.25,
+  0.424,
+  2.0
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.2946,
+  "ratio_max": 2.9734,
+  "perceived_fast_max": 3.39,
+  "perceived_slow_min": 0.336
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.9689
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 25.9
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "off,",
+  "drift_ms": 25.9
+ },
+ "word_drifts": [
+  {
+   "word": "Blow",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "your",
+   "drift_ms": 0.5
+  },
+  {
+   "word": "shit,",
+   "drift_ms": 4.4
+  },
+  {
+   "word": "smooth",
+   "drift_ms": -1.8
+  },
+  {
+   "word": "off,",
+   "drift_ms": 2.7
+  },
+  {
+   "word": "blow",
+   "drift_ms": -0.0
+  },
+  {
+   "word": "your",
+   "drift_ms": -3.2
+  },
+  {
+   "word": "shit,",
+   "drift_ms": -7.5
+  },
+  {
+   "word": "smooth",
+   "drift_ms": -24.1
+  },
+  {
+   "word": "off,",
+   "drift_ms": 25.9
+  }
+ ]
+}

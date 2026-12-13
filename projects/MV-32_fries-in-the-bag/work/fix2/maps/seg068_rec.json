@@ -1,0 +1,91 @@
+{
+ "label": "seg068",
+ "take": "mv32_s15_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  2.66,
+  3.76
+ ],
+ "take_span_used": [
+  2.66,
+  3.379
+ ],
+ "song_span": [
+  89.88,
+  90.24
+ ],
+ "method": "both",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 3.76,
+   "to": 3.48,
+   "tail_k_before": 0.325
+  }
+ ],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 3.48,
+   "to": 3.379,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.333,
+  0.62
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 50.1
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 2.66,
+   "song_time": 89.88,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 2.96,
+   "song_time": 89.98,
+   "kind": "deviant_word",
+   "word": "calling",
+   "deviant_frames": 1.2
+  },
+  {
+   "take_time": 3.379280719280718,
+   "song_time": 90.24,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "are",
+   "song_start": 89.88,
+   "take_start": 2.66,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "calling",
+   "song_start": 89.98,
+   "take_start": 2.96,
+   "reachable": true,
+   "residual_ms": 50.2
+  }
+ ],
+ "members": [
+  68
+ ],
+ "fix1_worst_ratio": 3.056
+}

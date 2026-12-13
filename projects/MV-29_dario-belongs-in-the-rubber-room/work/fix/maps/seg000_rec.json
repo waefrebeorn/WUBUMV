@@ -1,0 +1,74 @@
+{
+ "label": "seg000_s01_L01",
+ "take": "mv29_s01_fix2.mp4",
+ "take_span_plan": [
+  0.0,
+  2.5
+ ],
+ "take_span_used": [
+  0.0,
+  2.5
+ ],
+ "song_span": [
+  0.0,
+  2.3333333333333335
+ ],
+ "method": "chunk (already in cap)",
+ "cut_moves": [],
+ "trims": [],
+ "chunk_ratios": [
+  1.021,
+  0.667
+ ],
+ "capped": {
+  "ratio_min": 0.6667,
+  "ratio_max": 1.0213
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 0.0,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 1.88,
+   "song_time": 1.92,
+   "kind": "deviant_word",
+   "word": "room",
+   "deviant_frames": 3.97
+  },
+  {
+   "take_time": 2.5,
+   "song_time": 2.3333333333333335,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Rubber",
+   "song_start": 0.0,
+   "take_start": 0.0,
+   "reachable": true,
+   "residual_ms": 0.0,
+   "beat_offset_song_ms": 179.8,
+   "beat_offset_realized_ms": 179.8
+  },
+  {
+   "word": "Room",
+   "song_start": 1.92,
+   "take_start": 1.88,
+   "reachable": true,
+   "residual_ms": -0.9,
+   "beat_offset_song_ms": 140.6,
+   "beat_offset_realized_ms": 139.7
+  }
+ ],
+ "idx": 0,
+ "scene": 1,
+ "line": "L01",
+ "pairing": "positional (count-verified)"
+}

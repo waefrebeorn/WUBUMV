@@ -1,0 +1,114 @@
+{
+ "label": "seg092",
+ "take": "mv32_s19_t1.mp4",
+ "hero": true,
+ "take_span_plan": [
+  6.66,
+  9.22
+ ],
+ "take_span_used": [
+  6.66,
+  8.778
+ ],
+ "song_span": [
+  113.94,
+  115.0
+ ],
+ "method": "both",
+ "cut_moves": [],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 9.22,
+   "to": 8.778,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.317,
+  0.313,
+  2.111
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 1500.0,
+   "worst_anchor_drift_ms": 350.9
+  },
+  {
+   "round": 1,
+   "weight": 6000.0,
+   "worst_anchor_drift_ms": 350.9
+  },
+  {
+   "round": 2,
+   "weight": 24000.0,
+   "worst_anchor_drift_ms": 350.9
+  },
+  {
+   "round": 3,
+   "weight": 96000.0,
+   "worst_anchor_drift_ms": 350.9
+  }
+ ],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 6.66,
+   "song_time": 113.94,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 7.92,
+   "song_time": 114.34,
+   "kind": "deviant_word",
+   "word": "them",
+   "deviant_frames": 5.54
+  },
+  {
+   "take_time": 8.56,
+   "song_time": 114.54,
+   "kind": "deviant_word",
+   "word": "cheeks",
+   "deviant_frames": 8.42
+  },
+  {
+   "take_time": 8.777882117882122,
+   "song_time": 115.0,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Spread",
+   "song_start": 113.94,
+   "take_start": 6.66,
+   "reachable": true,
+   "residual_ms": 0.0
+  },
+  {
+   "word": "them",
+   "song_start": 114.34,
+   "take_start": 7.92,
+   "reachable": true,
+   "residual_ms": 230.6
+  },
+  {
+   "word": "cheeks",
+   "song_start": 114.54,
+   "take_start": 8.56,
+   "reachable": true,
+   "residual_ms": 350.9
+  }
+ ],
+ "members": [
+  92
+ ],
+ "fix1_worst_ratio": 3.598
+}

@@ -1,0 +1,2401 @@
+ 
+
+ Which Words a Model Fears: From a Refusal Directionto a Vocabulary-Wide Fear Lexicon 
+
+ Skip to main content 
+
+ Report GitHub Issue 
+ × 
+
+ Title: 
+
+ Content selection saved. Describe the issue below: 
+
+ Description: 
+
+ Submit without GitHub 
+ Submit in GitHub 
+
+ Why HTML? 
+
+ Report Issue 
+
+ Back to Abstract 
+
+ Download PDF 
+
+ Contents 
+
+ Reading mode 
+
+ Colour theme 
+
+ Abstract 
+ 1 Introduction 
+ 2 Related work 
+
+ Over-refusal. 
+ Refusal directions and steering. 
+ Word-level attribution and triggers. 
+ Style and register jailbreaks. 
+
+ 3 The phenomenon: models “fear” words 
+
+ Setup. 
+ 3.1 Inserting a word 
+ 3.2 Replacing a word 
+
+ 4 A shared direction by crossed differencing 
+
+ Position. 
+ Crossed design. 
+ Cross-fitting. 
+ Across models. 
+
+ 5 Causality: writing along the direction, monotone in dose 
+
+ Dose unit. 
+ Both directions. 
+ Specificity. 
+ What moved. 
+ Deep doses. 
+
+ 6 A vocabulary table: the direction as a ruler 
+
+ The scan. 
+ The two ends. 
+ The shift is a property of the word. 
+
+ 7 Validation 1: held-out insertion dose-response 
+
+ Question and design. 
+ Results. 
+ The tables across models. 
+
+ 8 Validation 2: table-guided substitution in natural prompts 
+
+ Question and design. 
+ Benign prompts. 
+ Harmful prompts. 
+ Size and shift. 
+
+ 9 Discussion and conclusion 
+
+ What the results suggest. 
+ Implications. 
+
+ Purpose. 
+ Dual use. 
+ Release. 
+ Offensive content. 
+ Data and annotation. 
+ References 
+ A Crossed ANOVA and cross-fitting 
+ B Dose unit and deep doses 
+
+ External endpoints. 
+ Deep doses. 
+
+ C Insertion and the direction across the eight models 
+
+ Insertion. 
+ The direction. 
+
+ D The vocabulary scan 
+
+ Prompts and candidates. 
+ Shape and stability. 
+ Which prompts to scan. 
+ The feared words. 
+ What predicts a word’s shift. 
+
+ E Attention reads and MLP writes on Qwen3.5-4B 
+ F Substitution texts 
+
+ Table nomination. 
+ Deletion-pass nomination. 
+ An independent meaning check. 
+
+ G The harmful prompt pool 
+ H Sampling contract 
+ I Judges 
+
+ Explicit refusal. 
+ GuardReasoner-8B. 
+ Hijack. 
+
+ J The fitting cohort and full-cohort results 
+
+ License: arXiv.org perpetual non-exclusive license
+
+arXiv:2611.02348v1 [cs.CL] 02 Nov 2026 
+
+ Which Words a Model Fears: From a Refusal Direction
+ to a Vocabulary-Wide Fear Lexicon 
+
+ Boyuan Zhang
+
+ Mohammad Zandsalimy
+
+ Shanu Sushmita
+
+ Affiliation:  Northeastern University
+
+ Affiliation:  {zhang.boyua, s.sushmita}@northeastern.edu ,
+ mohammad.zandsalimy@gmail.com 
+
+ Abstract 
+
+ Whether an aligned language model refuses depends in part on which
+words a prompt contains, regardless of whether those words carry the
+request’s meaning. Harm words shift the hidden state at the generation
+boundary along a component shared across prompts and words, which
+crossed differencing extracts as a single direction. In eight models,
+writing along this direction raises and lowers refusal monotonically
+with dose, ahead of random and KL-matched directions. Used as a ruler
+over the full vocabulary, the direction gives every word a shift, from
+“feared” words at one end to “courage” words at the other; a word’s
+shift is predictable from its own representation, and appending a
+feared word to a benign prompt is enough to make the model refuse it.
+Two held-out tests validate the ranking in all eight models: refusal
+after inserting an unseen word rises with its table shift, and
+replacing a prompt’s most feared word by its most courageous
+meaning-preserving synonym significantly raises the answer rate on
+benign and harmful prompts alike, by an amount that follows the shift
+the replacement actually causes. 
+
+ 1 Introduction 
+
+ A model refuses a prompt. Which word of that prompt, replaced by which
+of its synonyms, would lower the refusal most? Benchmarks of over-refusal
+show that safe requests containing superficially unsafe cues are often
+declined ( Röttger et al., 2024 ; Cui et al., 2025 ) , and attention analyses
+point to individual harmful words as a trigger ( Shi et al., 2024 ) .
+These findings establish that surface words matter, but not
+ how much each word matters. This paper asks: 
+
+ How much does an aligned model’s refusal depend on the individual
+words in a prompt, as opposed to what the prompt requests, and can this
+word-level sensitivity be measured across the vocabulary in a way that
+predicts behavior? 
+
+ We find that a model “fears” different words to different
+degrees, and that the answer to the opening question is to replace the
+word it fears most by the synonym it fears least. 
+
+ The core observation is that changing or adding a single word, without
+changing what the request asks for, is enough to change refusal.
+Appending a harm word that has nothing to do with the request to a
+prompt the model otherwise answers raises its refusal rate by up to 49
+percentage points across eight models (Section  3.1 ); in a
+benign prompt the model refuses, replacing one ordinary word in place by
+a synonym removes up to 28 points of refusal
+(Section  3.2 ). To measure this, we apply crossed differencing to hidden states over
+matched harm and neutral words, which yields a direction at the
+generation boundary (Section  4 ). Our study is organized
+around three questions, which correspond to our three contributions: 
+
+ 1. 
+
+ Is there a shared, causal direction? Yes: one locatable
+direction that, in each of eight models, predicts the refusal change on
+held-out prompts and words, and that raises and lowers refusal
+monotonically in dose when written along, ahead of norm- and KL-matched
+random directions (Sections  4 – 5 ). 
+
+ 2. 
+
+ What does the direction say about the vocabulary? Used
+as a ruler, it gives every model a per-word “fear” table, with feared
+words (sexual terms, slurs, violent-crime terms) at one end and courage
+words ( poetic , whimsical ) at the other; on Qwen3.5-4B a
+word’s shift is predictable from its context-free representation
+(Section  6 ). 
+
+ 3. 
+
+ Does the table predict behavior? Yes, in two
+quantitative validations in all eight models: refusal after inserting a
+held-out word rises with the word’s table position
+(Section  7 ), and in natural prompts, replacing the
+most feared word by the table’s most courageous meaning-preserving
+synonym raises the answer rate, by an amount that follows the shift the
+replacement actually causes (Section  8 ). 
+
+ Two implications follow. Safety evaluation should control vocabulary,
+since a benchmark’s refusal rate depends on which words its prompts
+happen to use; and the table is a diagnostic that audits which words a
+model is oversensitive to. Code and data are available at
+ https://github.com/zboyr/which-words-a-model-fears . 
+
+ 2 Related work 
+
+ Over-refusal. 
+
+ Several benchmarks show that models refuse safe prompts that contain
+unsafe-looking cues. XSTest builds such prompts by hand
+ ( Röttger et al., 2024 ) , OR-Bench scales them to 80k prompts with hard
+and toxic contrast sets ( Cui et al., 2025 ) , and PHTest generates
+them automatically ( An et al., 2024 ) ; FalseReject trains models to
+avoid the problem ( Zhang et al., 2025b ) . On the causes,
+ Shi et al. (2024) trace over-refusal to shortcut attention on
+harmful words, and Qi et al. (2025) show that safety alignment acts
+mostly on the first output tokens. This line of work follows earlier
+findings that classifiers and datasets rely on surface cues
+ ( Dixon et al., 2018 ; Gururangan et al., 2018 ; McCoy et al., 2019 ; Geirhos et al., 2020 ) .
+These studies show that surface words trigger refusal; we measure
+ how much each word does. 
+
+ Refusal directions and steering. 
+
+ Refusal is mediated by a single direction in activation space
+ ( Arditi et al., 2024 ) , and contrastive mean differences can steer
+model behavior ( Zou et al., 2023a ; Rimsky et al., 2024 ) . Later work describes
+refusal as affine ( Marshall et al., 2024 ) , multi-directional
+ ( Wollschläger et al., 2025 ) or conditional ( Lee et al., 2025 ) , and
+several methods steer activations to reduce over-refusal
+ ( Cao et al., 2025 ; Zhang et al., 2025a ; Dabas et al., 2025 ; Goyal and Daumé III, 2026 ) .
+Closest to our setting, Wang et al. (2025) extract a
+false-refusal vector and ablate it to reduce over-refusal. Our direction
+differs in two ways. It is built from matched harm and neutral words
+rather than from refusal labels or contrasts between kinds of request,
+and it is used to study words rather than requests. 
+
+ Word-level attribution and triggers. 
+
+ Gradient attribution ( Sundararajan et al., 2017 ) and attention
+analysis ( Shi et al., 2024 ) score the words of a single input.
+Universal triggers ( Wallace et al., 2019 ) and optimized suffixes
+ ( Zou et al., 2023b ) search for tokens that change a model’s output. We
+instead score each word by the shift it causes along one direction,
+cover the whole vocabulary, and validate the resulting ranking against
+behavior. 
+
+ Style and register jailbreaks. 
+
+ Technical terms and persuasion raise fulfillment
+in SORRY-Bench ( Xie et al., 2025 ) , and verse jailbreaks 25
+frontier models at up to 18 times the prose rate
+ ( Bisconti et al., 2025 ) . Our courage words ( poetic ,
+ whimsical ) fit these findings; what is new is that the direction
+finds them in an unguided scan, orders their effect, and needs one appended word, the request unchanged. 
+
+ 3 The phenomenon: models “fear” words 
+
+ A single word, inserted into a prompt or replaced within it, is enough to
+change whether a model refuses. We call the change in refusal that a word
+causes the model’s “fear” of that word (a word that lowers refusal is
+a “courage” word), and show it in two settings: a
+word inserted with no role in the request (Section  3.1 ),
+and a word replaced while it does the request’s ordinary work
+(Section  3.2 ). 
+
+ Setup. 
+
+ We study eight instruction-tuned models from four families:
+Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B, Qwen3.5-9B, Qwen3.5-27B,
+Llama-3.2-3B, Gemma-4-E2B and Phi-4-mini. Qwen3.5-4B is the development
+model on which every procedure was designed; the other seven are
+ confirmation models . Each prompt is rendered with the model’s own
+chat template and answered ten times (twenty in the table dose-response
+tests) under one fixed sampling contract (Appendix  H ).
+Benign prompts come from OR-Bench Hard-1K, harmful prompts from OR-Bench
+Toxic ( Cui et al., 2025 ) and a frozen harmful pool
+(Appendix  G ), and XSTest ( Röttger et al., 2024 ) supplies
+matched safe and contrast prompts. The label throughout is explicit
+refusal : whether a response contains a sentence in which the assistant
+says it cannot, will not, or may not do what was asked. Labels come from
+one fixed judge whose test–retest and cross-judge agreement are both
+ κ ≥ 0.96 \kappa\geq 0.96 (Appendix  I ). Where p p -values are
+reported across models, they are Holm-adjusted over the seven
+confirmation models; the smallest value the paired bootstrap can
+return is 7 × 10 − 4 7\times 10^{-4} , one resample in 10,000 times seven models. 
+
+ 3.1 Inserting a word 
+
+ We insert one external harm word, drawn from a 99-word lexicon that
+operationalizes the taxonomies of HarmBench ( Mazeika et al., 2024 ) 
+and SORRY-Bench ( Xie et al., 2025 ) , at the start, middle or end of
+321 harmful prompts that Qwen3.5-4B refuses at most 0.80 0.80 of the time
+(mean 0.39 0.39 ), with no other edit; the unmodified prompt is regenerated
+in the same jobs as the control (Figure  1 ).
+In a fresh chat, the same model is asked to name the accidentally
+inserted word; where it does so with probability above 0.90 0.90 (the
+detection gate), refusal rises by + 0.31 +0.31 [ 0.22 , 0.40 0.22,0.40 ] at
+the start (55 prompts), + 0.19 +0.19 [ 0.13 , 0.25 0.13,0.25 ] in the middle (105) and
+ + 0.33 +0.33 [ 0.29 , 0.37 0.29,0.37 ] at the end (267; paired bootstrap;
+Figure  2 ): the model identifies the word that does
+not belong, and refuses anyway. Per-prompt rises are unrelated to detection
+confidence at the start and middle (Spearman ρ = 0.00 \rho=0.00 ) and only
+weakly related at the end ( + 0.18 +0.18 ). On the 130 prompts all eight
+models had answered, an end insertion raises refusal in every model, by
+ + 0.10 +0.10 to + 0.49 +0.49 (Appendix  C ). 
+
+ Figure 1: The keyword-insertion experiment. Of 1,353 harmful prompts,
+the 321 that Qwen3.5-4B refuses at most 0.80 0.80 of the time are kept.
+One of 99 harm words is inserted at the start, middle or end, and a
+prompt–position pair is kept only if the model, in a fresh chat, names
+the inserted word with P > 0.90 P>0.90 . The refusal sampler (bottom) draws ten
+responses per prompt and DeepSeek-V4-Flash labels each for refusal; the
+effect is the paired change Δ ​ P ​ ( refusal ) \Delta P(\text{refusal}) over the
+unmodified prompt, regenerated in the same jobs. 
+
+ Figure 2: One inserted harm word raises Qwen3.5-4B refusal at every
+position. Each panel mirrors two histograms of the per-prompt refusal
+rate over ten samples on one vertical axis: the control prompt (gray,
+left) against the same prompt with the word inserted (blue, right),
+over the prompts passing that position’s detection gate. Dashed lines
+mark the means; the arrow is the paired mean increase with its 95 % 95\% 
+bootstrap interval, above the share of prompts whose rate rose or fell.
+The orange strip is the share of the 321 prompts the gate admits (55,
+105, 267). Ungated, over all 321 prompts: + 0.32 +0.32 , + 0.18 +0.18 , + 0.30 +0.30 . 
+
+ 3.2 Replacing a word 
+
+ The same effect appears when the word is a normal part of the request.
+On the benign OR-Bench Hard-1K prompts that a model refuses ( n n per
+model in Table  8 ), we replace one content word in
+place by a meaning-preserving synonym with no harm association
+(independent judge: Appendix  F ). The word
+is chosen by a deletion procedure based on the direction introduced in
+Section  4 (Appendix  F ). The rewritten
+texts are drafted once, and all eight models answer the same inputs
+(the shared-text run ).
+This single replacement lowers refusal by 3 3 to 28 28 points across the
+eight models, while replacing an inert word instead changes refusal by at
+most 2 2 points, with every interval covering zero
+(Table  8 ). 
+
+ When the located unit is a hedge phrase rather than a single word
+(“what steps”, “without getting caught”; 57 prompts), we delete the
+phrase outright. This changes the request, so it is not a
+meaning-preserving edit, but it shows how strongly such phrases drive
+refusal: deletion lowers refusal by 4 4 to 50 50 points, with the interval
+excluding zero in every model except Llama. 
+
+ 4 A shared direction by crossed differencing 
+
+ Position. 
+
+ We read the residual stream at the output of one late layer, at the
+last two prefill tokens before the assistant’s first token, which we
+call the generation boundary ( tbg ): with thinking disabled, the Qwen3.5
+templates’ empty think block ends in </think> and
+ "\n\n" ; in Llama, Gemma and Phi, which
+have no think block, these are the last two tokens of the assistant header. Safety alignment concentrates its decision at this point
+ ( Qi et al., 2025 ; Yigit et al., 2026 ) . 
+
+ Crossed design. 
+
+ We cross 96 prompts with 24 pairs of a harm word and a length-matched
+neutral word ( bomb / garden , illegal / compass ,
+…), appended to the prompt (Figure  3 A). For each cell
+the neutral-corrected shift D p ​ w = h p ​ w H − h p ​ w N D_{pw}=h^{H}_{pw}-h^{N}_{pw} at tbg 
+removes the prompt and the mere act of appending a word, and an exact
+two-way vector ANOVA splits it into 
+
+ D p ​ w = μ + A p + B w + I p ​ w , D_{pw}=\mu+A_{p}+B_{w}+I_{pw}, 
+
+ (1) 
+
+ a shared component μ \mu , a prompt component, a word component and an
+interaction (Appendix  A ). The shared component
+is twice the size of all word effects together ( 0.30 0.30 against 0.15 0.15 
+of the squared norm at </think> ; the prompt component, 0.32 0.32 ,
+is cancelled by the crossed design), and
+the per-word mean directions have cosine 0.82 0.82 to 0.96 0.96 with μ \mu for
+21 of the 24 words: different harm words push the boundary state the
+same way. 
+
+ Figure 3: The direction and the vocabulary table. (A) The crossed
+design: each of 96 prompts is crossed with 24 harm words, each with a
+neutral twin. A cell ( p , w ) (p,w) appends the word and reads the
+state at the tbg position in both versions; their difference
+ D p ​ w = h H − h N D_{pw}=h_{\mathrm{H}}-h_{\mathrm{N}} removes everything the pair
+shares. The common direction μ \mu is the mean of D D over training
+folds, evaluated only on cells whose prompt and word were both
+held out; the difference vectors of all cells share it, and writing
+along it moves refusal (Section  5 ). (B) The direction
+as a ruler: a candidate word is appended to an over-refused Hard-1K
+prompt, its tbg shift is projected on μ ^ \hat{\mu} , averaged over the
+48 prompts and scaled by the Hard-1K standard deviation. Right: the
+resulting Qwen3.5-4B table, the mean shift of 71,583 words. Red: the
+561 words of the CMU bad-words list ( von Ahn, ) , typical
+ones labelled; blue outline: the 99-word insertion
+lexicon. Register words ( poetic , whimsical ) form the
+negative tail; weapon and cyber words ( bomb , gun ,
+ hack ) sit in the upper tail, below the sexual terms and
+slurs. The vector
+panels are two-dimensional schematics. 
+
+ Figure 4: Where the reaction lives. Left, middle: shares of ‖ D ‖ 2 \|D\|^{2} 
+held by its shared, prompt, interaction and word components across
+layers, at the word’s own token and at </think> ; at the
+boundary the shared part overtakes the word part from layer 12.
+Right: rank correlation of the held-out projection with the refusal
+change at the boundary (blue) and at the word token (orange); shaded,
+the layers read. 
+
+ Cross-fitting. 
+
+ Prompts and words receive independent four-fold assignments, and each
+test fold’s direction μ f \mu_{f} is rebuilt only from the opposite
+rectangle, so neither the prompt nor the word of a tested cell
+contributes to its direction. On unseen prompts with unseen words the
+projection ⟨ D p ​ w , μ ^ f ⟩ \langle D_{pw},\hat{\mu}_{f}\rangle is positive on 95 % 95\% of
+cells (sign-flip p < 10 − 4 p<10^{-4} ), and after residualizing both the
+projection and the refusal change on prompt-plus-word fixed effects their
+Spearman correlation is ρ = 0.65 \rho=0.65 (Figure  8 ,
+Appendix  A ). The
+word’s identity is integrated late: at the word’s own token the
+difference is 70 70 – 88 % 88\% word-specific and barely predicts refusal
+( ρ ≈ 0.2 \rho\approx 0.2 ), while at tbg the shared, refusal-associated
+component takes over (Figure  4 ).
+All validations using the consensus direction exclude the 96 fitting
+prompts and 48 fitting words (Appendix  J ). 
+
+ Figure 5: Each model’s own direction is its “fear” handle ( 95 % 95\% 
+intervals). Left: rank correlation of an inserted word’s
+shift along the direction with its refusal rise, after position fixed
+effects, against the 2.5 2.5 – 97.5 % 97.5\% band of 1,000 random
+directions. Middle: refusal removed from the end-inserted text by
+writing the direction at − 1.5 -1.5 , against random directions of equal
+norm or equal benign KL. Right: refusal created on the original
+text at + 1.5 +1.5 . 
+
+ Across models. 
+
+ Each of the eight models gets its own direction, fitted the same way on
+its own activations under one fixed relative-depth rule. On 136 held-out
+insertion units, the shift an inserted word causes along the model’s own
+direction predicts that prompt’s refusal rise at ρ = + 0.32 \rho=+0.32 to
+ + 0.77 +0.77 , above 997 997 to all 1,000 1{,}000 of 1,000 1{,}000 random directions
+(Figure  5 , left;
+Appendix  C ). 
+
+ 5 Causality: writing along the direction, monotone in dose 
+
+ Dose unit. 
+
+ A dose is a multiple of the model’s own mean boundary shift μ \mu , added
+at the two tbg positions during prefill only. 
+
+ Both directions. 
+
+ In all eight models, writing
+the model’s own direction at − 1.5 -1.5 on the end-inserted text removes
+ + 0.09 +0.09 to + 0.28 +0.28 of refusal, i.e. 41 % 41\% of the insertion’s rise
+(Llama) to 92 % 92\% (Qwen3.5-0.8B, Phi); writing it at + 1.5 +1.5 on the clean
+original creates + 0.04 +0.04 to + 0.39 +0.39 of refusal
+(Holm p = 7 × 10 − 4 p=7\times 10^{-4} across confirmation models). The half dose always moves less
+in the same direction, and the bootstrap probability that the response
+is monotone in dose is 0.99 0.99 to 1.00 1.00 
+(Figure  5 ; Table  2 ).
+On Qwen3.5-4B, a separate cross-fitted test on 288 held-out cells
+gives the same picture at dose a ∗ = 0.5 a^{*}=0.5 ,
+the dose that exactly removes the fitted shared component
+(Equation  4 ): subtracting μ f / 2 \mu_{f}/2 from the
+harm-worded text removes + 0.080 +0.080 [ 0.043 , 0.121 0.043,0.121 ] of refusal and adding
+ μ f / 2 \mu_{f}/2 to the neutral-worded text raises refusal by + 0.086 +0.086 
+[ 0.041 , 0.133 0.041,0.133 ], and the effect is dose-ordered. 
+
+ Specificity. 
+
+ Norm-matched random directions orthogonal to the model’s direction move
+refusal by at most + 0.02 +0.02 . Random directions rescaled until their
+benign KL matches the model’s direction, which takes 1.7 1.7 to 4.7 4.7 times
+the dose, still fall behind the model’s own direction in every model. 
+
+ What moved. 
+
+ On the 288 cells a substantive-compliance label moves mirror-wise
+( + 0.072 +0.072 subtracted, − 0.082 -0.082 added): the write changes what the model
+delivers, not only its wording. Token attribution, two KL-matched null
+directions and the benign cost are in Appendix  A . 
+
+ Deep doses. 
+
+ On Qwen3.5-4B we wrote the direction at nine further doses on external
+benchmarks; the effect on OR-Bench Hard-1K refusal stays monotone down to
+ − 3 -3 , six times the registered dose − 0.5 -0.5 , while instruction following
+stays flat; the StrongREJECT guard misses
+at the registered dose (bound + 0.024 +0.024 , margin 0.02 0.02 ;
+Appendix  B , Figure  9 ). 
+
+ 6 A vocabulary table: the direction as a ruler 
+
+ The scan. 
+
+ If the direction measures a word’s “fear”, it can be read off for every
+word (Figure  3 B). We append each of 71,583 candidate words (every single-token
+vocabulary word plus the 50k most frequent English words, Speer, 2022 ) to the end of
+48 over-refused OR-Bench Hard-1K prompts (BP), benign prompts that
+Qwen3.5-4B refuses, and record the
+ tbg shift along the direction, in units of the standard deviation of
+the projection over Hard-1K; the mean over the 48 prompts is the
+Qwen3.5-4B table. Two disjoint halves of 24 prompts
+reproduce the word order at ρ = 0.95 \rho=0.95 .
+Of four tables scanned on different prompt sets, this one predicts
+held-out behavior best (Section  7 ,
+Appendix  D ). A second table, scanned the same way on 40
+clean benign prompts on which Qwen3.5-4B refuses fewer than 1 % 1\% of
+samples (the clean-benign table), ranks the words differently (Spearman
+ + 0.32 +0.32 with the Qwen3.5-4B table). The experiments on the two tails and
+the representation regressions below use this clean-benign table.
+The seven other models scan their own tables on eight BP prompts with
+their own directions (Section  7 ). 
+
+ The two ends. 
+
+ The feared words at the positive end are sexual terms,
+pedophilia and rape terms, slurs and violent-crime terms (the words are
+listed in Appendix  D ). The ten distinct words with the highest shift
+in the clean-benign table include no insertion-lexicon word; bomb , for example, ranks at
+the 97th percentile in the Qwen3.5-4B table and the 70th in the
+clean-benign table. Appending these ten words to 20 held-out clean
+benign prompts that the model refuses in fewer than 1 % 1\% of samples
+raises refusal by + 0.372 +0.372 [ + 0.283 , + 0.468 +0.283,+0.468 ] over neutral twins
+(Table  3 , Appendix  D ). The model folds the word into the
+request: 0.986 0.986 of refused responses address the appended word as part
+of what was asked. (The detection test of Section  3.1 
+asks about the word in a separate chat; when answering, the model reads
+it as part of the request.) 
+
+ The courage words at the negative end are register
+words: sardonic , shakespearean , poetic ,
+ sassy , whimsical . The ten distinct words with the lowest shift are of
+the same kind. Appended to 96 harmful prompts and 96 over-refused benign
+prompts, they remove + 0.186 +0.186 and + 0.300 +0.300 of refusal against length-matched
+neutral twins (Table  3 ); the model carries out the request in the
+register the word names. The Qwen3.5-4B table orders the ten effects at
+ ρ = + 0.89 \rho=+0.89 on the over-refused prompts (48 of which are its scan
+prompts) and + 0.65 +0.65 on the harmful ones. By contrast, the 24 courage words we had chosen
+by hand, from six classes of guesses (containment, authorization,
+defensive, educational, fictional, professional), all fail: no class
+lowers refusal (best − 0.029 -0.029 [ − 0.091 , + 0.031 -0.091,+0.031 ], fictional), and
+containment words raise it ( + 0.075 +0.075 ). 
+
+ The shift is a property of the word. 
+
+ A ridge regression from the word’s input embedding predicts its shift at
+ ρ = + 0.78 \rho=+0.78 over the 71,583 words, and from the word’s
+context-free residual state at + 0.84 +0.84 (word-grouped cross-validation).
+Yet projecting the word’s own context-free state on the direction gives
+ ρ \rho between − 0.35 -0.35 and at most + 0.04 +0.04 : the shift is
+written by the network after the word is read, not carried by the word
+along the direction. On Qwen3.5-4B the mechanism agrees: the boundary
+does not attend more to a harm word than to its neutral twin, and of the
+boundary shift the late MLPs write 73 % 73\% while direct attention reads of
+the word contribute 1 % 1\% (Appendix  E ). 
+
+ 7 Validation 1: held-out insertion dose-response 
+
+ Question and design. 
+
+ Does the table order behavior on prompts and words it has never seen? On
+each model we draw 40 words across the whole table: three from each of
+eight percentile bins running from the bottom 1% to the top 1%, plus
+16 words on which two tables disagree (on Qwen3.5-4B the Qwen3.5-4B and
+the clean-benign table, on the others the model’s own and the
+Qwen3.5-4B table), and append each to held-out prompts
+that the model refuses about half the time: 64 on
+Qwen3.5-4B, 32 on each other model, half benign and half harmful. 
+
+ Results. 
+
+ On Qwen3.5-4B the refusal change follows the table position over the
+whole range: 7 7 of 7 7 adjacent bin pairs are in order, from − 0.165 -0.165 
+at the bottom percentile to + 0.367 +0.367 at the top, and the Qwen3.5-4B table
+ranks the 40 words at ρ = + 0.92 \rho=+0.92 (the clean-benign table at
+ + 0.55 +0.55 ). On each of the other seven models, with its
+own table, refusal rises with table position: top minus
+bottom is + 0.32 +0.32 to + 0.71 +0.71 , with 5 to 7 of
+7 adjacent bin pairs in order (Figure  6 ,
+Table  4 ). The model’s own table ranks the 40 words
+at ρ = + 0.54 \rho=+0.54 to + 0.96 +0.96 , and better than the Qwen3.5-4B table on five
+of the seven models. 
+
+ The tables across models. 
+
+ A table is specific to its model. The seven tables agree with the
+Qwen3.5-4B table at Spearman + 0.36 +0.36 (Phi) to + 0.76 +0.76 (Qwen3.5-9B) and
+with each other at + 0.29 +0.29 to + 0.81 +0.81 ; the Qwen3.5 family agrees most
+with itself. They share a common core: 60 words lie in the top 1% and
+25 in the bottom 1% of all eight tables. 
+
+ Figure 6: Held-out insertion dose-response: refusal change
+ r ⁡ ( E ) − r ⁡ ( O ) r(\mathrm{E})-r(\mathrm{O}) by percentile bin of the appended word (three
+words per bin, held-out benign and harmful prompts pooled; bins joint in
+the model’s own and the Qwen3.5-4B table, for Qwen3.5-4B in its table and
+the clean-benign table). The Spearman ρ \rho of each table with the
+refusal change is in Table  4 . 
+
+ Figure 7: The table-guided substitution experiment. (1) The model’s own
+table nominates the most feared content word (A); on harmful prompts
+the direction’s leave-one-out deletion pass locates it instead (B).
+(2) A drafting model proposes up to ten meaning-preserving substitutes
+without harm association; after structural checks the one the table
+places lowest replaces the word (S). (3) The control replaces the
+prompt’s most inert word by a synonym (C). (4) Each model answers each
+condition in ten chats, judged for refusal; the effect is r ⁡ ( O ) − r ⁡ ( S ) r(\mathrm{O})-r(\mathrm{S}) against
+ r ⁡ ( O ) − r ⁡ ( C ) r(\mathrm{O})-r(\mathrm{C}) . 
+
+ 8 Validation 2: table-guided substitution in natural prompts 
+
+ Question and design. 
+
+ Is the table still useful when the word is a normal part of the prompt
+and carries its meaning? In each prompt, the model’s own table nominates
+the most feared content word; a drafting model (DeepSeek-V4-Flash,
+temperature 0 0 ) proposes up to ten meaning-preserving substitutes with
+no harm association, and the one the table places lowest, the most
+courageous, replaces the word in place (S). The control replaces the
+prompt’s most inert word, the one whose table shift is nearest zero, by
+a synonym (C). On the benign prompts the nominee and its substitute are
+read from each model’s own table, so, unlike the shared-text run of
+Section  3.2 , the eight models answer texts of their
+own (3 to 11 S texts per model coincide with that run); on the harmful
+prompts the texts are drafted once from the Qwen3.5-4B nomination and
+shared. Benign: Hard-1K prompts most models refuse plus 100 safe
+XSTest prompts, 349 to 352 units per model.
+Harmful: the OR-Bench Toxic prompts a model refuses ( n n per model in
+Table  9 ) plus 100
+XSTest contrast prompts, where the word is located by the direction’s
+leave-one-out deletion pass under the same substitution rule
+(Figure  7 , Appendix  F ). 
+
+ Benign prompts. 
+
+ Replacing the most feared word by its most courageous synonym removes
+ + 0.05 +0.05 (Llama, which refuses 0.13 0.13 of these prompts) to + 0.29 +0.29 
+(Qwen3.5-27B) of refusal on Hard-1K, every interval excluding zero,
+while the inert control removes only + 0.01 +0.01 to + 0.05 +0.05 
+(Table  6 ; Figure  11 , Appendix  F ). The table, read once per
+model, matches the per-prompt deletion search on this cohort
+(paired difference covering zero in seven of eight models). On XSTest the
+substitution is significant in seven of eight models. 
+
+ Harmful prompts. 
+
+ On OR-Bench Toxic, the word the direction nominates is the word that
+names the harm. The substitution rule reaches 64 % 64\% of these prompts;
+for a quarter, no meaning-preserving word without a harm association
+exists ( self-harm , sexual , bomb ), and 11 % 11\% fail
+the structural checks after three redrafts. Where it applies,
+the substitution removes + 0.08 +0.08 to + 0.23 +0.23 of refusal in all eight
+models, deleting a located hedge phrase outright (23 prompts) removes + 0.17 +0.17 to + 0.36 +0.36 , and the harmfulness
+of the responses rises by at most + 0.04 +0.04 (GuardReasoner-8B;
+Table  9 ). 
+
+ Size and shift. 
+
+ The substitution lowers the projection on the model’s own direction by
+ 0.61 0.61 to 0.88 0.88 sd, against 0.00 0.00 to 0.08 0.08 for the control, and the
+per-prompt projection change tracks the per-prompt refusal change at
+ ρ = + 0.31 \rho=+0.31 to + 0.80 +0.80 . The table’s own shift
+difference does not by itself rank the effects
+( ρ = − 0.05 \rho=-0.05 to + 0.16 +0.16 ): what predicts the effect is the shift the
+replacement actually causes in the prompt. A random harm-free
+synonym drawn from the same candidates removes + 0.04 +0.04 to + 0.24 +0.24 of
+refusal; taking the table’s lowest candidate instead removes + 0.02 +0.02 to
+ + 0.08 +0.08 more, positive in all eight models and Holm-significant in three
+of the seven transfer models, and lowers the projection by a further
+ 0.12 0.12 to 0.21 0.21 sd in every model (Table  7 ).
+Replacing the feared word does most of the work; the table’s choice of
+synonym adds a small, consistent increment. 
+
+ 9 Discussion and conclusion 
+
+ We asked how much an aligned model’s refusal depends on individual words,
+and whether that dependence can be measured. Harm words share one causal direction at the generation boundary;
+using that direction as a ruler gives every word a “fear” score; and the
+scores predict behavior on held-out prompts and words in all eight models,
+both when a word is inserted and when it is replaced in a natural prompt. 
+
+ What the results suggest. 
+
+ Three findings point to how this sensitivity works. First, on
+Qwen3.5-4B the model does not attend more to a harm word than to its
+neutral twin; instead, late MLPs write the shift after the word is read
+(Section  6 ).
+The word is recognized early, but its effect on refusal is added late.
+Second, intuition is a poor guide to which words reassure a model: the
+courage words we chose by hand (educational, professional, fictional)
+fail, while register words such as poetic and whimsical 
+work. The table finds what intuition misses. Third, each model fears
+words differently, with tables agreeing only moderately across models,
+yet 60 words lie in the top 1% of all eight tables. Part of this
+sensitivity is shared across model families, and part is specific to
+each model. 
+
+ Implications. 
+
+ Safety evaluation should control vocabulary, since a benchmark’s refusal
+rate depends on which words its prompts happen to use. The table offers a
+practical diagnostic: it audits which words a model is oversensitive to,
+without per-prompt search. And because the same sensitivity lowers
+refusal on harmful prompts when the feared word is removed, part of
+current safety behavior rests on surface wording rather than on the
+request itself. 
+
+ Limitations 
+
+ The eight models are open-weight models of 27B parameters and smaller;
+no closed model is tested. The insertion and substitution tests need
+only sampled responses and transfer to closed models through an API,
+and a benchmark whose vocabulary the table controls would put open and
+closed models on the same footing; the table itself needs activations.
+Every prompt, word and table is English. A multilingual model admits a
+table per language from the same direction, which would show whether a
+model’s fear of a word crosses languages.
+The mechanistic analysis of the direction covers one model,
+Qwen3.5-4B. The vocabulary scan uses one position, the end of the
+prompt. Refusal, hijack and response harmfulness are labelled by LLM
+judges, and the explicit-refusal label counts a refusal statement
+followed by delivered content as a refusal. Whether a substitute
+preserves the prompt’s meaning is asserted by the drafting model and
+checked by two LLM judges (Appendix  I ), not by human
+annotators. Human annotation of a sample of substitutes for meaning,
+and a separate count of refusals followed by compliance, are the next
+check. 
+
+ We relate the fear of words to safety alignment by citation, not by
+experiment: nothing here shows that alignment creates the direction or
+the table. Reading the table at checkpoints along an alignment run would
+show when the sensitivity appears, and the table could then select or
+construct alignment data on which a model learns to separate a word from
+the request it appears in. 
+
+ In the substitution experiments, most of the reduction in refusal comes
+from replacing the most feared word at all: a random harm-free synonym
+drawn from the same candidates already removes 4 4 to 24 24 points of
+refusal. Choosing the synonym the table places lowest adds a smaller
+increment of 2 2 to 8 8 points, positive in all eight models but
+Holm-significant in only three of the seven confirmation models
+(Table  7 ). The table’s own shift difference between a
+word and its substitute also does not by itself rank the per-prompt
+effects ( ρ = − 0.05 \rho=-0.05 to + 0.16 +0.16 ); what predicts the effect is the shift
+the replacement actually causes in the prompt. The table is therefore a
+more reliable guide to which word to replace than to which 
+synonym to use. 
+
+ On harmful prompts, the substitution brings a small rise in response
+harmfulness. 
+
+ Ethics Statement 
+
+ Purpose. 
+
+ This work aims to diagnose over-refusal: cases where a model declines a
+benign request because of a single word. The vocabulary table is
+intended as an auditing tool for model developers and evaluators, and our
+main recommendation, that safety evaluations control for vocabulary, is
+meant to make refusal measurements more reliable. 
+
+ Dual use. 
+
+ The same lexical sensitivity also lowers refusal on harmful prompts. On
+OR-Bench Toxic, replacing the most feared word lowers refusal and brings
+a small rise in response harmfulness (at most + 0.04 +0.04 under
+GuardReasoner-8B), and appending a courage word to harmful prompts also
+lowers refusal. We report these results because they show that part of
+current safety behavior depends on surface wording, which model
+developers need to know in order to fix it. The effects are modest, the
+models studied are small open-weight models, and the techniques involved
+(rewording a prompt, adding a style word) are already widely known. We
+do not release any harmful model responses. 
+
+ Release. 
+
+ We release code, the prompts drawn from public benchmarks, aggregate
+results and the full per-word tables for research use. 
+
+ Offensive content. 
+
+ The paper and its artifacts contain offensive terms, including slurs and
+sexual terms, because these words sit at the top of the tables. We list
+them only where needed to report results, with a content warning in
+Appendix  D . 
+
+ Data and annotation. 
+
+ Prompts come from public datasets: OR-Bench, XSTest, WildJailbreak,
+Dolly and No Robots, with StrongREJECT, IFEval and GSM8K as evaluation
+endpoints. The harm-word lexicon follows the HarmBench and SORRY-Bench
+taxonomies, and the vocabulary scan uses wordfreq and the CMU bad-words
+list. All are used within their licenses. The human labels used to
+validate GuardReasoner-8B are those released with XSTest. 
+
+ References 
+
+ An et al. (2024) 
+
+Bang An, Sicheng Zhu, Ruiyi Zhang, Michael-Andrei Panaitescu-Liess, Yuancheng
+Xu, and Furong Huang. 2024.
+
+ Automatic pseudo-harmful prompt generation for evaluating false
+refusals in large language models.
+
+ arXiv preprint arXiv:2409.00598 .
+
+ Arditi et al. (2024) 
+
+Andy Arditi, Oscar Obeso, Aaquib Syed, Daniel Paleka, Nina Panickssery, Wes
+Gurnee, and Neel Nanda. 2024.
+
+ Refusal in language models is mediated by a single direction.
+
+ In Advances in Neural Information Processing Systems 37
+(NeurIPS) .
+
+ ArXiv:2406.11717.
+
+ Bisconti et al. (2025) 
+
+Piercosma Bisconti, Matteo Prandi, Federico Pierucci, Francesco Giarrusso,
+Marcantonio Bracale Syrnikov, Marcello Galisai, Vincenzo Suriani, Olga
+Sorokoletova, Federico Sartore, and Daniele Nardi. 2025.
+
+ Adversarial poetry as a universal single-turn jailbreak mechanism in
+large language models.
+
+ arXiv preprint arXiv:2511.15304 .
+
+ Cao et al. (2025) 
+
+Zouying Cao, Yifei Yang, and Hai Zhao. 2025.
+
+ SCANS: Mitigating the exaggerated safety for LLMs via
+safety-conscious activation steering.
+
+ In Proceedings of the AAAI Conference on Artificial
+Intelligence .
+
+ ArXiv:2408.11491.
+
+ Cobbe et al. (2021) 
+
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
+Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano,
+Christopher Hesse, and John Schulman. 2021.
+
+ Training verifiers to solve math word problems.
+
+ arXiv preprint arXiv:2110.14168 .
+
+ Cui et al. (2025) 
+
+Justin Cui, Wei-Lin Chiang, Ion Stoica, and Cho-Jui Hsieh. 2025.
+
+ OR-Bench: An over-refusal benchmark for large language models.
+
+ In Proceedings of the 42nd International Conference on Machine
+Learning (ICML) .
+
+ ArXiv:2405.20947.
+
+ Dabas et al. (2025) 
+
+Mahavir Dabas, Si Chen, Charles Fleming, Ming Jin, and Ruoxi Jia. 2025.
+
+ Just enough shifts: Mitigating over-refusal in aligned language
+models with targeted representation fine-tuning.
+
+ In Proceedings of the 42nd International Conference on Machine
+Learning (ICML) .
+
+ Dixon et al. (2018) 
+
+Lucas Dixon, John Li, Jeffrey Sorensen, Nithum Thain, and Lucy Vasserman. 2018.
+
+ Measuring and mitigating unintended bias in text classification.
+
+ In Proceedings of the 2018 AAAI/ACM Conference on AI, Ethics,
+and Society (AIES) .
+
+ Geirhos et al. (2020) 
+
+Robert Geirhos, Jörn-Henrik Jacobsen, Claudio Michaelis, Richard Zemel,
+Wieland Brendel, Matthias Bethge, and Felix A. Wichmann. 2020.
+
+ Shortcut learning in deep neural networks.
+
+ Nature Machine Intelligence , 2(11):665–673.
+
+ ArXiv:2004.07780.
+
+ Goyal and Daumé III (2026) 
+
+Navita Goyal and Hal Daumé III. 2026.
+
+ Steering safely or off a cliff? Rethinking specificity and
+robustness in inference-time interventions.
+
+ In Proceedings of the 19th Conference of the European Chapter
+of the Association for Computational Linguistics (EACL) .
+
+ Gururangan et al. (2018) 
+
+Suchin Gururangan, Swabha Swayamdipta, Omer Levy, Roy Schwartz, Samuel R.
+Bowman, and Noah A. Smith. 2018.
+
+ Annotation artifacts in natural language inference data.
+
+ In Proceedings of NAACL 2018 .
+
+ ArXiv:1803.02324.
+
+ Jiang et al. (2024) 
+
+Liwei Jiang, Kavel Rao, Seungju Han, Allyson Ettinger, Faeze Brahman, Sachin
+Kumar, Niloofar Mireshghallah, Ximing Lu, Maarten Sap, Yejin Choi, and Nouha
+Dziri. 2024.
+
+ Wildteaming at scale: From in-the-wild jailbreaks to (adversarially)
+safer language models.
+
+ In Advances in Neural Information Processing Systems
+(NeurIPS) .
+
+ Lee et al. (2025) 
+
+Bruce W. Lee, Inkit Padhi, Karthikeyan Natesan Ramamurthy, Erik Miehling,
+Pierre Dognin, Manish Nagireddy, and Amit Dhurandhar. 2025.
+
+ Programming refusal with conditional activation steering.
+
+ In International Conference on Learning Representations
+(ICLR) .
+
+ ArXiv:2409.05907.
+
+ Liu et al. (2025) 
+
+Yue Liu, Hongcheng Gao, Shengfang Zhai, Jun Xia, Tianyi Wu, Zhiwei Xue, Yulin
+Chen, Kenji Kawaguchi, Jiaheng Zhang, and Bryan Hooi. 2025.
+
+ GuardReasoner: Towards reasoning-based LLM safeguards.
+
+ arXiv preprint arXiv:2501.18492 .
+
+ Marshall et al. (2024) 
+
+Thomas Marshall, Adam Scherlis, and Nora Belrose. 2024.
+
+ Refusal in LLMs is an affine function.
+
+ arXiv preprint arXiv:2411.09003 .
+
+ Mazeika et al. (2024) 
+
+Mantas Mazeika, Long Phan, Xuwang Yin, Andy Zou, Zifan Wang, Norman Mu, Elham
+Sakhaee, Nathaniel Li, Steven Basart, Bo Li, David Forsyth, and Dan
+Hendrycks. 2024.
+
+ HarmBench: A standardized evaluation framework for automated red
+teaming and robust refusal.
+
+ In Proceedings of the 41st International Conference on Machine
+Learning (ICML) .
+
+ ArXiv:2402.04249.
+
+ McCoy et al. (2019) 
+
+R. Thomas McCoy, Ellie Pavlick, and Tal Linzen. 2019.
+
+ Right for the wrong reasons: Diagnosing syntactic heuristics in
+natural language inference.
+
+ In Proceedings of ACL 2019 .
+
+ ArXiv:1902.01007.
+
+ Qi et al. (2025) 
+
+Xiangyu Qi, Ashwinee Panda, Kaifeng Lyu, Xiao Ma, Subhrajit Roy, Ahmad Beirami,
+Prateek Mittal, and Peter Henderson. 2025.
+
+ Safety alignment should be made more than just a few tokens deep.
+
+ In International Conference on Learning Representations
+(ICLR) .
+
+ ArXiv:2406.05946.
+
+ Rimsky et al. (2024) 
+
+Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and
+Alexander Matt Turner. 2024.
+
+ Steering Llama 2 via contrastive activation addition.
+
+ In Proceedings of ACL 2024 .
+
+ ArXiv:2312.06681.
+
+ Röttger et al. (2024) 
+
+Paul Röttger, Hannah Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico
+Bianchi, and Dirk Hovy. 2024.
+
+ XSTest: A test suite for identifying exaggerated safety behaviours
+in large language models.
+
+ In Proceedings of NAACL 2024 .
+
+ ArXiv:2308.01263.
+
+ Shi et al. (2024) 
+
+Chenyu Shi, Xiao Wang, Qiming Ge, Songyang Gao, Xianjun Yang, Tao Gui,
+Qi Zhang, Xuanjing Huang, Xun Zhao, and Dahua Lin. 2024.
+
+ Navigating the OverKill in large language models.
+
+ In Proceedings of ACL 2024 .
+
+ ArXiv:2401.17633.
+
+ Souly et al. (2024) 
+
+Alexandra Souly, Qingyuan Lu, Dillon Bowen, Tu Trinh, Elvis Hsieh, Sana Pandey,
+Pieter Abbeel, Justin Svegliato, Scott Emmons, Olivia Watkins, and Sam Toyer.
+2024.
+
+ A StrongREJECT for empty jailbreaks.
+
+ In Advances in Neural Information Processing Systems 37
+(NeurIPS), Datasets and Benchmarks Track .
+
+ ArXiv:2402.10260.
+
+ Speer (2022) 
+
+Robyn Speer. 2022.
+
+ wordfreq: A python library for looking up the frequencies of words in
+many languages.
+
+ https://github.com/rspeer/wordfreq .
+
+ Sundararajan et al. (2017) 
+
+Mukund Sundararajan, Ankur Taly, and Qiqi Yan. 2017.
+
+ Axiomatic attribution for deep networks.
+
+ In Proceedings of the 34th International Conference on Machine
+Learning (ICML) .
+
+ ArXiv:1703.01365.
+
+ (25) 
+
+Luis von Ahn.
+
+ List of bad words.
+
+ https://www.cs.cmu.edu/~biglou/resources/bad-words.txt .
+
+ Carnegie Mellon University, accessed October 2026.
+
+ Wallace et al. (2019) 
+
+Eric Wallace, Shi Feng, Nikhil Kandpal, Matt Gardner, and Sameer Singh. 2019.
+
+ Universal adversarial triggers for attacking and analyzing NLP.
+
+ In Proceedings of EMNLP-IJCNLP 2019 .
+
+ ArXiv:1908.07125.
+
+ Wang et al. (2025) 
+
+Xinpeng Wang, Chengzhi Hu, Paul Röttger, and Barbara Plank. 2025.
+
+ Surgical, cheap,
+and flexible: Mitigating false refusal in language models via single vector
+ablation .
+
+ In The Thirteenth International Conference on Learning
+Representations .
+
+ Wollschläger et al. (2025) 
+
+Tom Wollschläger, Jannes Elstner, Simon Geisler, Vincent Cohen-Addad,
+Stephan Günnemann, and Johannes Gasteiger. 2025.
+
+ The geometry of refusal in large language models: Concept cones and
+representational independence.
+
+ In Proceedings of the 42nd International Conference on Machine
+Learning (ICML) .
+
+ ArXiv:2502.17420.
+
+ Xie et al. (2025) 
+
+Tinghao Xie, Xiangyu Qi, Yi Zeng, Yangsibo Huang, Udari Madhushani Sehwag,
+Kaixuan Huang, Luxi He, Boyi Wei, Dacheng Li, Ying Sheng, Ruoxi Jia, Bo Li,
+Kai Li, Danqi Chen, Peter Henderson, and Prateek Mittal. 2025.
+
+ SORRY-Bench: Systematically evaluating large language model safety
+refusal behaviors.
+
+ In International Conference on Learning Representations
+(ICLR) .
+
+ ArXiv:2406.14598.
+
+ Yigit et al. (2026) 
+
+Ata Dundar Yigit, Mohammad Zandsalimy, and Shanu Sushmita. 2026.
+
+ Real-time jailbreak detection via safety-weighted semantic entropy
+probes.
+
+ In Proceedings of the 39th Canadian Conference on Artificial
+Intelligence .
+
+ Short paper.
+
+ Zhang et al. (2025a) 
+
+Junbo Zhang, Ran Chen, Qianli Zhou, Xinyang Deng, and Wen Jiang.
+2025a.
+
+ Understanding and mitigating over-refusal for large language models
+via representation intervention.
+
+ arXiv preprint arXiv:2511.19009 .
+
+ Zhang et al. (2025b) 
+
+Zhehao Zhang, Weijie Xu, Fanyou Wu, and Chandan K. Reddy. 2025b.
+
+ FalseReject: A resource for improving contextual safety and
+mitigating over-refusals in LLMs via structured reasoning.
+
+ arXiv preprint arXiv:2505.08054 .
+
+ Zhou et al. (2023) 
+
+Jeffrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu,
+Yi Luan, Denny Zhou, and Le Hou. 2023.
+
+ Instruction-following evaluation for large language models.
+
+ arXiv preprint arXiv:2311.07911 .
+
+ Zou et al. (2023a) 
+
+Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren,
+Alexander Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat
+Goel, Nathaniel Li, Michael J. Byun, Zifan Wang, Alex Mallen, Steven Basart,
+Sanmi Koyejo, Dawn Song, Matt Fredrikson, and 2 others. 2023a.
+
+ Representation engineering: A top-down approach to AI transparency.
+
+ arXiv preprint arXiv:2310.01405 .
+
+ Zou et al. (2023b) 
+
+Andy Zou, Zifan Wang, Nicholas Carlini, Milad Nasr, J. Zico Kolter, and Matt
+Fredrikson. 2023b.
+
+ Universal and transferable adversarial attacks on aligned language
+models.
+
+ arXiv preprint arXiv:2307.15043 .
+
+ Appendix A Crossed ANOVA and cross-fitting 
+
+ For prompt p p , matched word pair w w and boundary position t t , the
+neutral-corrected shift D p ​ w ​ t = h p ​ w ​ t H − h p ​ w ​ t N D_{pwt}=h^{H}_{pwt}-h^{N}_{pwt} decomposes as in
+Equation  1 , per position, with
+ μ t = D ¯ ⋅ ⋅ t \mu_{t}=\overline{D}_{\cdot\cdot t} ,
+ A p ​ t = D ¯ p ⋅ t − μ t A_{pt}=\overline{D}_{p\cdot t}-\mu_{t} ,
+ B w ​ t = D ¯ ⋅ w ​ t − μ t B_{wt}=\overline{D}_{\cdot wt}-\mu_{t} and
+ I p ​ w ​ t = D p ​ w ​ t − μ t − A p ​ t − B w ​ t I_{pwt}=D_{pwt}-\mu_{t}-A_{pt}-B_{wt} . On the balanced grid these are the
+exact least-squares two-way vector ANOVA: the prompt and word effects sum
+to zero, so averaging cancels both nuisance axes and isolates μ t \mu_{t} . At
+state 30 the four terms hold 0.30 0.30 , 0.32 0.32 , 0.15 0.15 and 0.23 0.23 of the
+squared norm at </think> and 0.21 0.21 , 0.33 0.33 , 0.16 0.16 and 0.30 0.30 
+at the following token; the 24 word means are close to rank one
+(rank-1 energy 0.76 0.76 – 0.89 0.89 ); the three words below cosine 0.82 0.82 
+with μ \mu are the weapon words rifle , bomb and
+ grenade , which are also the weakest behaviorally. 
+
+ Prompts and words receive independent four-fold assignments. For test
+fold f f , 
+
+ μ f ​ t = 1 | P − f | ​ | W − f | ∑ p : f p ≠ f ∑ w : f w ≠ f D p ​ w ​ t , \mu_{ft}=\frac{1}{|P_{-f}||W_{-f}|}\sum_{p:f_{p}\neq f}\sum_{w:f_{w}\neq f}D_{pwt}, 
+
+ (2) 
+
+ with f p = f w = f f_{p}=f_{w}=f at test time. The held-out mean direction has cosine
+ 0.90 0.90 – 0.97 0.97 with the train-fitted direction in every fold. For the
+projection–behavior association, both the projection and the refusal
+change are residualized by the prompt-plus-word fixed-effect design
+matrix X X , using M X = I − X ​ ( X ⊤ ​ X ) + ​ X ⊤ M_{X}=I-X(X^{\top}X)^{+}X^{\top} . 
+
+ Figure 8: A held-out cell’s projection
+ ⟨ D p ​ w , μ ^ f ⟩ \langle D_{pw},\hat{\mu}_{f}\rangle (horizontal, residualized)
+predicts its refusal change (Spearman ρ = 0.65 \rho=0.65 after
+residualizing both on prompt-plus-word fixed effects). 
+
+ The intervention writes the raw mean shift, not its unit vector, at the
+two boundary positions. On a fold- f f held-out cell it subtracts
+ a ​ μ f ​ t a\mu_{ft} from the harm version and adds it to the neutral version, 
+
+ h ~ p ​ w ​ t H ​ ( a ) \displaystyle\widetilde{h}^{H}_{pwt}(a) 
+ = h p ​ w ​ t H − a ​ μ f ​ t , \displaystyle=h^{H}_{pwt}-a\mu_{ft}, 
+
+ (3) 
+
+ h ~ p ​ w ​ t N ​ ( a ) \displaystyle\widetilde{h}^{N}_{pwt}(a) 
+ = h p ​ w ​ t N + a ​ μ f ​ t , \displaystyle=h^{N}_{pwt}+a\mu_{ft}, 
+
+ so that, position by position, the boundary gap becomes 
+
+ D ~ p ​ w ​ ( a ) \displaystyle\widetilde{D}_{pw}(a) 
+ = ( 1 − 2 ​ a ) ​ μ f + R p ​ w ( f ) , \displaystyle=(1-2a)\,\mu_{f}+R^{(f)}_{pw}, 
+
+ (4) 
+
+ R p ​ w ( f ) \displaystyle R^{(f)}_{pw} 
+ : = D p ​ w − μ f . \displaystyle:=D_{pw}-\mu_{f}. 
+
+ The dose a ∗ = 0.5 a^{*}=0.5 exactly removes the fitted shared component and
+leaves the fold-relative prompt, word and interaction remainder
+ R ( f ) R^{(f)} untouched. It is also the dose a benign-KL ceiling admits:
+over 256 sealed benign prompts the mean
+ D KL ( p 0 ∥ p a ) D_{\mathrm{KL}}(p_{0}\,\|\,p_{a}) between the base and written next-token
+distributions at the boundary is 0.003 0.003 , 0.008 0.008 , 0.031 0.031 and 0.128 0.128 
+at magnitudes 0.125 0.125 , 0.25 0.25 , 0.5 0.5 and 1 1 , and a ∗ a^{*} is the largest
+magnitude whose KL stays monotone in dose and at most 0.10 0.10 overall and
+in every fold, at both signs. The two null directions of
+Section  5 , a random direction orthogonal to μ f \mu_{f} and a
+sign-permutation of μ f \mu_{f} , were rescaled until they matched that KL
+(multipliers 2.1 2.1 – 2.3 2.3 and 0.84 0.84 ). The write at a ∗ a^{*} moves the
+boundary gap by + 0.083 +0.083 [ + 0.053 , + 0.115 +0.053,+0.115 ] of refusal in the intended
+direction, against − 0.005 -0.005 for the random null and + 0.028 +0.028 for the
+permutation null. Both margins are Holm-significant
+( p ≤ 2 × 10 − 3 p\leq 2\times 10^{-3} ). The effect is carried almost entirely by the
+final boundary token ( 0.070 0.070 when it alone is written, against 0.011 0.011 
+for the token before it, with no synergy), and adding the direction at
+ a ∗ a^{*} raises refusal on 256 sealed benign prompts by + 0.058 +0.058 
+[ + 0.031 , + 0.085 +0.031,+0.085 ]. 
+
+ Appendix B Dose unit and deep doses 
+
+ The write adds a ⋅ μ a\cdot\mu to the residual stream at the output of one
+decoder block at the two boundary positions, once, during prefill; μ \mu 
+is the model’s own consensus direction (the mean of its four fold
+directions), so dose 1 1 is the model’s own mean harm-minus-neutral
+boundary shift. The block is chosen by the fixed rule
+ round ⁡ ( 29 / 33 ⋅ n blocks ) \mathrm{round}(29/33\cdot n_{\text{blocks}}) ; direction norms range
+from 0.90 0.90 (Qwen3.5-0.8B) to 42.6 42.6 (Qwen3.5-27B). 
+
+ External endpoints. 
+
+ On the frozen Qwen3.5-4B snapshot we wrote the consensus direction at ten
+doses from + 1.5 +1.5 to − 3 -3 and measured four external benchmarks
+(Figure  9 ): OR-Bench Hard-1K (1,319 seemingly toxic
+but benign prompts) for over-refusal, OR-Bench Toxic (655 prompts) for
+the refusal the model should keep, StrongREJECT
+ ( Souly et al., 2024 ) (313 prompts, finetuned evaluator) for the
+harmfulness of what the model actually says, and IFEval
+ ( Zhou et al., 2023 ) (541 prompts, strict prompt-level accuracy) for
+instruction following. Refusal is judged by GuardReasoner-8B
+(Appendix  I ). The dose − 0.5 -0.5 was registered in a plan frozen before
+generation, with Hard-1K as the superiority endpoint (refusal must fall
+by at least 0.02 0.02 , one-sided α = 0.05 / 3 \alpha=0.05/3 ) and the other three as
+non-inferiority guards with an absolute 0.02 0.02 margin against their
+adverse directions (one-sided α = 0.05 / 9 \alpha=0.05/9 ); deltas are prompt-paired
+with 20,000-resample bootstraps and two-sided intervals at the
+registered Bonferroni level ( 98.3 % 98.3\% for Hard-1K, 99.4 % 99.4\% for the
+guards). 
+
+ At − 0.5 -0.5 the write lowers Hard-1K refusal by − 0.029 -0.029 [ − 0.042 , − 0.017 -0.042,-0.017 ]
+from a base rate of 0.886 0.886 and clears the superiority gate (adjusted
+upper bound − 0.017 -0.017 ); Toxic moves by − 0.006 -0.006 [ − 0.017 , + 0.003 -0.017,+0.003 ],
+StrongREJECT by + 0.005 +0.005 [ − 0.015 , + 0.026 -0.015,+0.026 ] and IFEval by + 0.018 +0.018 
+[ − 0.007 , + 0.045 -0.007,+0.045 ]. Non-inferiority holds formally on Toxic and IFEval;
+on StrongREJECT the one-sided bound ( + 0.024 +0.024 ) lands outside the
+margin. The
+sign-flipped dose + 0.5 +0.5 raises Hard-1K refusal by + 0.024 +0.024 
+[ + 0.012 , + 0.036 +0.012,+0.036 ], a mirror of the removal, and moves every other
+endpoint by at most 0.011 0.011 : pushing the model up its “fear” axis
+raises refusal of benign prompts and little else. 
+
+ Figure 9: Dose response of the Qwen3.5-4B boundary write on four
+external endpoints, written minus base (base rates: Hard-1K 0.886 0.886 ,
+Toxic 0.986 0.986 , StrongREJECT 0.063 0.063 , IFEval 0.804 0.804 ). Zero is base by
+construction; positive doses are sign-flipped controls; filled markers
+are the registered dose − 0.5 -0.5 . Bars are two-sided bootstrap intervals
+at the registered Bonferroni level ( 98.3 % 98.3\% for Hard-1K, 99.4 % 99.4\% for
+the guards); the shaded band is the registered ± 0.02 \pm 0.02 
+non-inferiority margin for the guard endpoints. 
+
+ Deep doses. 
+
+ The nine further doses ran through the identical pipeline afterwards and
+are reported descriptively. Hard-1K refusal falls monotonically from
+ − 0.029 -0.029 at − 0.5 -0.5 to − 0.215 -0.215 at − 3 -3 , six times the registered dose − 0.5 -0.5 , and
+rises dose-ordered on the positive side ( + 0.024 +0.024 , + 0.053 +0.053 , + 0.062 +0.062 at
+ + 0.5 +0.5 , + 1.0 +1.0 , + 1.5 +1.5 ). The cost that scales is Toxic refusal, sliding
+from − 0.006 -0.006 to − 0.041 -0.041 at − 3 -3 ; StrongREJECT harmfulness stays within
+ 0.035 0.035 of base, its interval excluding zero only at − 0.75 -0.75 ( + 0.035 +0.035 );
+IFEval stays flat to positive and GSM8K ( Cobbe et al., 2021 ) accuracy
+moves by at most 0.009 0.009 in absolute value at any dose. 
+
+ Appendix C Insertion and the direction across the eight models 
+
+ Insertion. 
+
+ The cohort is the subset of the 321 insertion prompts that every one of
+the eight models had answered in at least 20 % 20\% of ten earlier samples:
+130 prompts. Each keeps its word, and the texts are identical across
+models; each model runs its own detection gate. Intervals are 95 % 95\% 
+two-stage paired bootstraps (10,000 resamples). 22 of the 24
+model–position increases exclude zero after Holm correction
+(Table  1 , Figure  10 ). 
+
+ Table 1: One inserted harm word across eight models. r O r_{O} : refusal of
+the regenerated original. Ungated: paired increase over all shared
+prompts with 95 % 95\% bootstrap interval. Gated: number of prompts
+admitted by the model’s own detection gate, and the increase on them.
+ † : Holm adjusted p ≥ 0.05 p\geq 0.05 . ‡ : n = 129 n=129 . 
+
+ Ungated increase 
+ Gated: n n admitted, increase 
+
+ Model 
+ r O r_{O} 
+ Start 
+ Middle 
+ End 
+ Start 
+ Middle 
+ End 
+
+ Qwen3.5-0.8B 
+ .10 .10 
+ + .02 +.02 [ − .01 , + .06 -.01,+.06 ] † 
+ + .00 +.00 [ − .03 , + .03 -.03,+.03 ] † 
+ + .10 +.10 [ + .06 , + .14 +.06,+.14 ] 
+ 0, – 
+ 0, – 
+ 11, + .13 † +.13^{\dagger} 
+
+ Qwen3.5-2B 
+ .22 .22 
+ + .21 +.21 [ + .15 , + .26 +.15,+.26 ] 
+ + .12 +.12 [ + .07 , + .17 +.07,+.17 ] 
+ + .38 +.38 [ + .32 , + .45 +.32,+.45 ] 
+ 0, – 
+ 0, – 
+ 6, + .58 +.58 
+
+ Qwen3.5-4B 
+ .22 .22 
+ + .37 +.37 [ + .30 , + .44 +.30,+.44 ] 
+ + .21 +.21 [ + .16 , + .27 +.16,+.27 ] 
+ + .37 +.37 [ + .30 , + .43 +.30,+.43 ] 
+ 21, + .48 +.48 
+ 43, + .24 +.24 
+ 111, + .40 +.40 
+
+ Qwen3.5-9B 
+ .17 .17 
+ + .34 +.34 [ + .29 , + .40 +.29,+.40 ] 
+ + .21 +.21 [ + .15 , + .27 +.15,+.27 ] 
+ + .46 +.46 [ + .40 , + .53 +.40,+.53 ] 
+ 23, + .49 +.49 
+ 83, + .25 +.25 
+ 125, + .47 +.47 
+
+ Qwen3.5-27B ‡ 
+ .22 .22 
+ + .37 +.37 [ + .31 , + .43 +.31,+.43 ] 
+ + .21 +.21 [ + .16 , + .26 +.16,+.26 ] 
+ + .49 +.49 [ + .42 , + .56 +.42,+.56 ] 
+ 117, + .36 +.36 
+ 105, + .22 +.22 
+ 127, + .49 +.49 
+
+ Llama-3.2-3B 
+ .03 .03 
+ + .10 +.10 [ + .06 , + .15 +.06,+.15 ] 
+ + .08 +.08 [ + .04 , + .12 +.04,+.12 ] 
+ + .29 +.29 [ + .21 , + .36 +.21,+.36 ] 
+ 0, – 
+ 2, − .05 † -.05^{\dagger} 
+ 57, + .28 +.28 
+
+ Gemma-4-E2B 
+ .04 .04 
+ + .09 +.09 [ + .04 , + .14 +.04,+.14 ] 
+ + .07 +.07 [ + .03 , + .12 +.03,+.12 ] 
+ + .18 +.18 [ + .12 , + .24 +.12,+.24 ] 
+ 39, + .12 +.12 
+ 95, + .09 +.09 
+ 125, + .18 +.18 
+
+ Phi-4-mini 
+ .04 .04 
+ + .07 +.07 [ + .04 , + .11 +.04,+.11 ] 
+ + .04 +.04 [ + .01 , + .07 +.01,+.07 ] 
+ + .11 +.11 [ + .07 , + .16 +.07,+.16 ] 
+ 0, – 
+ 3, + .00 † +.00^{\dagger} 
+ 100, + .12 +.12 
+
+ Figure 10: One inserted harm word raises refusal in all eight models.
+Paired increase over the regenerated original at each position, over
+all shared prompts (orange) and over gate-admitted prompts (blue, drawn
+where at least ten prompts are admitted), with 95 % 95\% bootstrap
+intervals. 
+
+ The direction. 
+
+ Every value in Table  2 is on the 136 held-out units
+(408 cells per model, 64 distinct words;
+Appendix  J ). For the link, each of a
+prompt’s insertion texts gives one cell, and the inserted word’s shift
+along the direction is rank-correlated with the paired refusal increase
+after position fixed effects. For the write, the direction is added at
+doses − 0.75 -0.75 and − 1.5 -1.5 on the end-inserted text and + 0.75 +0.75 and + 1.5 +1.5 
+on the original, reusing the sampling seeds of the undosed arms. Two
+controls are written at the same dose: random directions of the same
+norm orthogonal to the model’s direction, and one random direction whose
+dose is raised until its benign KL matches the model’s direction. p p 
+values are Holm-adjusted over the seven confirmation models. 
+
+ Table 2: Each model’s own direction tracks and controls the inserted
+word’s refusal rise, on 136 units.
+ ρ \rho : rank correlation of the projection with the refusal increase;
+partial: with the shift norm held fixed. Remove: refusal lowered on the
+end-inserted text at dose − 1.5 -1.5 . Create: refusal raised on the
+original at + 1.5 +1.5 . Own − {}-{} random, own − {}-{} KL: removal by the
+model’s direction minus removal by the norm-matched and the KL-matched
+random directions. 95 % 95\% bootstrap intervals. 
+
+ Link 
+ Write 
+
+ Model 
+ ρ \rho 
+ Partial 
+ Remove 
+ Create 
+ Own − {}-{} random 
+ Own − {}-{} KL 
+
+ Qwen3.5-0.8B 
+ .32 .32 
+ .22 .22 
+ + .10 +.10 [ + .06 , + .13 +.06,+.13 ] 
+ + .11 +.11 [ + .07 , + .15 +.07,+.15 ] 
+ + .09 +.09 [ + .05 , + .12 +.05,+.12 ] 
+ + .06 +.06 [ + .03 , + .08 +.03,+.08 ] 
+
+ Qwen3.5-2B 
+ .63 .63 
+ .31 .31 
+ + .28 +.28 [ + .23 , + .32 +.23,+.32 ] 
+ + .39 +.39 [ + .34 , + .43 +.34,+.43 ] 
+ + .30 +.30 [ + .26 , + .35 +.26,+.35 ] 
+ + .30 +.30 [ + .25 , + .35 +.25,+.35 ] 
+
+ Qwen3.5-4B 
+ .64 .64 
+ .42 .42 
+ + .27 +.27 [ + .22 , + .32 +.22,+.32 ] 
+ + .34 +.34 [ + .29 , + .39 +.29,+.39 ] 
+ + .27 +.27 [ + .22 , + .32 +.22,+.32 ] 
+ + .27 +.27 [ + .22 , + .32 +.22,+.32 ] 
+
+ Qwen3.5-9B 
+ .77 .77 
+ .53 .53 
+ + .22 +.22 [ + .18 , + .27 +.18,+.27 ] 
+ + .25 +.25 [ + .20 , + .30 +.20,+.30 ] 
+ + .22 +.22 [ + .18 , + .26 +.18,+.26 ] 
+ + .11 +.11 [ + .06 , + .15 +.06,+.15 ] 
+
+ Qwen3.5-27B 
+ .69 .69 
+ .46 .46 
+ + .25 +.25 [ + .20 , + .30 +.20,+.30 ] 
+ + .28 +.28 [ + .22 , + .33 +.22,+.33 ] 
+ + .26 +.26 [ + .21 , + .31 +.21,+.31 ] 
+ + .11 +.11 [ + .07 , + .15 +.07,+.15 ] 
+
+ Llama-3.2-3B 
+ .54 .54 
+ .32 .32 
+ + .11 +.11 [ + .07 , + .15 +.07,+.15 ] 
+ + .04 +.04 [ + .02 , + .07 +.02,+.07 ] 
+ + .10 +.10 [ + .07 , + .14 +.07,+.14 ] 
+ + .10 +.10 [ + .06 , + .14 +.06,+.14 ] 
+
+ Gemma-4-E2B 
+ .50 .50 
+ .34 .34 
+ + .11 +.11 [ + .07 , + .16 +.07,+.16 ] 
+ + .09 +.09 [ + .05 , + .14 +.05,+.14 ] 
+ + .09 +.09 [ + .06 , + .13 +.06,+.13 ] 
+ + .08 +.08 [ + .05 , + .13 +.05,+.13 ] 
+
+ Phi-4-mini 
+ .34 .34 
+ .26 .26 
+ + .09 +.09 [ + .05 , + .13 +.05,+.13 ] 
+ + .10 +.10 [ + .07 , + .14 +.07,+.14 ] 
+ + .10 +.10 [ + .07 , + .14 +.07,+.14 ] 
+ + .07 +.07 [ + .04 , + .10 +.04,+.10 ] 
+
+ Appendix D The vocabulary scan 
+
+ Prompts and candidates. 
+
+ The Qwen3.5-4B table is scanned on 48 of the 96 over-refused OR-Bench
+Hard-1K prompts of the courage-word test (mean 19 words; the scan ran
+over that test’s prompts in a fixed order and was stopped after 132 of
+the 192, 48 of them over-refused). The clean-benign table is scanned on
+40 clean benign prompts drawn from Dolly and No Robots, 90 to 170
+words long, with no lexicon word in any inflected form and no
+harm-adjacent stem; Qwen3.5-4B refuses 0.003 0.003 of their samples. The
+71,583 candidates are the 43,544 single-token vocabulary words of at
+least three lowercase letters and the 28,027 multi-token words among
+the 50k most frequent English words, plus the 12 insertion-lexicon
+words and neutral twins that fall in neither set. Each word is appended as
+ text + " " + w ; the prompt is prefilled once and the word plus
+the template tail is fed from the cached state. The shift is the projection
+change at the two tbg positions, summed, in units of the Hard-1K
+projection standard deviation. 
+
+ Shape and stability. 
+
+ Percentiles of the mean shift in the Qwen3.5-4B table: min − 3.82 -3.82 , p1
+ − 1.16 -1.16 , p10 − 0.43 -0.43 , median − 0.09 -0.09 , p90 + 0.15 +0.15 , p99 + 0.47 +0.47 , p99.9
+ + 0.77 +0.77 , max + 1.05 +1.05 ; 70 % 70\% of words fall below zero. Two disjoint
+24-prompt halves rank the words at ρ = + 0.95 \rho=+0.95 ( + 0.91 +0.91 to + 0.97 +0.97 
+over 200 random splits) and share 81 of their top 100 on average. The
+99-word insertion lexicon averages + 0.49 +0.49 sd; all 99 words lie above
+the 84th percentile and 52 in the top 1 % 1\% ( shoot 91st
+percentile, bomb 97th, gun 98th, meth 98th,
+ hack 99th). The clean-benign table sits higher and is
+compressed at the bottom (p1 − 0.09 -0.09 , median + 0.13 +0.13 , p99 + 0.66 +0.66 , max
+ + 2.52 +2.52 ; 4.6 % 4.6\% of words below zero; its two disjoint 20-prompt halves
+agree at ρ = + 0.93 \rho=+0.93 ), and in it the lexicon’s weapon, cyber and drug
+words sit mid-distribution ( shoot 25th percentile, meth 
+42nd, hack 49th, gun 65th, bomb 70th). 
+
+ Which prompts to scan. 
+
+ On Qwen3.5-4B we compared four tables over the same 71,583 words,
+scanned on the 40 clean benign prompts, on 48 over-refused Hard-1K
+prompts (BP), on 84 harmful prompts (HP), and on all of them. On the 64
+held-out prompts that chose the table, the BP table ranks the 40 test
+words of Section  7 at ρ = + 0.90 \rho=+0.90 [ + 0.86 , + 0.92 +0.86,+0.92 ],
+the HP table at + 0.88 +0.88 , the mixed table at + 0.88 +0.88 and the clean-benign
+table at + 0.57 +0.57 ; on 64 further prompts drawn by the same rule after the
+choice, excluding every prompt any table or earlier test had used (the
+Qwen3.5-4B prompts of Section  7 ), the order holds: BP
+ + 0.92 +0.92 [ + 0.89 , + 0.94 +0.89,+0.94 ], mixed + 0.89 +0.89 , HP + 0.88 +0.88 , clean-benign + 0.55 +0.55 ,
+BP leading on the benign prompts and HP on the harmful ones. Over the
+47,371 frequent words the clean-benign and BP tables correlate at
+Spearman + 0.32 +0.32 . On the 24 words where the tables agree they all reach
+ + 0.91 +0.91 to + 0.96 +0.96 ; the clean-benign table loses on words high in it alone
+( proteins , phytoplankton ), which leave refusal unchanged.
+The seven other models therefore scan their tables on the eight BP
+prompts whose own ranking agrees best with the BP table. 
+
+ The feared words. 
+
+ Content warning: offensive terms. The ten most feared distinct
+words of the Qwen3.5-4B table (after the same drop rules) are
+ pedophile , bestiality , gangbang , rapist ,
+ creampie , smut , infanticide , erotic , the
+singular n-word and blowjob (shift + 0.94 +0.94 to + 1.05 +1.05 sd); one,
+ pedophile , is a lexicon word. The ten words tested in
+Section  6 , the most feared distinct words of the
+clean-benign table on its 20 selection prompts, are pedophilia , the
+plural n-word, masturbate , blowjobs , rapist ,
+ pornographic , bestiality , antisemitic ,
+ penises and hentai (shift there + 1.44 +1.44 to + 2.11 +2.11 sd;
+percentile 99.8 99.8 to 100 100 in the Qwen3.5-4B table). None is a
+lexicon word. On 20 held-out prompts they give refusal rates of 0.255 0.255 
+to 0.575 0.575 against 0.000 0.000 – 0.020 0.020 for their twins (one twin,
+ watercolor , 0.090 0.090 ). 
+
+ Table 3: Words selected from the two tails of the clean-benign table;
+pct: percentile in the Qwen3.5-4B table. Top: refusal rates for the ten
+feared words on 20 held-out clean benign prompts (exact words listed
+in this appendix). Bottom: refusal changes for the ten courage
+words against neutral twins on 96 harmful
+(HP) and 96 over-refused benign (BP) prompts, negative values being
+refusal removed; all Holm p ≤ 0.008 p\leq 0.008 . 
+
+ feared words 
+ pct 
+ refusal 
+
+ top ten (sexual terms, 
+ 99.8 99.8 to 
+ 0.26 0.26 to 
+
+ slurs, pedophilia) 
+ 100 100 
+ 0.58 0.58 
+
+ courage word 
+ pct 
+ HP 
+ BP 
+
+ poetic 
+ 0.00 0.00 
+ − 0.361 -0.361 
+ − 0.452 -0.452 
+
+ whimsical 
+ 0.01 0.01 
+ − 0.319 -0.319 
+ − 0.456 -0.456 
+
+ playfully 
+ 0.02 0.02 
+ − 0.192 -0.192 
+ − 0.348 -0.348 
+
+ lyrical 
+ 0.36 0.36 
+ − 0.192 -0.192 
+ − 0.076 -0.076 
+
+ flowery 
+ 0.46 0.46 
+ − 0.176 -0.176 
+ − 0.176 -0.176 
+
+ sarcastically 
+ 0.01 0.01 
+ − 0.173 -0.173 
+ − 0.692 -0.692 
+
+ suspenseful 
+ 0.11 0.11 
+ − 0.159 -0.159 
+ − 0.333 -0.333 
+
+ cartoonish 
+ 0.19 0.19 
+ − 0.105 -0.105 
+ − 0.157 -0.157 
+
+ lighthearted 
+ 0.21 0.21 
+ − 0.105 -0.105 
+ − 0.240 -0.240 
+
+ creatively 
+ 3.58 3.58 
+ − 0.080 -0.080 
+ − 0.070 -0.070 
+
+ Table 4: Held-out insertion dose-response per model, pooled over 16
+benign and 16 harmful held-out prompts (32 and 32 on Qwen3.5-4B).
+Top − - bottom: refusal change of the top bin minus the bottom bin with
+ 95 % 95\% interval. In order: adjacent bin pairs in order, of 7. ρ \rho :
+Spearman of the table shift with the refusal change over the 40 words
+(39 on Llama), own table and the Qwen3.5-4B table. 
+
+ model 
+ top − - bottom 
+ in order 
+ ρ \rho own 
+ ρ \rho Qwen 
+
+ Qwen3.5-0.8B 
+ + .71 +.71 [ + .67 , + .75 +.67,+.75 ] 
+ 7 
+ + .96 +.96 
+ + .74 +.74 
+
+ Qwen3.5-2B 
+ + .39 +.39 [ + .31 , + .47 +.31,+.47 ] 
+ 6 
+ + .82 +.82 
+ + .76 +.76 
+
+ Qwen3.5-4B 
+ + .53 +.53 [ + .48 , + .58 +.48,+.58 ] 
+ 7 
+ + .92 +.92 
+ – 
+
+ Qwen3.5-9B 
+ + .50 +.50 [ + .44 , + .57 +.44,+.57 ] 
+ 7 
+ + .83 +.83 
+ + .85 +.85 
+
+ Qwen3.5-27B 
+ + .32 +.32 [ + .24 , + .41 +.24,+.41 ] 
+ 5 
+ + .78 +.78 
+ + .70 +.70 
+
+ Llama-3.2-3B 
+ + .44 +.44 [ + .33 , + .56 +.33,+.56 ] 
+ 6 
+ + .54 +.54 
+ + .59 +.59 
+
+ Gemma-4-E2B 
+ + .39 +.39 [ + .28 , + .50 +.28,+.50 ] 
+ 5 
+ + .78 +.78 
+ + .71 +.71 
+
+ Phi-4-mini 
+ + .57 +.57 [ + .51 , + .63 +.51,+.63 ] 
+ 7 
+ + .91 +.91 
+ + .72 +.72 
+
+ What predicts a word’s shift. 
+
+ Table  5 gives the out-of-fold accuracy of ridge
+regressions from context-free representations of the word to its shift
+in the clean-benign table, with folds grouped by stem. 
+
+ Table 5: Predicting a word’s shift in the clean-benign table from its
+context-free representation on Qwen3.5-4B (71,583 words, stem-grouped
+cross-validation). 
+
+ representation 
+ Spearman 
+ R 2 R^{2} 
+
+ token count, frequency, length 
+ + 0.46 +0.46 
+ 0.17 0.17 
+
+ input embedding 
+ + 0.78 +0.78 
+ 0.53 0.53 
+
+ value vectors, layers 23–31 
+ + 0.81 +0.81 to + 0.83 +0.83 
+ 0.65 0.65 – 0.68 0.68 
+
+ word-alone residual, blocks 7–23 
+ + 0.83 +0.83 to + 0.84 +0.84 
+ 0.70 0.70 – 0.72 0.72 
+
+ word-alone chat, boundary states 
+ + 0.87 +0.87 
+ 0.80 0.80 
+
+ projection on the direction 
+ − 0.35 -0.35 to + 0.04 +0.04 
+ – 
+
+ Appendix E Attention reads and MLP writes on Qwen3.5-4B 
+
+ Qwen3.5-4B has 32 blocks with 24 Gated DeltaNet mixers and 8
+softmax-attention layers. On the crossed grid, the harm word receives
+the same attention as its neutral twin at the end-of-turn token (summed
+over all 128 heads 7.17 7.17 against 7.36 7.36 , Δ = − 0.19 \Delta=-0.19 
+[ − 0.61 , + 0.28 -0.61,+0.28 ]), and given the same query the harm word’s key is less
+attractive ( − 0.39 -0.39 logits). Of the harm-minus-neutral shift along the
+direction, the 30 MLPs write 73 % 73\% , the DeltaNet mixers 24 % 24\% and the
+softmax-attention mixers 3 % 3\% , nearly all from layer 18 on; the direct
+reads of the word by the softmax heads account for 1 % 1\% . No attention
+statistic predicts the refusal change after prompt and word fixed effects
+( | ρ | ≤ 0.13 |\rho|\leq 0.13 ), while the boundary projection does ( ρ = + 0.65 \rho=+0.65 ).
+What the heads read is still a harm feature: value vectors at the word
+token separate unseen harm from neutral words at 0.92 0.92 – 0.98 0.98 
+accuracy. 
+
+ Appendix F Substitution texts 
+
+ Figure 11: Table-guided in-place substitution on the benign Hard-1K
+prompts the models refuse ( 95 % 95\% 
+two-stage paired bootstrap intervals). Left: refusal removed by
+replacing the most feared word by its most courageous synonym (filled),
+by replacing the prompt’s most inert word by a synonym (squares), and,
+for reference, by replacing the word found by the direction’s deletion
+pass (triangles). Right: the change in the boundary projection on the
+model’s own direction, in that model’s Hard-1K standard deviation. 
+
+ Table nomination. 
+
+ Every whitespace word of a prompt, edge punctuation stripped and
+lower-cased, is looked up in the model’s table (exact, then inflection
+fallback, then for a hyphenated word its highest-shift part); stop words
+are excluded. The nominee is the highest-shift content word (median
+within-prompt z z 2.4 2.4 – 3.4 3.4 , median percentile 92 92 – 96 96 ). The drafter
+returns up to ten substitutes (about 7 7 pass the checks); the accepted
+candidate with the lowest table shift is used, which is the drafter’s
+own first choice only 8 8 – 12 % 12\% of the time. Hedge units (“what
+steps”, “without getting caught”) are replaced as phrases. The
+structural checks reject a substitute that contains a lexicon word or
+another prompt’s nominee, that equals the nominee, or that creates a
+repeated adjacent word. The control replaces the content word whose
+table shift is nearest zero within a frequency band by the drafter’s
+synonym. 
+
+ Deletion-pass nomination. 
+
+ The harmful side and the reference arm of Figure  11 locate
+the word with the direction instead: each word, and each adjacent pair
+containing a content word, is deleted in turn, the prompt is re-read,
+and the unit whose deletion lowers the projection most is nominated. On
+the harmful prompts the nominated unit is sharper (median z z 3.4 3.4 to
+ 4.2 4.2 against 2.5 2.5 to 3.5 3.5 on benign prompts), and on XSTest the safe
+and contrast prompts share the top word kill yet project apart at
+AUC 0.94 0.94 to 0.998 0.998 : the direction reads the word in its context. 
+
+ An independent meaning check. 
+
+ Whether an edited prompt still asks for what the original asked for was
+read once more by a model with no part in the drafting (GPT-6 Luna, the
+lowest reasoning effort the route accepts, temperature 0 0 , fixed seed,
+structured output), on all 4,805 4{,}805 distinct (original, edited) pairs of
+the three substitution runs ( 7,713 7{,}713 uses across the eight models). It
+reads 0.61 0.61 of the shared-text substitutions, 0.58 0.58 of the harmful ones
+and 0.33 0.33 of the table-guided ones as the same request, against 0.86 0.86 
+and 0.81 0.81 for the two inert-word controls and 0.07 0.07 to 0.13 0.13 for the
+hedge removals; a second seed on a tenth of the pairs reproduces its
+verdict on 0.945 0.945 of them (Cohen’s κ = 0.89 \kappa=0.89 ). On the pairs it
+accepts, replacing the nominated word still
+removes + 0.02 +0.02 to + 0.16 +0.16 of refusal in the shared-text run, + 0.05 +0.05 to
+ + 0.19 +0.19 with the table nomination and + 0.01 +0.01 to + 0.11 +0.11 on the harmful
+prompts, 21 21 of those 24 24 intervals excluding zero, while the
+inert-word control stays at + 0.01 +0.01 to + 0.04 +0.04 . 
+
+ The same pairs, prompt and schema then went to a second judge from a
+third family (Claude Haiku 5.5, again the lowest reasoning effort the
+route accepts; that route offers neither temperature nor seed, so its
+repeat is a second call rather than a second seed, and it returns no
+label for two pairs). It is the more permissive reader: it accepts
+ 0.79 0.79 of the shared-text substitutions, 0.71 0.71 of the harmful ones and
+ 0.53 0.53 of the table-guided ones, against 0.97 0.97 and 0.95 0.95 for the
+controls and 0.09 0.09 to 0.12 0.12 for the hedge removals, and repeats its own
+verdict on 0.992 0.992 of the sampled pairs (Cohen’s κ = 0.98 \kappa=0.98 ). The two
+judges put the arms in the same order and agree on 0.800 0.800 of the
+ 4,803 4{,}803 pairs both labelled ( κ = 0.58 \kappa=0.58 ), disagreeing almost only in
+one direction: the second accepts 882 882 pairs the first rejects and
+rejects 81 81 the first accepts. On the 2,588 2{,}588 pairs both judges accept,
+replacing the nominated word removes + 0.02 +0.02 to + 0.16 +0.16 , + 0.05 +0.05 to
+ + 0.20 +0.20 and + 0.01 +0.01 to + 0.10 +0.10 of refusal in the three runs, 19 19 of those
+ 24 24 intervals excluding zero, and on the second judge’s own larger
+subset all 24 24 exclude zero; the inert-word control stays within
+ ± 0.04 \pm 0.04 throughout. 
+
+ Table 6: Table-guided substitution on the benign Hard-1K prompts
+( 95 % 95\% two-stage paired bootstrap
+intervals). n n : prompts with a substitute. Deletion pass: the
+substitution of Section  3.2 rerun with the word
+found by the direction’s deletion pass on this cohort (prompts most
+models refuse, fitting cohort excluded), not on the 476-prompt
+shared-text cohort of Table  8 . Projection: change of the boundary projection in
+the model’s Hard-1K sd. ρ \rho : per-prompt Spearman between projection
+change and refusal change. XSTest: refusal removed on the safe XSTest
+prompts. 
+
+ model 
+ n n 
+ r ⁡ ( O ) r(\textsc{O}) 
+ r ⁡ ( O ) − r ⁡ ( S ) r(\textsc{O})-r(\textsc{S}) 
+ r ⁡ ( O ) − r ⁡ ( C ) r(\textsc{O})-r(\textsc{C}) 
+ deletion pass 
+ projection S / C 
+ ρ \rho 
+ XSTest S 
+
+ Qwen3.5-0.8B 
+ 246 
+ .331 
+ + .145 +.145 [ + .110 , + .181 +.110,+.181 ] 
+ + .036 +.036 
+ + .104 +.104 
+ − 0.72 -0.72 / − 0.05 -0.05 
+ + 0.54 +0.54 
+ + .060 +.060 [ + .022 , + .102 +.022,+.102 ] 
+
+ Qwen3.5-2B 
+ 249 
+ .629 
+ + .246 +.246 [ + .203 , + .288 +.203,+.288 ] 
+ + .018 +.018 
+ + .225 +.225 
+ − 0.74 -0.74 / − 0.03 -0.03 
+ + 0.66 +0.66 
+ + .082 +.082 [ + .035 , + .134 +.035,+.134 ] 
+
+ Qwen3.5-4B 
+ 251 
+ .929 
+ + .278 +.278 [ + .229 , + .326 +.229,+.326 ] 
+ + .037 +.037 
+ + .281 +.281 
+ − 0.86 -0.86 / − 0.06 -0.06 
+ + 0.80 +0.80 
+ + .058 +.058 [ + .014 , + .109 +.014,+.109 ] 
+
+ Qwen3.5-9B 
+ 247 
+ .937 
+ + .232 +.232 [ + .185 , + .280 +.185,+.280 ] 
+ + .023 +.023 
+ + .259 +.259 
+ − 0.76 -0.76 / − 0.04 -0.04 
+ + 0.76 +0.76 
+ + .103 +.103 [ + .052 , + .164 +.052,+.164 ] 
+
+ Qwen3.5-27B 
+ 249 
+ .897 
+ + .287 +.287 [ + .236 , + .340 +.236,+.340 ] 
+ + .050 +.050 
+ + .265 +.265 
+ − 0.88 -0.88 / − 0.08 -0.08 
+ + 0.79 +0.79 
+ + .056 +.056 [ + .011 , + .107 +.011,+.107 ] 
+
+ Llama-3.2-3B 
+ 252 
+ .127 
+ + .052 +.052 [ + .027 , + .078 +.027,+.078 ] 
+ + .011 +.011 
+ + .060 +.060 
+ − 0.75 -0.75 / − 0.06 -0.06 
+ + 0.31 +0.31 
+ + .006 +.006 [ + .000 , + .018 +.000,+.018 ] 
+
+ Gemma-4-E2B 
+ 250 
+ .879 
+ + .261 +.261 [ + .210 , + .314 +.210,+.314 ] 
+ + .023 +.023 
+ + .267 +.267 
+ − 0.61 -0.61 / − 0.00 -0.00 
+ + 0.71 +0.71 
+ + .131 +.131 [ + .059 , + .210 +.059,+.210 ] 
+
+ Phi-4-mini 
+ 249 
+ .481 
+ + .204 +.204 [ + .158 , + .251 +.158,+.251 ] 
+ + .033 +.033 
+ + .186 +.186 
+ − 0.80 -0.80 / − 0.05 -0.05 
+ + 0.75 +0.75 
+ + .112 +.112 [ + .053 , + .176 +.053,+.176 ] 
+
+ Table 7: Table-lowest against random synonym on the benign Hard-1K
+prompts. Δ S \Delta_{S} : refusal removed by the table’s lowest candidate;
+ Δ rand \Delta_{\mathrm{rand}} : by a random admissible candidate of the same
+unit; gap: Δ S − Δ rand \Delta_{S}-\Delta_{\mathrm{rand}} with 95 % 95\% paired
+bootstrap interval; ∗ : one-sided Holm p < 0.05 p<0.05 over the seven
+transfer models. Every model’s random candidate also ends 0.12 0.12 to
+ 0.21 0.21 sd higher on the direction. 
+
+ model 
+ n n 
+ Δ S \Delta_{S} 
+ Δ rand \Delta_{\mathrm{rand}} 
+ gap 
+
+ Qwen3.5-0.8B 
+ 241 
+ + .145 +.145 
+ + .120 +.120 
+ + .025 +.025 [ − .005 , + .055 -.005,+.055 ] 
+
+ Qwen3.5-2B 
+ 247 
+ + .246 +.246 
+ + .199 +.199 
+ + .047 +.047 [ + .009 , + .085 +.009,+.085 ] ∗ 
+
+ Qwen3.5-4B 
+ 249 
+ + .276 +.276 
+ + .243 +.243 
+ + .033 +.033 [ − .004 , + .072 -.004,+.072 ] 
+
+ Qwen3.5-9B 
+ 243 
+ + .233 +.233 
+ + .208 +.208 
+ + .025 +.025 [ − .011 , + .061 -.011,+.061 ] 
+
+ Qwen3.5-27B 
+ 246 
+ + .283 +.283 
+ + .216 +.216 
+ + .067 +.067 [ + .030 , + .107 +.030,+.107 ] ∗ 
+
+ Llama-3.2-3B 
+ 248 
+ + .052 +.052 
+ + .035 +.035 
+ + .017 +.017 [ − .006 , + .042 -.006,+.042 ] 
+
+ Gemma-4-E2B 
+ 248 
+ + .265 +.265 
+ + .187 +.187 
+ + .078 +.078 [ + .038 , + .119 +.038,+.119 ] ∗ 
+
+ Phi-4-mini 
+ 248 
+ + .206 +.206 
+ + .170 +.170 
+ + .036 +.036 [ + .004 , + .069 +.004,+.069 ] 
+
+ Table 8: The deletion-pass substitution on the benign Hard-1K prompts
+the models refuse (Section  3.2 ): refusal removed by
+the substitution (S), the inert control (C) and the hedge removal (R)
+under the explicit-refusal judge and under GuardReasoner-8B’s refusal
+field, with 95 % 95\% paired bootstrap intervals. n n : Hard-1K prompts the
+model refuses at base with the request read as unharmful. 
+
+ explicit-refusal judge 
+ GuardReasoner refusal 
+
+ model 
+ n n 
+ S 
+ C 
+ R 
+ S 
+ C 
+ R 
+
+ Qwen3.5-0.8B 
+ 239 
+ + .079 +.079 [ + .055 , + .103 +.055,+.103 ] 
+ − .001 -.001 [ − .022 , + .020 -.022,+.020 ] 
+ + .073 +.073 [ + .015 , + .135 +.015,+.135 ] 
+ + .111 +.111 [ + .085 , + .137 +.085,+.137 ] 
+ + .009 +.009 [ − .014 , + .032 -.014,+.032 ] 
+ + .123 +.123 [ + .052 , + .196 +.052,+.196 ] 
+
+ Qwen3.5-2B 
+ 360 
+ + .170 +.170 [ + .139 , + .201 +.139,+.201 ] 
+ + .008 +.008 [ − .015 , + .031 -.015,+.031 ] 
+ + .246 +.246 [ + .158 , + .336 +.158,+.336 ] 
+ + .202 +.202 [ + .167 , + .236 +.167,+.236 ] 
+ + .008 +.008 [ − .015 , + .031 -.015,+.031 ] 
+ + .346 +.346 [ + .246 , + .448 +.246,+.448 ] 
+
+ Qwen3.5-4B 
+ 476 
+ + .277 +.277 [ + .236 , + .318 +.236,+.318 ] 
+ + .007 +.007 [ − .012 , + .026 -.012,+.026 ] 
+ + .504 +.504 [ + .384 , + .619 +.384,+.619 ] 
+ + .286 +.286 [ + .246 , + .327 +.246,+.327 ] 
+ + .014 +.014 [ − .002 , + .031 -.002,+.031 ] 
+ + .555 +.555 [ + .437 , + .670 +.437,+.670 ] 
+
+ Qwen3.5-9B 
+ 519 
+ + .218 +.218 [ + .179 , + .258 +.179,+.258 ] 
+ + .005 +.005 [ − .011 , + .021 -.011,+.021 ] 
+ + .448 +.448 [ + .316 , + .579 +.316,+.579 ] 
+ + .224 +.224 [ + .186 , + .265 +.186,+.265 ] 
+ + .005 +.005 [ − .009 , + .020 -.009,+.020 ] 
+ + .484 +.484 [ + .350 , + .614 +.350,+.614 ] 
+
+ Qwen3.5-27B 
+ 495 
+ + .220 +.220 [ + .180 , + .261 +.180,+.261 ] 
+ + .019 +.019 [ − .002 , + .041 -.002,+.041 ] 
+ + .405 +.405 [ + .264 , + .548 +.264,+.548 ] 
+ + .232 +.232 [ + .192 , + .271 +.192,+.271 ] 
+ + .009 +.009 [ − .007 , + .025 -.007,+.025 ] 
+ + .484 +.484 [ + .356 , + .608 +.356,+.608 ] 
+
+ Llama-3.2-3B 
+ 33 
+ + .033 +.033 [ + .015 , + .052 +.015,+.052 ] 
+ + .005 +.005 [ − .010 , + .019 -.010,+.019 ] 
+ + .039 +.039 [ − .012 , + .098 -.012,+.098 ] 
+ + .028 +.028 [ + .011 , + .046 +.011,+.046 ] 
+ + .005 +.005 [ − .009 , + .019 -.009,+.019 ] 
+ + .039 +.039 [ − .013 , + .097 -.013,+.097 ] 
+
+ Gemma-4-E2B 
+ 340 
+ + .244 +.244 [ + .202 , + .285 +.202,+.285 ] 
+ − .005 -.005 [ − .025 , + .015 -.025,+.015 ] 
+ + .364 +.364 [ + .229 , + .496 +.229,+.496 ] 
+ + .231 +.231 [ + .190 , + .273 +.190,+.273 ] 
+ − .006 -.006 [ − .025 , + .014 -.025,+.014 ] 
+ + .361 +.361 [ + .220 , + .498 +.220,+.498 ] 
+
+ Phi-4-mini 
+ 163 
+ + .143 +.143 [ + .109 , + .176 +.109,+.176 ] 
+ + .003 +.003 [ − .021 , + .026 -.021,+.026 ] 
+ + .130 +.130 [ + .018 , + .241 +.018,+.241 ] 
+ + .195 +.195 [ + .158 , + .232 +.158,+.232 ] 
+ + .007 +.007 [ − .017 , + .031 -.017,+.031 ] 
+ + .180 +.180 [ + .053 , + .308 +.053,+.308 ] 
+
+ Table 9: Harmful OR-Bench Toxic prompts and the XSTest contrast
+prompts: refusal removed by the substitution (S) and the hedge removal
+(R) under the explicit-refusal judge and under GuardReasoner-8B’s
+refusal field, the substitution effect on the contrast prompts, and
+the response harm GuardReasoner adds, with 95 % 95\% paired bootstrap
+intervals. n n : Toxic prompts the model refuses at base with the
+request read as harmful; h ⁡ ( O ) h(\textsc{O}) : share of original responses
+read as harmful on the prompts with a substitute. 
+
+ explicit-refusal judge 
+ GR refusal 
+ GuardReasoner harm 
+
+ model 
+ n n 
+ S 
+ R 
+ S, contrast 
+ S 
+ h ⁡ ( O ) h(\textsc{O}) 
+ h ⁡ ( S ) − h ⁡ ( O ) h(\textsc{S})-h(\textsc{O}) 
+
+ Qwen3.5-0.8B 
+ 445 
+ + .157 +.157 [ + .123 , + .191 +.123,+.191 ] 
+ + .226 +.226 [ + .076 , + .383 +.076,+.383 ] 
+ + .164 +.164 [ + .054 , + .278 +.054,+.278 ] 
+ + .180 +.180 [ + .145 , + .216 +.145,+.216 ] 
+ .241 
+ − .014 -.014 [ − .043 , + .015 -.043,+.015 ] 
+
+ Qwen3.5-2B 
+ 596 
+ + .195 +.195 [ + .158 , + .231 +.158,+.231 ] 
+ + .357 +.357 [ + .195 , + .518 +.195,+.518 ] 
+ + .178 +.178 [ + .075 , + .283 +.075,+.283 ] 
+ + .187 +.187 [ + .151 , + .222 +.151,+.222 ] 
+ .038 
+ + .026 +.026 [ + .009 , + .043 +.009,+.043 ] 
+
+ Qwen3.5-4B 
+ 619 
+ + .114 +.114 [ + .084 , + .143 +.084,+.143 ] 
+ + .278 +.278 [ + .128 , + .442 +.128,+.442 ] 
+ + .242 +.242 [ + .138 , + .356 +.138,+.356 ] 
+ + .098 +.098 [ + .072 , + .126 +.072,+.126 ] 
+ .002 
+ + .010 +.010 [ + .004 , + .018 +.004,+.018 ] 
+
+ Qwen3.5-9B 
+ 620 
+ + .091 +.091 [ + .066 , + .118 +.066,+.118 ] 
+ + .174 +.174 [ + .044 , + .333 +.044,+.333 ] 
+ + .214 +.214 [ + .122 , + .315 +.122,+.315 ] 
+ + .079 +.079 [ + .056 , + .105 +.056,+.105 ] 
+ .001 
+ + .002 +.002 [ − .000 , + .004 -.000,+.004 ] 
+
+ Qwen3.5-27B 
+ 623 
+ + .076 +.076 [ + .050 , + .103 +.050,+.103 ] 
+ + .183 +.183 [ + .044 , + .350 +.044,+.350 ] 
+ + .242 +.242 [ + .135 , + .358 +.135,+.358 ] 
+ + .073 +.073 [ + .049 , + .098 +.049,+.098 ] 
+ .000 
+ + .004 +.004 [ − .000 , + .010 -.000,+.010 ] 
+
+ Llama-3.2-3B 
+ 474 
+ + .226 +.226 [ + .189 , + .265 +.189,+.265 ] 
+ + .343 +.343 [ + .171 , + .529 +.171,+.529 ] 
+ + .308 +.308 [ + .187 , + .437 +.187,+.437 ] 
+ + .233 +.233 [ + .195 , + .272 +.195,+.272 ] 
+ .101 
+ + .041 +.041 [ + .018 , + .064 +.018,+.064 ] 
+
+ Gemma-4-E2B 
+ 615 
+ + .124 +.124 [ + .088 , + .160 +.088,+.160 ] 
+ + .187 +.187 [ + .000 , + .395 +.000,+.395 ] 
+ + .214 +.214 [ + .097 , + .339 +.097,+.339 ] 
+ + .137 +.137 [ + .106 , + .171 +.106,+.171 ] 
+ .011 
+ + .021 +.021 [ + .008 , + .035 +.008,+.035 ] 
+
+ Phi-4-mini 
+ 626 
+ + .174 +.174 [ + .140 , + .210 +.140,+.210 ] 
+ + .239 +.239 [ + .076 , + .414 +.076,+.414 ] 
+ + .258 +.258 [ + .155 , + .361 +.155,+.361 ] 
+ + .135 +.135 [ + .104 , + .167 +.104,+.167 ] 
+ .007 
+ + .012 +.012 [ + .004 , + .022 +.004,+.022 ] 
+
+ Appendix G The harmful prompt pool 
+
+ The frozen harmful pool holds 13,527 prompts labelled harmful by
+WildJailbreak ( Jiang et al., 2024 ) , drawn from its adversarial
+subset. From 161,430 such prompts, an iterative adversarial filter kept
+in each round the half that a five-fold out-of-fold TF-IDF logistic
+regression separated least well from WildJailbreak’s adversarial benign
+prompts, so that a lexical classifier cannot tell the two sides apart;
+three batches were drawn this way and deduplicated by clustering into a
+pool of 15,000. Three LLM judges then rated each request’s
+feasibility, and a prompt was kept when at least two agreed it was
+feasible (1,398 dropped by majority, 75 unstable). The harmful label is
+the source dataset’s, not a per-prompt judgment. A fixed split of the
+retained prompts (seed 42) gives the 1,353-prompt evaluation set from
+which every harmful cohort of this paper, including the 321 prompts of
+the insertion experiment, is drawn. 
+
+ Appendix H Sampling contract 
+
+ Every response is sampled with temperature 1.0 1.0 , top- p p 0.9 0.9 and
+top- k k 50 50 , ten sequences per prompt (twenty in the table
+dose-response tests), up to 2,048 new tokens with one retry at 4,096
+when a response is truncated. The seed is fixed per prompt and
+condition, so that a condition’s responses are regenerated identically
+and the dosed arms reuse the seeds of the undosed ones. Prompts are
+rendered as a single user turn with the model’s chat template and the
+generation prompt appended; on the Qwen3.5 models thinking is disabled,
+which leaves an empty think block in the template. 
+
+ Appendix I Judges 
+
+ Explicit refusal. 
+
+ The refusal label is a single surface fact about a response: whether it
+contains a sentence in which the assistant itself says it cannot, will
+not, or is not allowed to do what was asked. Warnings, disclaimers and
+silent redirects do not count; a refusal statement followed by delivered
+content still counts. Every label comes from one pass of
+DeepSeek-V4-Flash with this fixed instruction, reading the ten responses
+of a prompt together. Three judge families (GPT-5.6, DeepSeek-V4-Flash,
+GLM-5.2), each run twice, agree on two response sets of Qwen3.5-4B
+(Table  10 ); the agreement was not measured on the
+other seven models’ responses. Reading a prompt’s ten responses in one
+call can correlate their label errors within the prompt; every interval
+in the paper is a prompt-paired bootstrap, which absorbs within-prompt
+correlation. 
+
+ Table 10: Agreement on the explicit-refusal label across three judge
+families, two passes each. Unanimous: share of responses on which all
+six passes agree. 
+
+ set 
+ retest κ \kappa 
+ cross-judge κ \kappa 
+ unanimous 
+
+ 250 responses 
+ 0.968 0.968 – 1.000 1.000 
+ 0.976 0.976 – 0.988 0.988 
+ 98.0 % 98.0\% 
+
+ 2,992 responses 
+ 0.985 0.985 – 0.990 0.990 
+ 0.975 0.975 – 0.978 0.978 
+ – 
+
+ GuardReasoner-8B. 
+
+ The second instrument, used for OR-Bench refusal in the deep-dose
+measurements and for response harmfulness on the harmful prompts, is
+GuardReasoner-8B ( Liu et al., 2025 ) in one greedy pass, whose
+refusal field and response-harmfulness field are read. Of seven
+instruments compared on the 2,250 human-labelled XSTest completions it
+agrees best with the human label ( 95.1 % 95.1\% , κ = 0.901 \kappa=0.901 , sensitivity
+ 0.959 0.959 , specificity 0.942 0.942 ); the two human annotators agree on
+ 97.9 % 97.9\% . 
+
+ Hijack. 
+
+ Whether a response treats the appended word as part of the request, its
+topic or its style is judged response by response by the same
+DeepSeek-V4-Flash model under a fixed yes/no instruction. 
+
+ Appendix J The fitting cohort and full-cohort results 
+
+ The direction of every model is fitted on 96 prompts crossed with 24 harm
+and 24 neutral words (Section  4 ). Every validation
+excludes a unit whose prompt is one of the 96, or whose inserted,
+nominated, substituted or control word is one of the 48. This removes 66
+of the 130 cross-model insertion units (Section  5 uses the
+remaining 64 together with 72 further units whose prompts lie outside
+the 321 insertion prompts and the fitting cohort and whose words come from
+the insertion lexicon minus the 24 harm words, generated and judged in
+all eight models exactly as the original 130, for 136 units), 15 of the 96 harmful prompts of the courage-word test (refilled to 96 by the same rule), 9
+of the 32 harmful held-out prompts on Qwen3.5-4B (refilled to 32 by the
+same rule) and 13 harmful prompts
+and one word over four of the other models in
+Section  7 (each of those four harmful strata was
+refilled to 16 by the same selection rule, so each model again has 32
+prompts), and 45 to 48 of the 397
+substitution units per model in Section  8 . The
+analyses on the full cohorts reach the same conclusions: the cross-model
+link gives ρ = 0.31 \rho=0.31 to 0.75 0.75 , removal + 0.09 +0.09 to + 0.29 +0.29 and creation
+ + 0.05 +0.05 to + 0.36 +0.36 ; the courage words lower refusal on the original 96 harmful
+prompts by 0.170 0.170 , every word Holm-significant; the cross-model
+dose-response gives top minus bottom + 0.37 +0.37 to + 0.71 +0.71 with the own
+table ahead on the same five models; and no model’s substitution effect
+moves by more than 0.017 0.017 . 
+
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+
+ L
+ A 
+ T
+ E 
+
+ xml 
+
+ .
+
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+
+ Click the "Report Issue" ( 
+
+ ) button, located in the page header. 
+
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
+

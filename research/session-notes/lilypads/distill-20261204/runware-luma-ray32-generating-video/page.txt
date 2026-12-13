@@ -1,0 +1,55 @@
+# Generating video from text and images — Ray3.2 API | Runware Docs
+URL: https://runware.ai/docs/models/luma-ray3-2/guides/generating-video
+Fetched: 2026-12-05 (plain fetch, browser.open)
+Published: 2026-06-09 · Updated: 2026-11-04
+
+Ray 3.2 is Luma's cinematic video model. You give it a text prompt or an image, and it returns a video clip at up to `1080p`, with the kind of motion and lighting a production pipeline can use. It runs in two modes: text-to-video builds a clip from a description, and image-to-video animates a still you provide.
+
+[Example text prompt]
+A lone astronaut in a weathered white suit walks slowly across a windswept red Martian dune at dawn, long blue shadow stretching behind, fine dust streaming off the crest in the wind, the small bright sun low on the horizon. Slow cinematic tracking shot from the side, epic scale, photoreal, warm-to-cool color grade.
+
+The clip above came from a single text prompt. This guide covers both modes, keyframes for frame-level direction, and the controls over resolution, duration, HDR, and looping.
+
+Ray 3.2 generates no audio. The output is a silent MP4, so plan to add sound in post or with a separate audio model.
+
+The simplest request is a prompt plus a `resolution` and `duration`. Ray reads cinematic language well, so describe the shot the way you'd brief a camera operator: subject, motion, camera move, and light.
+
+[Example text-to-video prompt at 720p]
+A jewel-green hummingbird hovers at a vivid red hibiscus flower, wings a soft blur, tongue dipping into the bloom, tiny droplets falling. Extreme slow-motion macro, shallow depth of field, soft morning backlight, lush defocused garden behind.
+(Model ID: 'luma:ray@3.2'; example request: resolution '720p', duration 5. Code samples in JS SDK, Python SDK, curl, CLI, and raw JSON all pass the same positivePrompt; omitted here — see page.)
+
+`resolution` accepts `360p`, `540p`, `720p`, or `1080p`, and `duration` is either `5` or `10` seconds. Set the aspect ratio either through `resolution` or by passing an explicit `width` and `height` pair, but not both in the same request.
+
+To animate an existing image, pass it as the first frame through `inputs.frameImages`. Ray treats it as the opening of the clip and generates motion forward from there, holding the subject and composition you gave it.
+
+`frameImages` takes more than a first frame. Pin an image to the first and last frames and Ray generates the motion that connects them, so you direct where a shot starts and ends instead of hoping the model lands there. Below, a wizard with an unlit staff as the first frame and the same wizard with the crystal blazing as the last frame produce a directed reveal.
+
+Each entry takes an `image` and a `frame` position, either a name like `first` or `last` or a zero-based index (`-1` is the last frame). You can place many keyframes at intermediate positions to choreograph beats across a single clip, not just its ends.
+
+A 10-second clip at 24fps runs 240 frames, so you can pin an image at any frame from `0` to `240`, or `-1` for the last. The four keyframes below carry a single oak tree through the seasons in one continuous shot.
+
+Ray writes a standard-range MP4 by default. For footage headed into color grading or compositing, `hdr` renders in high dynamic range and `exrExport` adds an OpenEXR frame sequence alongside the MP4. HDR needs `720p` or `1080p` and runs at the 5-second duration, and `exrExport` requires `hdr`.
+
+"settings": { "hdr": true, "exrExport": true }
+
+With `exrExport` on, the response adds the EXR sequence to `outputs.files`, tagged `type: "exr"`, alongside the usual `videoURL`.
+
+`loop` makes the clip return to its first frame with no visible cut, which suits backgrounds and ambient textures. It runs at the 5-second duration and applies to generated clips, not to an input video.
+
+[Looping clip example prompt]
+A black vinyl record spinning steadily on a vintage turntable, seen top-down, warm lamplight glinting off the grooves and the chrome spindle, smooth continuous rotation. Cinematic, shallow depth of field.
+"settings": { "loop": true }
+
+Looping and HDR are mutually exclusive, and neither runs at the 10-second duration. Use one or the other on a 5-second clip.
+
+Summary list:
+1. Describe the camera, not just the subject. Ray responds to shot language like "slow tracking shot" or "macro push-in". Naming the move gives you a cinematic result instead of a static one.
+2. Use image-to-video when you have a look locked. Starting from a still anchors the subject and composition, so the motion is the only variable the model decides.
+3. Reach for keyframes to control timing. When a shot has to begin and end on specific images, pin them to the first and last frames rather than describing the change in words.
+4. Match the input image to your output aspect. A square first frame pairs with a square `width` and `height`, a wide frame with a wide one, so nothing gets cropped or letterboxed.
+5. Turn on HDR and EXR for grading pipelines. If the clip is going into color or compositing, the high-dynamic-range output and EXR frames carry far more latitude than the MP4 alone.
+
+Additional Details
+- Description: How to generate cinematic video with Luma Ray 3.2: text-to-video, image-to-video, frame-level keyframes, and the resolution, duration, HDR, and loop controls.
+- Published: 2026-06-09T00:00:00.000Z
+- Updated: 2026-11-04T15:46:43.000Z

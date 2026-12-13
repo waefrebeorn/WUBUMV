@@ -1,0 +1,183 @@
+{
+ "label": "seg016_s07_L12",
+ "take": "mv29_s07_fix2.mp4",
+ "take_span_plan": [
+  4.9,
+  8.6
+ ],
+ "take_span_used": [
+  4.9,
+  8.727
+ ],
+ "song_span": [
+  44.416666666666664,
+  47.833333333333336
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 8.6,
+   "to": 8.727,
+   "tail_k_before": 2.974
+  }
+ ],
+ "trims": [],
+ "chunk_ratios": [
+  1.187,
+  0.727,
+  0.514,
+  0.765,
+  0.667,
+  0.867,
+  0.625,
+  2.0
+ ],
+ "capped": {
+  "ratio_min": 0.5136,
+  "ratio_max": 1.9995
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 4.9,
+   "song_time": 44.416666666666664,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 5.56,
+   "song_time": 45.2,
+   "kind": "deviant_word",
+   "word": "said",
+   "deviant_frames": 4.66
+  },
+  {
+   "take_time": 6.22,
+   "song_time": 45.68,
+   "kind": "deviant_word",
+   "word": "only",
+   "deviant_frames": 2.03
+  },
+  {
+   "take_time": 6.96,
+   "song_time": 46.06,
+   "kind": "deviant_word",
+   "word": "they",
+   "deviant_frames": 4.7
+  },
+  {
+   "take_time": 7.3,
+   "song_time": 46.32,
+   "kind": "deviant_word",
+   "word": "should",
+   "deviant_frames": 5.75
+  },
+  {
+   "take_time": 7.72,
+   "song_time": 46.6,
+   "kind": "deviant_word",
+   "word": "do",
+   "deviant_frames": 8.03
+  },
+  {
+   "take_time": 8.02,
+   "song_time": 46.86,
+   "kind": "deviant_word",
+   "word": "it",
+   "deviant_frames": 8.22
+  },
+  {
+   "take_time": 8.34,
+   "song_time": 47.06,
+   "kind": "deviant_word",
+   "word": "all",
+   "deviant_frames": 10.27
+  },
+  {
+   "take_time": 8.726666666666667,
+   "song_time": 47.833333333333336,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Huang",
+   "song_start": 44.42,
+   "take_start": 4.9,
+   "reachable": true,
+   "residual_ms": -3.3,
+   "beat_offset_song_ms": 28.4,
+   "beat_offset_realized_ms": 25.1
+  },
+  {
+   "word": "said",
+   "song_start": 45.2,
+   "take_start": 5.56,
+   "reachable": true,
+   "residual_ms": -1.2,
+   "beat_offset_song_ms": -171.2,
+   "beat_offset_realized_ms": -172.4
+  },
+  {
+   "word": "only",
+   "song_start": 45.68,
+   "take_start": 6.22,
+   "reachable": true,
+   "residual_ms": -0.1,
+   "beat_offset_song_ms": -181.0,
+   "beat_offset_realized_ms": -181.1
+  },
+  {
+   "word": "they",
+   "song_start": 46.06,
+   "take_start": 6.96,
+   "reachable": true,
+   "residual_ms": 0.4,
+   "beat_offset_song_ms": 199.0,
+   "beat_offset_realized_ms": 199.4
+  },
+  {
+   "word": "should",
+   "song_start": 46.32,
+   "take_start": 7.3,
+   "reachable": true,
+   "residual_ms": -0.0,
+   "beat_offset_song_ms": -30.8,
+   "beat_offset_realized_ms": -30.8
+  },
+  {
+   "word": "do",
+   "song_start": 46.6,
+   "take_start": 7.72,
+   "reachable": true,
+   "residual_ms": 0.5,
+   "beat_offset_song_ms": -240.6,
+   "beat_offset_realized_ms": -240.1
+  },
+  {
+   "word": "it",
+   "song_start": 46.86,
+   "take_start": 8.02,
+   "reachable": true,
+   "residual_ms": 0.1,
+   "beat_offset_song_ms": 19.4,
+   "beat_offset_realized_ms": 19.5
+  },
+  {
+   "word": "all",
+   "song_start": 47.06,
+   "take_start": 8.34,
+   "reachable": true,
+   "residual_ms": 2.3,
+   "beat_offset_song_ms": 219.4,
+   "beat_offset_realized_ms": 221.7
+  }
+ ],
+ "idx": 16,
+ "scene": 7,
+ "line": "L12",
+ "pairing": "positional (count-verified)"
+}

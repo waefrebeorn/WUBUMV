@@ -1,0 +1,72 @@
+{
+ "seg": 5,
+ "scene": 5,
+ "take": "mv30_s05_fix1",
+ "hero_chorus": false,
+ "take_span_plan": [
+  0.0,
+  7.36
+ ],
+ "take_span_used": [
+  0.0,
+  7.36
+ ],
+ "song_span": [
+  31.9,
+  37.8
+ ],
+ "frames": 142,
+ "method": "capped warp",
+ "cut_moves": [],
+ "chunk_ratios": [
+  0.96,
+  1.333,
+  0.821,
+  0.3,
+  0.865
+ ],
+ "audit_fix1": {
+  "ratio_min": 0.2305,
+  "ratio_max": 1.4542,
+  "perceived_fast_max": 4.34,
+  "perceived_slow_min": 0.688
+ },
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 1.2852
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 136.8
+  }
+ ],
+ "penalty_extra_words": 0,
+ "worst_word_drift": {
+  "word": "all",
+  "drift_ms": 136.8
+ },
+ "word_drifts": [
+  {
+   "word": "blow",
+   "drift_ms": 0.0
+  },
+  {
+   "word": "your",
+   "drift_ms": -12.2
+  },
+  {
+   "word": "shits,",
+   "drift_ms": -27.4
+  },
+  {
+   "word": "move",
+   "drift_ms": -103.5
+  },
+  {
+   "word": "all",
+   "drift_ms": 136.8
+  }
+ ]
+}

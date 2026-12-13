@@ -1,0 +1,63 @@
+{
+ "label": "seg015",
+ "take": "mv32_s04_fix1_sung.mp4",
+ "hero": false,
+ "take_span_plan": [
+  4.06,
+  4.38
+ ],
+ "take_span_used": [
+  4.06,
+  4.38
+ ],
+ "song_span": [
+  37.3,
+  37.46
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 4.38,
+   "to": 4.38,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.5
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 4.06,
+   "song_time": 37.3,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 4.379680319680327,
+   "song_time": 37.46,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "your",
+   "song_start": 37.3,
+   "take_start": 4.06,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  15
+ ],
+ "fix1_worst_ratio": 2.0
+}

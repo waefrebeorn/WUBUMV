@@ -1,0 +1,186 @@
+{
+ "segment": {
+  "take_span": [
+   3.66,
+   5.04
+  ],
+  "song_span": [
+   58.54,
+   59.02
+  ],
+  "n_out_frames": 12
+ },
+ "anchors_used": [
+  {
+   "take_time": 3.66,
+   "song_time": 58.54,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 4.2,
+   "song_time": 58.64,
+   "kind": "deviant_word",
+   "word": "calling",
+   "deviant_frames": 2.11
+  },
+  {
+   "take_time": 5.04,
+   "song_time": 59.02,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "cap_violations_pre_render": [
+  {
+   "type": "local_speed_below_slow_floor",
+   "floor": 0.5,
+   "take_time_range": [
+    3.66,
+    4.714
+   ],
+   "min_speed": 0.0806,
+   "note": "PCHIP map demands sub-floor local speed; shipped constant-k hid this. Structural finding per L12/L15 \u2014 rendered anyway for prototype measurement."
+  }
+ ],
+ "per_frame_speed_min": 0.0806,
+ "per_frame_speed_max": 0.615,
+ "slope_steps_over_0.25": [],
+ "per_word_realized_onset_error": [
+  {
+   "word": "are",
+   "song_onset_frame_exact": 0.0,
+   "realized_out_frame": 0,
+   "error_frames": 0.0
+  },
+  {
+   "word": "calling",
+   "song_onset_frame_exact": 2.4,
+   "realized_out_frame": 3,
+   "error_frames": 0.6
+  }
+ ],
+ "rife_jobs": [],
+ "frames": [
+  {
+   "out_frame": 0,
+   "song_time": 58.54,
+   "src_time": 3.66,
+   "src_pos_frames": 87.84,
+   "src_frame": 88,
+   "rule": "nearest",
+   "local_speed": 0.0806,
+   "synthesized": false
+  },
+  {
+   "out_frame": 1,
+   "song_time": 58.5817,
+   "src_time": 3.9475,
+   "src_pos_frames": 94.74,
+   "src_frame": 95,
+   "rule": "nearest",
+   "local_speed": 0.1994,
+   "synthesized": false
+  },
+  {
+   "out_frame": 2,
+   "song_time": 58.6233,
+   "src_time": 4.1334,
+   "src_pos_frames": 99.201,
+   "src_frame": 99,
+   "rule": "earlier_frame_bias(floor)",
+   "local_speed": 0.2448,
+   "synthesized": false
+  },
+  {
+   "out_frame": 3,
+   "song_time": 58.665,
+   "src_time": 4.2895,
+   "src_pos_frames": 102.948,
+   "src_frame": 103,
+   "rule": "nearest",
+   "local_speed": 0.3033,
+   "synthesized": false
+  },
+  {
+   "out_frame": 4,
+   "song_time": 58.7067,
+   "src_time": 4.4138,
+   "src_pos_frames": 105.931,
+   "src_frame": 106,
+   "rule": "nearest",
+   "local_speed": 0.3664,
+   "synthesized": false
+  },
+  {
+   "out_frame": 5,
+   "song_time": 58.7483,
+   "src_time": 4.5201,
+   "src_pos_frames": 108.483,
+   "src_frame": 108,
+   "rule": "nearest",
+   "local_speed": 0.4168,
+   "synthesized": false
+  },
+  {
+   "out_frame": 6,
+   "song_time": 58.79,
+   "src_time": 4.6152,
+   "src_pos_frames": 110.765,
+   "src_frame": 111,
+   "rule": "nearest",
+   "local_speed": 0.459,
+   "synthesized": false
+  },
+  {
+   "out_frame": 7,
+   "song_time": 58.8317,
+   "src_time": 4.7025,
+   "src_pos_frames": 112.86,
+   "src_frame": 113,
+   "rule": "nearest",
+   "local_speed": 0.4954,
+   "synthesized": false
+  },
+  {
+   "out_frame": 8,
+   "song_time": 58.8733,
+   "src_time": 4.7839,
+   "src_pos_frames": 114.815,
+   "src_frame": 115,
+   "rule": "nearest",
+   "local_speed": 0.5273,
+   "synthesized": false
+  },
+  {
+   "out_frame": 9,
+   "song_time": 58.915,
+   "src_time": 4.8609,
+   "src_pos_frames": 116.661,
+   "src_frame": 117,
+   "rule": "nearest",
+   "local_speed": 0.5557,
+   "synthesized": false
+  },
+  {
+   "out_frame": 10,
+   "song_time": 58.9567,
+   "src_time": 4.9342,
+   "src_pos_frames": 118.42,
+   "src_frame": 118,
+   "rule": "nearest",
+   "local_speed": 0.5811,
+   "synthesized": false
+  },
+  {
+   "out_frame": 11,
+   "song_time": 58.9983,
+   "src_time": 5.0045,
+   "src_pos_frames": 120.107,
+   "src_frame": 120,
+   "rule": "nearest",
+   "local_speed": 0.604,
+   "synthesized": false
+  }
+ ]
+}

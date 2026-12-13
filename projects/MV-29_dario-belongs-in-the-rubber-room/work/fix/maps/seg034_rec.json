@@ -1,0 +1,140 @@
+{
+ "label": "seg034_s13_L24",
+ "take": "mv29_s13_fix4.mp4",
+ "take_span_plan": [
+  4.34,
+  7.66
+ ],
+ "take_span_used": [
+  4.34,
+  7.58
+ ],
+ "song_span": [
+  88.16666666666667,
+  90.0
+ ],
+ "method": "both",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 7.66,
+   "to": 7.58,
+   "tail_k_before": 0.429
+  }
+ ],
+ "trims": [],
+ "chunk_ratios": [
+  0.421,
+  0.571,
+  0.635
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.6467
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 67.1
+  }
+ ],
+ "penalty_extra_words": 4,
+ "anchors": [
+  {
+   "take_time": 4.34,
+   "song_time": 88.16666666666667,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 5.18,
+   "song_time": 88.52,
+   "kind": "deviant_word",
+   "word": "reports",
+   "deviant_frames": 2.93
+  },
+  {
+   "take_time": 5.88,
+   "song_time": 88.92,
+   "kind": "deviant_word",
+   "word": "and",
+   "deviant_frames": 2.83
+  },
+  {
+   "take_time": 7.579999999999989,
+   "song_time": 90.0,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Spy",
+   "song_start": 88.16,
+   "take_start": 4.34,
+   "reachable": true,
+   "residual_ms": 6.7,
+   "beat_offset_song_ms": 176.5,
+   "beat_offset_realized_ms": 183.2
+  },
+  {
+   "word": "reports",
+   "song_start": 88.52,
+   "take_start": 5.18,
+   "reachable": true,
+   "residual_ms": 67.1,
+   "beat_offset_song_ms": 46.7,
+   "beat_offset_realized_ms": 113.8
+  },
+  {
+   "word": "and",
+   "song_start": 88.92,
+   "take_start": 5.88,
+   "reachable": true,
+   "residual_ms": 23.7,
+   "beat_offset_song_ms": -43.1,
+   "beat_offset_realized_ms": -19.4
+  },
+  {
+   "word": "the",
+   "song_start": 89.18,
+   "take_start": 6.18,
+   "reachable": true,
+   "residual_ms": -42.5,
+   "beat_offset_song_ms": 216.9,
+   "beat_offset_realized_ms": 174.4
+  },
+  {
+   "word": "staff",
+   "song_start": 89.3,
+   "take_start": 6.34,
+   "reachable": true,
+   "residual_ms": -60.8,
+   "beat_offset_song_ms": -152.9,
+   "beat_offset_realized_ms": -213.7
+  },
+  {
+   "word": "went",
+   "song_start": 89.52,
+   "take_start": 6.78,
+   "reachable": true,
+   "residual_ms": -8.0,
+   "beat_offset_song_ms": 67.1,
+   "beat_offset_realized_ms": 59.1
+  },
+  {
+   "word": "round",
+   "song_start": 89.76,
+   "take_start": 7.1,
+   "reachable": true,
+   "residual_ms": -50.3,
+   "beat_offset_song_ms": -182.7,
+   "beat_offset_realized_ms": -233.0
+  }
+ ],
+ "idx": 34,
+ "scene": 13,
+ "line": "L24",
+ "pairing": "positional (count-verified)"
+}

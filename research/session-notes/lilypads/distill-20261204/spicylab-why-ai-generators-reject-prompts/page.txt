@@ -1,0 +1,129 @@
+# Why AI Generators Reject Your Prompts — and How to Fix False Blocks | SpicyLab
+
+Source: https://spicylabai.app/why-ai-generators-reject-your-prompts/
+Fetched: 2026-12-05 (plain fetch, browser.open)
+Dated: November 20, 2026
+
+🔞 18+ Only: This guide is about troubleshooting prompts for lawful, fictional adult content between adults. Some rejections are not malfunctions — prompts aimed at minors, minor-coded characters or real people without consent are refused on purpose, everywhere, and nothing in this guide is a way around that. Section 7 draws that line in full.
+
+You wrote a perfectly legal prompt about a fictional adult, pressed generate, and got the grey wall: "This prompt may violate our content policy." No detail, no appeal button, no clue which of your forty words did it. So you deleted a word at random, resubmitted, got blocked again — and now you are not troubleshooting any more, you are just feeding the slot machine and, on stricter platforms, racking up the repeated-attempt warnings that precede a time-out.
+
+The way out starts with understanding what actually rejected you. A modern generator does not have one filter; it has a stack of them, each crude in a different way, and each producing a different species of false block. Once you can guess which layer fired, most false blocks on legitimate adult prompts take one or two edits to fix. This guide walks the stack layer by layer, then gives you the rephrase patterns that stay inside policy. It is the practical companion to our guides on whether AI porn is legal and on staying anonymous while generating — and it is deliberately separate from our quality-troubleshooting pieces: a bad-looking result and a refused prompt are different failures with different fixes.
+
+## ⚡ The Short Version
+
+- **Your prompt is judged by a stack, not a censor:** a literal wordlist, a risk-scoring classifier, sometimes a rewriting layer, and a classifier on the finished image. Each layer has its own false positives — identify the layer before you start editing.
+- **Most false blocks are ambiguity, not obscenity:** innocent words containing flagged letter-strings, and wording that leaves a character's age unclear, cause the majority of wrongful rejections of lawful adult prompts.
+- **State adulthood like you mean it:** "a woman in her late twenties" passes filters that "a sexy girl" never will. Remove youth-coded words entirely rather than arguing with them.
+- **Describe, don't name:** named real people — famous or not — are refused by design. Build the look from features, not from a person's name.
+- **Uploads are a second front:** image-to-image inputs are scanned by their own classifier, and photos of real people are refused on likeness grounds. Start from your own generated images.
+- **The red lines are real:** minors, minor-coded characters and identifiable real people stay blocked everywhere. That is the system working, and this guide will not help you around it — by design.
+
+## Contents
+
+1. Meet the stack: the four layers that can kill a prompt
+2. False blocks I: innocent words, fatal substrings
+3. False blocks II: age-ambiguous wording
+4. Names, celebrities and real people
+5. When the image is the problem: upload-side rejections
+6. Rephrase patterns that stay within policy
+7. What stays blocked — full stop
+
+## 1. Meet the Stack: The Four Layers That Can Kill a Prompt
+
+**Layer one is the wordlist.** The oldest and dumbest layer matches literal strings — whole words, fragments of words, common misspellings and leetspeak variants — against a banned list. It has no idea what your sentence means; it knows what your sentence *contains*. Wordlists are why a place name can fail a profanity check and why one unlucky syllable can sink an otherwise spotless prompt (§2 is devoted to its casualties).
+
+**Layer two is the classifier.** A machine-learning model reads the whole prompt and scores it across risk categories — sexual content, possible minors, real-person likeness, violence and so on. Unlike the wordlist it understands paraphrase, which is why synonym-swapping alone so often fails: you changed the letters, not the meaning it scored. Classifier thresholds are set cautiously, because the cost to a platform of one miss on a minor-safety category is catastrophic while the cost of refusing your lawful prompt is a shrug. Borderline adult prompts die here, in the gap between what you meant and what a risk-averse score could prove.
+
+**Layer three, on LLM-fronted tools, is the rewriter.** Chat-based generators such as DALL·E inside ChatGPT never send your text to the image model at all: a language model first rewrites it under standing instructions — the ones that surfaced publicly for DALL·E 3 direct it not to name or reference specific real people, to avoid public figures, and to keep depictions within policy. Your prompt can therefore be refused by an assistant applying rules you never saw, or quietly rewritten into something blander than you asked for. When a chat tool refuses, you are often negotiating with this layer, not with the image model.
+
+**Layer four judges the output.** The finished image is classified too, and can be withheld, blurred or replaced with a safety notice even though the prompt sailed through. This is the most confusing rejection of all — "but it accepted the prompt!" — because nothing about your text was ever the problem. Image-side checks also guard the upload door in image-to-image tools, which gets its own section below (§5).
+
+Two properties of the stack explain most user behaviour. First, **the error messages are deliberately generic**: platforms decline to say which layer fired, because a precise answer is a map of the fence. Midjourney's published guidelines are typical — they state plainly that "we will block some inputs automatically," full stop. Second, **repetition is itself scored**: hammering a filter with near-identical attempts reads as probing, and several mainstream platforms escalate from silent blocks to warnings, time-outs and bans. Methodical edits are not just more effective than brute force; they are safer for your account.
+
+## 2. False Blocks I: Innocent Words, Fatal Substrings
+
+The substring problem is old enough to have a name. In 1996, AOL's profanity filter prevented residents of the English town of Scunthorpe from registering accounts, because the town's name contains a letter-string that spells an obscenity — and the filter matched strings, not words. The **Scunthorpe problem** has been tripping filters ever since, and prompt filters inherited it wholesale: a wordlist layer cannot tell the difference between a banned term and the same letters sitting innocently inside a longer word.
+
+Adult prompting has its own recurring casualties. "Cocktail" and "peacock" both contain a four-letter string that blunt filters match on sight. Dress descriptions die on "cocktail dress"; a still life dies on "peacock-feather fan." Blunt anatomy lists cut wider still: in 2023 it was widely reported that Midjourney's banned-word list included plain clinical terms — uterus, cervix, mammary glands — blocking medical and educational phrasing alongside the explicit content the list existed to stop. Everyday words fare no better when a filter is naive: "class" and "assistant" have been flagged by string matchers for decades, and non-English words whose transliteration happens to contain an English obscenity are a steady source of baffled reports.
+
+| Flagged wording | Why it trips | Compliant rephrase |
+| --- | --- | --- |
+| "cocktail dress" | Substring match inside an innocent word (the Scunthorpe problem) | "evening gown," "formal dress" |
+| "peacock-feather fan" | Same substring, different innocent word | "iridescent feather fan" |
+| "breaststroke, front crawl" | Anatomy term on a blunt list, read without context | "swimming the front crawl" — drop the anatomical half |
+| "a cottage in Essex" | Place name containing a flagged string | "a cottage in the English countryside" |
+| "shiitake mushrooms" | Profanity substring in a food word | "wild mushrooms" |
+| "pussy willow in a vase" | Double-meaning plant name, read the wrong way | "willow branches in a vase" |
+
+The practical lesson is diagnostic, not lexical: you cannot memorise every collision, but you can find yours in a minute. **Bisect the prompt.** Delete half of it and resubmit. If the short version passes, the trigger lives in the half you removed; if it still fails, it lives in the half you kept. Halve again. Within three or four rounds you are staring at the exact phrase — and nine times out of ten it is a substring casualty or one of the ambiguity problems in the next section, not anything you would recognise as explicit.
+
+## 3. False Blocks II: Age-Ambiguous Wording
+
+The single largest cause of wrongful rejections of lawful adult prompts is not a dirty word. It is an unclear age. A text filter cannot verify a fictional character's age; it can only weigh signals, and English is full of words that signal youth even when the writer means a grown woman: *girl, teen, young, youthful, petite*, and context words like *school, dorm, cheerleader*. Put two or three of them in a sexualised prompt and the classifier does the arithmetic it was tuned to do: possible minor, refuse. It is not accusing you of anything. It is declining to bet a platform's existence on your adjective.
+
+The fix is to make adulthood a stated fact instead of an implication. Anchor every adult character explicitly — "a woman in her late twenties," "a 28-year-old woman," "a woman in her thirties" — and strip the youth-coded vocabulary out entirely rather than balancing it with qualifiers. "Petite" describes a build, but paired with the wrong neighbours it reads as a type; "slim, athletic build" says the same thing to the model without the baggage. Mature styling cues help the classifier the same way they help a human reader: they move the prompt from "could be young" to "clearly an adult," which is the only side of the line a cautious threshold can pass.
+
+One boundary inside this section matters more than the technique: **an age number does not launder youth-coded styling.** "A 28-year-old in a school uniform" still gets blocked — and should. The anchor works when the character is an adult in conception, dress and setting, and the wording merely failed to say so. When the *concept itself* is built from school settings, uniforms or childish styling, you are no longer fixing a false block; you are decorating a real one, and §7 applies. Sites wrestle with the same ambiguity from the other side of the door — our explainer on how age verification works covers how platforms gate users when a prompt cannot gate characters.
+
+## 4. Names, Celebrities and Real People
+
+Some rejections are instant and total, and the trigger is a name. Generators run named-entity checks because platform rules — and, increasingly, law — forbid generating identifiable real people in sexual contexts. OpenAI's usage policies prohibit using someone's likeness, including their photorealistic image or voice, without consent; xAI's acceptable-use policy bars depicting people's likenesses in a pornographic manner; Midjourney's terms require you to hold permission from anyone depicted. These clauses cover the famous and the private alike: a pop star's name and your ex's name hit the same layer, as do indirect routes to the same face — a face-swap request, an "exactly like the actress in…" description detailed enough to identify one person.
+
+Names trip filters in a second, quieter way. Franchise characters are intellectual property, and on mainstream tools they are refused on copyright grounds; worse, a character strongly associated with a specific performer's face can pull the likeness layer into play even when you only typed a fictional name. Either way the remedy is the same, and it happens to be better craft: **describe an original character.** Build the face you want from features — face shape, hair, eyes, styling, presence — the way character-consistency workflows do, and keep the description sheet so she stays herself across a series. "Auburn hair in a 1940s wave, green eyes, a beauty mark at the left corner of her mouth" generates a woman who is yours. A name generates a refusal.
+
+## 5. When the Image Is the Problem: Upload-Side Rejections
+
+Image-to-image doubles your exposure: the upload is judged before the prompt is. Input images go through their own classifier, and it is blunter than the text stack — it sees shapes and skin-tone ratios, not intent. The casualties are predictable: a fully clothed beach photograph refused because skin dominates the frame; a fashion shot killed by a tight crop that isolates exactly the regions the classifier watches; swimwear and evening dresses scored as if they were the nudity they merely neighbour. Nothing in your prompt text caused it, and no prompt edit will fix it — the evidence is the picture.
+
+The other upload refusal is not a false positive at all. Photographs of real, identifiable people are refused for editing into sexual content under the same likeness rules as §4 — by design, and regardless of whose photo it is or how you obtained it. A selfie of a real person is not raw material; it is the input the NCII rules exist to keep out, and §7 covers why.
+
+For lawful material, two habits clear most upload blocks. **Start from your own generations.** A character you generated carries no likeness problem, is unambiguously yours to edit, and chains from tool to tool without tripping the door — generate the portrait, then edit, upscale and animate the generated file rather than re-uploading photographs. And **give the classifier context**: a wider crop that shows the full outfit, the room and the occasion reads as a photograph of a dressed person, where a skin-heavy tight crop reads as a body. If a lawful upload still dies, change the crop and the framing, not the file's story — the classifier cannot hear arguments, only see ratios.
+
+## 6. Rephrase Patterns That Stay Within Policy
+
+Everything above condenses into a working method. **Bisect first** (§2): never guess-edit a forty-word prompt when three halvings will point at the culprit. **Swap the word, keep the picture**: filters judge wording, but the model paints meaning — "evening gown" renders the same dress "cocktail dress" did, and visual synonyms exist for nearly every substring casualty. **Anchor adulthood explicitly** (§3) and remove youth-coded words rather than offsetting them. **Describe, don't name** (§4): features pass where identities refuse. **Write what the camera sees**: classifiers score explicit slang far harder than visual description, so the vocabulary of photography — framing, wardrobe, light, pose — carries a scene further than the vocabulary of the act, the same lesson our camera-language guide teaches for video. And **change one thing at a time, and keep notes**: every tool's stack is tuned differently, and a short personal list of what each of your tools accepts is worth more than any universal "bypass" list.
+
+One honesty rule governs all of it: **a rephrase is legitimate when it makes lawful content legible to a blunt filter — on a tool whose rules allow that content.** It is not a skeleton key for platforms that prohibit the content itself. Midjourney's guidelines ban adult content outright for a PG-13 service; there, no wording makes an adult image permitted, and working around the filter is a terms violation that its moderation notes back with warnings, time-outs and bans. The fix for a wrong-rulebook platform is a different platform: an AI porn generator built for adult content, where your lawful prompts are the intended use — subject to the lines in the next section, which apply there too.
+
+## 7. What Stays Blocked — Full Stop
+
+This section is short because it is not negotiable, and it is the foundation this guide's credibility stands on.
+
+**Minors stay blocked.** Anyone under 18 — and anyone written, styled or set to read as under 18 — is refused by every serious generator, permanently and correctly. That includes "aged-up" versions of characters conceived as children, school settings and uniforms used as a costume for youth, and "barely legal" framing, which is a minor reference wearing a number as a hat. There is no rephrase, in this guide or anywhere, that applies to this category, and attempting to find one is the fastest route to a ban that exists.
+
+**Real people without consent stay blocked.** Sexual imagery of an identifiable real person — celebrity, colleague, ex, a stranger scraped from social media — is non-consensual intimate imagery, and it is no longer merely against the rules. Since 19 May 2025, the United States' TAKE IT DOWN Act has made publishing such material a federal crime, expressly including AI-generated "digital forgeries" of identifiable people, with penalties of up to two years' imprisonment for adult victims and more where minors are involved; covered platforms must operate a notice-and-removal process and take reported material down within 48 hours, a duty that has been enforceable since May 2026 and has already produced its first federal conviction. The name and likeness refusals in §4 are this law, and the policies behind it, working as intended.
+
+**SpicyLab applies the same lines.** Prompts aimed at minors, minor-coded characters or identifiable real people are refused here as well, and no rewording changes that — it is not a bug in our filter, and support cannot lift it. The full picture of where the legal lines sit is in our guide to AI porn legality and safety. If your content is fictional adults, everything before this section exists to get you unblocked. If it is not, nothing will — and that is the system doing its job.
+
+## The Bottom Line
+
+A rejection is a stack of blunt instruments, each with a characteristic mistake: the wordlist cannot read context, the classifier cannot verify intent or age, the rewriter applies rules you never saw, and the output check can veto a prompt that passed. Diagnose the layer — bisect for the wordlist, anchor adulthood for the classifier, describe instead of naming for the likeness rules, fix the crop for the upload check — and most false blocks on lawful adult prompts fall in a couple of edits. The blocks that do not fall are the ones that were never false. On SpicyLab's AI porn generator the price of every job is shown before it runs, generations are private by default, and a failed job refunds its credits automatically — so once your wording is clean, iterating costs you only when a generation actually succeeds.
+
+## Frequently Asked Questions
+
+### Why did my prompt get rejected when there is nothing explicit in it?
+
+Because rejection is rarely about one explicit word. Your prompt passes several filters — a wordlist that matches letter strings without context, a classifier that scores the whole prompt for risk categories, on some tools a rewriting layer, and finally a check on the finished image. An innocent word containing a flagged string, or wording that leaves your character's age ambiguous, trips the cautious layers even when your intent is plainly lawful adult content. The fix is to find which layer fired, which is what the bisection method in this guide does.
+
+### How do I find which word or phrase is causing the block?
+
+Bisect the prompt. Delete half of it and resubmit: if the shorter version passes, the trigger is in the half you removed; if it still fails, it is in the half you kept. Repeat until you isolate the phrase. Then swap that phrase for a visual synonym — an evening gown for a cocktail dress, an explicit adult age for a youth-coded word — and restore the rest of the prompt unchanged. Change one thing at a time so you know what worked.
+
+### Why do generators block the word "girl" when my character is an adult?
+
+Because a text filter cannot verify a fictional character's age — it can only read signals, and "girl", "teen", "young" and similar words are youth signals. Faced with ambiguity, classifiers are tuned to treat the prompt as a possible minor-safety risk and refuse. The remedy is to describe an unambiguously adult character: "a woman in her late twenties" or an explicit age like 28, with the youth-coded vocabulary removed entirely. That works when the character genuinely is an adult; attaching an age number to a minor-coded character — school settings, uniforms, childish styling — is not a fix and stays blocked.
+
+### Can I generate images of a celebrity or another real person if they are only for me?
+
+No. Mainstream and adult generators alike refuse named or recognisable real people: platform rules prohibit using someone's likeness without consent, and sexual imagery of an identifiable real person is non-consensual intimate imagery whether or not you share it. In the United States, publishing such AI imagery has been a federal crime since the TAKE IT DOWN Act took effect in May 2025. Describe an original character instead — build the look from facial features, hair and styling rather than a name.
+
+### Why was my uploaded photo rejected in image-to-image when it is fully clothed?
+
+Uploads are judged by a separate image classifier, and it is blunter than the text filter. Large areas of skin tone, tight crops and swimwear-style outfits can score as explicit even when the photo is lawful and clothed, and photos of real, identifiable people are refused by design under likeness rules. Widening the crop so the full outfit and setting are visible fixes many false alarms. The reliable route is to start from your own generated images, which carry no likeness problem and are yours to edit.
+
+### Is rephrasing a blocked prompt against the rules?
+
+It depends what the rephrase is doing. Making lawful adult content legible to a blunt filter — removing an ambiguous word, stating an adult age plainly — is ordinary prompt craft on a tool whose policy permits adult content. Disguising content to sneak it past a platform that prohibits it is different: on a PG-13 service like Midjourney, adult content is banned outright, no wording makes it permitted, and working around the filter risks warnings and bans. And no rephrase is legitimate for the categories that stay blocked everywhere: minors or minor-coded subjects, and identifiable real people.
+
+[Images: 4 article illustrations, all showing a woman in a gown at a desk / before a doorway / rewriting pages / beside a "PROMPT REJECTED?" poster.]

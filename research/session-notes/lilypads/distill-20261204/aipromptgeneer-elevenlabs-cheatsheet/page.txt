@@ -1,0 +1,902 @@
+SOURCE: https://aipromptgeneer.com/craft/cheatsheets/elevenlabs/
+FETCHED: 2026-12-04 (curl, browser user-agent)
+
+ElevenLabs Cheat Sheet: Audio Tags, Pauses and Break Tags — AI Prompt Geneer
+
+Skip to content
+
+ONLINE
+AGENT_OPS 2026.Q3
+
+HOME
+
+HUBS
+▾
+
+MODELS
+
+BUILDING
+
+COMPANIES
+
+FILMMAKING
+
+SECURITY
+
+LIVING WITH IT
+
+SKILLS
+
+ALL HUBS, ONE TERMINAL →
+
+ARTICLES
+
+CRAFT
+
+RECORD
+
+BLOG
+
+TOOLS
+
+SKILLS
+
+SEARCH
+/
+
+Quick answer: ElevenLabs break…
+
+How to add a pause on each model
+
+Audio tags ElevenLabs documents
+
+What is new in Eleven v4
+
+The formula
+
+Breakdown — what each part does
+
+Preparing numbers and…
+
+Does it take a negative prompt?
+
+What not to do
+
+The checklist
+
+HOME
+
+›
+
+THE CRAFT
+
+›
+
+CHEAT SHEETS
+
+›
+
+ELEVENLABS CHEAT SHEET
+
+CHEAT SHEET · ELEVENLABS · TEXT-TO-SPEECH · VOICE
+INTERMEDIATE
+
+ElevenLabs Cheat Sheet: Audio Tags, Pauses and Break Tags
+
+There is no prompt box: the script is the prompt. Use the pause method your model supports, and let punctuation do most of the work.
+
+READ
+
+13
+min
+
+WORDS
+
+2,578
+
+SECTIONS
+
+10
+
+SOURCES
+
+1
+
+TYPE
+
+CHEAT SHEET
+
+CHECKED
+
+1 OCT 26
+
+ElevenLabs released a new voice model, Eleven v4, on 28 Sep 2026. ElevenLabs says to switch to it: it follows audio tags better than v3, and like v3 it ignores break tags.
+This sheet quotes ElevenLabs’ own best-practices documentation, including the parts that come with a warning. Rules that apply only to v3 are marked
+v3
+.
+
+1
+
+TL;DR — THE SHORT VERSION
+
+There is no prompt field.
+The text you submit is the performance.
+
+New: Eleven v4 and v4 Turbo
+(28 Sep 2026). v4 is the top-quality model; v4 Turbo is the fast one, for live voice agents. More than 90 languages.
+
+2
+
+Eleven v4 and v3 both use inline audio tags
+such as
+[laughs]
+or
+[whispering]
+, and ElevenLabs says neither supports SSML break tags.
+
+3
+
+Pauses:
+on v4 and v3 type
+[pause]
+or
+[long pause]
+; on older models such as Multilingual v2 use a break tag, sparingly, because too many in one generation can make the output unstable.
+
+Punctuation does real work.
+ElevenLabs says ellipses add pauses and weight, and capitals add emphasis.
+
+The voice still matters.
+ElevenLabs: “A meditative voice shouldn’t shout; a hyped voice won’t whisper convincingly.” It says v4 “can still follow a tag the voice was not trained on”, though “the result may not be optimal”. Test tags on the voice you actually use.
+
+Not yet documented:
+whether every v3 tag works the same on v4, and whether Eleven v3 will stay available. ElevenLabs had not said either on its v4 page, re-read 12 Oct 2026.
+
+VENDOR-DOCUMENTED
+
+Every rule on this sheet is quoted from ElevenLabs’ own documentation or blog, linked where it is used. The copy-paste scripts are this site’s own examples.
+
+◈ IN PLAIN TERMS
+
+An
+audio tag
+is a stage direction in square brackets, like
+[laughs]
+, typed straight into your script. The model acts it out instead of reading it aloud. A
+break tag
+(
+<break time="1.0s" />
+) is an older, code-style way to add a pause; it belongs to
+SSML
+, a markup language for speech. ElevenLabs says v4 and v3 do not support it. A
+voice clone
+is a copy of a real voice made from recordings.
+
+Quick answer: ElevenLabs break tag and audio tag syntax
+
+The plain point:
+the break tag is
+<break time="1.5s" />
+, for a pause of up to 3 seconds, and it does not work on Eleven v4 or v3. On those two models you type a stage direction in square brackets instead, such as
+[whispers]
+or
+[long pause]
+, right before or after the words it should change.
+
+BREAK TAGS AND AUDIO TAGS, FROM ELEVENLABS’ DOCS, READ 23 NOV 2026
+
+Question
+
+Answer
+
+Break tag syntax
+
+<break time="x.xs" />
+, for example
+<break time="1.5s" />
+. Up to 3 seconds per pause.
+
+Which models take it
+
+Not Eleven v4 or Eleven v3. The docs do not list the others by name;
+the table below
+shows Multilingual v2.
+
+How many
+
+Few. Too many in one generation can make the voice speed up or add noises.
+
+Pause on v4 and v3
+
+[short pause]
+·
+[long pause]
+· an ellipsis (…)
+
+Audio tag syntax
+
+A word or two in square brackets, typed into the script just before or after the line:
+[whispers] I never knew it could be this way…
+
+Does it work on v3?
+
+Yes. The docs are written for v4 and say many of the same techniques apply to v3.
+
+ElevenLabs’ best-practices page gives the break tag, its 3-second limit and its warning, and says v4 and v3 do not take it.
+
+4
+
+The same page shows
+[whispers]
+at the start of a line, lists
+[short pause]
+and
+[long pause]
+, places tags before or after the words they change, and says its v4 advice mostly carries over to v3.
+
+4
+
+How to add a pause on each model
+
+The plain point:
+on Eleven v4 and v3, type a pause as an audio tag,
+[pause]
+or
+[long pause]
+, or slow the line with an ellipsis; break tags do nothing there. On older models such as Multilingual v2, use a break tag,
+<break time="1.5s" />
+, for up to 3 seconds.
+
+PAUSES BY MODEL, FROM ELEVENLABS’ OWN PAGES, READ 12 OCT 2026
+
+Model
+
+How to pause
+
+Eleven v4
+
+[pause]
+·
+[long pause]
+· ellipsis. No SSML
+
+Eleven v3
+
+Audio tags and punctuation, as on v4. No SSML break tags
+
+Multilingual v2
+
+<break time="x.xs" />
+, up to 3 s
+
+Flash and Turbo models
+
+Not stated by ElevenLabs; test it
+
+On v4, ElevenLabs says “SSML tags don’t work in Eleven v4” and that pauses come from audio tags such as
+[pause]
+and
+[long pause]
+, whose length is not fixed: “The exact length of the pause fits the moment, rather than being a pre-defined, mechanical silence gap.” An ellipsis also works: “Adding an ellipsis will slow down the delivery of a line.” The same post shows the break tag in use on Multilingual v2.
+
+5
+
+ElevenLabs’ docs say “Eleven v4 and Eleven v3 do not support SSML break tags”, tell you to “Use audio tags, punctuation (ellipses), and text structure to control pauses and pacing”, and say the v4
+prompting techniques
+“also apply to Eleven v3”. Their tag-enhancing prompt lists
+[short pause]
+and
+[long pause]
+among the non-verbal tags. The docs name only v4 and v3 as lacking break tags; they do not list which other models take them, so for Flash and Turbo models this sheet found no ElevenLabs statement either way.
+
+6
+
+USE WHEN: ELEVEN V4 OR V3 — PAUSES AS AUDIO TAGS
+
+Welcome back. [pause] Today there is one question to answer… and it is harder than it sounds. [long pause] Let’s start with the first clue.
+
+USE WHEN: MULTILINGUAL V2 — PAUSES AS BREAK TAGS (UP TO 3 SECONDS EACH, USE FEW)
+
+Welcome back. <break time="1.0s" /> Today there is one question to answer, and it is harder than it sounds. <break time="2.0s" /> Let’s start with the first clue.
+
+TAKEAWAY
+
+Check the model first. Square-bracket tags for v4 and v3, break tags for Multilingual v2, and on any model an ellipsis is the gentlest pause.
+
+Audio tags ElevenLabs documents
+
+The plain point:
+these are the tags ElevenLabs lists by name. Others may work; these are the ones it shows. ElevenLabs warns that “Some experimental tags may be less consistent across different voices.”
+
+7
+
+DOCUMENTED AUDIO TAGS, ELEVEN V4 AND V3
+
+Kind
+
+Tags
+
+Laughing, breathing
+
+[laughs]
+
+[laughs harder]
+
+[starts laughing]
+
+[wheezing]
+
+[sighs]
+
+[exhales]
+
+[snorts]
+
+Delivery and mood
+
+[whispers]
+
+[sarcastic]
+
+[curious]
+
+[excited]
+
+[crying]
+
+[mischievously]
+
+Pauses and small sounds
+
+[pause]
+
+[short pause]
+
+[long pause]
+
+[clears throat]
+
+[exhales sharply]
+
+Sound effects
+
+[applause]
+
+[clapping]
+
+[explosion]
+
+[gunshot]
+
+[swallows]
+
+[gulps]
+
+Experimental
+
+[strong X accent]
+(X = the accent)
+[sings]
+
+[woo]
+
+Scene sounds (v4)
+
+[light rain]
+
+[phone buzzing]
+
+The Enhance button writes tags for you: ElevenLabs says “you can automatically generate relevant audio tags for your input text by clicking the ‘Enhance’ button.”
+
+8
+
+What is new in Eleven v4
+
+The short version: better acting from the same kind of script.
+You still write a script with punctuation and audio tags. v4 is meant to follow them more closely.
+
+Eleven v4, from ElevenLabs’ own pages, read 1 Oct 2026
+
+What
+
+v4
+
+Model IDs
+
+eleven_v4
+·
+eleven_v4_turbo
+
+Audio tags
+
+Yes, followed “more reliably”
+
+Sound cues in tags
+
+Yes, e.g.
+[light rain]
+
+SSML break tags
+
+Not supported
+
+Style and Speed sliders
+
+Not available
+
+Pronunciation (IPA)
+
+Improved support
+
+Professional Voice Clones
+
+Supported
+
+ElevenLabs, Eleven v4
+, read at source 1 Oct 2026 and re-read 12 Oct 2026: “Style and Speed sliders are not available in Eleven v4, and SSML is not supported.” ·
+ElevenLabs, Best practices
+, read at source 1 Oct 2026 and re-read 12 Oct 2026: “Eleven v4 follows audio tags more reliably than earlier models, including when the voice wasn’t trained on that delivery.”; “PVCs are supported in v4”; v4 “includes improved native support for the International Phonetic Alphabet, or IPA” ·
+ElevenLabs, Eleven v4 launch post
+, 28 Sep 2026, read at source 1 Oct 2026: tags such as “[light rain], or [phone buzzing]”.
+
+IPA
+is the International Phonetic Alphabet, the symbols dictionaries use to show how a word sounds. v4 reads them, which helps with names and technical words. ElevenLabs also warns that audio tags on v4 are “not perfect yet”, and that an accent does not carry into another language by default.
+
+9
+
+TAKEAWAY
+
+If you move a v3 script to v4, keep the tags and punctuation, drop any break tags, and listen again: the sliders you used on v3 are not there on v4.
+
+The formula
+
+Script + punctuation + (tags that match your model)
+
+ElevenLabs, Best practices
+, read at source 16 Sep 2026 and re-read 1 Oct and 12 Oct 2026: “Punctuation significantly affects delivery in v4”.
+
+Template:
+
+[Sentence with ordinary punctuation for rhythm.] [Ellipsis for a weighted pause …] [CAPITALS for emphasis.] [v4 or v3: inline audio tag] / [Multilingual v2: <break time="1.0s" />]
+
+Worked example:
+
+It was a VERY long day [sigh] … nobody listens anymore.
+
+Breakdown — what each part does
+
+01
+
+The script
+
+Ordinary prose with deliberate punctuation. This carries most of the performance. The example above is ElevenLabs' own.
+
+02
+
+Punctuation
+
+ElevenLabs: “Standard punctuation provides natural speech rhythm”
+
+03
+
+Capitalisation
+
+ElevenLabs: “Capitalization increases emphasis”
+
+04
+
+Audio tags (v4 and v3)
+
+Inline square brackets for emotion, delivery and pauses. Match the tag to the voice: “Tags land more readily when the delivery is already in the voice’s
+training data
+.” Until 12 Oct 2026 this card also quoted a v3-only line, “The voice you choose and its training samples will affect tag effectiveness”, read 16 Sep 2026; it is no longer on ElevenLabs’ page, which now says the v4 advice applies to v3 too.
+
+10
+
+05
+
+Break tags (Multilingual v2; not v4, not v3)
+
+<break time="x.xs" />
+, up to 3 seconds. Dashes and ellipses also pause, but ElevenLabs adds: “However, these are less consistent.”
+
+WHICH SYNTAX FOR WHICH MODEL
+
+Know which model you are on, then use that side only.
+
+ELEVEN V4 AND V3
+
+Yes:
+Inline audio tags such as [laughs] or [whispering]
+
+No:
+SSML break tags — not supported on either
+
+Yes:
+Punctuation and capitals for rhythm and emphasis
+
+Note:
+v3 only: Professional Voice Clones may sound worse than on earlier models
+
+BREAK-TAG MODELS
+
+Yes:
+<break time="x.xs" /> for pauses up to 3 seconds
+
+Note:
+Too many break tags can cause instability
+
+Yes:
+Punctuation and capitals for rhythm and emphasis
+
+ElevenLabs, Best practices
+, read at source 16 Sep 2026 and re-read 1 Oct 2026: “Eleven v4 and Eleven v3 do not support SSML break tags.” and “Use <break time="x.xs" /> for natural pauses up to 3 seconds.”
+
+Preparing numbers and abbreviations
+
+The plain point:
+write numbers, dates, phone numbers and abbreviations the way they should be spoken before you generate. ElevenLabs says “Normalization is enabled by default for all TTS models”, but that models still read some inputs differently: Multilingual v2 “can better generalize the reading out of numbers”, while Flash v2.5 is “a much smaller model and so cannot”. It names phone numbers, currencies, calendar events, times and units (“TB” for terabyte) as the usual trouble.
+
+11
+
+WRITTEN VS SPOKEN, EXAMPLES FROM ELEVENLABS’ DOCS
+
+You type
+
+Write it as
+
+1234
+
+one thousand two hundred thirty-four
+
+555-555-5555
+
+five five five, five five five, five five five five
+
+2024-01-01
+
+January first, two-thousand twenty-four
+
+100%
+
+one hundred percent
+
+Dr.
+
+Doctor
+
+ElevenLabs’ fixes, in its order: use a model trained to read numbers (it notes that may not suit low-latency uses such as voice agents); if an AI writes the script, “add normalization instructions to the prompt”; “Expand all abbreviations to their full spoken forms”; or clean the text with code (regular expressions) before it reaches the voice model.
+
+8
+
+USE WHEN: AN AI WRITES OR CLEANS YOUR VOICEOVER SCRIPT
+
+Rewrite this script for text-to-speech. Write every number, date, time, phone number, percentage and unit out in words exactly as it should be spoken, and expand every abbreviation to its full spoken form. Change nothing else.
+
+Names and unusual words:
+v4 reads the International Phonetic Alphabet (IPA, see above). On older models, ElevenLabs says “Phoneme tags are only compatible with the
+eleven_flash_v2
+model”, and suggests alias tags, or simply spelling the word the way it sounds, on models such as Multilingual v2.
+
+12
+
+Does it take a negative prompt?
+
+Not applicable — there is no prompt or negative field.
+
+NO
+
+The nearest thing to a
+negative prompt
+here is restraint: fewer tags, not more.
+
+ElevenLabs, Best practices
+, read at source 16 Sep 2026: “Using too many break tags in a single generation can cause instability. The AI might speed up, or introduce additional noises or audio artifacts.”
+
+TAKEAWAY
+
+Write the script with punctuation first. Add a tag only where the plain reading came out wrong.
+
+What not to do
+
+Do not use SSML break tags on Eleven v4 or v3. ElevenLabs says neither supports them; type
+[pause]
+instead.
+
+✕
+
+Do not leave figures, dates and abbreviations for the model to guess, especially on Flash v2.5. Write them out as spoken.
+
+✕
+
+Do not look for the Style and Speed sliders on v4. ElevenLabs says they are not available there.
+
+✕
+
+Do not stack break tags. Too many can make the voice speed up or add artefacts.
+
+✕
+
+Do not expect a tag to contradict the voice's training.
+
+✕
+
+v3 only:
+do not assume Professional Voice Clones behave the same on v3. ElevenLabs: “Professional Voice Clones (PVCs) are not fully optimized for Eleven v3”, which may lower clone quality (re-read 12 Oct 2026; earlier wording read “currently not fully optimized”). For a Professional Voice Clone, ElevenLabs now recommends trying v4.
+
+✕
+
+ORDER OF OPERATIONS
+
+This is this site's working order, not an ElevenLabs rule: write the script with punctuation, generate, then add tags only where the plain reading failed. Tagging every line up front is the voice equivalent of a bloated negative prompt. An earlier version of this sheet said break tags on v3 "fail silently"; ElevenLabs says only that v3 does not support them, so that wording was removed. The same order works on v4.
+
+Free or paid?
+What the free plan allows, who owns the output, and when you need to pay:
+free vs paid AI image, video and music tools
+.
+
+Where this model sits among the others:
+which models take a negative prompt
+, and
+what each vendor publishes as its formula
+.
+
+Voice and music prompting more generally is on
+prompting music and voice
+.
+
+The checklist
+
+Before you send it:
+
+1 — Know which model you are on — v4, v3, or a break-tag model?
+
+□
+
+2 — Using the syntax for that model only?
+
+□
+
+3 — Punctuation doing the work before any tags?
+
+□
+
+4 — Pauses in the right form:
+[pause]
+on v4 and v3, break tags of 3 seconds or less elsewhere?
+
+□
+
+5 — Numbers, dates and abbreviations written out as spoken?
+
+□
+
+6 — Tags tested on the actual voice?
+
+□
+
+SOURCES
+
+ElevenLabs, Text to Speech best practices
+, read at source on 16 Sep 2026 and re-read 1 Oct 2026. Added 1 Oct 2026:
+ElevenLabs, Eleven v4 (docs)
+and
+Eleven v4 launch post
+, 28 Sep 2026, both read at source 1 Oct 2026. Added 12 Oct 2026:
+ElevenLabs, How to add pauses in AI voiceover with Eleven v4
+, 2 Oct 2026, read at source 12 Oct 2026; best-practices and v4 pages re-read the same day.
+
+Model versions and vendor documentation both move. Re-read the source before relying on a specific number.
+
+Every other sheet in this set:
+all model cheat sheets
+.
+
+Related on this site:
+
+ElevenLabs Alternatives
+·
+What Are ElevenLabs Skills?
+·
+How to Make ElevenLabs Voices Sound Natural
+·
+How to Write an ElevenLabs Voice Design Prompt
+
+SOURCES
+
+1
+
+ElevenLabs, Best practices
+, re-read at source 1 Oct 2026
+
+“In general, Eleven v4 is a net upgrade over Eleven v3, delivering better results in almost every case.”
+↑
+
+2
+
+ElevenLabs, Eleven v4 launch post
+, 28 Sep 2026, read at source 1 Oct 2026
+
+v4 Turbo has “a median time to first speech of ~150ms” (ElevenLabs’ figure); “More than 90 languages”.
+↑
+
+3
+
+ElevenLabs, Best practices
+, read at source 1 Oct 2026
+
+“Eleven v4 and Eleven v3 do not support SSML break tags.”
+↑
+
+4
+
+ElevenLabs,
+Text to Speech best practices
+, read at source 23 Nov 2026
+
+“Use <break time="x.xs" /> for natural pauses up to 3 seconds.”; “Using too many break tags in a single generation can cause instability. The AI might speed up, or introduce additional noises or audio artifacts.”; “Eleven v4 and Eleven v3 do not support SSML break tags.”; “Use audio tags, punctuation (ellipses), and text structure to control pauses and pacing.”
+↑a
+
+“[whispers] I never knew it could be this way, but I’m glad we’re here.”; its tag list includes “[short pause]” and “[long pause]”; tags placed “typically immediately before the dialogue segment they modify or immediately after. (e.g., [annoyed] This is hard. or This is hard. [sighs])”; “Many of the techniques below also apply to Eleven v3”
+↑b
+
+5
+
+ElevenLabs, How to add pauses in AI voiceover with Eleven v4
+, 2 Oct 2026 (updated 3 Oct 2026), read at source 12 Oct 2026.
+
+↑
+
+6
+
+ElevenLabs, Best practices
+, read at source 12 Oct 2026
+
+“Use <break time="x.xs" /> for natural pauses up to 3 seconds.”
+↑
+
+7
+
+ElevenLabs, Best practices
+, read at source 12 Oct 2026 (groups and spellings as listed) ·
+ElevenLabs, How to add pauses in AI voiceover with Eleven v4
+, 2 Oct 2026, read 12 Oct 2026 (
+[pause]
+,
+[long pause]
+) ·
+ElevenLabs, Eleven v4 launch post
+, 28 Sep 2026, re-read 12 Oct 2026 (sound cues).
+
+↑
+
+8
+
+ElevenLabs, Best practices
+, read at source 12 Oct 2026.
+
+↑a
+
+↑b
+
+9
+
+ElevenLabs, Eleven v4
+, read at source 1 Oct 2026.
+
+↑
+
+10
+
+ElevenLabs, Best practices
+, read at source 1 Oct 2026 and re-read 12 Oct 2026 (v4 line; the v3 line read 16 Sep 2026 is no longer on the page).
+
+↑
+
+11
+
+ElevenLabs, Best practices
+, “Text normalization” section, read at source 12 Oct 2026.
+
+↑
+
+12
+
+ElevenLabs, Best practices
+, “Pronunciation” section, read at source 12 Oct 2026.
+
+↑
+
+Free printable AI cheat sheets, and AI news every week.
+
+Sixteen one-page AI guides and checklists in one free PDF, no sign-up. And if you want to keep up, the newsletter covers what changed in AI each week, in plain English, with the sources.
+
+SUBSCRIBE FREE ↗
+
+GET THE CHEAT SHEET PACK
+
+READ NEXT
+
+ALL CRAFT →
+
+CRAFT
+
+ChatGPT Image Prompting Cheat Sheet
+
+OpenAI's own prompt structure — scene, subject, details, constraints — plus the prompt rewrite that changes how you iterate.
+
+CRAFT
+
+Veo 3.1 Prompting Cheat Sheet
+
+The formula that opens with the camera — plus the audio syntax, and what Google actually says about exclusions.
+
+aipromptgeneer://
+
+$ about this site
+
+AI PROMPT GENEER
+
+AI explained in plain English. Every claim links to its source, with the date it was checked.
+
+FOLLOW
+
+YouTube ↗
+
+Instagram ↗
+
+Facebook ↗
+
+EXPLORE
+
+Hubs
+
+Articles
+
+AI Meanings
+
+The Craft
+
+The Record
+
+Blog
+
+Free tools
+
+AI skills
+
+START HERE
+
+AI for beginners
+
+Choosing an AI
+
+Staying safe
+
+Learning paths
+
+FAQ
+
+Star map
+
+TRUST
+
+About
+
+Method
+
+Verify
+
+Privacy
+
+Contact
+
+NEWSLETTER
+
+What changed in AI each week, in plain English.
+
+SUBSCRIBE FREE ↗
+
+AI PROMPT GENEER · MACHINE ASSISTANCE DISCLOSED
+
+EVERY ARTICLE CARRIES ITS OWN CHECKED DATE

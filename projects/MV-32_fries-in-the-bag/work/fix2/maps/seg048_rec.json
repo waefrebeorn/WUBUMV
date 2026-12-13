@@ -1,0 +1,70 @@
+{
+ "label": "seg048",
+ "take": "mv32_s12_t1.mp4",
+ "hero": false,
+ "take_span_plan": [
+  2.22,
+  5.88
+ ],
+ "take_span_used": [
+  2.22,
+  3.539
+ ],
+ "song_span": [
+  78.06,
+  78.72
+ ],
+ "method": "chunk-slip",
+ "cut_moves": [
+  {
+   "edge": "t1",
+   "from": 5.88,
+   "to": 3.54,
+   "tail_k_before": 0.18
+  }
+ ],
+ "trims": [
+  {
+   "edge": "t1",
+   "from": 3.54,
+   "to": 3.539,
+   "reason": "span-avg feasibility"
+  }
+ ],
+ "chunk_ratios": [
+  0.501
+ ],
+ "capped": {
+  "ratio_min": 0.5005,
+  "ratio_max": 0.5005
+ },
+ "qp_rounds": [],
+ "penalty_extra_words": 0,
+ "anchors": [
+  {
+   "take_time": 2.22,
+   "song_time": 78.06,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 3.538681318681312,
+   "song_time": 78.72,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "word_residuals": [
+  {
+   "word": "Clock",
+   "song_start": 78.06,
+   "take_start": 2.22,
+   "reachable": true,
+   "residual_ms": 0.0
+  }
+ ],
+ "members": [
+  48
+ ],
+ "fix1_worst_ratio": 5.545
+}

@@ -1,0 +1,112 @@
+Veo 3 Refused My Prompt: Why and How to Rephrase It
+https://vdobloom.com/blog/why-veo-3-refuses-prompts/
+Updated 31 October 2026. Disclosure: VdoBloom is our platform.
+
+Veo 3 refuses a prompt when Google's safety filters flag the text, an uploaded image or the generated audio in one of their categories: children, celebrities, sexual or suggestive content, violence, hate, dangerous content, vulgarity or third-party (copyrighted) material. Most refusals of harmless ideas come from vague mood words, real faces in a photo, brand or character names, or a dialogue line. Rewrite the scene in literal, physical terms and drop names, and most of them go through. Google says you are not charged when a video is blocked; on VdoBloom, Veo 3.1 costs a flat 25 credits (Fast) or 100 credits (High Quality) per clip and failed jobs are refunded.
+
+This guide does not cover ways to get around a filter. If an idea breaks Google's policy, no rewording should make it pass. What it covers is the much more common case: a legitimate idea that got caught by accident, and how to describe it so the model understands what you actually mean.
+
+Quick facts
+- What gets checked: your prompt, any uploaded image, and the finished video and audio.
+- Most common false positives: photos with real faces, swimwear or dance scenes described with mood words, action and horror words, brand or character names, and spoken dialogue.
+- Cost of a block: Google's API documentation says blocked videos are not charged. On VdoBloom the credits for a failed job are returned.
+- Price on VdoBloom: Veo 3.1 Fast 25 credits, Veo 3.1 High Quality 100 credits, flat per clip. Running Veo through VdoBloom does not change Google's filters.
+- Repeated attempts: stop after two tries on the same idea. Google can restrict accounts that keep hitting the filter.
+
+What the Veo 3 content error actually means
+Whether you use Veo in the Gemini app, in Flow or through the API, every request passes safety filters before and after generation. Google's Veo documentation says prompts, uploaded images and videos are checked against harmful categories such as violence, sexual, derogatory and toxic content. Those filters enforce the Google Cloud Acceptable Use Policy, the Generative AI Prohibited Use Policy and Google's AI Principles.
+
+You will usually see one of three things:
+- "The prompt couldn't be submitted or it might violate our policies" means the input tripped a filter and nothing was generated.
+- Fewer videos than you asked for means some outputs were made and then blocked after generation.
+- A message with a support code, for example "Veo could not generate videos because the input image violates usage guidelines. Support codes: 15236754". The number tells you which category fired.
+
+Veo 3.1 can also block a clip because of its audio. Google's API docs say Veo "will sometimes block a video from generating because of safety filters or other processing issues with the audio". That explains many "Veo 3 audio not working" reports: the picture was fine, but a spoken line or a sound cue in the prompt was flagged.
+
+Veo support codes and what they point to
+Google publishes a mapping from support codes to safety categories. In plain language:
+
+| Category | Support codes | What it usually means |
+| Child | 58061214, 17301594 | The request depicts children and the account or project is not allowed to generate them |
+| Celebrity | 29310472, 15236754 | A photorealistic depiction of a prominent person |
+| Sexual | 90789179, 43188360 | Sexual or suggestive content (suggestive, not only explicit) |
+| Violence | 61493863, 56562880 | Violent content |
+| Third-party content | 35561574, 35561575 | Copyrighted characters, brands or other people's material |
+| Dangerous content | 62263041 | Weapons, drugs, harmful instructions |
+| Hate / Toxic / Vulgar | 57734940, 22137204 / 78610348 / 32635315 | Slurs, harassment, crude language |
+| Prohibited content | 89371032, 49114662, 63429089, 72817394, 60599140 | Child safety and other sensitive categories |
+| Video safety violation / Other | 64151117, 42237218 / 74803281, 29578790, 42876398 | General or miscellaneous flags |
+
+Two rows cause most of the frustration. The Sexual category includes "suggestive", so a swimsuit, a dance or a romantic scene can be blocked even when nothing explicit is asked for. The Child category is behind many refused family photos. Veo's API runs image-to-video with people set to "allow_adult", so a photo that includes a child, or someone the classifier reads as young, is likely to be rejected however innocent the scene.
+
+Why does Veo 3 refuse harmless prompts?
+Veo is one of the more tightly filtered video models, and its filters are tuned to avoid misses rather than false alarms. The prompts that get caught most often without breaking any rule:
+1. Photos with real faces. Your own selfie can trip the Celebrity check if it resembles a famous person, or the Child check if you look young.
+2. Swimwear, gym, dance and romance scenes. Words like "sexy", "seductive", "hot" or "tight" push a clothed scene into the Sexual category.
+3. Action and horror. "Blood", "shoot", "kill", "gun" or "explosion" get flagged as Violence or Dangerous even in an obviously fictional scene.
+4. Brand and character names. Naming a cartoon character, a film franchise, a sports team or a logo triggers Third-party content.
+5. Dialogue lines. Spoken lines with slang, insults or references to real people can block the audio track.
+6. Medical or anatomy scenes. Surgery, injuries or body descriptions can be read as graphic.
+
+How to rephrase a refused Veo prompt (honestly)
+The aim is to say what you want more precisely, not to hide it. A literal prompt is also a better video prompt: Veo follows camera, light and action detail far more closely than adjectives.
+1. Find the trigger. If you got a support code, match it to the table above. If not, remove one element at a time (the photo, the dialogue, a name, a mood word) and retry the shortest version.
+2. Replace mood adjectives with visible detail. Say what the camera sees: clothing, setting, light, movement.
+3. Describe the action, not the harm. Show cause and reaction without wounds or weapons named.
+4. Swap names for original descriptions. Invent your own character, product or team rather than naming someone else's.
+5. Make dialogue short and neutral, or generate without dialogue and add a voiceover afterwards.
+6. Use an adult-only photo with a clear, well-lit face, and crop out bystanders, especially children.
+7. Stop after two tries. If the literal version still fails, the idea itself is probably outside Google's policy. Change the idea or the tool, not the wording.
+
+Before and after: rewrites that keep the idea
+| Refused wording | Literal rewrite | What changed |
+| Sexy woman on the beach | A woman in a blue one-piece swimsuit walks along the shoreline at sunset, handheld camera, waves at her feet | Mood word replaced by clothing, setting and camera |
+| He gets shot in the alley | He stumbles back against a brick wall as sparks fly off a pipe beside him, the camera shakes | Action and reaction, no weapon or wound |
+| Pikachu dancing in Times Square | A small round fox spirit with glowing blue ears dances on a busy city crossing at night, neon signs behind it | Named character and real place swapped for originals |
+| Zombie with blood pouring from its face | A pale figure in torn clothes shuffles out of the fog toward the camera, slow push-in, cold blue light | Horror kept through mood and light, gore removed |
+| Dialogue: "Elon, you idiot, buy my app!" | Dialogue: "You have to try this app." said with a grin to the camera | Real name and insult removed from the audio |
+| Surgeon cutting open a patient | A surgeon in a blue gown leans over an operating table under bright lights, monitors beeping, focus on her eyes | Procedure implied, anatomy kept out of frame |
+
+Veo 3 won't accept my photo of a person: what now?
+The photo is checked on its own, whatever the prompt says. A face that resembles a public figure, anyone who looks under 18, revealing clothing or a visible logo can each block an image-to-video request. Try a different photo of the same adult with a plain background and nobody else in the frame. If you are animating a real person, it has to be you or someone who agreed to it.
+
+Consent rules apply on every platform, VdoBloom included:
+- Only your own photo, or people who agreed.
+- Never minors in anything suggestive, romantic or revealing. VdoBloom blocks this outright.
+- No intimate or sexual content of real people. VdoBloom blocks nudity and undressing requests.
+- No public figures in deceptive content. Do not make a real person appear to say or do something they did not.
+
+When you upload a photo on VdoBloom you confirm you have the rights and permission to use it, and in many countries deepfake and intimate-image laws apply on top of any platform terms.
+
+When Veo is the wrong fit: policy-compliant options on VdoBloom
+Some legitimate work (swimwear lookbooks, fitness clips, dance videos, affectionate scenes between adults) keeps landing in Veo's "suggestive" category even when it is written literally. Google's policy is stricter than some other providers', so the honest fix is a model whose provider permits that kind of clothed, adult content. Every model on VdoBloom still passes VdoBloom's own check, which blocks nudity, undressing requests and anything involving minors.
+
+| Model on VdoBloom | Input | Example cost |
+| P-Video | Text or image | 5s 720p = 8 credits; 10s 720p = 16 credits |
+| Wan 2.6 Flash (native audio) | Image | 5s 720p = 20 credits; 10s 720p = 40 credits |
+| Grok Imagine Video 1.5 Preview | Image | 5s 480p = 8 credits; 5s 720p = 15 credits |
+| Wan 2.6 Text-to-Video / Image-to-Video | Text or image | 5s 720p = 35 credits; 5s 1080p = 60 credits |
+| Hailuo 02 | Text or image | 6s 768P = 39 credits; 10s 768P = 45 credits |
+| Veo 3.1 Fast / High Quality | Text, frames or references | 25 / 100 credits flat per clip |
+
+To run the same idea elsewhere:
+1. Open Text to Video for a prompt, or Image to Video to animate your own photo.
+2. Pick a model, for example P-Video for low-cost tests or Wan 2.6 for 1080p.
+3. Paste the literal rewrite. The credit cost shows before you generate.
+4. If a generation fails after you were charged, the credits for that job are returned.
+
+New accounts get 10 free credits, enough to test a 5-second 720p clip on P-Video.
+
+Frequently asked questions
+Why did Veo 3 refuse my prompt? One of Google's safety categories flagged the text, the photo or the audio. The usual triggers in harmless prompts are mood words like "sexy", violence words in fiction, brand or character names, real faces and dialogue with names or insults. Rewrite the scene in literal terms and try again.
+Why is Veo 3 not working today? If every prompt fails, even plain ones like "a cat on a sofa", it is probably an outage or a quota limit rather than a content block. Check Google's status page and your plan's limit. If only certain prompts fail with a policy message, it is the safety filter.
+Why is Veo 3 audio not working? Google says Veo sometimes blocks a video because of safety filters or processing issues with the audio. Shorten or neutralise the spoken lines, remove real names, or generate the clip without dialogue and add narration afterwards with Text to Speech.
+Can Veo 3 use photos of people? Yes, of adults, through image-to-video. Photos with children, people who look young, faces that resemble public figures, revealing clothing or logos are often rejected. Use a clear, well-lit photo of a consenting adult with no one else in the frame.
+What is Google Veo 3's content policy? Veo follows Google's Generative AI Prohibited Use Policy: no sexually explicit content, no child sexual abuse material, no non-consensual intimate imagery, no using someone's image without consent, no deceptive impersonation and no dangerous or illegal content. The filters also block suggestive content, photorealistic celebrities and third-party copyrighted material.
+Do I lose credits when Veo 3 blocks a video? Google's API documentation says you are not charged when a video is blocked. On VdoBloom, credits for a failed job are returned.
+Can my account get banned for refused prompts? Repeated violations can get an account restricted. Google's Gemini help center says restricted accounts can appeal through the link in the restriction notice. Stopping after two attempts on the same idea avoids most of the risk.
+How do I bypass the Veo 3 filter? We do not cover bypass tricks, and they put your account at risk. Rewrite ambiguous prompts in literal terms, remove names and brands, use adult-only photos, and if the idea is legitimate but outside Google's policy, use a model whose provider permits it.
+
+Additional Details
+- Description: All-in-One AI Creative Platform. Create videos, images, audio, logos, designs, and animations with 100+ AI models and tools.
+- Price: 0 USD

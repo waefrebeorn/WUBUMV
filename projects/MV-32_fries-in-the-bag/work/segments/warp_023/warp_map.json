@@ -1,0 +1,48 @@
+{
+ "take_span": [
+  0.0,
+  2.02
+ ],
+ "song_span": [
+  51.18,
+  52.92
+ ],
+ "anchors": [
+  {
+   "take_time": 0.0,
+   "song_time": 51.18,
+   "kind": "phrase_edge",
+   "word": null
+  },
+  {
+   "take_time": 0.66,
+   "song_time": 51.54,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 5.0
+  },
+  {
+   "take_time": 0.84,
+   "song_time": 51.7,
+   "kind": "deviant_word",
+   "word": "fries",
+   "deviant_frames": 4.89
+  },
+  {
+   "take_time": 1.44,
+   "song_time": 52.36,
+   "kind": "deviant_word",
+   "word": "the",
+   "deviant_frames": 1.45
+  },
+  {
+   "take_time": 2.02,
+   "song_time": 52.92,
+   "kind": "phrase_edge",
+   "word": null
+  }
+ ],
+ "interpolator": "scipy PchipInterpolator (Fritsch-Carlson monotone cubic)",
+ "n_out_frames": 42,
+ "mode": "nearest"
+}

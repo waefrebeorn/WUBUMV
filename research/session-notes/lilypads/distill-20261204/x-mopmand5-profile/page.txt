@@ -1,0 +1,48 @@
+RETRIEVAL LOG — https://x.com/mopmand5 (X profile page)
+Retrieved 2026-12-05.
+
+Route 1 — FxTwitter API profile endpoint (https://api.fxtwitter.com/mopmand5):
+HTTP 200 on the exact-case path, first try. Full profile record returned (below).
+
+Route 2 — Bio-linked site: NONE. The profile record's website field is null.
+The bio text points readers to an "official LINE" account, but no URL for it
+appears anywhere in the retrievable profile record.
+
+Route 3 — Internet Archive (Wayback availability API for x.com/mopmand5):
+No snapshot exists.
+
+No individual X posts were retrievable on any route (the profile endpoint
+returns profile data only).
+
+Bio translation (Japanese, translated by the distiller):
+"自分に合う副業を見つけるきっかけに｜始め方は公式LINEへ👇"
+= "A chance to find a side job that suits you | How to get started: head to
+the official LINE 👇"
+Display name "モップ" = "Moppu" (Mop).
+
+--- FxTwitter API profile record (verbatim) ---
+{
+    "code": 200,
+    "message": "OK",
+    "user": {
+        "screen_name": "mopmand5",
+        "url": "https://x.com/mopmand5",
+        "id": "2064683988783149056",
+        "followers": 1475,
+        "following": 240,
+        "likes": 11972,
+        "media_count": 205,
+        "tweets": 10104,
+        "name": "モップ",
+        "description": "自分に合う副業を見つけるきっかけに｜始め方は公式LINEへ👇",
+        "location": "",
+        "joined": "Wed Jun 10 12:22:03 +0000 2026",
+        "protected": false,
+        "website": null,
+        "verification": {
+            "verified": true,
+            "verified_at": null,
+            "type": "individual"
+        }
+    }
+}

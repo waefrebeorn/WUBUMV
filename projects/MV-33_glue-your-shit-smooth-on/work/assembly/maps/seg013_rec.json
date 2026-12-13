@@ -1,0 +1,86 @@
+{
+ "seg": 13,
+ "scene": "S09",
+ "kind": "WARP",
+ "take": "mv33_s09_t1.mp4",
+ "take_span": [
+  0.17,
+  3.811
+ ],
+ "song_span": [
+  59.708333333333336,
+  61.708333333333336
+ ],
+ "method": "capped warp",
+ "chunk_ratios": [
+  0.905,
+  1.0,
+  0.5,
+  0.154,
+  0.625,
+  0.614
+ ],
+ "capped": {
+  "ratio_min": 0.5,
+  "ratio_max": 0.7495
+ },
+ "qp_rounds": [
+  {
+   "round": 0,
+   "weight": 300.0,
+   "worst_anchor_drift_ms": 242.2
+  }
+ ],
+ "penalty_extra_words": 1,
+ "worst_word_drift": {
+  "word": "directly",
+  "song_onset": 60.62,
+  "take_onset": 1.15,
+  "carried": false,
+  "drift_ms": -242.2
+ },
+ "word_drifts": [
+  {
+   "word": "Apply",
+   "song_onset": 59.708333333333336,
+   "take_onset": 0.21,
+   "carried": false,
+   "drift_ms": 29.7
+  },
+  {
+   "word": "it",
+   "song_onset": 60.36,
+   "take_onset": 0.89,
+   "carried": false,
+   "drift_ms": -112.7
+  },
+  {
+   "word": "directly",
+   "song_onset": 60.62,
+   "take_onset": 1.15,
+   "carried": false,
+   "drift_ms": -242.2
+  },
+  {
+   "word": "to",
+   "song_onset": 60.92,
+   "take_onset": 1.75,
+   "carried": false,
+   "drift_ms": -242.2
+  },
+  {
+   "word": "the",
+   "song_onset": 61.08,
+   "take_onset": 2.79,
+   "carried": false,
+   "drift_ms": 117.8
+  },
+  {
+   "word": "forehead",
+   "song_onset": 61.18,
+   "take_onset": 2.95,
+   "carried": false,
+   "drift_ms": 97.8
+  }
+ ]
+}

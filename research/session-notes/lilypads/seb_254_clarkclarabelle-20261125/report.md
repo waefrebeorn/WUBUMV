@@ -1,0 +1,84 @@
+# Lilypad study — Seb_254_Clark (Clara Belle) — "Apple & Papaya / Crazy Kitchen Showdown"
+
+Studied 2026-11-25. Wave C legibility study — user-sent after judging WuBu's produced shows incomprehensible ("taxes on screen"). Central question: what makes THEIR episodes instantly followable, and what exactly ours lack by comparison.
+
+## Who
+
+Clara Belle (@Seb_254_Clark) on X: 9,085 followers, bio "Living softly, dreaming royally", account joined June 2026, 279 media posts at intake. A dedicated AI-melodrama posting account working the fruit-melodrama genre: vertical (9:16) Pixar-style 3D shorts about fruit-people in glamorous soap-opera situations — cooking contests, weddings, betrayals, insurance fraud, treasure. Both posts studied here are from the same story universe and the same cast economy (Apple, Papaya, Banana, Cucumber, Watermelon, Pineapple recur as character *types*; individual fruit names are recycled per story arc).
+
+**Origin-vs-repost assessment — re-render/repost class, honestly graded.** Three pieces of visible evidence:
+
+1. **The Apple/Papaya story is a circulating viral template, not this account's invention.** A web search for the story found at least six other accounts (Instagram/Facebook, Aug–Oct 2026, one with 61K likes and 520K followers) posting the *same* story — two-headed woman, "TRUE LOVE" vs "RICH" buttons, the identical spoken line "I will choose true love," a split into two women, love-path vs money-path — rendered with different visuals (fruit-headed characters, lightning split, ladders of hearts and gold bars, a Rio yacht). Clara Belle's version re-skins that proven script: human-faced glamorous women instead of fruit heads, a surgical separation instead of lightning, a pineapple groom, and wedding / pregnancy / hospital beats the template versions don't have. The account's craft is **selection + re-skin of pre-tested stories**, not origination.
+2. **Factory-pipeline artifacts inside the footage itself.** In both videos, rendered text appears mirrored ("FRUIT" trophy banner reads backwards; a "CHIEF JUDGE" nameplate and an "Insurance Office" sign are likewise reversed), and a faint "dreamstime" stock watermark is visible across several frames in both videos. Whatever pipeline produced these — the account's own or an upstream factory's — it is an AI image-to-video production line, and the account does not clean its artifacts.
+3. **Volume and cadence.** 279 media in ~5 months from a June-2026 account is factory output, not a hobbyist's.
+
+Verdict: treat Clara Belle as a **curator/re-renderer of folk-tested melodrama scripts**. That is not a lesser finding — it is the finding. The stories she posts have already survived dozens of complete visual re-renders by competing accounts without losing their plot. The legibility lives in the beat structure, not in any render. (Whether she personally operates the pipeline or reposts its output could not be determined from the posts; see Honest scope.)
+
+## Sources read in full
+
+1. **https://x.com/seb_254_clark/status/2125268036366250480** — "Two Headed Woman Split Into Two -Apple Gets True Love - Papaya Gets Rich" — posted 2026-11-24 16:39 UTC; 58,213 views, 309 likes, 78 bookmarks (metadata via FxTwitter API, supplied at intake). Video consumed in full: 71.9s, 720×1280 — contact sheets at 0.5s granularity (first 10s), 2s granularity (16–72s), 4s granularity (full), plus full ASR (faster-whisper "small", VAD on). Spoken dialogue confirmed and transcribed (6 segments, all in the first ~10s).
+2. **https://x.com/seb_254_clark/status/2124915443274318138** — "Crazy Kitchen Showdown!" — posted 2026-11-23 17:18 UTC; 121,706 views, 824 likes, 185 bookmarks (same metadata route). Video consumed in full: 161.9s, 576×1024 — contact sheets: extra-dense first-3s sheet at 0.25s steps, first-10s sheet at 0.5s steps, full sheets at 6s granularity (two sheets), plus 3s-granularity sheets for 8–90s and 84–162s. Full ASR (17 segments across the whole runtime). Spoken dialogue confirmed: sparse TTS lines that carry the entire plot skeleton.
+3. **Web search on the Apple/Papaya story premise** — established the template circulation in (1) above; six near-identical story postings by other accounts found. Search-excerpt level evidence only; the other accounts' videos were not themselves watched.
+
+No burned-in subtitles were visible in any sampled frame of either video; all dialogue is spoken (TTS voices), confirmed by ASR.
+
+## What actually happens, beat by beat
+
+### Post 1 — Apple & Papaya (71.9s)
+
+The title has already told the viewer everything: a two-headed woman splits; Apple gets true love; Papaya gets rich. The video is the *how*.
+
+- **0–2s — the premise, pictured.** Rapid montage: a red-haired woman (Apple) in a blue dress hauling shopping bags through a mall; a blonde woman (Papaya) in a yellow-orange gown in a mansion hall; and by ~2s the money image — **one body, two heads**, the two women conjoined in a pink dress, smiling at camera. The title's first clause is on screen before any words.
+- **~2–10s — the want, spoken as a binary.** The only dialogue in the whole video (ASR, 1.7–10.4s): a presenter voice: *"Rich button and true love button."* Apple: *"I will choose true love."* Papaya, disgusted: *"You idiot. Rich. Rich."* Two wants, opposite, each spoken by its wanter, inside the first ten seconds. Everything after this is scorekeeping.
+- **~12s — the mechanism.** A surgeon in scrubs stands in the mansion hall holding a tray of surgical instruments. No explanation needed: the split will be an operation.
+- **~16–20s — the split.** Operating theatre, the conjoined woman on the table under surgical lights — then a hospital room: **two beds, two separate women**, the doctor between them. Premise resolved in one cut.
+- **~24–34s — Apple's button pays out.** Apple in a red gown with a pineapple-headed man in a tuxedo (roses, wine, dancing) — then a wedding: Apple in a white dress beside the pineapple groom under a floral arch.
+- **~28–44s — Papaya's button pays out, in parallel.** Papaya in a boutique with banknotes raining around her, fanning cash; Papaya triumphant on a grand staircase; then Papaya alone at a table counting stacks; then Papaya at a desk with a laptop, laughing, money falling — rich, repeatedly, and always *alone in frame*.
+- **~40–48s — Apple's payout compounds.** At home, Apple holds up a pregnancy test; her husband reacts with joy. Later: Apple heavily pregnant in pink, husband's hand on her belly, a doctor with an ultrasound beside them. Love → marriage → baby, each step one picture.
+- **~46–52s — the BUT.** Papaya in the mansion hall, hand to her chest, shocked. Then Papaya in a garden, still holding money, face crumpled with sadness. Rich, and miserable. This is the one beat the title did *not* spoil, and it is the episode's real turn.
+- **~54s — the cost lands on a body.** Papaya in a hospital bed, oxygen tube in her nose, eyes closed. Apple — in her red dress — stands at the bedside with the elderly doctor. The sister who chose love is *present*; the sister who chose money is *in a bed*.
+- **~56–62s — reconciliation.** Outdoors: Apple and Papaya hug the grey-haired doctor together; then the sisters and the pineapple husband raise wine glasses in a toast, all smiling at each other.
+- **~64–72s — final portrait.** The whole cast posed in front of the mansion: Apple holding the baby, the pineapple husband beside her, Papaya next to them in yellow, the doctor alongside. Both title promises kept (love ✓, rich ✓), plus the unspoiled third thing: the sisters back together.
+
+### Post 2 — Crazy Kitchen Showdown (161.9s)
+
+One upload, **two complete arcs**. The title promises only the first; the second opens on a fresh tableau the moment the first closes.
+
+#### The first 3 seconds — micro-beat breakdown (0.25s sheet)
+
+- **0.00s — frame 1 is the entire premise as a tableau.** A strawberry-headed woman in chef's whites and toque stands center-frame, hand on hip, smiling straight at camera. Flanking her, hanging from meat hooks, are **two raw tomahawk steaks nearly as tall as she is**. In front of her: a stockpot on a lit burner. Behind her: a stadium arena packed with fruit-people spectators, spotlights, national flags, a jumbotron showing her own image, and a trophy banner under her station. Character, profession, arena, stakes (a competition, a trophy), and the instrument of the plot (the giant meat) — all in the first frame, all at maximum size.
+- **0.25s — she is already moving.** She turns, knife in hand. There is no neutral stance, no fade-in, no establishing pan to wait through; the held pose of frame 1 breaks into action within one frame-step.
+- **0.50s — full-body spin**, knife describing a motion-blur arc around her. Virtuosity, not just activity.
+- **0.75s — crossed-knife pose**, facing camera: a punctuation mark, half a second of readable silhouette.
+- **1.0–1.75s — she flourishes the knife, points it at the hanging steak, and starts slicing.** Slices begin to fall from the giant steak. The action now has a target and a visible effect.
+- **2.0–2.75s — the impossible payoff.** The steak is diced *in mid-air* into a spiral ring of meat cubes orbiting her head like a halo; final frame of the sheet: she poses triumphant, knife raised, cubes still circling. In under three seconds the video has gone tableau → skill → superhuman feat → held triumph pose the eye can rest on.
+
+#### Arc 1 — the showdown (~0–83s)
+
+- **0–8s** — the strawberry chef's full routine (above, extended): the diced meat arcs into the pot, chillies fly, a pan bursts into flame, and she presents a finished roasted dish to a cheering crowd.
+- **~8–14s — the rivals, and the fall.** Cut to a rival contestant — an orange-headed chef holding a small platter, mouth open in shock. Then the actual protagonist: an **apple-headed chef**, face full of worry in close-up. The cucumber-headed **Chief Judge** (tuxedo, throne-like chair, nameplate) snarls — and the first spoken line of the video lands (~14s): *"…the competition immediately! He is disqualified!"*
+- **~16–25s — the plea.** The apple chef's wife — a banana-headed woman in a gold evening gown and diamonds — is at the judge's desk, **holding the judge's hand in both of hers**, begging: *"Please forgive my husband! Please give him one more chance!"* Her worried close-up gets its own beat. The stake is a marriage, worn on her face and her jewellery, not stated as a rule.
+- **~25–32s — the pardon.** The judge relents, out loud: *"Security guards! Release Apple! Give him one more chance!"* (Apple had evidently been seized/removed — the pardon is a physical release, not a paperwork change.) The wife: *"Thank you for giving my husband one more chance."* The judge, seating her: *"You're welcome. Please have a seat."*
+- **~32–47s — the second chance, cooked in public.** Close-up of a beef stew simmering. The apple chef chopping onions, tossing a pan with total concentration. The judge lifts a spoon, tastes, eyes closed — then a beat of pure punctuation: the judge frowning in thought with a **cartoon "?" floating over his head**. Suspense is held on a face, not on a procedure.
+- **~50s (flashback insert) — the stake, re-taught.** A soft-focus, dreamy insert: the banana wife holding their baby. Mid-episode, the video re-states *why* she begged — there is a family inside this contest — in a single wordless image.
+- **~53–80s — the verdict and the win.** The judges' panel laughing and applauding; the apple chef standing before the desk; the line lands: *"This is absolutely delicious!"* Then the payoff image: **the wife in the apple chef's arms under falling confetti**, both beaming. Arc complete: disgraced → pleaded for → pardoned → cooked → vindicated → embraced.
+
+#### Arc 2 — the jet, the sea, and the golden egg (~84–162s)
+
+A new pairing from the same fruit-name economy: Banana is now the *husband*, Apple the *wife*. No continuity is owed or claimed; the new arc opens on its own tableau.
+
+- **~84–90s — the betrayal.** A private jet door stands open over the ocean at altitude. The banana husband embraces his apple wife (red dress, pearls) *in the open doorway* — and she goes over. Next image: the wife **underwater, sinking, dress billowing, terrified**.
+- **~93–114s — cross-cut: his pleasure, her peril.** Inside the jet, the husband chats up the watermelon-headed flight attendant; champagne on the table; hands held; the line *"Darling, I love you."* Intercut: the wife breaking the ocean surface, gasping, reaching toward camera. Every cut is therefore/but: he toasts *while* she drowns.
+- **~114–128s — the lie, performed.** A police station. The husband, face arranged in grief, reports to two officers: *"Police! My wife drowned in the sea. Please help me!"* — and the scene contains its own recap: a **thought-bubble above his head replays the jet-door fall as a picture**, so a viewer who joined late, or forgot, is re-taught the crime inside the lie.
+- **~128–136s — the fraud, confessed in plain words.** An insurance office (sign mirrored, but the scene needs no reading): *"Sir, my wife drowned in the sea. This is her insurance policy. I want to file an insurance claim."* He walks out of the building **grinning, carrying a black bag**, and alone he says it outright: *"Yes! I am finally covered!"* No deduction is asked of the viewer at any point; the villain narrates his own crime.
+- **~135–150s — the reversal.** In the sea, the wife comes face to face with a **golden crocodile**, jaws open — terror — and then the turn: the crocodile *saves* her. Her line: *"Thanks for saving me."* On a jungle beach she kneels before a **giant glowing golden egg** on the sand: *"Wow! This is…"* Meanwhile the watermelon attendant, now in a white gown, stands on shore rocks at sunset, scanning the sea — the new girlfriend, waiting.
+- **~156–162s — the closing grin.** Final beat: the banana husband at the lagoon, turning to camera with a **sly, evil grin**. He believes he has won: wife dead, insurance paid, girlfriend waiting. The viewer knows the wife is alive and has just found a fortune. The episode ends on dramatic irony you can read off one face.
+
+## Liftable forms
+
+1. **TITLE AS FULL SPOILER.** The post text gives the premise *and both endings* before frame 1 ("Split Into Two — Apple Gets True Love — Papaya Gets Rich"). This is a legibility device, not a leak: it converts the viewer's job from *figuring out what is happening* to *watching it happen*, relocates suspense from outcome to process and cost, and makes the title a contract the episode visibly keeps. The one unspoiled beat (Papaya's collapse) becomes the real turn precisely because everything else was promised. *Transplants to: every WuBu show's post copy and episode card — spoil the want and the payoff, withhold only the cost.*
+2. **THE BAM TABLEAU.** Frame 1 = hero in a held pose + the instruments of the plot at oversized scale (steaks as tall as the chef) + arena + stakes object (trophy banner), motion inside 0.25s, impossible escalation *inside the first shot*, ending on a held triumph pose. The opening shot is not an introduction to the story; it is the story's poster, animated. *Transplants to: the FIRST-3 design block of every show — replace "first frame / first motion" with one composed tableau that contains character, want-instrument, and stakes.*
+3. **TWO-BUTTON WANT.** The protagonist's desire is staged as a spoken binary choice in the first 10 seconds — two buttons, two words ("true love" / "rich"), one per character — and the episode is simply both buttons paying out in parallel. A want that fits in two words cannot be misunderstood, and every later beat is scored against the declaration. *Transplants to: CLAIM WINDOW and ONE SHORT especially — see Banked form idea.*
+4. **ONE PICTURE PER BEAT.** Every story beat is a single image readable off a paused thumbnail: two heads on one body; two hospital beds; cash raining; a wedding dress; a pregnancy test; an oxygen mask; a woman underwater; a man leaving an office with a bag, grinning; a glowing golden egg. Props are literal and oversized; nothing is signified by a document, a tally, a credential, or a line of text on a wall. *Transplants to: script-stage gate — if a beat can't be drawn as one thumbnail, it isn't a beat yet.*
+5. **FACE PUNCTUATION.** Every beat closes on a dedicated reaction close-up at poster size — worried, snarling, pleading, the judge's cartoon "?", the villain's closing grin. Emotion is never inferred from events; it is *shown on a face* after each event, which also tells the viewer the beat has landed and how to feel about i
+...[truncated 8941 chars]
