@@ -9,3 +9,10 @@ Volley 1 (2026-12-14 ~23:0x EST), panel refs from lyric board:
 Refusals cluster on the crudest quoted lines. Per house
 method: refused scenes restage fresh (cover/montage or
 reworded vehicle) on user direction; landed takes kept.
+
+CANCELLED 2026-12-14 23:01 EST by user: "you are canceled
+not making this likeness must be followed." Build stopped.
+Theo likeness = trend-watch/study, never house casting
+(SLOPVAULT hard flag) — reaffirmed. Landed takes stay in
+the record as refused-direction evidence; nothing ships,
+nothing posts.
