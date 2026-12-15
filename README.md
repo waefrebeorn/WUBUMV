@@ -6,7 +6,9 @@ finished song into a finished music video with taste —
 method, prompt craft, character vault, research corpus,
 tools, and the full paper trail of 34 productions.
 
-**New here? Read `ONBOARDING.md` first.** It has the read
+**Point your agent at this repo and give it a song.**
+`START_HERE.md` has the paste, the step-by-step job, and the
+templates. **New here yourself? Read `ONBOARDING.md` first.** It has the read
 order and the standing laws. The one law to know before
 anything else: **bland is the failure mode.** A guy staring
 at the screen talking is not a music video. Every scene is a
@@ -18,7 +20,9 @@ playbook (§4, §12) and `research/prompt-craft/PROMPT_CRAFT.md`.
 
 ## The doors
 
-- `ONBOARDING.md` — read order + standing laws. Start here.
+- `START_HERE.md` — the walkthrough: paste, job steps, templates.
+- `ONBOARDING.md` — read order + standing laws.
+- `templates/` — spirit brief, production bible, identity canon, scene plan.
 - `MIND_PALACE.md` — the repo as a building; the map.
 - `THE_WUBU_MV_PLAYBOOK.md` — the complete method.
 - `research/prompt-craft/PROMPT_CRAFT.md` — prompting

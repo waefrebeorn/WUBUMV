@@ -9,6 +9,8 @@ indexes. Totals: **12,316 files**, text and code only. The map is
 | File | What it is |
 | --- | --- |
 | `README.md` | The front door |
+| `START_HERE.md` | Point-your-agent walkthrough: paste, job steps, templates |
+| `templates/` | Spirit brief, production bible, identity canon, scene plan |
 | `HISTORY.md` | Eras: production, research, the bootleg — what the old work is |
 | `ONBOARDING.md` | Onboarding: read order + standing laws |
 | `MIND_PALACE.md` | The repo as a building |

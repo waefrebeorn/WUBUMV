@@ -161,6 +161,7 @@ through.
 | Poses, events, shared cast | `studio/` |
 | Pipeline skills | `skills/` |
 | How the repo itself runs | `docs/` |
+| Start a production | `START_HERE.md` + `templates/` |
 | Onboarding | `ONBOARDING.md` |
 | The eras / what old work is | `HISTORY.md` |
 | Project assets + HF pointers | `projects/ASSETS.md` |
