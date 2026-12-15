@@ -1,35 +1,45 @@
-# WUBUMV — the music room
+# WUBUMV — the Slop Cannon bootleg
 
-Everything music video and music for the WuBuTV network. The home for all
-remade tools for working with music files — to create a music video, or to
-create music. Anything that has to do with an audio file in the music sense
-lives here.
+The music room of the ~ WuBu ~ network, and the local
+replacement for Slopcannon: everything needed to turn a
+finished song into a finished music video with taste —
+method, prompt craft, character vault, research corpus,
+tools, and the full paper trail of 34 productions.
 
-## What lives here (moving in)
+**New here? Read `ONBOARDING.md` first.** It has the read
+order and the standing laws. The one law to know before
+anything else: **bland is the failure mode.** A guy staring
+at the screen talking is not a music video. Every scene is a
+named event, the lead's face is on screen no more than about
+half the runtime, non-singing slots get visual forms, frame 0
+is the peak image, and nobody looks into the lens unless the
+shot asks for it. The craft for all of that is in the
+playbook (§4, §12) and `research/prompt-craft/PROMPT_CRAFT.md`.
 
-- **Slopcannon** — the MV pipeline (Suno intake → timed scene plan → volleys → QC → assembly)
-- **Kinetic type** — post-rendered lyric graphics
-- **Lyrics extraction on CPU** — faster-whisper config, Demucs / RMS-VAD hybrid, forced alignment
-- **Tempo + grid measurement** — spectral-flux onset envelope, autocorrelation, phase search
-- **Detection research** — motion gates (TSM / M6), beat tracking, sync measurement
-- **C11 beat tracker** — SLERM rebuild of the madmom / BeatNet beat path (in progress)
-- **Blender impact frames** — content-aware impact-frame designs
+## The doors
+
+- `ONBOARDING.md` — read order + standing laws. Start here.
+- `MIND_PALACE.md` — the repo as a building; the map.
+- `THE_WUBU_MV_PLAYBOOK.md` — the complete method.
+- `research/prompt-craft/PROMPT_CRAFT.md` — prompting
+  workflows and the taste dynamic (how to be a better
+  Slopcannon, not how to run theirs).
+- `SLOPVAULT/` — the Slopcannon-world character vault,
+  tiered by viral evidence; who to cast for crossovers.
+- `WUBU3D_BRAINROT_SLATE.md` — stories in the audience's
+  register: simple Roblox/brainrot surface, nuance buried.
+- `research/AGGREGATE_LEARNING_SYNTHESIS.md` — what 664
+  studied sources taught, distilled.
+- `projects/` — MV-1…MV-34 dossiers and paper trails.
 
 ## Rules
 
-- Code and text only — no audio files, no video files, no Suno tracks.
-  Those stay on the user machines / the HF media dataset.
-- One 16:9 master only per MV; the song is the tempo gospel.
-- SLERM: everything here is rebuilt from scratch, not forked.
-
-## What stays in wubutv-network (for now)
-
-The MV project histories (MV-2…MV-14 ledgers, plans, QC) and the episode
-factory. They move only once the live pipeline is quiet, so nothing breaks
-mid-build.
-## Learn the system
-
-Start at [`docs/README.md`](docs/README.md) — architecture, getting-started,
-operations runbooks, the failures-and-fixes ledger, and live MV state.
-Reflexion tooling lives in `tools/selfimprove/`.
-
+- Text and code only — no audio, no video, no Suno tracks.
+  Media lives in the HF dataset
+  `WaefreBeorn/wubutv-network-media` and on the workstations.
+- One 16:9 master per MV; the song is the tempo gospel.
+- Never pay. Free and local only.
+- SLERM: rebuilt from scratch, not forked; reuse the user's
+  own modules where they exist.
+- Finished work is pushed the moment it lands and verified
+  on the remote. Work on one machine is work nobody can see.
