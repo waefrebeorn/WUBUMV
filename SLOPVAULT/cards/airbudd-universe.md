@@ -1,9 +1,15 @@
 # Tier 1 — The AirBudd Universe (AirBudd Dwyer, 16 characters)
 
 The most prolific character-maker in the catalog after Cube,
-and the maker whose work already travels (the Theo wave's
-"Reverse Inception", the Ironic/SexyBack case studies, Hank
-Hill remakes). His universe has a card set, a host, a fan
+and the maker whose work already travels: **2.5M views on X
+across 17 videos (#8 of 210 AI-music artists, aimv.gg)** —
+Hank-Mother 760K, Peter Griffin Juicy 550K, Hank Money
+Bedrock, Bobby Yeat cover 14K. Sloptoberfest #4 artist (22
+films). Honest read: the viral carriers are licensed-cartoon
+covers (Hank, Peter, Bobby); Emiry and Wasian Emily ride
+those videos as supporting cast, which is how they got seen.
+Plus the Theo wave's "Reverse Inception" and the
+Ironic/SexyBack case studies. His universe has a card set, a host, a fan
 favorite, and a mythology. All open-remix with attribution.
 
 ## AirBuddDwyer (v4) — the host

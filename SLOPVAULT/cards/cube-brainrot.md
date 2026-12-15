@@ -1,4 +1,4 @@
-# Tier 1/2 — Cube's Stable (28 characters, the catalog's biggest)
+# Tier S/2 — Cube's Stable (28 characters, the catalog's biggest)
 
 Cube (@cube__lol) is importing the Italian-brainrot canon
 into Character Lab with full sheets, and writing originals
@@ -6,7 +6,7 @@ beside them. For WuBu's brainrot slate this is the single
 most useful stable in the vault: the champions our audience
 already knows, with castable canon.
 
-## The brainrot champions (Tier 1)
+## The brainrot champions (Tier S — viral evidence)
 
 - **Tung Tung Tung Sahur** (v3) — tall wooden log, wide-eyed
   smile, baseball bat, knocks at the pre-dawn hour. Deep
@@ -51,9 +51,13 @@ already knows, with castable canon.
 
 ## Social evidence (checked 2026-12-14)
 
-Cube's own footprint is workshop-deep rather than viral:
-28 sheets, versions to v4, the brainrot roster completed
-before anyone else bothered. The champions' virality is the
-genre's (hundreds of millions of views across TikTok/YouTube
-for Tung Tung alone; Fortnite skin; Roblox's biggest game).
-Cube is the person who made that folklore castable.
+The champions are Tier S by the numbers: Ballerina
+Cappuccina ~73.6M estimated views (most-viewed in the genre;
+debut 19.5M in three weeks, 45.3M cited), Tralalero Tralala
+first video 7M views / 17M in three months, Tung Tung
+hundreds of millions across TikTok/YouTube; both Tung Tung
+and Ballerina became Fortnite skins (Apr 2026); genre
+engagement rate above 25% (academic TikTok sample, 300
+videos). Cube's own footprint is workshop-deep: 28 sheets,
+the roster completed before anyone else bothered. Cube is
+the person who made that folklore castable.

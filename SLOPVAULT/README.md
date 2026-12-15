@@ -8,41 +8,53 @@ character — or a Slopcannon character walks into a WuBu show —
 it casts from here, with the creator credited and the
 character's canon intact.
 
-## What is actually popular (the honest headline)
+## What is actually popular (viral evidence only)
 
-Slop TV's own character catalog is brand new. Its #1
-"popular" character (The Eugene) has 1 film, 1 follower, 5
-views; 55 of the 60 listed characters have zero of
-everything. **On-platform popularity does not exist yet. The
-gravity is off-platform** — on X and TikTok — and that is
-where this vault measures it:
+Site statistics are noise (user ruling, 2026-12-14) and are
+not used anywhere in this vault. Tiers come from viral
+social evidence — X, TikTok, press — checked by character
+name across all 114 published characters (every catalog page
+scraped). The good ones:
 
-- **Tier S — the viral engine: the Theo family.** The
-  "Smooth Off / It's Over" Theo Von meme wave is the biggest
-  thing in the Cannon world right now by orders of magnitude:
-  Theo reacted on his own podcast (Dec 3), the reaction clip
-  did 12.7M views, his own cut 2.46M impressions, the coal-mine
-  video 2.7–3M+, the TikTok audio trend ran for weeks, tracks
-  charted on Spotify/iTunes, Dexerto and Know Your Meme wrote
-  it up. Six Theo variants sit in the catalog. **Likeness
-  flag: a real, living person who has publicly said "this is
-  not me."** Trend-watch and study; do not cast as house
-  characters. See `cards/theo-family.md`.
-- **Tier 1 — the original mascots.** The Cannon Boyz (Nikita
-  Boar, Lil Wig, WigPig, Wiglet), the AirBudd universe
-  (AirBuddDwyer, Emiry, Chinese Bone), Kirk Sahur, and Cube's
-  Italian-brainrot champions (Tralalero, Tung Tung, Patapim,
-  Chimpanzini, Espressona, Ballerina). Original or
-  meme-native, open-remix with attribution, built to be cast.
-  These are the crossover bench.
-- **Tier 2 — working artists and invested canon.** Real
-  catalogs and deep sheets, small audiences: Nurse Red Eye,
-  Dan, the Stoin band, Silas Vale, Cube's originals (Nigel
-  Batt, Kiwilo, Derek Mercer, Jean Phil), Dz Diaz's Raven
-  Sparrow universe (iterated to v7), insatiable goods' cast.
-- **Tier 3 — catalogued, no signal yet.** In the index, not
-  carded. Any of them can jump tiers the week a video pops;
-  the trend check is how we notice.
+- **Tier S — tens of millions.** Two borrowed-gravity
+  families. (1) **Cube's brainrot champions**: Ballerina
+  Cappuccina (~73.6M estimated views, the genre's most
+  viewed; debut 19.5M in three weeks), Tralalero Tralala
+  (first video 7M, 17M in three months), Tung Tung Tung
+  Sahur (hundreds of millions across TikTok/YouTube, Fortnite
+  skin), Brr Brr Patapim, Chimpanzini Bananini, Espressona
+  Signora. Engagement rate above 25% in the academic sample.
+  Folklore, castable via Cube's sheets. (2) **The Theo
+  family**: six variants riding the Smooth Off wave (12.7M
+  reaction clip, podcast segment, TikTok audio trend,
+  charting tracks). **Likeness flag** — trend-watch, never
+  cast. See `cards/theo-family.md`, `cards/cube-brainrot.md`.
+- **Tier 1 — proven viral in-scene.** The AirBudd universe
+  (2.5M X views across 17 videos; Hank-Mother 760K, Peter
+  Griffin Juicy 550K — the carriers are licensed-cartoon
+  covers, Emiry/Wasian Emily ride them as supporting cast);
+  the Cannon Boyz via Roll1er (278K views / 14 videos, top
+  track 41K) and bone's gravity (67K followers, top post
+  150K); Kirk Sahur and Jensen Huang-Kim (likeness flags,
+  meme/merch evidence). Original mascots, open-remix with
+  attribution — **the crossover bench**.
+- **Tier 2 — real but small.** Working artists with catalogs
+  and small audiences: Nurse Red Eye, Dan, Stoin, Silas
+  Vale, Von Petty, Thommy Smoove, The Eugene, Gustav, Cube's
+  originals (Nigel Batt, Kiwilo, Derek Mercer, Jean Phil),
+  insatiable goods' cast. No viral spike found; castable on
+  craft.
+- **Tier 3 — no viral footprint found** (68 characters,
+  checked by name 2026-12-14). In the index, not carded.
+  Any of them jumps tiers the week a video pops; the trend
+  check is how we notice.
+
+Makers whose gravity exceeds their catalog characters:
+**Emily Youcis** (60K followers; Will Stancil Show 1.4M
+views twice; Someone To Watch Over Me 191K; Jensen rap
+80K) and **jtevesobs** (Golden Cannon winner, Sloptoberfest
+$25K). Their characters are not in the catalog — watch the
+makers, not just the roster.
 
 Full census: `INDEX.md` (114 characters) + `catalog.json`.
 

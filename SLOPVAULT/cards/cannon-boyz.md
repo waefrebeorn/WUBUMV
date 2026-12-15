@@ -55,10 +55,15 @@ fangs/pale skin/cape always.
 
 ## Social evidence (checked 2026-12-14)
 
-No single viral spike found for the Boyz themselves — their
-gravity is *infrastructure*: trading cards (AirBudd 17b,
-Emiry 23a), a song catalog, sheets iterated to v2, and the
-whole catalog's mascot layer. They are what the Cannon world
-looks like when it is not borrowing Theo's face. That is
-exactly why they are the crossover bench: durable, original,
-castable tomorrow.
+Real but modest numbers: Roll1er's Cannon Boyz catalog is
+**278K views across 14 videos on X (#35 of 210 artists)** —
+top tracks Muse-lyrics video 41K, Ima Slop Man 40K, Dap Me
+Up 20K, Called Yo Bluff 17K (aimv.gg, checked 2026-12-14).
+bone's own gravity backs them (67.2K followers, median 3.6K
+views/post, top post 150K; "wiglet ripped on this one"
+in their comments). No single viral spike — their gravity
+is *infrastructure*: trading cards (AirBudd 17b, Emiry 23a),
+a song catalog, the catalog's mascot layer. They are what
+the Cannon world looks like when it is not borrowing Theo's
+face. That is exactly why they are the crossover bench:
+durable, original, castable tomorrow.
