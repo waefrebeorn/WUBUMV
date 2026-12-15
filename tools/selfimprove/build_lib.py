@@ -47,6 +47,19 @@ NIGHT = ("Night by the same window, cool blue moonlight as key light, warm yello
  "He is already singing mid-word on the very first frame, mouth wide open, jaw "
  "dropped, teeth showing, no silent establishing beat. ")
 
+# Per-project look blocks: point MV_LOOKS_JSON at a {name: look_block} file and
+# make_prompt(block="<name>") uses it. MV-36 keeps porch/night; MV-37 ships
+# era_red (baroque) / era_blue (modern) in its own work/looks37.json.
+LOOKS = {"porch": PORCH, "night": NIGHT}
+_LOOKS_PATH = os.environ.get("MV_LOOKS_JSON")
+if _LOOKS_PATH and pathlib.Path(_LOOKS_PATH).exists():
+    try:
+        # a look may be a plain block string, or a dict {block, tail_patch, persona, style}
+        LOOKS.update({k: v for k, v in json.loads(pathlib.Path(_LOOKS_PATH).read_text()).items()
+                      if isinstance(v, (str, dict))})
+    except Exception as exc:            # never break a build on a malformed look file
+        print(f"WARN: MV_LOOKS_JSON ignored ({exc})")
+
 # token -> prescribed variable change (do NOT blind-reroll these)
 STUBBORN = {
  "stool": "ASR hears 'stew' (4x). Bank-search first (s13_stool sang it exact); respell spoken copy 'stool'->'stool.' with beat, or FFME fragment.",
@@ -56,18 +69,38 @@ STUBBORN = {
  "seth": "ASR once returned Japanese. Keep 'Seth' phrase-initial in a short clause; merged-phrase delivery worked (p04).",
 }
 
+def _tail(patch):
+    out = TAIL
+    for a, b in (patch or {}).items():
+        out = out.replace(a, b)
+    return out
+
+
+def _look(block):
+    """A look entry is either a block string, or a dict with:
+       block       — the staging/look text
+       tail_patch  — {old: new} fixes applied to TAIL (contradictions like wig vs 'no hat')
+       persona     — the subject phrase used mid-prompt (default 'Cleveland (S1)')
+    """
+    e = LOOKS.get(block, PORCH)
+    if isinstance(e, dict):
+        return (e.get("block", PORCH), dict(e.get("tail_patch") or {}),
+                e.get("persona", "Cleveland (S1)"), e.get("style", LOOK))
+    return e, {}, "Cleveland (S1)", LOOK
+
+
 def make_prompt(line, block="porch", fin="4.4", staging="", accent=None):
-    blk = PORCH if block == "porch" else NIGHT
+    blk, patch, persona, style = _look(block)
     if accent is None:
         accent = ("a warm male voice in a thick Southern American accent, drawling vowels")
     def build(stg, acc, leg):
-        return (LOOK + blk + leg +
+        return (style + blk + leg +
          f"He sings at a relaxed natural pace, finishing by {fin} seconds, then holds a "
          f"relaxed pose with lips closed. From 0.0 to {fin} seconds he sings clearly and "
-         f"articulately, mouth opening and closing on the words '{line}' Cleveland (S1), "
+         f"articulately, mouth opening and closing on the words '{line}' {persona}, "
          f"{acc}, grips a stage microphone in his right hand at chest height, clear of "
          f"his lips, and sings exactly these words and no others: "
-         f"<d>[English] {line}</d>" + TAIL + ((" Staging: " + stg) if stg else ""))
+         f"<d>[English] {line}</d>" + _tail(patch) + ((" Staging: " + stg) if stg else ""))
     p = build(staging, accent, LEG)
     if len(p) > CAP: p = build("", accent, LEG)                 # drop staging first
     if len(p) > CAP: p = build("", "a warm Southern-drawl male voice", LEG)  # shorten accent
