@@ -352,29 +352,141 @@ contract; a failure is fixed at the earliest stage that
 owns it (plate, not clip; prompt text, not paint; warp path,
 not offset).
 
-## Sources (checked 2026-12-14)
+## 8. Taste — the harness dynamic (how to BE a better Slopcannon)
+
+Technique keeps a face. Taste is why anyone watches. A
+music-video harness is a prompting engine with taste given
+to it in advance, and the taste lives in specific prompt
+surfaces. These are the surfaces, from the best published
+evidence (Donald's brief, the Claudia making-ofs, the
+official Slopcannon skill and Director's Wiki):
+
+- **The spirit paragraph.** Donald Jewkes's one prompt
+  (~1,700 words, 3.9M views) is mostly taste steering, and
+  Neel Nanda's skill keeps its spirit verbatim, pasted into
+  every creative subagent's brief. Steal the structure:
+  "think and feel very deeply about what is the best way to
+  visually represent all of the lyrics on screen. You do not
+  need to anchor to the current style... push the aesthetics
+  in any direction you want and consider what is part of the
+  modern zeitgeist... I don't want you to produce something
+  that is GPT slop. Instead, I'd be more impressed if you
+  come up with a coherent style that works well with the
+  image gen models available." Taste instruction = permission
+  to invent + a coherence demand + a named enemy.
+- **Negative taste is sharper than positive taste.** "I
+  wouldn't fit too heavily to Pixar. I think it's kind of
+  slop." One named anti-reference steers harder than ten
+  adjectives. Every harness needs its anti-list: no Pixar
+  gloss, no "8K masterpiece" tokens, no generic stock
+  beauty, no literal lyric illustration when a metaphor is
+  available. The style block locks lens, light source,
+  palette, grain, camera move — and bans the slop tokens.
+- **Hook first, hook fast.** "We need a very strong,
+  compelling visual hook that gets people excited and
+  appreciates the work really quickly." The first scene is
+  reviewed alone before anything else generates (official
+  skill: generate scene 1 only, review identity/motion/mouth
+  timing, then volley). Taste is sequenced: prove the look
+  on one scene, then spend.
+- **Think like a regular music video.** Donald again:
+  inserts done independently that don't have the characters
+  in them; characters doing something else entirely; straight
+  assets inserted in an internet-brutalism style. The
+  performance/insert/cutaway ratio is a taste decision made
+  in the scene plan, not discovered in the edit. Face budget
+  (under ~40%) is the same decision wearing a sync hat.
+- **The production bible is where taste is stored.** Per the
+  official skill: visual language, identity lock per
+  character, who sings what (fixed singer-to-speaker map),
+  continuity anchors, **forbidden drift** (text, logos,
+  motifs), beginning, climax, final image. Each scene gets
+  its own **story job** and restates the identity locks
+  inside it. Scene boundaries between phrases, 5–15 s, never
+  cut through a word; fast 1–3 s cuts are shots inside a
+  scene. Exact local onset cueing for visible singing
+  ("At 00:02.180, LEAD (S1) sings, [English]Exact lyric") and
+  explicit mouth-closed assignments for everyone else.
+- **Lyric-to-image representation is the core taste act.**
+  For each line: literal, metaphor, counterpoint, or insert?
+  The best videos represent lyrics, they don't illustrate
+  them. Research banks feed this (BLISS: six research agents
+  built meme banks graded by how fast they land, a pun map,
+  sound banks) — taste at scale is a graded bank of options
+  plus a director picking. Grade references by landing speed.
+- **Energy follows song structure.** Scene plan against the
+  song: verse restraint, chorus release, bridge world-change,
+  final image that re-reads the first. The Producer plans a
+  complete story against the song before any generation;
+  our harness does the same on the beat grid.
+- **Reference discipline is taste.** One reusable pool of
+  named references, max ~3 per scene; stateful variants
+  (dirtier costume, later-story appearance) instead of new
+  characters. Change one variable per cut — angle or
+  distance or lighting, never all three; that is where faces
+  drift and where taste leaks.
+- **Selection is the last taste surface.** Discard rate,
+  plate checklist, closure check, drift check. A harness
+  with taste throws away more than it keeps and can say why
+  in one line per reject.
+- **Zeitgeist check.** "Consider what is part of the modern
+  zeitgeist... what would perform well on Twitter as far as
+  an aesthetic." Before locking a look: what is the current
+  visual language of the feed, and are we quoting it,
+  answering it, or ignoring it on purpose? All three are
+  valid; drifting into last year's default is not.
+
+Our taste dynamic, assembled: spirit paragraph + anti-list
+in every creative brief; production bible with forbidden
+drift and final image; per-scene story jobs on the beat
+grid; lyric representation chosen per line from a graded
+bank; hook scene proven before the volley; one variable per
+cut; selection with named reasons. That is the prompting
+harness. The models underneath are replaceable.
+
+## Sources — audited 2026-12-14
+
+Kept sources are primary making-ofs, official docs, dated
+2026 practitioner guides, or real repos. SEO content-farm
+guides found in the first sweep (yiha.ai, domer.io,
+artaimis.com, koox.ai, aicreatoru.com,
+aimusicvideogenerators.com) were dropped as citations;
+claims that only they carried were either corroborated by
+a kept source or removed.
 
 - Claudia consistency wiki + character page + BLISS making-of
-  (claudiagallery.vip, claudia.media, claudia.family) — canon
-  text, two lengths, constants table, plate fixes, first-frame
-  motion prompt.
-- bricaud.github.io slopcore essay — genre workflow, six steps.
-- Pure Wave Productions character-consistency guide — five-panel
-  sheet, write the scene not the person, last-frame chaining.
-- AI Video Field Guide (ai-video-guide.vercel.app) — cite-with-
-  purpose references, 8-panel storyboard method, 6-element prompt.
-- WunderNode character-sheet workflow — panel jobs, neck-crop
-  outfit panels, grey discipline.
-- asktenured lip-sync playbook — DTW warp, drift measurements,
-  quoted-words method, frozen-vocal-latent LTX workflow.
-- AI Creator U lip-sync method — ≤8s takes, closure checks,
-  40% face budget. aimusicvideogenerators sync guide — beat
-  maps, sample-accurate setup.
-- ComfyUI character-gen / face-id skills (GitHub) + anima
-  identity-preservation guide — adapter ladder, weights, LoRA
-  parameters, licence flags.
-- Img2img denoise guides (artaimis, sameralqaisi, koox, Forge)
-  — bands, 0.4 refinement, steps×denoise rule, lock stack,
-  preserve contract.
-- Yiha / Domer motion-prompt guides — invariants architecture,
-  camera vectors, six-part cinematic prompt, edge trimming.
+  (claudiagallery.vip, claudia.media, claudia.family; films
+  Sep–Nov 2026) — PRIMARY. Canon text, two lengths, constants
+  table, plate fixes, first-frame motion prompt.
+- Donald Jewkes's full brief (Sep 23 2026, via aimv.gg recipe
+  + prompts.fractalaccelerator.com) — PRIMARY. Taste steering.
+- Neel Nanda, making-research-music-videos skill (GitHub,
+  Oct 2026) — spirit paragraph practice, brief template.
+- Official Slopcannon skill (slop.cc/.well-known/skills) +
+  Director's Wiki shot-list page (updated Sep 30 2026) +
+  slop.cc FAQ — PRIMARY. Production bible, story jobs, onset
+  cueing, scene grammar.
+- bricaud.github.io slopcore essay (Oct 25 2026) — genre
+  workflow analysis.
+- Pure Wave Productions consistency guide (Dec 2026, studio
+  blog) — five-panel sheet, last-frame chaining. Practitioner,
+  SEO-shaped; claims cross-checked against Claudia wiki.
+- AI Video Field Guide (ai-video-guide.vercel.app, undated;
+  marks tested vs documented) — cite-with-purpose, storyboard
+  method. Used only where it marks its own evidence.
+- WunderNode character-sheet workflow (Oct 23 2026, product
+  blog) — panel jobs, neck-crop outfit panels.
+- asktenured lip-sync playbook (Nov 2026) — DTW warp, drift
+  measurements, quoted-words method, frozen-vocal latent.
+- ComfyUI character-gen / face-id skills (GitHub repos) +
+  anima identity-preservation guide (May 2026 evaluation) —
+  adapter ladder, weights, LoRA parameters, licence flags.
+- sameralqaisi.me img2img guide + Stable Diffusion Forge docs
+  — denoise bands, 0.4 refinement, steps×denoise rule.
+- pipes.pink SlopCannon/Flow guides (vendor, undated) —
+  identity string length, style block, one-variable rule.
+  Treated as practitioner claims, not authority.
+- In-house distills (research/lilypads/distill-20261204/):
+  BFL FLUX.2 prompting guide, Veo 3.1 prompting guide,
+  Seedance 2.5 character consistency — vendor-guide distills
+  already in the corpus.
