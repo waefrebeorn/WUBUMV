@@ -43,3 +43,18 @@ MV-37's newest master `MASTER_37_WARP.mp4` is 1280×720 / 24 fps / h264 + aac /
 187.200 s but **4486 frames against the 4492 the grid requires** (round(187.16×24)
 = 4492). Frame-count assertion at assembly (Reflexion #23) is the check that
 catches this; the delivery copy inherited the same 4486.
+
+## Per-project looks without forking the builder
+
+`build_lib` reads looks from `MV_LOOKS_JSON` — a `{name: look}` map where a look is a block
+string or `{block, persona, style, tail_patch}`. Use it when a project's cast or wardrobe
+differs from the defaults: the stock prompt hardcodes persona `Cleveland (S1)`, the
+Cleveland LOOK prefix, and the TAIL clause "No hat, no headwear, no beard" — which directly
+fights a powdered-wig costume. A `tail_patch` `{old: new}` fixes that in data (and
+`persona` / `style` swap the subject and the cel register), after which `preflight` comes
+back clean: 0 errors, 0 warnings, prompts ~2.0–2.1k chars under the 2,490 cap. Never copy
+`build_lib.py` into the project to change a word.
+
+Genuinely new project tools (a warp renderer, a tempo meter) belong in the project's
+`work/` and get named in `work/PIPELINE.md`; when one generalises, move it into the kit
+with an env override rather than keeping two copies.

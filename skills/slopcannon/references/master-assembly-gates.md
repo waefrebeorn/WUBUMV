@@ -21,6 +21,25 @@ duration is a rounding target; a clip that comes up two frames short makes the m
   ~2.4 s, compute the final shot's duration as `TOTAL - start` so the timeline closes in one
   legal shot; check the plan's `min` shot length before encoding, not after.
 
+### Forcing an exact master (do not trust the default mux)
+
+Muxing a joined stream against the song without an explicit frame contract produces a
+master that is a few frames short with a container duration that looks right — the old
+`-shortest`/duration-inherited encode gave 4,486 frames on a 4,492-frame grid while
+reporting 187.2 s, and every viewer played it happily.
+
+- End the master in ONE pass with the count named: `-fps_mode cfr -r <fps> -frames:v N`
+on the video and `-af <audio-chain>,apad -t <N/fps>` on the output. `cfr` duplicates/drops
+to exactly the requested rate, `-frames:v` stops the video stream after N frames, and the
+output `-t` ends both streams at the same instant. `apad` guarantees the audio can reach
+that instant instead of truncating the mux.
+- Probe the JOINED file before spending the master encode and assert `frames == N`.
+`nb_frames` is frequently absent from `concat -c copy` output, so fall back to
+`-select_streams v:0 -count_packets -show_entries stream=nb_read_packets`.
+- Gate the finished master on measured values, not on ffmpeg's exit code: `frames == N`,
+`|video_duration - audio_duration| < 0.05`, `start_time == 0`, audio `codec_name == aac`.
+Print them — a passing silence is indistinguishable from a skipped check.
+
 ## Subtitles
 
 - The builder runs ffmpeg with `cwd=<project>/work`, so a relative `--ass` resolves to
@@ -40,7 +59,18 @@ constant-velocity pan/crop drift, no added grain. Faking motion in the encode to
 gate green is cheating the gate, not fixing the take, and it reads as wandering framing
 on playback. Freeze events are fixed at the source, in this order:
 
-1. **Map events to slots/takes.** Run freezedetect on the master, map each event time to
+0. **Look for `tpad=stop_mode=clone` before anything else.** A per-slot conform that
+   pads a slot longer than its take with a cloned tail manufactures frozen picture: the
+   frozen seconds equal `sum(slot_duration - take_available)` to within a frame. Compute
+   that deficit from the plan BEFORE encoding — a plan where the deficit is a large share
+   of the runtime (a handful of ~5 s takes stretched over 14 slots reached 60 % of the
+   song) cannot be rescued in the encode. Re-cut so each slot is covered by its own line's
+   take and trim into the slot instead of padding it.
+1. **Count coverable lines before planning the cut.** A lyric line is coverable only when
+   some take of that line is at least as long as its lyric window; anything shorter will be
+   padded and frozen. If the bank covers a minority of lines, the next step is generation,
+   not assembly — say that plainly instead of shipping a stills-with-holds master.
+2. **Map events to slots/takes.** Run freezedetect on the master, map each event time to
    its scene/take, and measure the same take's whole-file freeze count.
 2. **Refire with a constant-motion prompt that names BOTH motion channels separately**:
    the subject channel (continuous sway/weight-shift/head-nod/gesture change on every

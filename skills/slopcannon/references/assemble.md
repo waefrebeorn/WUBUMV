@@ -63,11 +63,20 @@ use it for captions instead of re-transcribing, and check its `dur` against the 
   the last dialogue event ends within ~1 s of the probed track duration, and rebuild the
   word times from the track itself (`faster-whisper`, `word_timestamps=True`, decoded to
   float32 at 16 kHz) rather than recycling a JSON from the previous timeline.
-- **Build the slot grid from phrase onsets, not from a division.** Boundaries come from the
-  line starts in the timing JSON, so every cut lands where a phrase begins; spans longer
-  than the source takes (5 s) are split into equal sub-slots, never stretched. A fixed
+- **Build the slot grid from vocal pauses, not from a division and not from line starts.**
+  Boundaries come from the timing JSON, so every cut lands where a phrase begins; spans
+  longer than the source takes (5 s) are split into sub-slots, never stretched. A fixed
   `song_duration / n` grid cuts mid-phrase and reads as arbitrary montage even when every
   frame is correct.
+  Line windows in a timing JSON are usually **tiled edge-to-edge** (each line's end equals
+  the next line's start), so line starts are not pauses, and a grid cut on them chops a
+  continuous phrase. Take the boundaries from the WORD times instead: cut where the gap
+  between consecutive words is ≥0.35 s, which is the same pause rule the vocal chunking
+  uses. Then assign every word to the slot containing its **onset** — a strict
+  `start ≥ t0 and end ≤ t1` filter silently drops the words straddling a boundary and
+  makes a fully covered song look partly uncovered. Emit an explicit intro slot (no lyric)
+  and a tail slot, and assert the grid sums to the probed song duration before planning a
+  single take: intro + sung pauses + tail must equal the song exactly, not approximately.
 - Add the `~ WuBu ~` corner bug in assembly.
 - One 16:9 master only unless a vertical cut is asked for. When it is, do not reframe the
   finished master: rebuild the captions at PlayRes 1080×1920 (58 px, two-line wrap, lower

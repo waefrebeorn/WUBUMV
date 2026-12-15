@@ -66,6 +66,21 @@ whose takes the plan names equals the number of synced sources before encoding.
 - Materialise a held still with `-frames:v N+2`, never `-t <seconds>`: a duration target
   is a rounding goal, so the clip can come up a frame or two short and the trim runs out of
   source at the tail (symptom: `frames=2706 expected=2708`).
+- **Encode the master frame-exact, then assert it.** On the final mux put
+  `-fps_mode cfr -r 24 -frames:v N` on the video and `-af <chain>,apad -t <N/24 with 6 decimals>`
+  on the audio: cfr duplicates/drops to exactly the requested rate, `-frames:v` stops the
+  stream after N frames, and an output `-t` ends both streams on the same instant. Then probe
+  the DELIVERED file and assert `nb_frames == N`, |video duration − audio duration| < 0.05 s,
+  `start_time 0`, audio codec `aac`. Without the cap a correct grid still lands 4–6 frames
+  short and the container duration disagrees with the song by tens of milliseconds.
+- **Probe the joined/concat file before spending the master encode.** `concat -c copy` output
+  often omits `nb_frames`, so fall back to `-count_packets -show_entries
+  stream=nb_read_packets`; a mismatch there is a slate/segment problem and re-encoding cannot
+  fix it.
+- **Deficit check before any conform:** sum each segment's `slot − (source duration − src_in)`.
+  A positive total is the frozen seconds the assembly is about to manufacture via tpad-clone;
+  a measured 113.6 s deficit produced a master with 113.33 s of freeze across 42 events. Fix
+  the plan (more takes, or a warp inside [0.50, 2.00]), not the encoder.
 
 ## ffmpeg filtergraph pitfalls (each produced a misleading error)
 

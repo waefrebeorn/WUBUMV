@@ -72,3 +72,35 @@ error; the user hears it as everything being mushy.
 State how many lines actually warped and why the rest did not (guard refusal, no matching take). A cut
 with nine warped lines and action covers over the rest is defensible; a cut that claims full sync
 without the numbers is not.
+
+## Per-word map renderer (frame-level) — when a map is built, not a c11 call
+
+The cap is [0.50, 2.00] on every instantaneous slope. Two measured facts decide whether a
+take can be warped at all, and both were learned by watching the gate refuse:
+
+- **A single slope per phrase never holds interior words.** Fitting one constant slope to
+  matched whole-line takes left interior-word errors at median 335 ms / p95 1248 ms — only
+  4 of 28 lines inside a 125 ms band. Landmarks are (take word onset → song word onset)
+  pairs; interpolate monotonically between them, never fit one ramp to a phrase.
+- **Extend past the first and last landmark at slope 1.0.** The lead-in and trail-out of a
+  take is silence: play it at real time. Extrapolating the phrase's average slope into that
+  silence produced slopes of 0.42–2.92 and failed 23 of 26 banked takes at the cap gate.
+  Silence at 1.0× is inside the cap by construction and is what the footage actually shows.
+- **The slope histogram is the blocking gate.** Print min / max / mean and the count out
+  of cap before encoding and refuse the render if the count is non-zero. A take that needs
+  more than 2× anywhere is a different take or a re-cut at a pause — never a harder warp.
+
+Render recipe (24 fps, exact frames):
+
+1. decode the take once at 24 fps to a numbered PNG sequence, scaled/padded to 1280×720;
+2. for each output frame `i`, `t_song = win0 + i/24`, map it to take time through the
+   landmark map, and take frame `round(t_take*24)` of the sequence;
+3. materialise the chosen frames as a contiguous numbered sequence (hardlink repeats) and
+   encode with `-framerate 24 -i s_%05d.png -frames:v N -fps_mode cfr -r 24`. Do NOT use
+   the concat demuxer with per-frame `duration` lines — it exits non-zero on this ffmpeg
+   build while the numbered sequence works;
+4. assert output frames == `round((win1-win0)*24)` and print the histogram again.
+
+A take whose word json is empty (0 bytes or zero words, or a 2-frame stub) is not a
+candidate: check the file is non-empty BEFORE building landmarks, or the coverage report
+reads as an empty bank instead of a dead indexer.

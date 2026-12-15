@@ -43,3 +43,47 @@ Retiming the take's own performance onto the song is the house method; repaintin
 - **Apply the map to the picture:** turn the hit/song pairs into a piecewise-linear `setpts` expression — `expr := if(lt(T,a2), b1+(T-a1)*slope, <next hold>)`, substituting `T := (PTS*TB)` — then `setpts='(expr)/TB'`, `fps=24` after it, trimmed to the hold length. Piecewise-linear keeps every hit where the song puts it while stretching only the gaps between them.
 - **Only warp a take onto words it actually sang.** A hold built by warping a take onto a line it never performed is the mouth-lie in a new costume.
 - **Report the guard as numbers:** how many holds passed, their alpha range, how many lines fell back to covers, and which ones — never "warping applied" without the verdicts.
+
+## Slot construction from word groups, never from a baked timeline file
+
+A `LYRIC_TIMELINE.json` whose windows tile edge-to-edge is not a cut unit, and it drifts
+from the aligner: measured one project at **median 1.30 s end offset** against its own FA
+word groups, with **32 of 65 windows starting more than 0.5 s before their first word**.
+Build the slot list from the word grid and then check it:
+
+- group words by their `line` field; slot = first word start → last word end;
+- assign every word by its ONSET into the slot that contains it (strict containment drops
+  words straddling a boundary — 319 words read as 309);
+- clamp each slot start to the previous slot end, or overlapping groups inflate the total;
+- merge slots under ~0.33 s into the adjacent sung slot — several 1–3 frame "lines" are
+  fragments of a neighbour;
+- frame-exact per slot: `f0 = round(t0*24)`, `f1 = round(t1*24)`, `nframes = f1-f0`, first
+  slot at 0 and last at the song duration. Rounding each slot's duration independently
+  drifted 124 slots to 4494 frames against a 4492 grid; cumulative boundaries are exact.
+
+A song is about a third silence — measured 65 sung lines = 123 s against 59 gaps = 64 s on
+a 187 s track. Gaps are legal non-sung picture: gaps ≥0.5 s get their own cover shot (count
+the shots and split any gap longer than a take, no take reused), gaps <0.5 s are absorbed
+into the neighbouring sung slot instead of papered with filler cards.
+
+## Whole-transcript assignment, one take per line
+
+Match a take to a line on its FULL transcript (`difflib` ratio over the whole word list,
+word counts within ±3) and assign one-to-one, best score first, each take and each line
+used once. Substring matching is what silently reuses one take for six lines that share a
+hook phrase, and it invents warp slopes of 17–36× while doing it. A line with no take is a
+fire, not a match.
+
+## Measure the tempo, then disambiguate the octave
+
+Onset envelope (2048/512 STFT, positive spectral flux) → autocorrelation over 0.30–1.50 s
+lags → candidate periods → score each by the F-measure of a click train against detected
+onsets. Raw choices err in both directions: raw autocorrelation read 112.4 and raw
+onset-mass read 56.2 for a song whose grid is 147.6 (period 0.4065 s) — which is
+2 × 73.8, the half-time figure a notes file had recorded. Constrain the pick to a musical
+beat period (0.35–0.90 s) and print the candidate table with your answer.
+
+Cut lock is measured, not assumed: report the share of cut points inside 2 frames of a beat
+OR a word onset, plus the median distance to each. An onset-derived plan reads ~0.2 frames
+from a word onset and ~2 from the nearest beat — word-locked is the correct result for a
+word-driven song; the beat grid is for editorial cuts between different shots.

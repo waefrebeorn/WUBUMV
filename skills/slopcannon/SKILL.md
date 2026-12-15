@@ -15,6 +15,33 @@ description: "Use when a Suno track arrives or the cannon fires."
 - Also use when only the picture is being rebuilt against an existing master (re-cut,
   re-caption, restage one scene).
 
+**Method source:** `~/wubu/repos/WUBUMV/THE_WUBU_MV_PLAYBOOK.md` is the full method, and
+`~/wubu/repos/WUBUMV/skills/` holds the manuals this engine belongs to (slopcannon,
+`video-api-mastery`, `visual-mv-forms`). Work from those two places; a route that is not in
+them is invented, and invented routes get built, shown and thrown away — which costs the
+user's trust, not just time.
+
+## Working discipline (every stage)
+
+- **Every failure gets an online check before the second attempt.** A crashed tool, a held
+  par, a silent skip, a surprising measurement — search for the mechanism first, then act on
+  what the sources say. Re-running with a guessed tweak is how invented routes get built and
+  thrown away. Write the cause and the fix into the project's `work/research_sequester.md` in
+  the same turn so the next session inherits the answer instead of re-deriving it.
+- **A silent failure is not a measurement.** A 0-byte json, a step that "succeeded" with no
+  output, a gate reporting zero events — confirm the artifact exists and is non-empty before
+  quoting any number derived from it. Coverage that reads impossibly low is usually a crashed
+  indexer, not a sparse bank; check the tool before believing the number.
+- **Before writing a script, run the churn audit** (`reflexion_tools.py timesink`, see
+  `references/timesink-toolkit.md`). If the job already exists in the toolkit, add a flag
+  there instead of a new file. A family with more than one variant is a defect to report,
+  not a workspace to choose from.
+- **Build the timeline from the word grid, and measure the pacing before the plan.** A
+  baked timeline file whose windows tile edge-to-edge is not a cut unit; slots, frame
+  boundaries, tempo and cut lock all come from measured word onsets
+  (`references/timing-a-cut-to-the-song.md`). Quote the numbers you measured — frames,
+  residuals, frozen seconds — never the ones a previous doc promised.
+
 Delivery (`references/assemble-and-gate.md`); refusals = transport (`references/loremotion-transport.md`); timing (`references/timing-a-cut-to-the-song.md`).
 
 **Sync = picture time-warp onto the song** (`references/time-warping-to-song.md`). Never ship a masked/repainted mouth (`references/audio-driven-lipsync.md`) — that is rejected, and every unsyncable span must fall back to an action cover rather than a moving mouth over silence.
@@ -46,13 +73,13 @@ reads the x264 SEI from the delivered file, not the encode command.
 
 This engine governs every MV build. Two companion skills carry the
 measured knowledge it leans on — read them where they apply:
-`~/workspace/custom-skills/video-api-mastery/SKILL.md` (measured
+`~/wubu/repos/WUBUMV/skills/video-api-mastery/SKILL.md` (measured
 behavior of the generator itself: image refs are strong conditioners,
 never frame sources; character identity is the strongest carrier;
 duration/aspect steer exactly by text; audio is always synthesized —
 before any generation call using image refs, a specific duration or
 aspect, or multiple images) and
-`~/workspace/custom-skills/visual-mv-forms/SKILL.md` (visual-first
+`~/wubu/repos/WUBUMV/skills/visual-mv-forms/SKILL.md` (visual-first
 forms beyond singing — kinetic typography, visualizers, montage,
 graphic systems, stills in motion, code-rendered graphics, countdown
 forms — for structural slots, rap/bridge sections, instrumentals, and
@@ -107,11 +134,13 @@ in — video teardown (`rea-video`), code-drawn films (`cinematic-skill`) — ar
 catalogued in `references/open-source-skills.md`, with the invocation recipe:
 absorb a proven skill, never reimplement it.
 
-MOUTH REPAINT IS THE SYNC ROUTE when sync is asked for: an i2v take's mouth
-follows the model's own audio, so prompt-and-cut cannot answer "not
-lipsynced" — regenerate the mouth from the vocal stem
-(`references/audio-driven-lipsync.md`). Still rejected: 3D previs, Blender,
-code-drawn rigs.
+NO MASKED-MOUTH REPAIR. An i2v take's mouth follows the model's own audio, so
+prompt-and-cut alone cannot make it phoneme-true — but the crop-and-paste repaint
+pass never worked and is refused in the hard stops above; do not rebuild it, rename
+it, or list it as a fallback. Sync is picture time-warp onto the song's onsets
+(`references/time-warping-to-song.md`); where no take can carry a line, cover it with
+an action shot. `references/audio-driven-lipsync.md` now holds only the rejection and
+the two genuine sync sources.
 Singing-take anatomy, the pack-outranks-the-prompt rule, and the framing drift
 that kills both identity and singing: `references/singing-takes.md`.
 
@@ -236,6 +265,14 @@ rejection into the skill before the next fire. Do not keep a rejected tool
 turn arguing for it. The user's ruling governs; the job is the output, not the
 tooling.
 
+PURGE IT EVERYWHERE IN THE SAME PASS, then prove the purge. A rejected route
+survives in the skill body, a reference file, a project handoff, a script and
+several research notes at once; cleaning only the file in front of you leaves a
+fallback the next session reads as live guidance and re-proposes. Sweep the
+skill dir, the repo and the project for the route's name, delete the recipes and
+model/checkpoint paths, tombstone the research notes (name-free), and leave
+zero hits outside the single rejection line that says the route never worked.
+
 ACCOUNT-GATED SITES: the harness's automation browser is its own
 profile and does not share the user's daily browser cookies, so "sign
 in on my Edge" never reaches it. When a site needs the user's account,
@@ -281,9 +318,15 @@ is song in and timed video out. Everything else here is WuBuTV native.
   backend does at no cost; the standing rule is never use them for this work.
 - Masked-mouth repaint in any form (crop-and-paste mouth replacement, any model), 3D previs
   renders, and code-drawn character rigs — the repaint pass never worked and was
-  ruled a hallucinated route by the user (2026-12-14). Do not rebuild it, do not
+  ruled a hallucinated route by the user. Do not rebuild it, do not
   re-propose it under a new name, and never list it as a fallback. Sanctioned sync
   is picture time-warp onto the song (`references/time-warping-to-song.md`).
+- Filling a slot by cloning the take's last frame (`tpad=stop_mode=clone`) because the
+take is shorter than the slot. Compute the deficit first — sum(slot − usable source)
+per segment — because that number IS the frozen seconds the master will carry, and
+freezedetect on the delivered file will reproduce it almost to the frame. A take
+shorter than its slot is a bank gap to fire against, or a warp inside the cap, never
+a hold.
 
 ## Alternatives for better results
 
@@ -293,7 +336,7 @@ is song in and timed video out. Everything else here is WuBuTV native.
 - The whole sync story on this backend is prompt-steering plus a coverage budget:
 the timing clause, stress weighting, and montage/kinetic coverage where no mouth
 can carry the words. Do not offer a repaint pass as the next step — it was built
-and rejected (see the repaint section). Audio-conditioned generation (LTX
+and rejected (see the hard stops). Audio-conditioned generation (LTX
 `/v2/audio-to-video`, paid per second of audio) is the only real escalation, and
 it is the user's money call, never a proposal of mine.
 
@@ -339,4 +382,4 @@ only real escalation, as a money call, never a proposal.
 `storyboard-from-user-plates.md` · `storyboard-likeness-lanes.md` · `structure-and-cohesion.md`
 `time-warping-to-song.md` · `timeline.md` · `timesink-toolkit.md`
 `timing-a-cut-to-the-song.md` · `timing-likeness-transport.md` · `toolset.md`
-`word-cut-stitch.md` · `word-sync-text-layer.md`
+`windows-asr-env.md` · `word-cut-stitch.md` · `word-sync-text-layer.md`
