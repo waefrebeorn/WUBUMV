@@ -6,9 +6,12 @@ Fixes applied (reflexion cycles 2,3,18,21,22):
 - preflight catches emu5-typo paths, missing plates, >12-word lines,
   stubborn tokens, and two-shot-with-solo-plate BEFORE any fire.
 """
-import json, pathlib, re
+import json, os, pathlib, re
 
-P = pathlib.Path(r"C:/Users/eman5/wubu/loremotion/projects/MV-36_on-my-way")
+# Project resolves at import: MV_PROJECT env var, else MV-36 (historical default).
+# One copy of this toolset now drives any MV project instead of being copied per project.
+P = pathlib.Path(os.environ.get("MV_PROJECT") or r"C:/Users/eman5/wubu/loremotion/projects/MV-36_on-my-way")
+PS = str(P).replace("\\", "/")
 PLATES = P / "work/plates"
 CAP = 2490
 
@@ -73,7 +76,7 @@ def make_prompt(line, block="porch", fin="4.4", staging="", accent=None):
 
 def make_job(name, line, block="porch", plate="NEUTRAL_p01_39.png", fin="4.4", staging="", accent=None):
     return {"name": name, "prompt": make_prompt(line, block, fin, staging, accent),
-            "ref": f"C:/Users/eman5/wubu/loremotion/projects/MV-36_on-my-way/work/plates/{plate}"}
+            "ref": f"{PS}/work/plates/{plate}"}
 
 def preflight(jobs):
     """Returns (errors, warnings). Lyric text is never altered by auto-fit."""

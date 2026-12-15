@@ -6,9 +6,10 @@ Usage: python search_bank.py "hold him in my arms"
 Scans work/qc_v9/words/*.json; exact normalized substring first, then fuzzy
 (per-word difflib >= 0.8). Prints take + take-time span for fragment banking.
 """
-import difflib, json, pathlib, re, sys
-P = pathlib.Path(r"C:/Users/eman5/wubu/loremotion/projects/MV-36_on-my-way")
-WD = P / "work/qc_v9/words"
+import difflib, json, os, pathlib, re, sys
+# MV_PROJECT + MV_QC let one copy search any project's bank (MV-36 used work/qc_v9/words).
+P = pathlib.Path(os.environ.get("MV_PROJECT") or r"C:/Users/eman5/wubu/loremotion/projects/MV-36_on-my-way")
+WD = P / "work" / (os.environ.get("MV_QC") or "qc_v9") / "words"
 
 def norm(s): return re.sub(r"[^a-z0-9 ]", "", s.lower()).split()
 

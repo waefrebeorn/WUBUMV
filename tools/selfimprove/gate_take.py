@@ -8,12 +8,14 @@ Usage: python gate_take.py <take_name> "<sheet line>" <song_span> [--append]
 Mouth verdict stays human/vision: this prints the sheet path; --append requires
 the mouth+identity call already made, so the map line is never half-written.
 """
-import json, pathlib, re, subprocess, sys, wave
+import json, os, pathlib, re, subprocess, sys, wave
 import numpy as np
-P = pathlib.Path(r"C:/Users/eman5/wubu/loremotion/projects/MV-36_on-my-way")
+# MV_PROJECT / MV_QC / MV_TAKE_MAP let one copy gate any project.
+P = pathlib.Path(os.environ.get("MV_PROJECT") or r"C:/Users/eman5/wubu/loremotion/projects/MV-36_on-my-way")
 FF = r"C:/Users/eman5/wubu/tools/bin/ffmpeg.exe"
 PY = r"C:/Users/eman5/AppData/Local/hermes/tools/python-3.14.9+20261021-win32-x64/python.exe"
-TK = P / "takes"; W = P / "work"; QC = W / "qc_v9"
+TK = P / "takes"; W = P / "work"; QC = W / (os.environ.get("MV_QC") or "qc_v9")
+MAPFILE = pathlib.Path(os.environ.get("MV_TAKE_MAP") or (QC / "TAKE_MAP_V9.md"))
 
 def main():
     name, sheet, song_span = sys.argv[1], sys.argv[2], float(sys.argv[3])
@@ -48,7 +50,7 @@ def main():
     print(f" HEAD: {head}\n SHEET_IMG: {QC/'sheets'/f'{name}.png'}")
     if append:
         line = f"- {name}: {append} ASR span {sp} vs song {song_span} (x{round(sp/song_span,2) if song_span else 0}), freeze {ft}."
-        with open(QC / "TAKE_MAP_V9.md", "a") as f: f.write(line + "\n")
+        with open(MAPFILE, "a") as f: f.write(line + "\n")
         print("APPENDED:", line)
 
 if __name__ == "__main__": main()

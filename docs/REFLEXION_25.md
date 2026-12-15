@@ -76,3 +76,18 @@ Each cycle = failure -> root cause -> fix APPLIED (tool/skill/memory), not advic
 - TOOLS: work/selfimprove/{build_lib,fire_wrap,gate_take,search_bank,reflexion_tools}.py
 - Coverage at pass time: 67/96 FA lines ASR-matched in bank (some false-positive
   matches on repeated 'Thirty years...' lines — treat as candidate, verify by ear/eye).
+
+## Reflexion-26 (2026-12-14) — the re-derivation time sink
+
+The kit above was hardcoded to MV-36, so every new project re-derived it. Fixed:
+all five tools resolve `MV_PROJECT` / `MV_QC` / `MV_TAKE_MAP` / `MV_CREDS` /
+`MV_FIRE_LEDGER` at import (MV-36 stays the default), and `reflexion_tools.py`
+gained a `timesink` mode that measures script/plan/master family churn.
+Measured: MV-37 had 91 work scripts, 35 plan artifacts, 47 MP4s (2.26 GB) and
+30 superseded siblings; archiving the 13 `cap*.mjs` probes took it to 78 scripts
+/ 18 siblings. Full record: `docs/TIMESINK_AUDIT.md`.
+
+- TIMESINK-1: before writing any script for an MV project, run
+  `reflexion_tools.py timesink`. If the job exists in `tools/selfimprove/`, add a
+  flag there instead of a new file. A family with more than one variant is a
+  defect to report, not a workspace to choose from.
