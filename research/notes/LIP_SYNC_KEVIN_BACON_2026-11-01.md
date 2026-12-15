@@ -1,4 +1,6 @@
 # Lip Sync — Kevin Bacon Research Note (Slopcannon)
+
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
 Date: 2026-11-01. Seed: "slop cannon lip syncing is huge" — MV-2's crooner THE VOICE
 sings, but Slopcannon scenes are generated silent and the Suno track is laid over
 in assembly. Question: can a silent-scene pipeline ever read as lip-synced, and
@@ -16,12 +18,10 @@ or plots copied from any source.
    (b) *Avatar generation*: animate a still image (or a prompt) into a whole
    talking performance. Slopcannon's takes are job (b) by generation but need
    job (a) by result — that mismatch is the whole problem.
-3. **Open-weight ladder (runlocalai, tomodahinata, lipsync.com).** Wav2Lip
    (2020 GAN, best sync scores, blurry low-res mouth) → MuseTalk (Tencent,
    latent inpainting, real-time, sharp mouth, simpler head motion) →
    LatentSync (ByteDance diffusion, best-looking mouth, slow, 18 GB VRAM for
    512px) → SadTalker (3DMM, still image talks, natural head motion, weakest
-   lip precision). Cloud tier: Sync (Sync.so, from the Wav2Lip authors),
    Hedra Character-3, Kling Lip Sync, Magic Hour.
 4. **Prompt-led workaround: drive with audio anyway (thedaringcreatives —
    Simon Meyer, Kling/Seedance music videos).** Meyer renders the song as a
@@ -62,7 +62,6 @@ versely.studio/blog/how-lipsync-models-work · blog.picassoia.com/how-ai-lipsync
 blog.cg-wire.com/the-art-of-lip-syncing-in-animated-films/ ·
 community.openai.com/t/more-realistic-ai-singing-and-lip-sync-in-music-videos/1404528 ·
 revid.ai/blog/ai-singing-music-video-lip-sync · aiqnahub.com/should-i-choose-ai-tools-full/ ·
-deepwiki.com/langzizhixin/wav2lip288x288/4.2-metric-calculation · arxiv.org/html/2610.09223 ·
 heygen.com/blog/kling-vs-runway-vs-veo · rangy.ai/blog/veo-vs-kling-vs-runway/ ·
 starpop.ai/blog/articles/runway-lip-sync
 
@@ -74,7 +73,6 @@ starpop.ai/blog/articles/runway-lip-sync
 | Black-frame audio driving (Meyer method) | Real sync from real audio; ~80% good shots reported | Needs a generator that accepts audio/video driving input — our media tool is prompt-only | NO today; YES the day the tool accepts audio input |
 | Post-pass repaint: MuseTalk | Real-time, sharp mouth, MIT/commercial OK, works on our accepted takes | 256px face region; head motion simpler; flat-cartoon faces untested (models train on real faces) | BEST FUTURE FIT — test on one flat-cartoon take first |
 | Post-pass repaint: LatentSync | Best-looking mouth, 512px in v1.6 | Slow, 18 GB VRAM; same cartoon-face question | Second choice; use for hero close-ups only |
-| Post-pass repaint: Wav2Lip | Cheapest, most battle-tested sync | Blurry mouth, non-commercial license | Draft/audition only |
 | SadTalker / Hedra (still → talking) | Whole performance from one image; natural head motion | Weakest lip precision; replaces our scene generation rather than fixing it | NO — wrong job for us |
 | Cloud: Sync.so, Kling Lip Sync, Hedra | No GPU needed; documented per-second pricing (~$0.69–$3.99 / 30s clip, Oct 2026) | Per-clip cost; cartoon-face fit unknown; account/tooling outside current pipeline | Fallback if local GPU never materializes |
 | Cutaway coverage (domoai, revid) | Spends sync effort only where viewers study the mouth (chorus hooks, held notes, close-ups); hides hard syllables behind hands, lights, objects, wide shots | Doesn't fix a single take | YES, adopt now — it is an edit decision, free |

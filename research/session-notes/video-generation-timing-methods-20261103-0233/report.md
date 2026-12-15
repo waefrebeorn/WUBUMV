@@ -1,4 +1,6 @@
 # Controlling TIMING in AI Video Generation — for a music-video pipeline
+
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
 ## Research date: 2026-11-03 | Status: index + one text-fetch (repo README). No sign-in, no live generation run.
 
 ## Summary — answer first
@@ -9,7 +11,6 @@ What tools actually expose is much coarser, in this order of strength:
 1. **Total clip length** — a discrete `duration` parameter (e.g. Veo 4/6/8s, Runway/Kling/Hailuo 5 or 10s, Seedance up to 30s, MiniMax H3 4–15s). This is the *only* timing control that is exact and guaranteed.
 2. **Per-segment length** — only where keyframes are a first-class API: Pika Pikaframes (`transition_durations_s`, 1–10s per transition) and, in web UIs, Luma multi-keyframe / Google Flow Scenebuilder chaining. This timetables *visual beats*, not syllables.
 3. **First-frame / last-frame interpolation** — pins *where* a shot starts and ends; the model still chooses *when* in between it moves.
-4. **Audio-driven timing** — the only mechanism that can actually put a mouth on a 1.5s / 3.2s / 12.7s line: an audio file drives lip-sync (HeyGen, Runway Lip Sync, Kling 3.0 lip-sync, MiniMax H3 reference audio, open-source LatentSync/Wav2Lip). **None of this is available under the current text-to-video-only constraint.**
 5. **Prompt wording about pace** — real as a *nudge* (slow motion, time-lapse, brisk, lingering), unproven as a *clock*. No vendor documents that "in about 2 seconds" or "the line takes 3 seconds" moves an action to second 2.
 
 **Consequence for the three example slots (arithmetic, not a vendor claim):**
@@ -139,7 +140,6 @@ MCP adds **no new timing parameters** — it wraps the same APIs/prompts. What i
 | **Voice-driven talking heads / avatars** (script or audio → presenter) | Real, shipping: HeyGen (script or audio, 175+ languages), D-ID, Hedra, Runway Characters (Mar 2026, photoreal conversational avatars from one image, real-time per secondary reports) | Yes for spoken lines (length follows script/audio). **Caveat for this pipeline:** these are presenter/avatar products, not flat-cartoon singers; style transfer to a flat cartoon look is not their pitch, and singing (vs speaking) is weaker than speech in most avatar tools — verify with a sung test, not a spoken test. |
 | **Video-to-video / edit / extend / interpolate** | Real, shipping: Runway Aleph, Luma Modify Video, Flow Scenebuilder edits, Seedance video-extend, Pika/Kling extend via aggregators, plus frame interpolation (RIFE-style) in local pipelines | Extend/interpolate changes *total* length and joins; Modify preserves the source's *performance timing* while changing its look — that preservation is valuable: shoot/animate the timing once (even crudely), then restyle. Interpolation smooths slow-motion; it does not create lip-sync. |
 | **Performance capture** (act it, map it onto the character) | Real, shipping: Runway Act-Two (driving video → face+body+hands on a character image/video), Kling Motion Control (reference video → character image, 3–30s ref, audio lip-sync on 3.0) | **Yes, and it is the best non-audio timing lever:** the driving performance *is* the timing. Film yourself singing the line to camera at the right tempo, transfer it. Flat-cartoon transfer quality is the open question (secondary reports: results vary with 2D/non-human figures). |
-| **Open-source lip-sync** (Wav2Lip, LatentSync, MuseTalk, SadTalker/LivePortrait) | Real, open-source, self-hosted; LatentSync 1.5 (Mar 2025) is ByteDance's diffusion lip-sync, 256px native in its demo form, needs upscaling for delivery | Yes — audio drives mouth on existing video. This is the fallback if no vendor tool fits the cartoon style: generate a *silent* singer take, then re-drive its mouth from the isolated vocal. Quality on stylised/cartoon faces must be tested; these models are trained mostly on realistic faces. |
 
 **Demo-only / announced items to not plan around:** any "timeline editor inside the generator" that is really a storyboard planner; Sora features (retired); "AI Director" per-shot durations (unpublished); music-to-motion beat sync guarantees.
 

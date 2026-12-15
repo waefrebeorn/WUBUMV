@@ -50,3 +50,25 @@ camera move, motif callback, transition into the next scene.
   every scene assigned to exactly one card. Vehicles carry identity +
   outfit + pose blocks in that order, verbatim wherever they repeat.
   SFW poses only; never copy a gallery image, prompt, or workflow file.
+
+## Cut cohesion — plan a sequence, not a montage
+
+A plan can pass every scene-level gate and still be rejected as "clips in a random
+order". Those rules are structural, and they are decided here, not at assembly.
+
+- **Name the through-line action first.** One continuous thing happens across the
+  whole video (a walk from one end of the street to the other; a room filling with
+  gold). Every scene is a *later moment of that same action* — same wardrobe, same
+  time of day, same direction of travel. A scene that would need its own establishing
+  context belongs to a different video.
+- **Shot count is arithmetic, not taste.** `shots ≈ ceil(track_seconds / max_take_seconds)`.
+  At a 5 s ceiling a 113 s track needs ~23 shots; a 45 s cut of a 113 s song is a
+  fragment. Budget the volleys from the duration before firing anything.
+- **Vary the camera, not the story.** Consecutive shots must differ in lens *and*
+  height (wide behind → waist-up tracking → ground level → pass/wipe → the turn →
+  MCU → wide). Two consecutive shots at the same height and lens read as a repeat
+  even when the content differs.
+- **No cut exists to hit a bar.** Cuts happen because the camera changes. A cut
+  added to decorate a beat is the montage failure.
+- **The reorder test.** If frames from the finished cut could be shuffled without a
+  viewer noticing, it is a montage — restructure the plan, do not add shots.

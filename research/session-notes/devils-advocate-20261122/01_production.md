@@ -1,5 +1,7 @@
 # DEVIL'S ADVOCATE #1 — PRODUCTION (2026-11-22)
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 **Verdict in one paragraph.** The production system is measuring the
 wrong end of the pipeline with ever-increasing precision. Tonight's
 lipsync fold made the *clock* research-grade (forced alignment,
@@ -407,7 +409,6 @@ user has never actually been asked a question with a number in it.
 GAP-B at 0.438× (structural-slot rule), MV-28 S21 at k=0.57 (the
 warp prototype's own test subject tonight), MV-29's 1.875/1.743
 segments, and every covered hook in F3. The repaint section of
-SKILL.md names MuseTalk/LatentSync/Wav2Lip-era caps and never
 mentions LSDub — an open-source, ComfyUI-native, **music-video-
 specific** dubbing pack that warps the singer's own lips to the
 song, *scores every shot*, and runs its triage lane on CPU

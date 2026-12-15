@@ -1,5 +1,7 @@
 # Time-sink audit — the re-derivation problem (2026-12-14)
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 User order: "go through the repository and fix the time sink issues by using our
 already pre-established solution." The pre-established solution is the
 Reflexion-25 kit in `tools/selfimprove/` (build_lib · fire_wrap · gate_take ·
@@ -94,7 +96,6 @@ SKILL.md — so the repo no longer ships the pre-split ancestor.
 
 **Open, flagged in the skill body (needs the user's ruling, not mine):** the skill
 says in one place never ship a masked/repainted mouth (hard stop lists
-Wav2Lip/MuseTalk/LatentSync as built-and-rejected) and in another that mouth
 repaint *is* the sync route when sync is asked for. Both sentences survive the
 split, labelled as a known conflict, because the ruling changes what the next MV
 does — and the MV-37 handoff now assigns LatentSync to a ComfyUI agent.

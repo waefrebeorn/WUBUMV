@@ -1,5 +1,7 @@
 # MV PRODUCTION RECORDS — extracted from the on-disk production files
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 Mined 2026-12-04 from `~/workspace/wubutv-network/musicvideo/` (per-MV folders MV-1..MV-34, slopcannon-learning/, notes/, intake/, shared-cast/, tools/, video-api-lab/, detection-research/, pose-library/, visual-forms/, KICKSTAND.md, MONDO_INDEX.md, README.md, BATCH_2026-11-20_INTAKE_COMPLETION.json). Numbers, file names and tool names are quoted verbatim from the records. Where a number comes from a specific build, the build is named.
 
 ---
@@ -180,7 +182,6 @@ S17's take had a caption burned into the picture over one line. The karaoke-bar 
 F-27 (motion-compensated temporal-consistency residual) was tested on MV-8 v2 (rejected) vs v3 (accepted): the pass bar failed INVERTED — v3's kept mean residual 0.0640 vs v2's 0.0403; 16.7% of v3 pairs over the 0.1 band vs 2.2% for v2. The machinery works (cut pairs score ~3× kept pairs in both), but v2's rejection was for a singing character, reused footage and timing — not instability — so the pair was never a clean positive control, and residual rises with legitimate fast motion. Status: UNPROVEN, not adopted, not killed. The other 46 finders (F-01..F-47: SyncNet LSE-C/D, forced alignment, MAR curves, TSM stability suite, vPDQ/SSCD reuse detection, etc.) are banked in DETECTION_FINDERS.md (287 KB) with test status per finder; the ones in daily use are freezedetect, scdet/PySceneDetect-class shot stats, forced alignment, and the TSM conventions (160×90 gray @12fps analysis proxies).
 
 ### 3.18 Honest limit, stated at every delivery
-This prompt-only pipeline has NO audio-conditioned generation. Sync = performance-window staging + plausibility, NOT phoneme-accurate lip-sync. Standing disclosure wording (MV-25): "mouth events may lag song onsets by a few tenths of a second on some lines. No phoneme-accurate lipsync is claimed." Kevin Bacon note (notes/LIP_SYNC_KEVIN_BACON_2026-11-01.md): ~44 English phonemes collapse to ~14–21 visemes; viewers notice trailing (video behind audio) far more than leading; SyncNet LSE-D for real video ≈ 6.0–6.5; assembly nudge max ~4 frames — beyond that it is a reroll. Repaint options (MuseTalk best future fit, LatentSync hero close-ups, Wav2Lip draft only) are NOT user-approved (they need GPU/cloud spend).
 
 ---
 

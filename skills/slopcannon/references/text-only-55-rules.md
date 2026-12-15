@@ -206,7 +206,7 @@ for the ≤50 MB chat copy.
 
 ### Repaint-test protocol — TESTED AND REJECTED, do not rebuild
 
-This was built and run on a real take (Wav2Lip, CPU, a bound face box) and the
+This was built and run on a real take (masked-mouth repaint, CPU, a bound face box) and the
 output was judged garbage: the 96 px patch lands below the drawn mouth, the
 mustache floats over a repainted blob, and mouth shapes read as droops rather
 than syllables. Do not resurrect it under a new name, do not retry it "on a
@@ -214,6 +214,6 @@ better take", and do not offer it as a fallback when sync misses. What replaces
 it in practice: a timing clause plus stress-weighting in the vehicle, and
 montage/kinetic coverage for words no mouth can carry. Keep the caps below only
 as a record of why the route is closed (MuseTalk ~256 px face region, LatentSync
-~512 px, Wav2Lip ~96 px mouth crop; side angles, jaw lag and music beds all
+~512 px, repaint ~96 px mouth crop; side angles, jaw lag and music beds all
 degrade it further).
 - Record corrections: Runway's standalone Lip Sync tool availability is CONFLICTING in secondary sources (described as existing vs retired 27 May 2026 in favour of Act-Two) — treat as UNCONFIRMED pending Runway's own current docs, never list it as an available fallback. The Bone snail post / "99%-from-90% lipsync" claim remains UNVERIFIED across all researchers — never cite it as fact. The Runway MCP connector exists but is NOT connected; it is a route to generation models, not a lip-sync repaint endpoint, and connecting it would be a separate credit-spending route needing its own go-ahead.

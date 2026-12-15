@@ -1,5 +1,7 @@
 # ANGLE D — SYNC MEASUREMENT: A GATE WE CAN COMPUTE
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 Lipsync fix wave, 2026-11-22 (user order: "focus on fixing lipsync its
 your biggest weakness — hammering online research into how to timing
 match both ends and time warp").
@@ -62,7 +64,6 @@ against MFCC audio (100 Hz), contrastive joint embedding. The
 offset is found by sliding one stream against the other and taking
 the shift of minimum embedding distance — **resolution is 1 frame at
 the model's native 25 fps (40 ms)**; there is no sub-frame estimate.
-The Wav2Lip paper formalised the two summary scores: LSE-D (mean
 embedding distance at the best offset; real LRS2 video ≈ 6.74) and
 LSE-C (correlation confidence; real LRS2 ≈ 7.84).
 
@@ -88,7 +89,6 @@ on this VM are minutes, not hours (§5).
 
 ### 2.2 The descendants, and why most stay on the bench
 
-- **Wav2Lip's sync expert** — a retrained SyncNet used as a
   discriminator. Its cautionary legacy: a generator trained against
   a SyncNet expert can score *better than real footage* on LSE-D
   (6.39 vs 6.74 on LRS2). Any model in this family can be gamed by
@@ -511,7 +511,6 @@ by agreeing with the user's ear, not by being well-derived.)
 | Syllabic AV band | envelope 3–4 Hz ↔ mouth motion; 1–2 Hz ↔ head/global motion | Modulation transfer functions for audiovisual speech, PLoS Comput Biol 2022 (DOAJ) |
 | Natural chained-syllable asynchrony | 20 ms audio lead to 70 ms audio lag | Schwartz & Savariaux, PLoS Comput Biol 2014 (PMC4117430) |
 | SyncNet offset accuracy | within 1 frame on 80.0% of held-out clips (K=12) | PVSync paper, Table 1 (arxiv.org/html/2610.09223v1) |
-| SyncNet real-video reference scores | LSE-D 6.736 / LSE-C 7.838 (LRS2); Wav2Lip output scores *better* than real | Wav2Lip paper values via UVL audit (uncensoredvideolab.com) |
 | SyncNet on singing content | off-the-shelf SyncNet underperforms fine-tuned AVQA vs human MOS; Sync-C comparatively flat across singing models | SFQA dataset paper (arxiv.org/html/2601.20385); Hi-Singers via F-40 |
 | SyncNet score instability | variance grows on short clips; scores shift across datasets/languages | Nayak et al., *A Deep Dive Into Neural Synchrony*, ICMI 2022 (anranw.github.io) |
 | Windowed-offset product validation | 56/56 shifted-audio cases, worst error 2.3 ms; absolute zero ±25 ms; ±35 ms at "good" confidence 99% | SyncProof, banked in F-37 (getsyncproof.com) |

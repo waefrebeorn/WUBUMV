@@ -1,5 +1,7 @@
 # Lyric-synchronized AI music-video pipeline: alignment, warping, verification, prompting, QC, and red-team loops
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 ## Summary — answer first
 
 **Confidence overall: mixed.** The alignment, SyncNet, ffmpeg, viseme, and ITU-window facts below are sourced. The exact speed band, QC thresholds, and wrong-segment detector are **not** established by a singing-video benchmark found in this research; they are presented as provisional, calibratable rules and tagged as such. Do not ship them as measured benchmarks.
@@ -22,7 +24,6 @@
 
 - MFA 3.0 paper (speech, TIMIT/Buckeye): MFA ARPA 3.0 word mean boundary error 19.93 ms (TIMIT) / 21.75 ms (Buckeye), 91.61% / 91.35% within 50 ms. In the *same* evaluation WhisperX word mean error was 110.04 / 110.90 ms, only 15.55% / 13.48% within 50 ms. **Do not quote 110 ms as "WhisperX's error" without the caveat:** the paper itself notes neural aligners leave gaps between units with no interpolation and no clear choice of which timestamp to use for connected speech, and it evaluated *beginning* timestamps, whereas the earlier comparison it extends used end timestamps. A different, widely cited WhisperX-focused summary reports ~34 ms MAE on TIMIT at a different tolerance accounting. The honest conclusion is: **on speech, MFA's boundaries are more trustworthy than ASR-by-product boundaries, but the size of the gap is method-dependent — and neither number transfers to singing.**
 - The MFA paper's headline "mean boundary errors below 15 ms" is for *phone* boundaries on its benchmarks, not for sung words in a mix.
-- Human sync perception is far tighter than any of these means suggest: Wav2Lip cites viewers recognising out-of-sync segments as small as ~0.05–0.1 s, and ITU-R BT.1359 puts detectability at +45 ms (audio ahead) to −125 ms (audio behind). So a 50 ms mean error is already at the edge of noticeable; a 100 ms+ error is a visible failure, not a rounding error.
 
 ### Degenerate / zero-duration timestamps, repeated words, choruses, mishearings
 
@@ -74,8 +75,6 @@
 
 - **LSE-D (Lip Sync Error – Distance):** average distance between lip and audio representations from a pre-trained SyncNet. **Lower = better.**
 - **LSE-C (Lip Sync Error – Confidence):** margin between the best and median synchronisation scores. **Higher = better; low LSE-C means portions are completely out of sync**, not just slightly off.
-- Reference points from Wav2Lip's speech benchmark (ReSyncED, *not* singing): Wav2Lip ~6.84 LSE-D / 7.27 LSE-C; unsynced original videos 12.63 / 0.90; untranslated real videos 7.77 / 7.05. **Do not import these as pass thresholds for singing.** They show the *scale and direction* (a good sync is ~7, a bad one is ~12+ with confidence near 1), but singing, music bleed, and generated faces shift the distribution. Calibrate LSE-D/LSE-C thresholds on your own known-good and known-bad singing takes, and report them as pipeline-local thresholds.
-- SyncNet needs **audio + video**. It also needs a temporal window (the Wav2Lip expert uses 5 frames; single-frame discriminators were far weaker, ~56% vs ~91% off-sync detection in that paper's ablation). A single still frame can never prove sync.
 - **Singing caveat [plausible, not directly benchmarked in sources found]:** SyncNet was trained on speech (LRS2-style). Sung vowels are longer, pitch varies more, and the backing track competes with the vocal. Run SyncNet on the *isolated vocal stem* paired with the video, not on the full mix, and expect noisier scores on melisma and sustained notes. If SyncNet and your frame-only checks disagree, trust the disagreement as a flag, not either score alone.
 
 ### Mouth-openness tracking — what frames alone can check
@@ -135,7 +134,6 @@ Frames alone **cannot** check: which word is being sung (see visemes below), whe
 | On-screen text | PaddleOCR (default) / EasyOCR (fallback) on sampled frames, with a confidence floor (one pipeline uses 0.4 to discard "ghost" detections); sample at intervals and track regions across frames rather than OCR-ing every frame | Any text region persisting across multiple sampled frames in a vocal take = flag (unless it is a deliberate, approved caption) | Hallucinated subtitles, signs, watermarks, logos |
 | Temporal stability | Landmark jitter / face-box jump between consecutive sampled frames; inter-frame difference in the mouth region | Flag spikes (face jumps, morphs, identity swaps) | Face morphing, the "quality decay" tail of a long generation |
 
-**Caveats:** MediaPipe landmark *presence* is not *accuracy* — Wav2Lip's authors note lip landmarks can be quite inaccurate on generated faces, which is why they moved to SyncNet for sync. Use landmarks for presence/direction/visibility, not as ground truth for mouth shape. OCR on generated video will produce false positives on textures and false negatives on distorted text; the gate is "flag for human review", not "auto-reject on any OCR hit" — a single-frame OCR ghost is not a failure, a persistent text region is.
 
 ### Consistency check that catches wrong-lyric-segment takes — the key QC
 
@@ -220,7 +218,6 @@ Borrowed from LLM red-teaming and pre-mortem practice, adapted to a video pipeli
 - Singing MFA study (off-the-shelf vs retrained on singing samples): https://drpress.org/ojs/index.php/jceim/article/download/19965/19545/24043 — index, 2026-11-02.
 - SOFA singing aligner retrain + confidence <0.35 discard (VocalParse): https://arxiv.org/html/2605.04613v1 — index, 2026-11-02.
 - ffmpeg setpts / atempo / variable-speed / minterpolate: https://ffmpeg-cookbook.com/en/articles/change-video-speed/ — opened and read 2026-11-02.
-- Wav2Lip / SyncNet LSE-D/LSE-C definitions and ReSyncED values, 5-frame window, 0.05–0.1 s perceptibility: https://ar5iv.labs.arxiv.org/html/2008.10010 — opened and read 2026-11-02.
 - ITU-R BT.1359 detectability (+45/−125 ms): https://www.forasoft.com/learn/audio-for-video/articles-audio/lip-sync-itu-r-bt-1359-tolerance-windows — index, 2026-11-02.
 - Visemes, many-to-one phoneme mapping, homophenes: http://en.wikipedia.org/wiki/Viseme and https://graphsearch.epfl.ch/en/concept/315084 — index, 2026-11-02.
 - MediaPipe Face Mesh (478 landmarks, CPU) and head-pose via landmarks/solvePnP: https://www.assemblyai.com/blog/mediapipe-for-dummies and https://readmedium.com/head-pose-estimation-using-python-d165d3541600 — index, 2026-11-02.

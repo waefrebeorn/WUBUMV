@@ -12,7 +12,10 @@ is a music video, full stop.
 - Create the project folder
   `~/workspace/wubutv-network/musicvideo/MV-<n>_<slug>/` with the next
   MV number. Music videos take their own numbers — never bumper,
-  episode, or commercial numbers.
+  episode, or commercial numbers. **Look up the highest existing number
+  first** (`musicvideo/` in `wubutv-network-media` on HF, or the local repo):
+  the series runs past MV-34, and a folder named after an already-used number
+  collides with a finished MV and breaks the ledger.
 - Keep the delivered file as `track.mp4` — the Suno MP4 is the
   master, fingerprinted (md5), never overwritten or re-encoded.
   Extract `track.mp3` from it for analysis and transcription. (If an
@@ -26,6 +29,22 @@ is a music video, full stop.
 - Ask the rights question once (Stage 0): does the user own or hold
   licence for this track, and are the characters original? Log the
   answer in the project record.
+
+## 1b. Identify and verify the delivered audio (before any planning)
+
+- **Multiple files can arrive at once, named `audio_<hash>.ogg`.** Chat
+  attachments lose their filenames, so identify each one by transcribing its
+  first 25–30 s and matching the text against the lyrics sheet. Filenames,
+  ordering and duration guesses are not identification.
+- **Confirm the file is the whole song before it becomes the master.** Compare its
+  duration against the sheet's structure. A short file that turns out to be
+  several platform clips (e.g. 3 × 15 s TikTok excerpts) concatenated is a
+  trailer, not the track: it jumps sections, and any cut, caption grid or take
+  timed to it is wasted work. Ask for the real file rather than building on the
+  medley.
+- Write the mapping to `ALBUM_MAP.md` (track number, title, file, duration) and
+  the measured facts to `AUDIO_ANALYSIS.md`. Every downstream artifact cites that
+  map; a track re-delivered voids the timeline, never the song.
 
 ## 2. Audio analysis FIRST — measured, never claimed
 
@@ -66,9 +85,13 @@ is a music video, full stop.
 
 ## 5. Standing defaults (unless the user overrides per track)
 
-- ONE 16:9 master only, AAC audio, house CRF 18. Chat delivery is
-  a ≤50 MB size-capped encode of the same cut (Stage 7) — never a
-  separate chat version, never a 9:16 reframe.
+- ONE 16:9 master only, AAC audio, house CRF 18. Chat delivery is an
+  encode of the same cut (Stage 7), and the encode is part of the job:
+  **~CRF 25, target 8–15 MB.** A 45 MB master reports a successful upload
+  and arrives as nothing — before saying a video was delivered, stat the
+  delivery file and keep it well under the chat limit; re-encode smaller
+  instead of re-describing a file the user never received. A 9:16 cut is
+  made only when the user asks for vertical.
 - Event-per-slot gate + USED_EVENTS check at plan time;
   montage-first; in-motion cuts only, no halted-photo starts;
   scene prompts lead with 'at <place>', not 'of <place>'.

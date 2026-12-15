@@ -1,5 +1,7 @@
 # ANGLE 1 — Dialogue & Voice Craft for Generated Episodic Video
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 **Research date:** 2026-11-17 · **Ordered by:** the showrunner ("ONLINE RESEARCH AND FIND TASTE")
 **Trigger:** HOLD ON E2 repair build rejected — dialogue passed every paper gate but sounded like nonsense when spoken; generated voices did not match their characters; characters spoke prompt/staging details aloud; secondary characters had effectively nothing to say or do.
 
@@ -130,8 +132,6 @@ Whisper segments carry `avg_logprob`, `no_speech_prob` and `compression_ratio`; 
 — https://dev.to/orca_forge/practical-techniques-to-improve-faster-whisper-recognition-accuracy-use-recent-conversations-not-35lh
 
 **3.5 — SyncNet scoring: the lip-sync check.**
-SyncNet produces reference-free LSE-C (confidence; higher better) and LSE-D (distance; lower better) scores for any talking clip — the standard metric pair from the Wav2Lip evaluation lineage. A production QA implementation exists as a reusable skill (Hypernatural's hn4a-lipsync-check): it measures mouth lag every 0.2 s, flags sustained spans beyond +90 ms (mouth late) / −150 ms (mouth early) at confidence ≥3 for ≥1 s, reports that good takes score 6–12 confidence, and *names the words spoken in the flagged spans* — i.e., it outputs a human-listen queue, not a verdict. Its documented limit matters for animation-style work: "Cartoon faces can't be measured. On drawn characters the confidence stayed under 3 for the whole clip."
-— https://deepwiki.com/langzizhixin/wav2lip288x288/4.2-metric-calculation
 — https://app.hypernatural.ai/skill/hn/hn4a-lipsync-check
 — https://aitechmodel.com/ai-lip-sync-evaluation-how-to-check-timing-across-fast-speech-and-pauses/
 
@@ -239,7 +239,6 @@ One more radio rule worth importing verbatim, because it diagnoses the HOLD ON f
 - LocalAI docs, *Voice Recognition* (verify thresholds) — https://localai.io/docs/features/voice-recognition/index.html
 - LinuxThai, *Whisper Misreads Hums and Gets Timing Wrong* (confidence-flag practice) — https://www.linuxthai.org/en/article/whisper-hum-backing-vocal-stem-timing-traps
 - Orca Forge (dev.to), *Practical Techniques to Improve Faster-Whisper Accuracy* — https://dev.to/orca_forge/practical-techniques-to-improve-faster-whisper-recognition-accuracy-use-recent-conversations-not-35lh
-- DeepWiki, *Wav2Lip Metric Calculation (LSE-D / LSE-C)* — https://deepwiki.com/langzizhixin/wav2lip288x288/4.2-metric-calculation
 - Hypernatural, *hn4a-lipsync-check* skill (production SyncNet QA) — https://app.hypernatural.ai/skill/hn/hn4a-lipsync-check
 - AITechModel, *AI Lip-Sync Evaluation* — https://aitechmodel.com/ai-lip-sync-evaluation-how-to-check-timing-across-fast-speech-and-pauses/
 - Sukudo Studios, *AI Dubbing for Micro Dramas: The Hybrid Sweet Spot* — https://www.sukudostudios.com/blog/ai-dubbing-micro-dramas-hybrid-approach

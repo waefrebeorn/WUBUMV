@@ -1,4 +1,6 @@
 # MV-37 — full handoff for a ComfyUI-capable agent
+
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
 You are drafting/finishing a WuBu parody MV. Read top to bottom. Everything below is measured fact unless marked UNVERIFIED.
 
 ## The film
@@ -18,7 +20,6 @@ You are drafting/finishing a WuBu parody MV. Read top to bottom. Everything belo
 Docs: docs.comfy.org. Install: official ComfyUI desktop/portable; custom nodes via ComfyUI-Manager or git clone into custom_nodes/.
 Needs (in priority order):
  a. LIPSYNC (the whole point): ByteDance LatentSync 1.6 via ComfyUI-LatentSyncWrapper (github.com/ShmuelRonen/ComfyUI-LatentSyncWrapper) — clone into custom_nodes, pip install -r requirements.txt, checkpoints: latentsync_unet.pt (~5GB) + whisper/tiny.pt + vae/ (diffusion_pytorch_model.safetensors + config.json) from huggingface.co/ByteDance/LatentSync-1.6 into the node's checkpoints/ (or models/checkpoints/LatentSync-1.6/ with GuardSkill/ComfyUI-LatentSyncEnhanced). Inputs: video frames + audio file; output re-synced video. Enhanced fork adds chunking for long clips + no-face pass-through (use it if available).
- b. FALLBACK lipsync: Wav2Lip via ComfyUI_wav2lip (github.com/ShmuelRonen/ComfyUI_wav2lip) — wav2lip_gan.pth (sharper) from huggingface.co/Nekochu/Wav2Lip into custom_nodes/ComfyUI_wav2lip/Wav2Lip/checkpoints/. Note: Wav2Lip weights are research-licensed upstream — local draft use only, get user ruling before publishing renders.
  c. MISSING TAKES (native i2v): Wan 2.2 in ComfyUI — docs.comfy.org/tutorials/video/wan/wan2_2. Models from huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged (split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors + vae/wan2.2_vae.safetensors + text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors); 14B I2V for quality, GGUF via City96/ComfyUI-GGUF (QuantStack/Wan2_2-I2V-A14B-GGUF) for low VRAM. Template Library search "Wan2.2 5B" / "Wan2.2 14B I2V". Workflow: LoadImage (sb plate) -> WanVideo loader/sampler -> decode -> VideoCombine, 1280x720, 24fps, 5s.
  d. MISSING TAKES (alt): MuseTalk (github.com/TMElyralab/MuseTalk) standalone python 3.10 + torch 2.0.1 cu118, weights via download_weights.sh/.bat (musetalk pytorch_model.bin + sd-vae + whisper + dwpose + face-parse-bisent + resnet18 + latentsync_syncnet.pt). Use only if ComfyUI nodes fail.
 ### 4. Assembly/QC tools (scrubbed copies in work/export_clean/, also on GitHub WUBUMV)

@@ -1,5 +1,7 @@
 # Slopcannon Extraction Notes — Part A (SKILL.md lines 1–1200, first half)
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 Source: `~/workspace/custom-skills/slopcannon/SKILL.md` (2398 lines, ~170 KB). This file
 covers lines 1–~1200: the master format laws, WORD-SYNC, CONTINUITY METHOD, the project
 record, Stages 0–7, the MV-2 v5/v6 earned lessons, text-only prompting discipline, hard
@@ -995,7 +997,6 @@ mouths lead voice by 100–300 ms): report calibrated error **e′ = e − e₀*
 SyncNet offsets (vocal-stem audio, windows = sung lines, never across a cut)
 corroborate: median offset, drift fit, jumps ≥2f. LSE-C/LSE-D are read only against the
 house baseline from approved masters — **LSE can downgrade a PASS to WARN, never create
-one** (the scores are gameable: Wav2Lip beats real footage on LSE-D). Gap score:
 closed-lip fraction inside song-silent gaps **≥0.5 s** where the singer's face is
 visible, excluding the 3f before the next onset.
 

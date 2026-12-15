@@ -279,9 +279,11 @@ is song in and timed video out. Everything else here is WuBuTV native.
 - Hermes-side image/video APIs for WuBu media. `image_generate` and any
   generation connector bill the user's API for something the free LoreMotion
   backend does at no cost; the standing rule is never use them for this work.
-- Mouth-repaint passes (Wav2Lip/MuseTalk/LatentSync), 3D previs renders, and
-  code-drawn character rigs — built, shown, rejected as garbage. See the
-  REJECTED block at the top.
+- Masked-mouth repaint in any form (crop-and-paste mouth replacement, any model), 3D previs
+  renders, and code-drawn character rigs — the repaint pass never worked and was
+  ruled a hallucinated route by the user (2026-12-14). Do not rebuild it, do not
+  re-propose it under a new name, and never list it as a fallback. Sanctioned sync
+  is picture time-warp onto the song (`references/time-warping-to-song.md`).
 
 ## Alternatives for better results
 
@@ -311,15 +313,13 @@ spending a fire on the topic.
 | `references/text-only-prompting.md` | text-only prompting discipline (the adapted timed-plan method) |
 | `references/text-only-55-rules.md` | the 55-rule fold, the triple devil's-advocate adjudication, warp-rescue, structural-slot rule, assembly coverage taxonomy, caption law, repaint-test post-mortem |
 
-### Known conflict — needs the user's ruling (flagged 2026-12-14)
+### Ruled, not open (2026-12-14)
 
-`When to Use` says never ship a masked/repainted mouth, and the hard stops list
-mouth-repaint passes (Wav2Lip/MuseTalk/LatentSync) as built-and-rejected — while the
-LOCAL HARNESS block above says mouth repaint **is** the sync route when sync is asked for
-(`references/audio-driven-lipsync.md`). Both sentences are still in the body, unmerged,
-because the engraving of the ruling changes what the next MV does. The current project
-handoff (MV-37) assigns LatentSync lipsync to a ComfyUI agent, which points at the
-repaint-allowed reading being live. Do not silently pick one; ask, then delete the loser.
+The mouth-repaint contradiction is closed: the user ruled that the masked-mouth pass
+never worked and was a hallucinated route. The repaint recipe is deleted from the
+skill, from the ComfyUI references and from the MV-37 handoff. "Audio-conditioned
+generation" (a generator fed the song itself) is a different thing and remains the
+only real escalation, as a money call, never a proposal.
 
 ### Further references
 

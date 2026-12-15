@@ -1,5 +1,7 @@
 # Triple devil's-advocate research: finishing MV-2 v6 with a text-only generator
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 Date: 2026-11-04. Project: MV-2 "Toll Roads Are Dumb", v6.
 Method: three researchers argued three positions at their strongest from
 public sources (text search/fetch only). No video was generated, no
@@ -156,7 +158,6 @@ accuracy promise / limit):
   accuracy rise from 91% to 94% on a speech dataset — a benchmark
   sync score, not per-word singing accuracy. Plausibly the best
   quality open repaint, same singing caveat.
-- Wav2Lip — video + audio file; REPAINT of the mouth only;
   lightweight self-host GPU, but public weights are described as
   non-commercial/research-only, so commercial use needs a separate
   arrangement. 96x96 mouth crop (visibly soft on HD), side angles
@@ -165,7 +166,6 @@ accuracy promise / limit):
   finish.
 - SadTalker — single image + audio; GENERATION from a still, inventing
   head motion and expression. Wrong category for repainting existing
-  footage; lip accuracy is described as less precise than Wav2Lip,
   worse on fast speech. It can only close a slot as a newly built
   shot from a still, discarding the existing performance.
 - Sync Labs / sync-3 (hosted) — video + audio file; REPAINT;
@@ -488,7 +488,6 @@ existing structure.
    visible face every frame, no mic/hand occlusion of the mouth,
    and a vocal stem (not a full mix) where the source requires
    one; known caps to record (256px MuseTalk / 512px LatentSync
-   face regions, 96px Wav2Lip, side-angle limits, fast-speech jaw
    lag); a failed singing test closes the backend thesis for that
    slot even though the input channel is correct. No spend, no
    connection, and no backend use without explicit user go-ahead
@@ -557,13 +556,11 @@ such in the findings, not as vendor documentation):
 - https://akool.com/blog-posts/google-veo-3-1-video-prompt-guide
 - https://sync.so/blog/what-is-musetalk
 - https://sync.so/blog/what-is-latentsync
-- https://sync.so/blog/what-is-wav2lip
 - https://sync.so/blog/the-best-free-open-source-lipsync-tools-2
 - https://tomodahinata.com/en/blog/latentsync-lip-sync-diffusion-model-production-guide
 - https://tomodahinata.com/en/blog/musetalk-realtime-lip-sync-production-guide
 - https://tomodahinata.com/en/blog/ai-lip-sync-talking-head-model-selection-guide-2026
 - https://lipsync.com/blog/open-source-lip-sync
-- https://www.toolcenter.ai/en/articles/wav2lip-review-2026
 - https://aireiter.com/blog/musetalk-lipsync-review-cost-vs-paid-apis
 - https://aireiter.com/blog/best-lip-sync-api-2026
 - https://hokai.io/hub/tools/sync-labs

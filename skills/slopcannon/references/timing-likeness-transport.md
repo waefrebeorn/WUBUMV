@@ -216,11 +216,9 @@ as gates, not tips.
   speed ramp or in-point search creates sync from that footage — the mouth is performing some other
   voice. Say this plainly when it is the blocker; the honest ceiling is far less costly than a fourth
   render that gets rejected for the same reason. Real sync has two routes only: (a) repaint the mouth
-  onto the approved take with an audio-driven model (Wav2Lip-class, driven by the separated vocal stem),
-  or (b) generate on a lane/model that accepts the song audio as input. Everything else is staging
-  dressed as sync.
-- Wav2Lip-class repaint is the CPU path: the ONNX model is a single ~140 MB file
-  (`bluefoxcreation/Wav2lip-Onnx` → `wav2lip_gan.onnx`), runs under plain `onnxruntime`
+- Masked-mouth repaint: rejected route, never worked (2026-12-14). Deleted; no recipe is
+  kept anywhere. Sync is picture time-warp onto the song.
+
   `CPUExecutionProvider`, and takes a 6-channel 96x96 face tensor (masked face + reference) plus a mel
   window (1x80x16) per frame, emitting 96x96 RGB. Verify the input contract with
   `onnxruntime.InferenceSession(path).get_inputs()` before building a loop around it; mel framing and

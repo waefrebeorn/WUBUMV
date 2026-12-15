@@ -1,5 +1,7 @@
 # LIPSYNC FIX WAVE — AGGREGATE (2026-11-22)
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 Parent-facing synthesis of the four research angles in this directory:
 
 - `01_two_ended_timing.md` — Angle A: two-ended timing matching
@@ -409,7 +411,6 @@ downgrades PASS to WARN for eye review; LSE never creates a pass.
 · D · SyncNet recovers the true offset within one frame on only
 80.0% of held-out in-the-wild clips (PVSync benchmark, 3,698
 clips) — a per-clip read is evidence, not proof. LSE is gameable
-by construction: Wav2Lip, trained against a SyncNet expert,
 scores *better than real footage* on LSE-D (6.39 vs real LRS2
 6.74). SyncNet is additionally documented weak on singing (SFQA
 benchmark vs human MOS; Hi-Singers Sync-C flatness).
@@ -592,13 +593,10 @@ measured values.
 11. **Audio-side time-stretch (WSOLA / rubberband / phase vocoder)
     as a sync treatment.** The take's audio is never heard; there
     is nothing to move (L18).
-12. **Wav2Lip, VideoReTalking, Sonic in any shipped path.**
     License-disqualified (non-commercial / CC BY-NC-SA /
     non-commercial weights). SadTalker is additionally the wrong
     tool class (image animator, not a repaint).
 13. **LSE-C / LSE-D as absolute pass lines.** SyncNet-judged and
-    gameable by SyncNet-trained models (Wav2Lip beats real footage
-    on LSE-D); cross-paper values are not comparable (Wav2Lip's
     HDTF Sync-C is 8.2 in one eval, 9.054 in another); human
     ratings disagree with the metric ranking. Baseline-relative,
     veto-only (L28).
@@ -908,7 +906,6 @@ our faces" as cleanly as a local, inspectable backend).
 specified. Absent that, the lane stays exactly where the skill has
 it: protocol written, no spend, structural slots ship as covers.
 
-**Explicitly not proposed, at any trigger:** Wav2Lip or
 VideoReTalking in any shipped path (license); Sonic (license +
 wrong tool class); SadTalker (wrong tool class); InfiniteTalk as
 the first test (Apache-clean, but re-renders the whole performance
@@ -1183,7 +1180,6 @@ SyncNet offsets (vocal-stem audio, windows = sung lines,
 never across a cut) corroborate: median offset, drift fit,
 jumps ≥2f. LSE-C/LSE-D are read only against the house
 baseline from approved masters — LSE can downgrade a PASS
-to WARN, never create one (the scores are gameable: Wav2Lip
 beats real footage on LSE-D). Gap score: closed-lip fraction
 inside song-silent gaps ≥0.5 s where the singer's face is
 visible, excluding the 3f before the next onset. COVERAGE
@@ -1266,7 +1262,6 @@ MuseTalk 1.5 is the compute fallback only (MIT, ~256px face
 region, real-time) and only with vocal-activity gating — its
 silence-test score is 0.68, i.e. it mouths through non-vocal
 spans. LICENSE DISQUALIFICATIONS for any shipped path:
-Wav2Lip (non-commercial), VideoReTalking (CC BY-NC-SA 4.0),
 Sonic (non-commercial weights; also a photo animator, not a
 repaint). SadTalker is image+audio only — not a repaint.
 InfiniteTalk is Apache-2.0 but re-renders the whole

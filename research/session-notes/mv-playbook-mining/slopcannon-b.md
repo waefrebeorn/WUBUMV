@@ -1,5 +1,7 @@
 # Slopcannon SKILL.md — SECOND HALF extraction (lines ~1199–2398 of 2398)
 
+> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
+
 Source: `~/workspace/custom-skills/slopcannon/SKILL.md`. This half of the file is
 mostly amendments, folds, and hard-won production law layered on top of the core
 pipeline (which lives in the first half). Everything below is procedural detail
@@ -1046,7 +1048,6 @@ package:
   pass). MuseTalk 1.5 is the compute fallback only (MIT, ~256px face region,
   real-time) and only with vocal-activity gating — its silence-test score is
   0.68, i.e. it mouths through non-vocal spans.
-- **LICENSE DISQUALIFICATIONS for any shipped path:** Wav2Lip (non-commercial),
   VideoReTalking (CC BY-NC-SA 4.0), Sonic (non-commercial weights; also a photo
   animator, not a repaint). SadTalker is image+audio only — not a repaint.
   InfiniteTalk is Apache-2.0 but re-renders the whole performance at 14B compute

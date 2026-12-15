@@ -28,7 +28,11 @@ writing any SINGING vehicle.
   handed-off agents. That cap is the budget unit: state the volley
   manifest (scenes, takes owed, what each fixes) before firing.
 - Save each finished take as `mv<n>_s<kk>_t<t>.mp4` in the project
-  takes folder and record its md5 in the take history.
+takes folder and record its md5 in the take history.
+- Record each take's **mode and reference image from the server's job record**, not from the
+  call you intended to make — a hardcoded label in the runner makes the log lie about the one
+  variable that explains identity drift. Full rule and the readback command:
+  `references/singing-takes.md`, "Prove the input class before blaming the model".
 - Keep rejected takes on disk and never chain a later scene from a
   rejected take. Never auto-pick the newest take.
 
