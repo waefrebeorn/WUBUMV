@@ -71,3 +71,30 @@ the proof the kit is now shared rather than forked.
 `reflexion_tools.py timesink`. If the job exists in `tools/selfimprove/`, add a
 flag there instead of a new file. A family with more than one variant is a
 defect to report, not a workspace to choose from.
+
+## Monolith split pass (same day, user order: "split up all the monolithic")
+
+A file that cannot be edited, cannot be grepped and must be re-read whole is the
+same defect as a forked script. Splits are **byte-exact** (verified by character
+delta = 0), order-preserving, and leave a stub at the old path so every inbound
+link keeps working.
+
+| Was | Size | Now |
+|---|---|---|
+| skill `slopcannon/SKILL.md` | 99,948 chars / 1,279 lines (144 short of the 100k ceiling, so body edits failed outright) | **22,068 chars / 343 lines** + 6 new references; every H2 and deep subsection verified present, all 32 `references/` links resolve |
+| `research/learning-logs/LEARNING_LOG_network.md` | 2,617,224 chars / 3,621 lessons | `log_parts/` — 13 parts ≤250 KB + INDEX with per-part date ranges; all 3,620 dated lessons preserved |
+| `research/visual-forms/SOURCES.md` | 1,167,193 chars / 89 sections | `SOURCES/` — 8 parts ≤180 KB + INDEX, delta 0 |
+| `research/link-registry-20261127/EVERY_LINK_REGISTRY.md` | 194,005 chars / 16 sections | `EVERY_LINK_REGISTRY/` — 3 parts + INDEX |
+| `research/session-notes/link-registry-20261127/EVERY_LINK_REGISTRY.md` | 192,610 chars, **byte-identical duplicate** (md5 29247e9c7d…) | 323-byte pointer stub to the canonical copy |
+
+Also fixed: the repo's `skills/slopcannon/` mirror was a stale monolith (172 KB
+body, 11 references) against the installed skill (101 KB body, 50 references).
+The mirror is now a full copy — 56 references, 8 scripts, 2 templates, identical
+SKILL.md — so the repo no longer ships the pre-split ancestor.
+
+**Open, flagged in the skill body (needs the user's ruling, not mine):** the skill
+says in one place never ship a masked/repainted mouth (hard stop lists
+Wav2Lip/MuseTalk/LatentSync as built-and-rejected) and in another that mouth
+repaint *is* the sync route when sync is asked for. Both sentences survive the
+split, labelled as a known conflict, because the ruling changes what the next MV
+does — and the MV-37 handoff now assigns LatentSync to a ComfyUI agent.

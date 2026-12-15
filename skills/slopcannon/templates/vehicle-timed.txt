@@ -1,0 +1,38 @@
+VEHICLE — 5 s singing slot, DIALOGUE-TAGGED (H3 syntax). Fire verbatim, i2v with
+the mouth-CLOSED cast frame (an open-mouth reference freezes half-open; the tag is
+what opens it). Identity comes from the bound frame, speech from the tag.
+
+Flat 2D hand-drawn TV anime: clean ink outlines, flat colour fills, one hard shadow
+tone, painted background. [PLACE at time of day: background world with one readable
+event; foreground object within a metre, slightly soft].
+[NAME] (S1), a warm mid-range male voice, [pose: faces the camera at medium
+close-up, weight on his left leg], sings: <d>[English] [exact lyric].</d>
+His lips close the moment the line ends.
+[Any other visible character] keeps his mouth closed for the whole shot.
+At 00:03.800, after his last word, [EVENT — the one escalation beat] and he holds.
+One continuous shot, no camera cuts. No subtitles, no captions, no words on screen.
+
+PRE-FIRE CHECKLIST — all seven, or do not fire
+1. Style sentence first, naming the medium (never cut when trimming).
+2. Proposition named in one sentence; which recurring element returns.
+3. Speaker id + voice descriptor + verb + <d>[English] exact words.</d>
+4. "His lips close the moment the line ends" + every non-speaker's mouth closed.
+5. Timed marker for the event, after the last word.
+6. Identity bound as the mouth-CLOSED reference frame (mode:i2v) — the prompt,
+   not the still, opens the mouth.
+7. No photographic words (cinematic, volumetric, 4K, render, anamorphic, grain);
+   palette and one key light only.
+
+REVIEW ORDER
+singer + line timing across the window (frames, never a still) -> identity and
+anatomy -> story beat and emotion -> continuity -> camera polish.
+
+WHY THIS SHAPE
+- Without a <d> tag the model has nothing to say; a prose "he sings" produces a
+  closed mouth no matter how detailed the rest is. This was the top failure here.
+- Style sentence first: MiniMax's own guide puts medium before content, and
+  photographic words pull a cel take toward live action.
+- Timed markers land within ~0.2 s on H3; "after the last word" is vaguer.
+- The event sits in the last beat so the vocal lands clean and the escalation
+  still happens in the same take.
+- Identity comes from the bound frame, not from adjectives.
