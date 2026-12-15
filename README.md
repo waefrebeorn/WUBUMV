@@ -30,7 +30,8 @@ playbook (§4, §12) and `research/prompt-craft/PROMPT_CRAFT.md`.
   register: simple Roblox/brainrot surface, nuance buried.
 - `research/AGGREGATE_LEARNING_SYNTHESIS.md` — what 664
   studied sources taught, distilled.
-- `projects/` — MV-1…MV-34 dossiers and paper trails.
+- `projects/` — MV-1…MV-34 past work: dossiers, paper trails, `ASSETS.md`.
+- `HISTORY.md` — the eras, and what the old work is for.
 
 ## Rules
 

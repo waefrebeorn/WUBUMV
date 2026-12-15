@@ -1,8 +1,16 @@
-# The MV project archive — MV-1 to MV-34
+# The MV project archive — MV-1 to MV-34 (past work)
 
-Every music video WuBu produced (and one that was only ever planned) has a
-folder here. Music videos are their own series — `MV-<n> "<Title>"` — they
-do not take bumper, episode, or commercial numbers.
+Every music video WuBu produced in the production era (and one that was
+only ever planned) has a folder here. **These are not finished products
+on a shelf — they are the record of what was done**: what each video
+was, how it was made, what failed, what the user ruled, and what assets
+it left behind. Read them as raw material and evidence, verdicts and
+flaws included. Music videos are their own series — `MV-<n> "<Title>"` —
+they do not take bumper, episode, or commercial numbers.
+
+Assets index: [`ASSETS.md`](ASSETS.md) — record files, vehicle prompts,
+completion records, and the master filenames to look up in the HF media
+dataset manifest. Era context: [`../HISTORY.md`](../HISTORY.md).
 
 ## How to read a project
 

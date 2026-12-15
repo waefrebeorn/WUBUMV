@@ -1,7 +1,7 @@
 # Catalog — everything in the repo, counted
 
-Generated 2026-12-11 by direct count; purposes from the wing
-indexes. Totals: **12,298 files**, text and code only. The map is
+Generated 2026-12-14 by direct count; purposes from the wing
+indexes. Totals: **12,316 files**, text and code only. The map is
 `MIND_PALACE.md`; this is the inventory that stands behind it.
 
 ## Root (the canon and the doors)
@@ -9,6 +9,7 @@ indexes. Totals: **12,298 files**, text and code only. The map is
 | File | What it is |
 | --- | --- |
 | `README.md` | The front door |
+| `HISTORY.md` | Eras: production, research, the bootleg — what the old work is |
 | `ONBOARDING.md` | Onboarding: read order + standing laws |
 | `MIND_PALACE.md` | The repo as a building |
 | `CATALOG.md` | This inventory |
@@ -18,7 +19,7 @@ indexes. Totals: **12,298 files**, text and code only. The map is
 | `WUBU3D_REBUFFED_STORIES.md` | The house stories rebuilt on the sent stories' grammar |
 | `WUBU3D_BRAINROT_SLATE.md` | The slate in the audience's register — Roblox/brainrot surface, nuance buried |
 | `research/prompt-craft/PROMPT_CRAFT.md` | Prompting workflows + the taste dynamic — how to be a better Slopcannon |
-| `SLOPVAULT/` | The Slopcannon character vault — 114-character census, tiered by off-platform gravity, crossover + trend-check protocol |
+| `SLOPVAULT/` | The Slopcannon character vault — 114-character census tiered by viral evidence, expanded universe, crossover + trend-check protocol |
 | `MIGRATION.md` | Founding record (historical) |
 | `LICENSE` | The house licence |
 

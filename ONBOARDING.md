@@ -54,7 +54,10 @@ purpose.
 8. **`research/SESSION_LESSONS.md`** — lessons that never
    made the playbook, including the one genuine open
    conflict, flagged as such.
-9. The dossier of any project you touch: `projects/MV-<n>_*/PROJECT.md`.
+9. `HISTORY.md` — the eras in one page. Then the dossier of
+   any project you touch: `projects/MV-<n>_*/PROJECT.md`
+   (past work and raw material, not finished products;
+   assets in `projects/ASSETS.md`).
 
 ## The standing laws (never change without the user's word)
 
