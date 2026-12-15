@@ -148,6 +148,8 @@ through.
 | Looking for | Room |
 | --- | --- |
 | The complete method | `THE_WUBU_MV_PLAYBOOK.md` |
+| Prompting workflows + taste | `research/prompt-craft/PROMPT_CRAFT.md` |
+| Who to cast (Slopcannon world) | `SLOPVAULT/` |
 | Singing-take craft | `THE_SINGING_TAKE_GUIDE.md` |
 | The lore + story canon + 3D line | `WUBU3D_ANIMATION_CANNON.md` |
 | The local (home) cannon | `research/home-slopcannon/HOME_CANNON_BLUEPRINT.md` |
@@ -159,4 +161,7 @@ through.
 | Poses, events, shared cast | `studio/` |
 | Pipeline skills | `skills/` |
 | How the repo itself runs | `docs/` |
+| Start a production | `START_HERE.md` + `templates/` |
 | Onboarding | `ONBOARDING.md` |
+| The eras / what old work is | `HISTORY.md` |
+| Project assets + HF pointers | `projects/ASSETS.md` |

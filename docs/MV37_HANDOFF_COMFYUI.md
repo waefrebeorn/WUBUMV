@@ -1,6 +1,4 @@
 # MV-37 — full handoff for a ComfyUI-capable agent
-
-> Mouth-repaint route removed 2026-12-14 (user order: never worked, hallucinated).
 You are drafting/finishing a WuBu parody MV. Read top to bottom. Everything below is measured fact unless marked UNVERIFIED.
 
 ## The film
