@@ -3,7 +3,8 @@
 All 114 published characters (api.slop.cc public catalog, every page;
 roster cross-checked at character.slop.cc — 114 published).
 Site statistics are noise and are not used. Tiers come from viral
-social evidence only (X / TikTok / press, checked 2026-12-14; see cards).
+social evidence only (X / TikTok / press, checked 2026-12-14; see cards
+and EXPANDED_UNIVERSE.md for everything viral beyond the catalog).
 Machine-readable twin: `catalog.json`.
 
 ## Tier S
@@ -46,6 +47,7 @@ Machine-readable twin: `catalog.json`.
 |---|---|---|---|
 | [Anton](https://slop.cc/characters/anton-cb681e26047b) | Stoin | 3 | The Architect · Lead guitar and arrangements for The Stoin |
 | [Armand](https://slop.cc/characters/armand-66d6b080bd1c) | Ryan | 1 | A watch salesman with four arms and absolutely no intention of mentioning them. |
+| [burnz](https://slop.cc/characters/burnz-b9ab61afd228) | @burnzzz0 | 1 | The guy treating an increasingly ridiculous world like it’s fine. |
 | [Dan](https://slop.cc/characters/dan-e80f9dcce864) | @ThatFakeGuyDan | 1 | DJ, podcast host, author and musician, Dan is a cat of many talents and mysteries. This catman is a chain smoker with a lot to say and a nic |
 | [Derek Mercer](https://slop.cc/characters/derek-mercer-e46d66a17769) | Cube | 2 | The impossibly muscular gym guy with a curtain of black hair who just wants someone to ask if he is okay. |
 | [Gustav](https://slop.cc/characters/gustav-24fd8a74742d) | ryan | 1 | A retired Viennese conductor whose hair has never once lain down. |
@@ -59,7 +61,9 @@ Machine-readable twin: `catalog.json`.
 | [Nigel Batt](https://slop.cc/characters/nigel-batt-f6cf0f85338e) | Cube | 3 | The funereal gentleman in a charcoal three-piece suit with a bowl-cut bob who sings his verdicts and has a brooch with legs. |
 | [Nurse Red Eye](https://slop.cc/characters/nurse-red-eye-b18c8f3bd1e4) | docredeyekc | 1 | Bow Down To The Queen Of MEAN |
 | [Rook](https://slop.cc/characters/rook-ca5afdbaef3f) | Ryan | 1 | A 1997 PlayStation bounty hunter who never got the sequel. |
+| [Seven](https://slop.cc/characters/seven-9ae180ac9ed7) | @burnzzz0 | 1 | Seven is the cyan Number Titan whose precise movements turn cosmic chaos into choreography. |
 | [Silas Vale](https://slop.cc/characters/silas-vale-0f54df03a532) | Barefoot Bruno | 2 | A genre-defying musician with vintage soul, effortless cool, dry wit and an unshakable sense of calm in a wonderfully absurd universe. |
+| [Six](https://slop.cc/characters/six-1bd63e858f73) | @burnzzz0 | 1 | Six is the magenta powerhouse who hits hard, stands firm, and turns impossible challenges into arena spectacle. |
 | [Slopiana](https://slop.cc/characters/slopiana-1c367aca5b8e) | ryan | 1 | Pig-faced, brand-dressed, and she already knows the camera is on her. |
 | [spongedrake](https://slop.cc/characters/spongedrake-0f3d83058d4f) | AirBudd Dwyer | 3 | He's a very sensitive and thoughtful humanoid sea sponge rapper/R&B singer |
 | [The Eugene](https://slop.cc/characters/eugene-aa4a57f2ead4) | monomyth | 2 | A night-shift systems engineer who keeps the servers alive by day and broadcasts dreams to the stars by night. |
@@ -78,7 +82,6 @@ Machine-readable twin: `catalog.json`.
 | [Benjamin Stachio](https://slop.cc/characters/benjamin-stachio-d77003ca1737) | Cube | 3 | The enormous, impeccably moustached man with a neck wider than his head who dances through the night and whispers Hello Darling. |
 | [Black Cat Clapping](https://slop.cc/characters/black-cat-clapping-e4d802318f8d) | Cube | 3 | The grinning black cat with a human smile and human hands, applauding whatever you just did and meaning it exactly as much as you fear. |
 | [Bride of Wiggenstein](https://slop.cc/characters/bride-of-wiggenstein-f137222b0fc5) | Ace Gordon | 1 | She's Wiggenstein's pig corpse bride, duh |
-| [burnz](https://slop.cc/characters/burnz-b9ab61afd228) | @burnzzz0 | 1 | The guy treating an increasingly ridiculous world like it’s fine. |
 | [Cappuccino Assassino](https://slop.cc/characters/cappuccino-assassino-171e51935e98) | Cube | 3 | A takeaway-cup ninja with two katanas and a brown headband who guards the morning and the one he loves. |
 | [Cast Leak Carl](https://slop.cc/characters/cast-leak-carl-4fa2b8ed652d) | AirBudd Dwyer | 1 | 1982–2026. Appeared in every scene, even ones he wasn't cast in. Off-model to the end. |
 | [Cherrita](https://slop.cc/characters/cherrita-a2c24cfe97c1) | Cube | 3 | The round-headed cherry islander with a stem, a leaf, a sweet smile and the confidence to look wherever she likes. |
@@ -116,9 +119,7 @@ Machine-readable twin: `catalog.json`.
 | [Raven Wolf](https://slop.cc/characters/raven-as-the-wolf-485b90bdadaa) | Dz Diaz | 3 | Raven Sparrow transforms into a powerful black wolf. |
 | [Roll1er](https://slop.cc/characters/roll1er-433deb84b22b) | Roll1er | 1 | I am Roll1er |
 | [Se La](https://slop.cc/characters/se-la-31ed7fa52e84) | Micah West | 1 |  |
-| [Seven](https://slop.cc/characters/seven-9ae180ac9ed7) | @burnzzz0 | 1 | Seven is the cyan Number Titan whose precise movements turn cosmic chaos into choreography. |
 | [Shorne Michaels](https://slop.cc/characters/shorne-michaels-f93739ae58a3) | Ace Gordon | 1 | Jewish Werewolf television producer |
-| [Six](https://slop.cc/characters/six-1bd63e858f73) | @burnzzz0 | 1 | Six is the magenta powerhouse who hits hard, stands firm, and turns impossible challenges into arena spectacle. |
 | [Six Fingers Phil](https://slop.cc/characters/six-fingers-phil-36cf87de6265) | AirBudd Dwyer | 1 | 1979–2026. Every character he made had six fingers. Eventually, so did he. |
 | [smoove](https://slop.cc/characters/theo-4f55eb10006c) | smoove | 1 | smoove |
 | [Solvé](https://slop.cc/characters/solve-6d9e1476784a) | sosuites | 1 | The Neo-Alchemist of modern funk turning the heavy lead of human history into gold, groove, and pure ether. |

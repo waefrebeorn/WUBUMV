@@ -116,3 +116,4 @@ only, nothing background (the Dec 11 shutdown stands):
 - `cards/nurse-red-eye.md` — the working horrorcore artist
 - `cards/raven-sparrow.md` — Dz Diaz's iterated universe
 - `cards/working-artists.md` — Dan, Stoin, Silas Vale, Von Petty, Thommy Smoove, The Eugene, Gustav & co.
+- `EXPANDED_UNIVERSE.md` — everything viral beyond the catalog: Claudia, Saindra, the P(Doom) relay, makers leaderboard, Sloppies winners, the blog/chart layer
