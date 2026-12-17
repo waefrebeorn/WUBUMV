@@ -36,3 +36,13 @@ to leave, every verse someone tries to dismiss him, he applies and stays.
 ## Prompt rules per scene
 Spirit: dignity vs filth. Anti-list: no crash-out, no screaming, no modern clothes,
 no text in generation, no extra fingers, wig never leaves head except shmoove puff.
+
+## LIKENESS EXACTLY (operator, 2026-12-16)
+Not "goatee guy with soul patch." THE man from the boards or the take is dead.
+- Canon paragraph verbatim in every prompt, identity sheets bound every scene.
+- Reject criteria (any one = take does not ship): face shape drift, eye spacing,
+  nose width, goatee/soul-patch shape change, wig silhouette change, age shift,
+  generic handsome-guy smoothing. Compare frame vs board side by side, cold.
+- Multi-turn editing (Muse Video/Image 2) preferred over fresh generation:
+  edit the locked Theo, never regenerate him.
+- No scene fires without identity sheet + composition binds verified.
