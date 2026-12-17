@@ -1,0 +1,38 @@
+# MV-38 "Glue Your Shit Smooth On (It Is Not Over)" — prompt plan
+Song 187.2s. Coal-mine family: TikTok ban applies (n-word lines), IG/Threads only.
+Star: Theo Von as 18th-century aristocrat (red velvet frock coat, gold embroidery,
+white lace jabot, powdered wig black bow) — likeness from user boards ONLY.
+
+## Likeness 101 (maximum)
+- Identity from sheets, never redescribed: bind front/3-4/profile/back turnaround
+  + expression/pose sheet + palace close-ups. Right-three: identity sheet +
+  ONE composition + max 2 guests.
+- Face <40% frame, <=8s takes, quote sung words for lip placement.
+- Drift pins: goatee shape, wig volume, coat embroidery density, jabot lace.
+  If a take drifts, diagnose input, restage — no reroll on hope.
+- Head-On panel (SMOOTHON board) is the gag key art: tube pressed to forehead,
+  "Apply directly to forehead" — use as composition reference for chorus hits,
+  text rendered in code/post, never asked of the generator.
+
+## The gag law
+Glue ON, never crash out. Every chorus: calm, smug, aristocratic application of
+the tube to the forehead like a gentleman's ritual. No screaming, no meltdown,
+no chaos. The comedy is dignity: a powdered-wig lord treating glue-stick-to-
+forehead as high ceremony while coal-mine lyrics play. Blow shmoove off = wig
+puffs / coat flutters, he serenely glues it back on. It is not over = he refuses
+to leave, every verse someone tries to dismiss him, he applies and stays.
+
+## Scene spine (named events, represent don't illustrate)
+1. Palace dismissal: courtiers gesture him out; he produces tube, applies, sits.
+2. Verse 1: decree read aloud; forehead application in profile (panel match).
+3. Chorus 1: Head-On panel composition, slow push-in, smug smile, heart-hands button.
+4. Verse 2: fries in the bag served on silver tray in palace; he nods, applies.
+5. Chorus 2: ballroom waltz, whole court applying tubes in unison, deadpan.
+6. Breakdown: portrait painting comes alive, painted Theo applies, frame cracks.
+7. Final chorus: coal mine entrance in full aristocrat dress, lantern, applies,
+   walks in like he owns it. Counter: APPLICATIONS 001 -> 100.
+8. Outro: palace wide, tube on mantel like a crown jewel. It is not over.
+
+## Prompt rules per scene
+Spirit: dignity vs filth. Anti-list: no crash-out, no screaming, no modern clothes,
+no text in generation, no extra fingers, wig never leaves head except shmoove puff.
