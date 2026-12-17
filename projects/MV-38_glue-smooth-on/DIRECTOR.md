@@ -8,3 +8,9 @@ P4 ancestors portraits P5 mine entrance P6 soot wig P7 WigPig mirror
 P8 outro calm WigPig. Plates approved cold vs boards before any video fire.
 Kevin Bacon lesson applied: character backstory written before shooting —
 Theo wants to stay, WigPig wants the chair, every gag serves that want.
+
+## Wiki applied (slop.cc/wiki, 154 guides)
+AI Video Prompting: subject + one visible event + camera + constraints.
+Character Consistency: separate identity from wardrobe/pose/light/action.
+Comedy timing: setup, reaction, button; held reaction; one clean sound.
+Credits: 8 per finished second at 2K = 187s ~1,496 credits quoted before fire.
