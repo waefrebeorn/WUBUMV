@@ -46,3 +46,9 @@ Not "goatee guy with soul patch." THE man from the boards or the take is dead.
 - Multi-turn editing (Muse Video/Image 2) preferred over fresh generation:
   edit the locked Theo, never regenerate him.
 - No scene fires without identity sheet + composition binds verified.
+
+## Character sheet (slop.cc, verified 2026-12-16)
+Star = "Boroque Theo" public character: 18th-century court Kapellmeister,
+crimson velvet, gold embroidery, lace cravat, powdered periwig black ribbon.
+Use his Character Lab sheets as identity binds; credit creator. Director's
+Wiki at slop.cc/wiki governs scene craft (one readable event per scene).
