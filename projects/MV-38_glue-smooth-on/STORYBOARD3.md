@@ -13,3 +13,10 @@ Breakdown: smooth on chant, portraits glue in rhythm.
 Final chorus: at the mine, glues, wig puffs, glues back, points at coal.
 Outro: bell, head shake, one last glue. Loop.
 No law, no inheritance, no counter plot. The song is the script.
+
+## The joke, plainly
+Coal-mine songs are about blowing your head off. This one flips it:
+"blow your shit shmoove off, then glue that shit back on" — on screen the
+wig blows off, he calmly glues it back on, every chorus. Death gag turned
+into a hair gag. He never crashes out, never dies, it is not over because
+he just glues it back. That loop is the whole video.
