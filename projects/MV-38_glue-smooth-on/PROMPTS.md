@@ -30,3 +30,15 @@ change age. Photorealistic, cinematic palace light."
 
 Anti-list every scene: no crash out, no screaming, no text, no watermark,
 no extra people in close shots, face unchanged from reference.
+
+## Cite-with-purpose binds (prompt-craft §2)
+Every reference gets one named job; the model inherits what the prompt assigns.
+- [Image1] turnaround sheet: face identity only, all angles.
+- [Image2] pose/expression sheet: body language and expression range only.
+- [Image3] palace close-up: costume detail and palace light only.
+- [Image4] SMOOTHON panel: chorus composition only, ignore its text.
+Assignment line: "[Image1] only for his face. [Image2] only for pose.
+[Image3] only for costume and light. [Image4] only for composition.
+Preserve identity throughout. Likeness in image, likeness 101."
+Sheets as references, plates as first frames: chorus shots use the panel
+as first-frame plate; verse shots use sheets as reference.
