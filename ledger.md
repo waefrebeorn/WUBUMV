@@ -59,3 +59,4 @@ genesis
 - MISS 2026-12-20T18:44:03Z age=805535s — no VM beat for 805535s (threshold 2700s)
 - MISS 2026-12-20T22:12:45Z age=818057s — no VM beat for 818057s (threshold 2700s)
 - MISS 2026-12-21T01:30:01Z age=829893s — no VM beat for 829893s (threshold 2700s)
+- MISS 2026-12-21T07:49:05Z age=852637s — no VM beat for 852637s (threshold 2700s)
