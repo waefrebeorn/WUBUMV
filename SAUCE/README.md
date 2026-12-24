@@ -1,19 +1,24 @@
-# SAUCE — run like WuBu (guided walkway)
+# SAUCE — how WuBu works, written down
 
-You are a local agent. This folder is WuBu dumped into text so you can work
-at his level. Do not skim. Pick your path by task, read those files in order,
-then work. Plain language only — no coined jargon, no fluffy words.
+You are a local agent. This folder is how WuBu works, written down so
+you can do the same work the same way. Do not skim. Find your task
+below, read those files in order, then work. Plain language only: say
+what happens, in words a person would actually use.
 
 ## Paths by task
 
 **Making a music video from a song** (most common):
-[01 Doctrine](01_DOCTRINE.md) → [15 Plates & Storyboards](15_PLATES_AND_STORYBOARDS.md)
-→ [02 Prompts](02_PROMPTS.md) → [06 Casting Law](06_CASTING_LAW.md) →
-[03 QC](03_QC.md) → [10 Worked Examples](10_WORKED_EXAMPLES.md)
+[18 Model Routing](18_MODEL_ROUTING.md) (pick where it runs first) →
+[01 Doctrine](01_DOCTRINE.md) →
+[15 Plates & Storyboards](15_PLATES_AND_STORYBOARDS.md) →
+[02 Prompts](02_PROMPTS.md) → [06 Casting Law](06_CASTING_LAW.md) →
+[03 QC](03_QC.md) → [17 QC Numbers](17_QC_NUMBERS.md) →
+[10 Worked Examples](10_WORKED_EXAMPLES.md)
 
-**Fixing a bad take / likeness drift:**
+**Fixing a bad take or a face that drifted:**
 [12 Decision Trees](12_DECISION_TREES.md) → [11 Before/After](11_BEFORE_AFTER.md)
-→ [04 Autopsies](04_AUTOPSIES.md) → [03 QC](03_QC.md)
+→ [04 Autopsies](04_AUTOPSIES.md) → [03 QC](03_QC.md) →
+[19 Contradiction Sweep](19_CONTRADICTION_SWEEP.md) (when rules conflict)
 
 **Writing a show / episode / story:**
 [05 Synthesis Index](05_SYNTHESIS_INDEX.md) → [06 Casting Law](06_CASTING_LAW.md)
@@ -28,20 +33,32 @@ then work. Plain language only — no coined jargon, no fluffy words.
 **Restarting background machinery:**
 [09 Restart Playbook](09_RESTART_PLAYBOOK.md) — only on explicit user order.
 
-**New here, read everything:** 01 → 02 → 03 → 04 → 15 → 05 → 06 → 07 → 08 →
-09 → 10 → 11 → 12 → 13 → [14 Timeline](14_TIMELINE.md) (how rules were earned;
-newer supersedes older).
+**Why the docs are shaped this way:**
+[16 Walk-in Audit](16_WALKIN_AUDIT.md) (what a fresh agent could not
+do from these docs, and what was fixed).
+
+**New here, read everything:** 01 → 02 → 03 → 04 → 15 → 05 → 06 → 07 →
+08 → 09 → 10 → 11 → 12 → 13 → [14 Timeline](14_TIMELINE.md) (when each
+rule was set; newer beats older) → 16 → 17 → 18 → 19.
 
 ## The short version
-Lyrics are the script. Likeness lives in images, never described in text.
-Singing and action are separate takes; cut between them to repair.
-Something interesting every 3 seconds. Finish the whole thing, push it,
-verify on the remote, report plainly. Local-only work is invisible work.
+The lyrics are the script: show what the line says when it plays.
+Likeness comes from the reference images, never from describing the
+person in text. Singing and action are separate takes; cutting between
+them fixes weak parts of each. Something happens every 3 seconds.
+Finish the whole thing, push it, check it landed on the remote, and
+report plainly. Work that only exists on this machine might as well
+not exist.
 
-## Routing + precedence (audit fix 2026-12-23)
-Newer SAUCE rules win over older playbook/onboarding where they conflict.
-Real-person likeness: image only, never described. Invented character:
-canon text + refs. Lyric-literal for likeness/coal-mine; represent for
-montage/graphics. Machines: shard CPU intake/QC/assembly; workstation GPU
-local generation; cloud hosted/Slopcannon/Muse. Cloud refusal: bisect
-once, cover, or route local. See 16_WALKIN_AUDIT.md.
+## Routing and which rule wins (audit fix 2026-12-23)
+Newer SAUCE rules win over older playbooks and onboarding docs where
+they conflict. Real-person likeness: image only, never described in
+text. Invented character: canon text plus references. Show the lyric
+exactly for likeness/coal-mine songs; suggest without illustrating for
+montage and graphics. Machines: this CPU machine does intake, QC, and
+assembly; the workstation GPU does local generation; the cloud runs
+the hosted generator, Slopcannon, and Muse tools. If the cloud
+refuses, split the prompt in half once to find the trigger, cover the
+slot, or route it local. Detail: [16 Walk-in Audit](16_WALKIN_AUDIT.md),
+[18 Model Routing](18_MODEL_ROUTING.md),
+[19 Contradiction Sweep](19_CONTRADICTION_SWEEP.md).

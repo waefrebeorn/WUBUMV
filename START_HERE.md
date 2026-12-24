@@ -1,89 +1,87 @@
-# START HERE — point your agent at the bootleg
+# START HERE — make a music video in WUBUMV
 
-**First read [SAUCE/README.md](SAUCE/README.md) and pick the music-video path, then come back here for the paste and job steps. Root map: [README.md](README.md).**
+**New agent? Do this in order:**
+1. Read this file.
+2. Read [SAUCE/README.md](SAUCE/README.md) and follow path 1,
+   "Making a music video".
+3. Read [ONBOARDING.md](ONBOARDING.md), taste sections first.
+4. Come back here and work the steps below.
+Repo map: [README.md](README.md).
 
-WUBUMV is a home Slop Cannon: everything an agent needs to
-turn a finished song into a finished music video with taste,
-running on free/local tools. No credits, no queue, no
-account. Clone the repo, point your agent at it, give it a
-song.
+WUBUMV is a home version of Slop Cannon: everything an agent needs to turn
+a finished song into a finished music video, on free/local tools. No
+credits, no queue, no account. Clone the repo, point your agent at it,
+give it a song.
 
 ## The paste
 
-Give your agent this, with your song attached:
+Give your agent this, with the song attached:
 
-> You are making a music video in the WUBUMV bootleg. Read
-> `START_HERE.md`, then `ONBOARDING.md` and follow its read
-> order — taste sections first. The song is attached; its
-> lyrics are [paste / attached / transcribe and verify
-> against the audio]. Cast: [who sings, or "invent from
-> SLOPVAULT"]. Concept: [one sentence, or "propose three,
-> pick the strongest, tell me why"]. Rules that never bend:
-> bland is the failure mode (run the bland check on the
-> scene plan before generating anything); the song is never
-> cut or re-timed; face on screen no more than half the
-> runtime; every scene a named event; frame 0 is the peak
-> image. Decide production choices yourself and report them;
-> ask me only about identity, irreversible moves, and
-> rights/money. Deliver one 16:9 master and a paper trail.
+> You are making a music video in WUBUMV. Read `START_HERE.md`, then
+> `SAUCE/README.md` path 1, then `ONBOARDING.md` — taste sections first.
+> The song is attached; its lyrics are [paste / attached / transcribe and
+> check against the audio]. Cast: [who sings, or "invent from SLOPVAULT"].
+> Concept: [one sentence, or "propose three, pick the strongest, tell me
+> why"]. Rules that never bend: bland is the failure (run the bland check
+> on the scene plan before generating anything); never cut or re-time the
+> song; a face is on screen no more than half the runtime; every scene
+> has a named event; frame 0 is the strongest image. Decide production
+> choices yourself and report them. Ask me only about identity,
+> irreversible moves, and rights/money. Deliver one 16:9 master and a
+> written record of how it was made.
 
 ## The job, step by step
 
-1. **Intake.** Probe the song (duration, BPM, structure).
-   True lyric sheet; forced alignment for word timings —
-   ASR screens, never clocks. (Playbook §3.)
-2. **Spirit brief.** Fill `templates/spirit-brief.md`:
-   spirit paragraph, anti-list, hook demand, zeitgeist note.
-   This is the taste given to the harness in advance.
+1. **Intake.** Measure the song: duration, BPM, structure. Get the true
+   lyrics and word timings by forced alignment. Speech recognition can
+   screen, never set the clock. (Playbook §3.)
+2. **Spirit brief.** Fill in `templates/spirit-brief.md`: what the video
+   should feel like, what to avoid, what the opening must do. Write this
+   before anything else, or the result defaults to bland.
    (Prompt-craft §8.)
-3. **Production bible.** Fill `templates/production-bible.md`:
-   visual language, identity locks, who sings what,
-   continuity anchors, forbidden drift, beginning, climax,
-   final image.
-4. **Identity lock.** Per character, fill
-   `templates/identity-canon.md`: canon paragraph in two
-   lengths, constants vs variables, casting/distance set,
-   plate checklist. Casting from the Slopcannon world?
-   `SLOPVAULT/` says who is popular and what the credit and
-   likeness rules are.
-5. **Scene plan.** Fill `templates/scene-plan.md` against
-   the beat grid: numbered scenes between phrases (5–15 s,
-   never cut through a word), each with a story job, a named
-   event, Opening/Middle/Ending, SINGING or CUTAWAY with a
-   chosen visual form, references assigned (right three, not
-   the whole bank), exact onset cueing for sung lines.
-6. **Bland check.** The eight questions in `ONBOARDING.md`.
-   A plan that fails does not generate. Fix the plan.
-7. **Plates before takes.** Location plates + storyboard
-   keyframes; check every plate (accent, prop, anatomy, no
-   text) before it feeds a video. Fix the source, not the
-   frame. (Prompt-craft §1–§3.)
-8. **Hook scene first.** Generate scene 1 alone; review
-   identity, motion, mouth timing. Then volley the rest.
-9. **Sync and warp.** Quote sung words when the model can't
-   hear; place takes by visible lips; check b/m/p closures;
-   DTW-warp drift onto the song window; cuts on downbeats;
-   face budget enforced in the edit. (Prompt-craft §5,
-   playbook §9.)
-10. **Type in code.** Lyrics, counters, titles rendered
-    deterministically from the alignment — never generated.
-11. **Master + paper trail.** One 16:9 master, flaws
-    disclosed in the delivery note, project folder with
-    dossier, plan, prompts, take history, cutlist. Commit
-    the text record; media to your archive.
+3. **Production bible.** Fill in `templates/production-bible.md`: look,
+   cast, who sings what, what must stay consistent, what must never
+   appear, beginning, climax, final image.
+4. **Identity lock.** For each character, fill in
+   `templates/identity-canon.md`. Casting from the Slopcannon world?
+   `SLOPVAULT/` says who is popular and what the credit and likeness
+   rules are. A real person's likeness comes from reference images only.
+   Never describe them in text.
+5. **Scene plan.** Fill in `templates/scene-plan.md` against the beat
+   grid: numbered scenes between phrases (5–15 s, never cut through a
+   word), each with a story job, a named event, opening/middle/ending,
+   SINGING or CUTAWAY with a chosen visual form, the right three
+   references (not the whole bank), and exact timing cues for sung lines.
+6. **Bland check.** Answer the eight questions in `ONBOARDING.md`. A plan
+   that fails does not generate. Fix the plan first.
+7. **Plates before takes.** Make location plates and storyboard
+   keyframes. Check every plate (accent, prop, anatomy, no text) before
+   it feeds a video. Fix the source image, not the frame.
+   (Prompt-craft §1–§3.)
+8. **Hook scene first.** Generate scene 1 alone. Check identity, motion,
+   and mouth timing. Then generate the rest.
+9. **Sync.** Quote the sung words when the model can't hear the song.
+   Place takes by the visible lips. Check b/m/p mouth closures. Warp
+   drift onto the song window (DTW). Cut on downbeats. Keep faces under
+   half the runtime. (Prompt-craft §5, playbook §9.)
+10. **Type in code.** Lyrics, counters, and titles are rendered in code
+    from the alignment. Never generate text in an image.
+11. **Master and record.** One 16:9 master. List its flaws honestly in
+    the delivery note. Project folder holds the notes, plan, prompts,
+    take history, and cutlist. Commit the text record; media goes to
+    your archive, never GitHub.
 
-## Where the depth lives
+## Where the detail lives
 
-- Taste and prompting workflows:
-  `research/prompt-craft/PROMPT_CRAFT.md` (§8 taste first)
-- What the real Cannon teaches, shelf by shelf:
+- Taste and prompting: `research/prompt-craft/PROMPT_CRAFT.md` (§8 first)
+- What the real Slop Cannon teaches, section by section:
   `research/prompt-craft/DIRECTORS_WIKI_MAP.md`
-- The complete method: `THE_WUBU_MV_PLAYBOOK.md`
-  (§4 scene plan + §12 visual forms are the anti-bland engine)
-- Singing craft: `THE_SINGING_TAKE_GUIDE.md`
+- The full method: `THE_WUBU_MV_PLAYBOOK.md`
+  (§4 scene plan and §12 visual forms are how you avoid bland)
+- Singing: `THE_SINGING_TAKE_GUIDE.md`
 - Characters: `SLOPVAULT/` · Stories: `WUBU3D_BRAINROT_SLATE.md`
 - Evidence: `research/AGGREGATE_LEARNING_SYNTHESIS.md`
-  (664 studied sources), `projects/` (34 past productions
-  with assets index), `HISTORY.md` (the eras)
+  (664 studied sources), `projects/` (past productions, with assets
+  index), `HISTORY.md` (the eras)
 
 ~ WuBu ~

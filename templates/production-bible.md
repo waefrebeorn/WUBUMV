@@ -1,29 +1,36 @@
-> SAUCE ALIGNMENT: follow SAUCE/02,15,17,18; likeness in image for real people, lyric-literal, gag density, singing construction.
+> Read first: SAUCE/02, 15, 17, 18. Real person? Likeness comes from
+> reference images only, never a text description. Action follows the
+> lyrics. Something happens every ~3 seconds. Singing takes and action
+> takes are made separately and cut together.
 
 # Production bible — <song title>
 
-## Visual language
-Lens, light source/direction, palette, grain, camera habits.
-One style block, locked; no competing adjectives.
+Fill in every section before generating anything. This file is the one
+source of truth for the production; if a prompt disagrees with it, the
+prompt is wrong.
 
-## Cast and identity locks
-Per character: canon paragraph (templates/identity-canon.md),
-constants, wardrobe per world, entrance scene (never appears
-before it; earlier scenes write the spot EMPTY).
+## Look
+<Lens, light source and direction, palette, grain, camera habits. One
+style block, locked. No competing adjectives.>
+
+## Cast
+<Per character: link to their identity-canon file, what never changes,
+wardrobe per world, and the scene they first appear in. They never appear
+before that scene — in earlier scenes, write the spot EMPTY.>
 
 ## Who sings what
-Fixed singer-to-speaker map (LEAD=S1, FRIEND=S2) that never
-changes. Mouth-closed assignments for non-singers per scene.
+<Fixed map, never changes: LEAD=S1, FRIEND=S2. For every scene, name who
+sings and who keeps their mouth closed.>
 
-## Continuity anchors
-Props, locations (capped per location), gaze/travel
-directions, state changes the story permits (written down).
+## What must stay consistent
+<Props, locations (cap the scenes per location), gaze and travel
+directions, and every state change the story allows — written down.>
 
-## Forbidden drift
-Text, logos, motifs, accent colors, lookalikes. Cast limit
-per scene: "the only named character in this scene is X."
+## What must never appear
+<Text, logos, motifs, accent colors, lookalikes. Cast limit per scene,
+written into the prompt: "the only named character in this scene is X.">
 
-## Arc
-Beginning image / climax (money shot on the biggest musical
-moment) / final image that re-reads the first. Energy arc
-per section; escalation planned for each chorus.
+## Shape of the video
+<Beginning image. Climax: the strongest shot, on the biggest musical
+moment. Final image that changes how the first one reads. Energy per
+section. Each chorus bigger than the last — say how.>

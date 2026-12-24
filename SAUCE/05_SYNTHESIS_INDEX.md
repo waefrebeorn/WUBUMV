@@ -1,6 +1,5 @@
 # 05 Synthesis index — 664 sources, 73 sections, as rules
-Full text: research/AGGREGATE_LEARNING_SYNTHESIS.md in WUBUMV. This index is the fast layer: each section title IS the rule. Sent link stories outrank house lore; house lore is setting, never plot. Learn how to MAKE, numbers are background. Content only, never money research unless named.
-
+Full text: research/AGGREGATE_LEARNING_SYNTHESIS.md in WUBUMV. This index is the short version: each section title below is the rule, worded as it appears in the full text. Stories the user sent outrank house lore; lore is the setting, never the plot. Learn how to MAKE things. Numbers are background. Study content only, never money, unless the user names it.
 - 1. The law lands in sentence 1, priced within ~20 seconds
 - 2. Show the score on something you can see
 - 3. Four engines, all dense — pick one per piece
@@ -76,4 +75,4 @@ Full text: research/AGGREGATE_LEARNING_SYNTHESIS.md in WUBUMV. This index is the
 - 73. Studied is not banked (#659–#664)
 
 ## How to use
-Before writing: pick 3 sections that fit the piece, name them in the plan, obey them visibly on screen. If none fit, you are writing bland — stop and re-pick. Corrections/honest-flag sections are law too: studied is not banked, never claim a count complete without independent audit.
+Before you write, pick 3 sections that fit the piece. Name them in your plan. Follow them where the viewer can see it. If none fit, your piece is bland: stop and pick again. The correction and honest-flag sections count as rules too. "Studied" does not mean "banked": never claim a count is complete without an independent audit.
