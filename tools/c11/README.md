@@ -37,3 +37,14 @@ reads 0.0 ms; a take delayed 320 ms reads a fixed offset of
 growing drift (+250 ms across the thirds). A take that cannot be
 measured (wrong passage, too quiet) reports UNMEASURED instead of
 inventing a number.
+
+## syl_warp
+Per-syllable timing spline warp: monotone cubic (Fritsch-Carlson)
+through syllable anchors, speed band 25%-300% checked per syllable,
+BAD-SYLLABLE spans cut away, DTW anchor proposal from mouth-openness.
+See SAUCE/20_LIPSYNC_WARP.md.
+```sh
+cc -O2 -std=c11 -Wall -Wextra -o syl_warp syl_warp.c -lm
+./syl_warp anchors.csv --fps 24 --out framemap.csv
+./syl_warp --dtw take_open.csv song_env.csv --out anchors.csv
+```
