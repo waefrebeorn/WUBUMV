@@ -64,6 +64,10 @@ def main():
     ap.add_argument("--keep-scratch", action="store_true")
     args = ap.parse_args()
     master, out = Path(args.master), Path(args.out)
+    if not (0 < args.fps_out <= 240) or not (1 <= args.jobs <= 16) or not (0 <= args.crf <= 51):
+        raise SystemExit("fps-out/jobs/crf out of range")
+    if out.resolve() == master.resolve():
+        raise SystemExit("out must not overwrite master")
     if not master.is_file():
         raise SystemExit(f"missing master: {master}")
     minfo = probe(master)
@@ -86,8 +90,17 @@ def main():
             raise SystemExit(f"scene gap/overlap {a['scene']}->{b['scene']}: "
                              f"{a['end']} vs {b['start']} (spans must tile)")
     for s in scenes:
-        if s["clip"] and not s["clip"].is_file():
-            raise SystemExit(f"{s['scene']}: missing clip {s['clip']}")
+        if s["clip"]:
+            if ".REFUSED." in s["clip"].name or ".FLAWED" in s["clip"].name:
+                raise SystemExit(f"{s['scene']}: refused/flawed clip must not ship: {s['clip']}")
+            if s["clip"].resolve() == out.resolve():
+                raise SystemExit("out must not overwrite a clip")
+            if not s["clip"].is_file():
+                raise SystemExit(f"{s['scene']}: missing clip {s['clip']}")
+            cdur = probe(s["clip"])["duration"]
+            span = s["end"] - s["start"]
+            if abs(cdur - span) > 0.25:
+                raise SystemExit(f"{s['scene']}: clip duration {cdur:.2f}s vs span {span:.2f}s mismatch >0.25s")
         s["frames"] = round((s["end"] - s["start"]) * args.fps_out)
 
     scratch = Path(args.scratch) if args.scratch else \
@@ -104,7 +117,8 @@ def main():
             i, s = i_s
             seg = scratch / f"seg_{i:03d}.mp4"
             src = s["clip"] or master
-            vf = (f"scale={minfo['width']}:{minfo['height']},"
+            vf = (f"scale={minfo['width']}:{minfo['height']}:force_original_aspect_ratio=decrease,"
+                  f"pad={minfo['width']}:{minfo['height']}:(ow-iw)/2:(oh-ih)/2,"
                   f"minterpolate=fps={args.fps_out:g}:{INTERP},"
                   f"tpad=stop_mode=clone:stop_duration=2")
             cmd = ["ffmpeg", "-v", "error", "-y"]

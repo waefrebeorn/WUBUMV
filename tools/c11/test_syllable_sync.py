@@ -72,7 +72,7 @@ a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.5, 1.0, 11.5, 12.0)], 10, 1
 assert not gap_segs(g), g
 light = [x for x in g if x['label'] == 'light'][0]
 assert light['policy'] == 'syllable+neighbour-stretch', light
-assert abs(light['speed_pct'] - 33.3) < 0.1 and light['verdict'] == 'ok', light
+assert abs(light['speed_pct'] - 33.3) < 0.1 and 'SLOW-SYLLABLE' in light['verdict'], light  # in-band, under 40% floor: warn, not BAD
 assert [x[1] for x in a] == [10, 11.5, 12.0], a  # he onset unmoved
 # merged speed out of band (0.5/2.5=20%) -> hold past cap = BAD-GAP
 a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.5, 1.0, 12.5, 13.0)], 10, 13.0)
@@ -250,3 +250,44 @@ _a, _g = plan_segments([_W("off", 2.12, 2.76, 102.4, 102.5),
 assert all(_a[i][1] > _a[i-1][1] for i in range(1, len(_a))), _a
 assert any("BAD" in x["verdict"] for x in _g), _g
 print('TESTS-OK zero-song-gap collapse')
+
+# --- slow floor (SAUCE/32): borrow neighbour take footage, flag rest ---
+# slow syllable 30% eats 50ms into following dead span -> exactly 40%,
+# gap 120% -> 110% (never under floor), every onset song time unmoved
+a, g = segs([W('light', 0, 0.15, 10, 10.5), W('he', 0.75, 1.25, 11, 11.5)],
+            10, 11.5)
+light = [x for x in g if x['label'] == 'light'][0]
+gap = gap_segs(g)[0]
+assert light['speed_pct'] == 40.0 and light['policy'] == 'syllable+slow-borrow', light
+assert gap['speed_pct'] == 110.0 and gap['policy'].endswith('+slow-lent'), gap
+assert [x[1] for x in a] == [10, 10.5, 11, 11.5], a  # onsets unmoved
+assert not any('SLOW-' in x['verdict'] for x in g), g
+# slow gap 30% eats into previous syllable tail: 100% -> 90%, gap -> 40%
+a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.65, 1.15, 11, 11.5)],
+            10, 11.5)
+gap = gap_segs(g)[0]
+assert gap['speed_pct'] == 40.0 and gap['policy'].endswith('+slow-borrow'), gap
+assert [x for x in g if x['label'] == 'light'][0]['speed_pct'] == 90.0, g
+assert [x[1] for x in a] == [10, 10.5, 11, 11.5], a
+# partial borrow: lender stops AT the floor, borrower stays flagged
+a, g = segs([W('light', 0, 0.125, 10, 10.5), W('he', 0.375, 0.875, 11, 11.5)],
+            10, 11.5)
+light = [x for x in g if x['label'] == 'light'][0]
+assert light['speed_pct'] == 35.0 and 'SLOW-SYLLABLE' in light['verdict'], light
+assert gap_segs(g)[0]['speed_pct'] == 40.0, g  # lender never under floor
+# no neighbour to borrow from: flagged warn, verdict still ok-prefixed
+a, g = segs([W('light', 0, 0.15, 10, 10.5), W('he', 0.15, 0.65, 10.5, 11)],
+            10, 11)
+assert 'SLOW-SYLLABLE' in g[0]['verdict'] and g[0]['verdict'].startswith('ok'), g
+# slow_floor=0 disables borrow + flag (old behaviour exactly)
+a, g = plan_segments([W('light', 0, 0.15, 10, 10.5),
+                      W('he', 0.75, 1.25, 11, 11.5)], 10, 11.5, slow_floor=0)
+assert g[0]['speed_pct'] == 30.0 and g[0]['verdict'] == 'ok', g
+assert a[1][0] == 0.15, a
+# bad slow_floor refused, not silently clamped
+try:
+    plan_segments([W('a', 0, 0.5, 10, 10.5)], 10, 10.5, slow_floor=1.0)
+    raise AssertionError('slow_floor=1 accepted')
+except ValueError:
+    pass
+print('TESTS-OK slow-floor borrow/flag')

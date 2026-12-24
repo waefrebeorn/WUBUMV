@@ -27,9 +27,27 @@ Interpolation is for smoothness only: it happens on the source
 timeline before mapping, so a framemap jump still jumps (no fade, no
 ghost dissolve, no jump-cut repair), and original frames pass
 through at their own timestamps. Factor is adaptive: the slowest
-speed in the framemap sets it (25% -> 4x, 50% -> 2x, >=100% -> 1x
-pure frames), capped by --interp-max-factor. --interp off restores
-pure nearest-frame picking. Measure with stutter_metrics.py.
+speed in the framemap sets it (50% -> 2x, >=100% -> 1x pure frames
+at equal take/output fps), capped by --interp-max-factor.
+--interp off restores pure nearest-frame picking. Measure with
+stutter_metrics.py.
+
+SLERM SLOW FRAMES (user verdict 2026-12-24: slow parts at x0.25
+feel too slow, need SLERM frames): a 25% secant is not the slowest
+instant -- easing troughs and gap morph-slow ramps dip well under
+their secant (a 25% gap troughs ~19%), so the old x4 cap still
+repeated frames exactly where motion was slowest. Contiguous
+framemap rows under --slow-pct (default 40%) are detected as slow
+spans and re-extracted span-locally at a stronger SLERM factor:
+at least 8x, more when the span minimum or the output/take fps
+ratio needs it, so every output frame in the span is a unique
+motion-compensated in-between (never a repeat, never a blend).
+The rest of the take keeps the cheaper base factor (default cap
+4x; slow-span default cap 16x). An explicit --interp-max-factor
+caps both and is never silently overridden -- if it starves a
+slow span, that is warned loudly. SLERM fixes frame uniqueness,
+not tempo: a syllable planned at 25% still plays at 25%; the
+planner side is syllable_sync/syl_warp --slow-floor (SAUCE/32).
 """
 import argparse, json, math, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -113,6 +131,100 @@ def infer_fps(rows):
     return fps
 
 
+SLOW_PCT = 40.0          # under this a span gets SLERM synthesis
+SLERM_MIN_FACTOR = 8     # slow spans synthesize at >=8x, not the x4 cap
+BASE_MAX_FACTOR = 4      # default cap outside slow spans (cost)
+SLERM_MAX_FACTOR = 16    # default cap inside slow spans
+
+
+def required_interp_factor(min_speed_pct, take_fps, out_fps):
+    """Smallest factor whose upsampled step per output frame is >=1.
+
+    Output step in source frames is speed * take_fps/out_fps, so
+    the fps ratio matters: 25% from a 24fps take to 48fps output
+    needs 8x, to 24fps output 4x, from a 48fps take to 24fps 2x.
+    The old math assumed take_fps == out_fps and repeated frames
+    whenever output fps exceeded take fps."""
+    if min_speed_pct <= 0 or take_fps <= 0 or out_fps <= 0:
+        return 1
+    return max(1, math.ceil((100.0 / min_speed_pct)
+                            * (out_fps / take_fps) - 1e-9))
+
+
+def slow_spans(rows, slow_pct=SLOW_PCT):
+    """Contiguous framemap rows with 0 < speed < slow_pct.
+
+    Speed is the instantaneous framemap column, so easing troughs
+    under a healthy secant are caught. Speed 0 (hold) is excluded:
+    a hold repeats by design and synthesis cannot invent motion.
+    Returns [{i0, i1 (inclusive), song0, song1, min_speed}]."""
+    spans, start = [], None
+    for i, (song_s, _take_s, speed) in enumerate(rows):
+        slow = 0 < speed < slow_pct
+        if slow and start is None:
+            start = i
+        if start is not None and (not slow or i == len(rows) - 1):
+            end = i if slow and i == len(rows) - 1 else i - 1
+            spans.append({
+                "i0": start, "i1": end,
+                "song0": rows[start][0], "song1": rows[end][0],
+                "min_speed": min(rows[k][2] for k in range(start, end + 1)),
+            })
+            start = None
+    return spans
+
+
+def plan_interp(rows, take_fps, out_fps, max_factor=None,
+                slow_pct=SLOW_PCT):
+    """Base + SLERM span factors for a framemap.
+
+    Slow spans closer than 0.25s of song time merge for synthesis
+    (one extraction, not one per easing trough); rows between them
+    get SLERM frames too, which is harmless. If merged spans cover
+    >80% of rows the whole take is one span (global factor, one
+    extraction). max_factor=None means adaptive caps (base 4x,
+    slow 16x); an explicit cap applies to both, never overridden.
+    Each span gains factor + starved (cap below what uniqueness
+    needs, repeats may remain)."""
+    spans = slow_spans(rows, slow_pct)
+    merge_gap = max(1, round(0.25 * out_fps))
+    merged = []
+    for sp in spans:
+        if merged and sp["i0"] - merged[-1]["i1"] - 1 <= merge_gap:
+            m = merged[-1]
+            m["i1"], m["song1"] = sp["i1"], sp["song1"]
+            m["min_speed"] = min(m["min_speed"], sp["min_speed"])
+        else:
+            merged.append(dict(sp))
+    covered = sum(sp["i1"] - sp["i0"] + 1 for sp in merged)
+    if merged and covered > 0.8 * len(rows):
+        merged = [{"i0": 0, "i1": len(rows) - 1,
+                   "song0": rows[0][0], "song1": rows[-1][0],
+                   "min_speed": min(sp["min_speed"] for sp in merged)}]
+        covered = len(rows)
+    slow_cap = max_factor if max_factor is not None else SLERM_MAX_FACTOR
+    for sp in merged:
+        need = max(SLERM_MIN_FACTOR, required_interp_factor(
+            sp["min_speed"], take_fps, out_fps))
+        sp["need"] = need
+        sp["factor"] = max(1, min(slow_cap, need))
+        sp["starved"] = sp["factor"] < need
+    in_slow = [False] * len(rows)
+    for sp in merged:
+        for k in range(sp["i0"], sp["i1"] + 1):
+            in_slow[k] = True
+    base_speeds = [v for k, (_s, _t, v) in enumerate(rows)
+                   if v > 0 and not in_slow[k]]
+    base_min = min(base_speeds) if base_speeds else 100.0
+    base_cap = max_factor if max_factor is not None else BASE_MAX_FACTOR
+    base_need = required_interp_factor(base_min, take_fps, out_fps) \
+        if base_min < 100.0 * out_fps / take_fps else 1
+    base_factor = max(1, min(base_cap, base_need))
+    return {"base_factor": base_factor, "base_min_speed": base_min,
+            "base_starved": base_factor < base_need,
+            "spans": merged, "raw_spans": spans}
+
+
 def check_scratch(path):
     resolved = path.resolve()
     tmp = Path(tempfile.gettempdir()).resolve()
@@ -140,9 +252,14 @@ def main():
                     help="motion-compensated frame interpolation of the take "
                          "before mapping (default auto: factor from slowest "
                          "framemap speed; off = pure nearest frames, stuttery)")
-    ap.add_argument("--interp-max-factor", type=int, default=4,
-                    help="cap on interpolation factor (default 4; 720p mci "
-                         "runs ~10x realtime per synthesized frame set)")
+    ap.add_argument("--interp-max-factor", type=int, default=None,
+                    help="cap on interpolation factor (default adaptive: "
+                         "4x base, 16x in slow spans; an explicit cap "
+                         "applies to both and starved slow spans warn)")
+    ap.add_argument("--slow-pct", type=float, default=SLOW_PCT,
+                    help="framemap speed %% under which a span gets SLERM "
+                         ">=8x synthesis (default 40; match planner "
+                         "--slow-floor)")
     args = ap.parse_args()
 
     framemap, take, master, out = map(Path, (args.framemap, args.take, args.master, args.out))
@@ -155,6 +272,10 @@ def main():
         raise SystemExit(f"--out {out} would overwrite an input")
     if not (0 <= args.crf <= 51):
         raise SystemExit(f"bad --crf {args.crf} (want 0..51)")
+    if args.interp_max_factor is not None and args.interp_max_factor < 1:
+        raise SystemExit(f"bad --interp-max-factor {args.interp_max_factor} (want >=1)")
+    if not (math.isfinite(args.slow_pct) and 0 < args.slow_pct <= 100):
+        raise SystemExit(f"bad --slow-pct {args.slow_pct} (want 0<..<=100)")
     fps = args.fps if args.fps else infer_fps(rows)
     if not math.isfinite(fps) or fps <= 0 or fps > 1000:
         raise SystemExit(f"bad fps: {fps}")
@@ -184,42 +305,87 @@ def main():
     marker.write_text("render_retime scratch; safe to delete\n")
 
     try:
-        src_dir = scratch / "src"
         out_dir = scratch / "out"
-        src_dir.mkdir()
         out_dir.mkdir()
 
-        # Interpolation factor from the slowest mapped speed: output
-        # step is speed/100 source frames; factor >= 100/min_speed
-        # makes every output step >= 1 upsampled frame (no repeats).
         speeds = [v for _s, _t, v in rows if v > 0]
         min_speed = min(speeds) if speeds else 100.0
-        factor = 1
-        if args.interp == "auto" and min_speed < 100.0:
-            factor = max(1, min(args.interp_max_factor,
-                                math.ceil(100.0 / min_speed)))
-        src_fps = take_info["fps"] * factor
-        # align trim to the take frame grid so extracted frame 0 has a
-        # known timestamp (take_lo) and src_idx stays exact
-        take_lo = max(0.0, (math.floor(min(t for _s, t, _v in rows)
-                                       * take_info["fps"]) - 1)
-                      / take_info["fps"])
-        take_hi = max(t for _s, t, _v in rows) + 1.0 / take_info["fps"]
-        extract = ["ffmpeg", "-v", "error", "-i", str(take),
-                   "-ss", f"{take_lo:.6f}", "-t", f"{take_hi - take_lo:.6f}"]
-        if factor > 1:
-            extract += ["-vf", f"minterpolate=fps={src_fps:.6f}:mi_mode=mci:"
-                               "mc_mode=aobmc:vsbmc=1:scd=fdiff:scd_threshold=10"]
-        extract += ["-fps_mode", "passthrough", "-q:v", "1",
-                    str(src_dir / "f_%06d.jpg")]
-        run(extract, "extract take frames")
-        src_frames = sorted(src_dir.glob("f_*.jpg"))
-        if not src_frames:
-            raise RuntimeError("no frames extracted from take")
+        plan = plan_interp(rows, take_info["fps"], fps,
+                           args.interp_max_factor, args.slow_pct) \
+            if args.interp == "auto" else \
+            {"base_factor": 1, "base_starved": False,
+             "spans": [], "raw_spans": slow_spans(rows, args.slow_pct)}
+        if args.interp == "off" and plan["raw_spans"]:
+            print(f"WARNING --interp off with {len(plan['raw_spans'])} slow "
+                  f"span(s) under {args.slow_pct:g}%: frames will repeat "
+                  f"(no SLERM synthesis)", file=sys.stderr)
+        for sp in plan["spans"]:
+            print(f"SLERM slow span song {sp['song0']:.2f}-{sp['song1']:.2f}s "
+                  f"({sp['i1'] - sp['i0'] + 1} frames, slowest "
+                  f"{sp['min_speed']:g}%): minterpolate mci/aobmc "
+                  f"x{sp['factor']} -> {take_info['fps'] * sp['factor']:g} fps")
+            if sp["starved"]:
+                print(f"WARNING slow span song {sp['song0']:.2f}-"
+                      f"{sp['song1']:.2f}s starved by --interp-max-factor "
+                      f"{args.interp_max_factor}: needs x{sp['need']} for "
+                      f"unique frames, repeats may remain", file=sys.stderr)
+        if plan["base_starved"]:
+            print(f"WARNING base interp x{plan['base_factor']} capped below "
+                  f"uniqueness for slowest non-slow speed "
+                  f"{plan['base_min_speed']:g}% at {fps:g}fps out / "
+                  f"{take_info['fps']:g}fps take; repeats may remain",
+                  file=sys.stderr)
 
-        def src_idx(take_s):
-            return max(0, min(len(src_frames) - 1,
-                              round((take_s - take_lo) * src_fps)))
+        def extract_pool(name, row_lo, row_hi, factor):
+            """Upsampled frames for rows[row_lo..row_hi] at factor.
+
+            Trim aligned to the take frame grid so extracted frame 0
+            has a known timestamp (take_lo) and indexing stays exact.
+            Synthesis is between adjacent real frames on the source
+            timeline only (scd stops it across a cut): no fade."""
+            pool_dir = scratch / name
+            pool_dir.mkdir()
+            take_vals = [rows[k][1] for k in range(row_lo, row_hi + 1)]
+            take_lo = max(0.0, (math.floor(min(take_vals)
+                                           * take_info["fps"]) - 1)
+                          / take_info["fps"])
+            take_hi = max(take_vals) + 1.0 / take_info["fps"]
+            src_fps = take_info["fps"] * factor
+            extract = ["ffmpeg", "-v", "error", "-i", str(take),
+                       "-ss", f"{take_lo:.6f}", "-t", f"{take_hi - take_lo:.6f}"]
+            if factor > 1:
+                extract += ["-vf", f"minterpolate=fps={src_fps:.6f}:mi_mode=mci:"
+                                   "mc_mode=aobmc:vsbmc=1:scd=fdiff:scd_threshold=10"]
+            extract += ["-fps_mode", "passthrough", "-q:v", "1",
+                        str(pool_dir / "f_%06d.jpg")]
+            run(extract, f"extract take frames ({name})")
+            frames = sorted(pool_dir.glob("f_*.jpg"))
+            if not frames:
+                raise RuntimeError(f"no frames extracted from take ({name})")
+            return {"frames": frames, "take_lo": take_lo,
+                    "src_fps": src_fps, "factor": factor}
+
+        # Base pool covers the whole framemap unless one SLERM span
+        # already does; slow spans get their own stronger pool.
+        whole_slow = len(plan["spans"]) == 1 and \
+            plan["spans"][0]["i0"] == 0 and \
+            plan["spans"][0]["i1"] == len(rows) - 1
+        base_pool = None if whole_slow else extract_pool(
+            "src", 0, len(rows) - 1, plan["base_factor"])
+        span_pools = {}
+        for n, sp in enumerate(plan["spans"]):
+            span_pools[n] = extract_pool(f"slerm{n}", sp["i0"], sp["i1"],
+                                         sp["factor"])
+        row_pool = [None] * len(rows)
+        for n, sp in enumerate(plan["spans"]):
+            for k in range(sp["i0"], sp["i1"] + 1):
+                row_pool[k] = span_pools[n]
+        src_frames = (base_pool or span_pools[0])["frames"]
+
+        def pool_idx(pool, take_s):
+            return max(0, min(len(pool["frames"]) - 1,
+                              round((take_s - pool["take_lo"])
+                                    * pool["src_fps"])))
 
         # TIME MORPHING ONLY: no blend/fade/ghost ever. A framemap
         # discontinuity is a planner bug (gap not time-morphed);
@@ -239,20 +405,24 @@ def main():
                   f"time-morphed; replan with syl_warp/syllable_sync. "
                   f"Rendering pure frames, no fade.", file=sys.stderr)
 
-        clamped = sum(1 for _s, t_s, _v in rows
-                      if round((t_s - take_lo) * src_fps) >= len(src_frames))
+        clamped = 0
+        mapped = []  # (pool id, frame idx): pools are not comparable
+        for i, (song_s, take_s, _speed) in enumerate(rows):
+            pool = row_pool[i] or base_pool
+            raw = round((take_s - pool["take_lo"]) * pool["src_fps"])
+            if raw >= len(pool["frames"]):
+                clamped += 1
+            idx = pool_idx(pool, take_s)
+            dst = out_dir / f"m_{i:06d}.jpg"
+            try:
+                os.link(pool["frames"][idx], dst)
+            except OSError:
+                os.symlink(pool["frames"][idx], dst)
+            mapped.append((id(pool), idx))
         if clamped:
             print(f"WARNING {clamped} framemap row(s) map past the take's "
                   f"last frame and will freeze on it", file=sys.stderr)
-        mapped = []
-        for i, (song_s, take_s, _speed) in enumerate(rows):
-            idx = src_idx(take_s)
-            dst = out_dir / f"m_{i:06d}.jpg"
-            try:
-                os.link(src_frames[idx], dst)
-            except OSError:
-                os.symlink(src_frames[idx], dst)
-            mapped.append(idx)
+        repeats = sum(1 for a, b in zip(mapped, mapped[1:]) if a == b)
 
         out.parent.mkdir(parents=True, exist_ok=True)
         cmd = ["ffmpeg", "-v", "error", "-y",
@@ -290,10 +460,23 @@ def main():
         print(f"retimed: {out}")
         print(f"frames: {len(rows)} at {fps:g} fps ({dur:.2f}s) | take {len(src_frames)} frames @ "
               f"{take_info['fps']:g} fps | audio: {'master' if master_info['has_audio'] else 'none'}")
-        print(f"interp: {'off (pure frames)' if factor == 1 else f'minterpolate mci/aobmc x{factor} -> {src_fps:g} fps'}"
-              f" | slowest speed {min_speed:g}%")
-        print(f"mapped source frames: {mapped[0]}..{mapped[-1]} "
-              f"({len(set(mapped))} unique)"
+        base_factor = plan["base_factor"]
+        if args.interp == "off":
+            interp_desc = "off (pure frames)"
+        elif whole_slow:
+            interp_desc = (f"minterpolate mci/aobmc SLERM "
+                           f"x{plan['spans'][0]['factor']} -> "
+                           f"{take_info['fps'] * plan['spans'][0]['factor']:g} fps "
+                           f"(whole framemap slow)")
+        else:
+            interp_desc = (f"minterpolate mci/aobmc base x{base_factor} -> "
+                           f"{take_info['fps'] * base_factor:g} fps"
+                           + (f" + SLERM x{max(sp['factor'] for sp in plan['spans'])} "
+                              f"in {len(plan['spans'])} slow span(s)"
+                              if plan["spans"] else ""))
+        print(f"interp: {interp_desc} | slowest speed {min_speed:g}%")
+        print(f"mapped source frames: {len(set(mapped))} unique of "
+              f"{len(mapped)} ({repeats} adjacent repeats)"
               + (f" | song start {rows[0][0]:.2f}s" if rows[0][0] > 0 else ""))
     finally:
         if args.keep_scratch:

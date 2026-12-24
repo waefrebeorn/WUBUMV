@@ -41,7 +41,19 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      there is literally no dead footage (hold >0.5s = BAD-GAP).
      syl_warp (C11) builds the framemap; per-syllable speed outside
      25-300% is BAD-SYLLABLE, gap secant outside 25-200% is
-     BAD-GAP, neither hidden. An easing peak past 300% inside an
+     BAD-GAP, neither hidden. In-band but under --slow-floor
+     (default 40%) is flagged SLOW-SYLLABLE/SLOW-GAP in the segment
+     table (warn, not a refusal: x0.25 feels too slow, user
+     2026-12-24). Before flagging, the planner borrows take footage
+     across the shared boundary from a neighbour with surplus above
+     the floor (slow syllable eats into the following dead span;
+     slow gap eats into the previous syllable tail) -- song times
+     and every syllable onset stay put, the neighbour never drops
+     under the floor, policy shows +slow-borrow/+slow-lent. What
+     cannot borrow (intra-word syllable, no surplus) stays flagged
+     and render_retime synthesizes SLERM >=8x in-between frames
+     there; synthesis fixes repeats, not tempo (SAUCE/32).
+     An easing peak past 300% inside an
      in-band syllable is a warn by default; --refuse-peak makes it
      BAD-SYLLABLE (refuse + REFUSED render).
   5. render_retime.py renders the warped take with master audio.
@@ -449,8 +461,49 @@ def _first_syl(w):
     return (s_end - s_on, t_end - t_on)
 
 
+SLOW_FLOOR = 0.40  # in-band under this = SLOW-SYLLABLE/GAP (warn)
+
+
+def _slow_borrow(anchors, policies, slow_floor):
+    """Raise slow segments toward slow_floor with neighbour take
+    footage, onsets unmoved. anchors: mutable [take, song, label,
+    type] rows; policies parallel. A slow syllable borrows from
+    the FOLLOWING gap's dead span (boundary anchor take moves
+    later into the breath); a slow gap borrows from the PREVIOUS
+    syllable's tail (boundary take moves earlier). The lender
+    keeps >= slow_floor, so no new slow segment is created; song
+    times never move. Returns anchors (mutated)."""
+    if slow_floor <= 0:
+        return anchors
+    for i in range(len(anchors) - 1):
+        dx = anchors[i + 1][1] - anchors[i][1]
+        dy = anchors[i + 1][0] - anchors[i][0]
+        typ = anchors[i][3]
+        if dx <= 0.001 or dy < 0 or dy / dx >= slow_floor or typ not in ("syllable", "gap"):
+            continue
+        need = slow_floor * dx - dy
+        if typ == "syllable" and i + 2 < len(anchors) \
+                and anchors[i + 1][3] == "gap":
+            ndx = anchors[i + 2][1] - anchors[i + 1][1]
+            ndy = anchors[i + 2][0] - anchors[i + 1][0]
+            borrow = min(need, ndy - slow_floor * ndx)
+            if borrow >= 0.02:
+                anchors[i + 1][0] = round(anchors[i + 1][0] + borrow, 4)
+                policies[i] += "+slow-borrow"
+                policies[i + 1] += "+slow-lent"
+        elif typ == "gap" and i > 0 and anchors[i - 1][3] == "syllable":
+            pdx = anchors[i][1] - anchors[i - 1][1]
+            pdy = anchors[i][0] - anchors[i - 1][0]
+            borrow = min(need, pdy - slow_floor * pdx)
+            if borrow >= 0.02:
+                anchors[i][0] = round(anchors[i][0] - borrow, 4)
+                policies[i] += "+slow-borrow"
+                policies[i - 1] += "+slow-lent"
+    return anchors
+
+
 def plan_segments(words, song_start, song_end, take_dur=None,
-                  take_floor=0.0, take_ceil=None):
+                  take_floor=0.0, take_ceil=None, slow_floor=SLOW_FLOOR):
     """Typed anchors + per-segment table for matched words.
 
     words: [{word, take_start, take_end, song_start, song_end,
@@ -459,7 +512,13 @@ def plan_segments(words, song_start, song_end, take_dur=None,
     footage (sub-span selection: never reach into a discarded
     rendition). Returns (anchors, segments); anchors are
     (take_s, song_s, label, type), type in syllable|gap|hold|cut and
-    names the segment STARTING at that anchor (syl_warp format)."""
+    names the segment STARTING at that anchor (syl_warp format).
+    slow_floor (default 0.40, 0 disables): in-band segments under
+    it borrow neighbour take footage where possible and are
+    flagged SLOW-SYLLABLE/SLOW-GAP in the verdict (warn only;
+    BAD-* refusals unchanged)."""
+    if not (math.isfinite(slow_floor) and 0 <= slow_floor < 1):
+        raise ValueError(f"plan_segments: bad slow_floor {slow_floor}")
     if not words:
         raise ValueError("plan_segments: no matched words")
     if not (math.isfinite(song_start) and math.isfinite(song_end)
@@ -536,6 +595,9 @@ def plan_segments(words, song_start, song_end, take_dur=None,
             continue
         anchors.append((round(t_s, 4), round(s_s, 4), lab, typ))
         policies.append(pol)
+    anchors = [list(a) for a in anchors]
+    _slow_borrow(anchors, policies, slow_floor)
+    anchors = [tuple(a) for a in anchors]
     for i in range(1, len(anchors)):
         if anchors[i][0] < anchors[i-1][0] - 1e-9 or \
                 anchors[i][1] < anchors[i-1][1] - 1e-9:
@@ -565,6 +627,10 @@ def plan_segments(words, song_start, song_end, take_dur=None,
         else:
             verdict = "ok" if speed is not None and 0.25 <= speed <= 3.0 \
                 else "BAD-SYLLABLE"
+        if slow_floor > 0 and speed is not None and speed < slow_floor - 1e-9 \
+                and verdict.startswith("ok"):
+            verdict += (f" SLOW-{'SYLLABLE' if typ == 'syllable' else 'GAP'}"
+                        f" under {slow_floor * 100:g}% floor (SLERM render)")
         segments.append({"label": lab, "type": typ, "policy": policies[i],
                          "song0": s0, "song1": s1, "take0": t0, "take1": t1,
                          "speed_pct": round(speed * 100, 1) if speed is not None else None,
@@ -781,6 +847,11 @@ def main():
     ap.add_argument("--no-sub-span", action="store_true",
                     help="align the whole take (default: best contiguous "
                          "rendition, for takes that sing the line twice)")
+    ap.add_argument("--slow-floor", type=float, default=SLOW_FLOOR,
+                    help="in-band speed under this fraction is flagged "
+                         "SLOW-SYLLABLE/GAP and borrows neighbour take "
+                         "footage where possible (default 0.40; 0 "
+                         "disables flag/borrow, renderer SLERM stays)")
     ap.add_argument("--refuse-peak", action="store_true",
                     help="easing peak past 300%% inside a syllable refuses "
                          "(default: warn only); passed to syl_warp")
@@ -791,6 +862,8 @@ def main():
         raise SystemExit(f"bad song span {args.song_start}..{args.song_end}")
     if not (1 <= args.fps <= 240):
         raise SystemExit(f"bad --fps {args.fps} (want 1..240)")
+    if not (math.isfinite(args.slow_floor) and 0 <= args.slow_floor < 1):
+        raise SystemExit(f"bad --slow-floor {args.slow_floor} (want 0<=..<1)")
     out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
     roi = parse_roi(args.mouth_roi, "--mouth-roi")
     roi_end = parse_roi(args.mouth_roi_end, "--mouth-roi-end") if args.mouth_roi_end else None
@@ -911,7 +984,8 @@ def main():
     anchors, segments = plan_segments(words_plan, args.song_start,
                                       args.song_end, take_dur,
                                       take_floor=take_floor,
-                                      take_ceil=take_ceil)
+                                      take_ceil=take_ceil,
+                                      slow_floor=args.slow_floor)
     with open(out / "anchors.csv", "w") as f:
         f.write("# take_s,song_s,label,type (type = segment starting here)\n")
         for t_s, s_s, lab, typ in anchors:
@@ -926,6 +1000,13 @@ def main():
     (out / "segment_table.md").write_text(
         "# Per-segment speed table (syllable vs gap)\n\n" + seg_table + "\n")
     print(seg_table)
+    slow_segs = [g for g in segments if "SLOW-" in g["verdict"]]
+    if slow_segs:
+        print(f"SLOW segments under {args.slow_floor * 100:g}% floor: "
+              + ", ".join(f"{g['label']} {g['speed_pct']:g}%"
+                          for g in slow_segs)
+              + " (warn only; SLERM >=8x synthesis in render, "
+                "tempo unchanged)")
     with open(out / "syllables.csv", "w") as f:
         f.write("syllable,word,take_s,song_rel_s,song_s\n")
         for r in rows:
@@ -936,7 +1017,8 @@ def main():
           f"{sum(1 for g in segments if g['type'] != 'syllable')} gap/hold/cut segments)")
 
     warp_cmd = [str(HERE / "syl_warp"), str(out / "anchors.csv"),
-                "--fps", str(args.fps), "--out", str(out / "framemap.csv")]
+                "--fps", str(args.fps), "--out", str(out / "framemap.csv"),
+                "--slow-floor", str(args.slow_floor)]
     if args.refuse_peak:
         warp_cmd.append("--peak-refuse")
     warp = run(warp_cmd)
@@ -1094,10 +1176,13 @@ def main():
                           if args.render.endswith(".mp4")
                           else args.render + ".REFUSED")
             print(f"REFUSED render written to {render_out} (inspection only)")
-        r = run([sys.executable, str(HERE / "render_retime.py"),
-                 "--framemap", str(out / "framemap.csv"),
-                 "--take", str(args.take), "--master", str(args.master),
-                 "--out", str(render_out)])
+        render_cmd = [sys.executable, str(HERE / "render_retime.py"),
+                      "--framemap", str(out / "framemap.csv"),
+                      "--take", str(args.take), "--master", str(args.master),
+                      "--out", str(render_out)]
+        if args.slow_floor > 0:
+            render_cmd += ["--slow-pct", str(args.slow_floor * 100)]
+        r = run(render_cmd)
         print(r.stdout.strip())
         run(["ffmpeg", "-y", "-v", "error", "-i", str(render_out), "-vf",
              "fps=2,scale=320:180,tile=4x4", "-frames:v", "1",

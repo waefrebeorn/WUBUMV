@@ -3,6 +3,37 @@
 import json, os, shutil, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_retime as rr
+
+# --- SLERM slow-span planning (SAUCE/32, pure math) ---
+# fps ratio matters: 25% needs x8 for 24->48fps, x4 for 24->24, x2 48->24
+assert rr.required_interp_factor(25, 24, 48) == 8
+assert rr.required_interp_factor(25, 24, 24) == 4
+assert rr.required_interp_factor(25, 48, 24) == 2
+assert rr.required_interp_factor(100, 24, 24) == 1
+# trough rows under 40% detected even inside a healthy secant; hold excluded
+rows = [(i / 24, i / 24, v) for i, v in
+        enumerate([100, 60, 35, 25, 35, 60, 100, 0, 0, 100])]
+sp = rr.slow_spans(rows)
+assert len(sp) == 1 and sp[0]['i0'] == 2 and sp[0]['i1'] == 4, sp
+assert sp[0]['min_speed'] == 25, sp
+# slow span gets >=8x even though x4 would be unique at equal fps;
+# base keeps cheap factor; explicit cap starves loudly, never overridden
+plan = rr.plan_interp(rows, 24, 24)
+assert plan['spans'][0]['factor'] == 8 and not plan['spans'][0]['starved'], plan
+assert plan['base_factor'] == 2, plan  # slowest non-slow 60% -> x2
+plan = rr.plan_interp(rows, 24, 24, max_factor=4)
+assert plan['spans'][0]['factor'] == 4 and plan['spans'][0]['starved'], plan
+# trough at 10% needs x10 (>8 floor); output fps doubling needs x16 at 12.5%
+rows10 = [(i / 24, i / 240, 10.0) for i in range(24)]
+assert rr.plan_interp(rows10, 24, 24)['spans'][0]['factor'] == 10
+rows125 = [(i / 48, i / 384, 12.5) for i in range(48)]
+assert rr.plan_interp(rows125, 24, 48)['spans'][0]['factor'] == 16
+# no slow rows: base factor still accounts for output/take fps ratio
+rows60 = [(i / 48, i / 80, 60.0) for i in range(48)]
+assert rr.plan_interp(rows60, 24, 48)['base_factor'] == 4
+
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = Path(__file__).resolve().parent / "render_retime.py"
 WORK = ROOT / ".scratch" / f"test_render_retime-{os.getpid()}"
@@ -143,6 +174,27 @@ try:
         else:
             assert rf < 0.1, (mode, rf)   # auto removes the repeats
             assert "minterpolate" in r.stdout, r.stdout
+    # SLERM: 25% slow span (x0.25) synthesizes >=8x span-locally,
+    # every output frame unique; explicit x4 cap starves loudly;
+    # --interp off warns instead of silently repeating
+    mixed = WORK / "mixed.csv"
+    mixed.write_text("song_s,take_s,speed_pct\n" + "\n".join(
+        [f"{i/10:.4f},{i/10:.4f},100.00" for i in range(10)] +
+        [f"{i/10:.4f},{1.0 + (i-10)/40:.4f},25.00" for i in range(10, 30)]) + "\n")
+    o = WORK / "mixed_slerm.mp4"
+    r = sh([sys.executable, str(SCRIPT), "--framemap", str(mixed),
+            "--take", str(box), "--master", str(master), "--out", str(o)])
+    assert "SLERM slow span" in r.stdout and "x8" in r.stdout, r.stdout
+    assert "0 adjacent repeats" in r.stdout, r.stdout
+    assert repeat_frac(o) < 0.1, repeat_frac(o)
+    r = sh([sys.executable, str(SCRIPT), "--framemap", str(mixed),
+            "--take", str(box), "--master", str(master),
+            "--out", str(WORK / "mixed_cap.mp4"), "--interp-max-factor", "4"])
+    assert "starved" in r.stderr and "needs x8" in r.stderr, r.stderr
+    r = sh([sys.executable, str(SCRIPT), "--framemap", str(mixed),
+            "--take", str(box), "--master", str(master),
+            "--out", str(WORK / "mixed_off.mp4"), "--interp", "off"])
+    assert "no SLERM synthesis" in r.stderr, r.stderr
     print("RENDER_RETIME-OK")
 finally:
     shutil.rmtree(WORK, ignore_errors=True)

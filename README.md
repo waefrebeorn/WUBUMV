@@ -38,7 +38,8 @@ repeat it. Inside step 2, follow the SAUCE path for your task.
 18 Model Routing · 19 Contradiction Sweep · 20 Lipsync Warp ·
 21 Testbed Results · 22 Research Lipsync · 23 Research Wave 2 ·
 24 Singing Gate · 25 Syllable Sync · 26 Time-Morph Other Scenes ·
-27 Time-Morph Batch 2 · 28 Time-Morph Wave 2 · 29 Time-Morph Wave 3.
+27 Time-Morph Batch 2 · 28 Time-Morph Wave 2 · 29 Time-Morph Wave 3 ·
+30 Time-Morph Wave 4 · 31 Smooth Interp + Full MV.
 Which files to read for which job: [SAUCE/README.md](SAUCE/README.md).
 
 ## Projects
@@ -56,7 +57,8 @@ Slopcannon project. Never fire it yourself.
 ## Tools
 - `tools/` — C11 tools (lint_cast, take_sync, syl_warp) plus
   `tools/c11/syllable_sync.py` (per-syllable sync, time-morph gaps),
-  `singing_gate.py`, `render_retime.py`, lyrics extraction,
+  `singing_gate.py`, `render_retime.py` (motion-interpolated retime),
+  `assemble_mv.py` (full-MV assembly), `stutter_metrics.py`, lyrics extraction,
   tempo/energy measurement, visual forms, wubuwizard.
 - `templates/` — spirit brief, production bible, identity canon, scene plan.
 - `skills/` — slopcannon, video-api-mastery, visual-mv-forms.
@@ -97,7 +99,10 @@ Slopcannon project. Never fire it yourself.
    ([SAUCE/26](SAUCE/26_TIME_MORPH_OTHER_SCENES.md),
    [27](SAUCE/27_TIME_MORPH_BATCH2.md),
    [28](SAUCE/28_TIME_MORPH_WAVE2.md),
-   [29](SAUCE/29_TIME_MORPH_WAVE3.md)). Run the singing
+   [29](SAUCE/29_TIME_MORPH_WAVE3.md),
+   [30](SAUCE/30_TIME_MORPH_WAVE4.md)). Smooth interpolation +
+   full-MV assembly: [SAUCE/31](SAUCE/31_SMOOTH_INTERP_FULL_MV.md).
+   Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.
    Push, verify on the remote, report.

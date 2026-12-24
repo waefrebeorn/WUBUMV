@@ -37,7 +37,13 @@
  *   syllable's tail so a zero song gap still gets ramp room without
  *   moving any syllable onset, then (only if the tail is not
  *   enough) from the next syllable's head, capped at 120 ms
- *   because that delays its onset. --peak-refuse turns an easing
+ *   because that delays its onset. In-band segments under
+ *   --slow-floor (default 0.40) are flagged SLOW-SYLLABLE/SLOW-GAP
+ *   (warn only, strict does not refuse: x0.25 feels too slow, user
+ *   2026-12-24; render_retime synthesizes SLERM >=8x frames there,
+ *   syllable_sync borrows neighbour take footage first). An easing
+ *   trough under the floor with an in-floor secant is noted as
+ *   slow-trough. --peak-refuse turns an easing
  *   peak past --max (default 300%) inside an in-band syllable from
  *   warn into BAD-SYLLABLE. Hold = song time on one take frame
  *   (dy=0, only when there is literally no dead footage, --hold-max).
@@ -674,7 +680,7 @@ static int parse_num(const char *val, double *dst) {
 }
 int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0, lyric_tail = 0.4;
-    double gap_min = 0.25, gap_max = 2.0, hold_max = 0.5;
+    double gap_min = 0.25, gap_max = 2.0, hold_max = 0.5, slow_floor = 0.40;
     const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0, lyrics = 0, peak_refuse = 0; const char *ff = NULL;
     for (int i = 1; i < argc; i++) {
         const char *arg = argv[i];
@@ -703,11 +709,12 @@ int main(int argc, char **argv) {
                  "  --gap-min F    gap time-morph secant floor, default 0.25\n"
                  "  --gap-max F    gap time-morph secant ceiling, default 2.0 (peak ~243%)\n"
                  "  --hold-max S   longest allowed frame hold in a gap, default 0.5\n"
+                 "  --slow-floor F flag SLOW-SYLLABLE/GAP under this speed, default 0.40 (0 disables; warn only)\n"
                  "  --version      print version\n"
                  "exit: 0 ok, 2 usage/IO, 3 anchors not increasing, 4 --strict BAD-SYLLABLE");
             return 0;
         }
-        else if (!strcmp(arg, "--version")) { printf("syl_warp 1.3\n"); return 0; }
+        else if (!strcmp(arg, "--version")) { printf("syl_warp 1.4\n"); return 0; }
         else if (!strcmp(arg, "--dtw")) dtw = 1;
         else if (!strcmp(arg, "--lyrics")) lyrics = 1;
         else if (!strcmp(arg, "--strict")) strict = 1;
@@ -718,7 +725,7 @@ int main(int argc, char **argv) {
                  || !strcmp(arg, "--band") || !strcmp(arg, "--spacing")
                  || !strcmp(arg, "--out") || !strcmp(arg, "--lyric-tail")
                  || !strcmp(arg, "--gap-min") || !strcmp(arg, "--gap-max")
-                 || !strcmp(arg, "--hold-max")
+                 || !strcmp(arg, "--hold-max") || !strcmp(arg, "--slow-floor")
                  || !strcmp(arg, "--ffmpeg")) {
             if (i + 1 >= argc) { fprintf(stderr, "%s needs a value\n", arg); return 2; }
             const char *val = argv[++i];
@@ -728,7 +735,8 @@ int main(int argc, char **argv) {
                 !strcmp(arg, "--band") ? &band : !strcmp(arg, "--spacing") ? &g_spacing :
                 !strcmp(arg, "--lyric-tail") ? &lyric_tail :
                 !strcmp(arg, "--gap-min") ? &gap_min : !strcmp(arg, "--gap-max") ? &gap_max :
-                !strcmp(arg, "--hold-max") ? &hold_max : NULL;
+                !strcmp(arg, "--hold-max") ? &hold_max :
+                !strcmp(arg, "--slow-floor") ? &slow_floor : NULL;
             if (dst) {
                 if (parse_num(val, dst)) { fprintf(stderr, "%s: not a number: %s\n", arg, val); return 2; }
             }
@@ -749,10 +757,11 @@ int main(int argc, char **argv) {
         || !isfinite(band) || !(band > 0 && band <= 600)
         || !isfinite(g_spacing) || !(g_spacing > 0 && g_spacing <= 10)
         || !isfinite(gap_min) || !isfinite(gap_max) || !(gap_min > 0 && gap_min < 1 && gap_max > 1 && gap_max <= 4)
-        || !isfinite(hold_max) || !(hold_max >= 0 && hold_max <= 5))
+        || !isfinite(hold_max) || !(hold_max >= 0 && hold_max <= 5)
+        || !isfinite(slow_floor) || !(slow_floor >= 0 && slow_floor < 1))
         { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn/spacing)\n"); return 2; }
-    if ((lyrics || dtw) && (json || strict || ff || peak_refuse)) {
-        fprintf(stderr, "--json/--strict/--ffmpeg/--peak-refuse only apply to anchors mode\n"); return 2;
+    if ((lyrics || dtw) && (json || strict || ff || peak_refuse || slow_floor != 0.40)) {
+        fprintf(stderr, "--json/--strict/--ffmpeg/--peak-refuse/--slow-floor only apply to anchors mode\n"); return 2;
     }
     if (lyrics && dtw) { fprintf(stderr, "--lyrics and --dtw are mutually exclusive\n"); return 2; }
     if (lyrics) {
@@ -794,7 +803,7 @@ int main(int argc, char **argv) {
         i = j;
     }
 
-    int bad = 0, bad_gap = 0, warn = 0, gaps = 0, holds = 0, cuts = 0;
+    int bad = 0, bad_gap = 0, warn = 0, gaps = 0, holds = 0, cuts = 0, slow = 0, slow_trough = 0;
     double gmin = 1e9, gmax = 0;
     if (!json) printf("segment   type     song_span        take_span        speed%%   verdict\n");
     for (int i = 0; i < n - 1; i++) {
@@ -847,14 +856,36 @@ int main(int argc, char **argv) {
             }
             else if (secant < wlo || secant > whi || lo < vmin || hi > vmax) { v = "warn: easing peak"; warn++; }
         }
+        /* slow-floor flag: in-band but too slow to feel right.
+         * Warn only -- BAD/strict semantics unchanged. */
+        static char slowbuf[192];
+        if (slow_floor > 0 && strncmp(v, "BAD", 3) != 0
+            && secant < slow_floor - 1e-9) {
+            slow++;
+            snprintf(slowbuf, sizeof slowbuf,
+                     "%s SLOW-%s under %.0f%% floor (SLERM render)",
+                     v, a[i].type == SEG_GAP ? "GAP" : "SYLLABLE",
+                     slow_floor * 100);
+            v = slowbuf;
+        } else if (slow_floor > 0 && strncmp(v, "BAD", 3) != 0
+                   && lo < slow_floor - 1e-9) {
+            slow_trough++;
+            snprintf(slowbuf, sizeof slowbuf,
+                     "%s slow-trough %.0f%% under %.0f%% floor (SLERM render)",
+                     v, lo * 100, slow_floor * 100);
+            v = slowbuf;
+        }
         gmin = lo < gmin ? lo : gmin; gmax = hi > gmax ? hi : gmax;
         if (!json) printf("%-9s %-8s %6.3f-%6.3f  %6.3f-%6.3f  %6.1f  [%5.1f..%5.1f] %s\n",
                a[i].label, seg_name(a[i].type), xs[i], xs[i+1], ys[i], ys[i+1], secant*100, lo*100, hi*100, v);
     }
     if (gmin > gmax) { gmin = 0; gmax = 0; }
     if (!json) {
-        printf("anchors %d | speed range %.1f%%..%.1f%% | warn %d | BAD-SYLLABLE %d | BAD-GAP %d | gaps %d holds %d cuts %d\n",
-               n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts);
+        printf("anchors %d | speed range %.1f%%..%.1f%% | warn %d | BAD-SYLLABLE %d | BAD-GAP %d | gaps %d holds %d cuts %d | SLOW %d slow-trough %d\n",
+               n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts, slow, slow_trough);
+        if (slow || slow_trough)
+            printf("verdict: %d segment(s) under %.0f%% slow floor (%d trough-only) -- SLERM >=8x in-between frames in render_retime; tempo unchanged, replan or cut away if still too slow\n",
+                   slow, slow_floor*100, slow_trough);
         if (bad) printf("verdict: %d syllable(s) outside %.0f%%-%.0f%% — do not warp them; cut to action take for those spans\n",
                         bad, vmin*100, vmax*100);
         if (bad_gap) printf("verdict: %d gap(s) cannot time-morph in band — borrow song time from neighbour tails or cut away to action; never jump-cut/fade/hold\n",
@@ -862,7 +893,7 @@ int main(int argc, char **argv) {
         if (!bad && !bad_gap) printf("verdict: warp usable across %.0f%%-%.0f%% band with per-syllable easing, gaps time-morphed\n", vmin*100, vmax*100);
     }
 
-    if (json) printf("{\"anchors\":%d,\"speed_min_pct\":%.2f,\"speed_max_pct\":%.2f,\"warn\":%d,\"bad\":%d,\"bad_gap\":%d,\"gaps\":%d,\"holds\":%d,\"cuts\":%d}\n", n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts);
+    if (json) printf("{\"anchors\":%d,\"speed_min_pct\":%.2f,\"speed_max_pct\":%.2f,\"warn\":%d,\"bad\":%d,\"bad_gap\":%d,\"gaps\":%d,\"holds\":%d,\"cuts\":%d,\"slow\":%d,\"slow_trough\":%d}\n", n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts, slow, slow_trough);
     if (ff && (holds || cuts)) {
         fprintf(stderr, "--ffmpeg setpts cannot express hold/cut segments; use the framemap\n");
         free(a); free(xs); free(ys); free(d); return 2;

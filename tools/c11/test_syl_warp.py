@@ -63,7 +63,7 @@ assert r.returncode == 0, r.stderr
 d = json.loads(r.stdout)
 assert d == {'anchors': 3, 'speed_min_pct': 100.0, 'speed_max_pct': 100.0,
              'warn': 0, 'bad': 0, 'bad_gap': 0, 'gaps': 0, 'holds': 0,
-             'cuts': 0}, d
+             'cuts': 0, 'slow': 0, 'slow_trough': 0}, d
 
 # regression: custom --max band accepted without tripping default warn bounds
 r = subprocess.run(['./syl_warp', '-', '--max', '1.5'],
@@ -193,3 +193,23 @@ w = warp(r.stdout, '--strict')
 assert w.returncode == 4 and 'BAD-GAP 1' in w.stdout, w.stdout
 
 print('SYL_WARP-LYRICS-OK')
+
+# --- slow floor (SAUCE/32): SLOW flag is warn, strict still passes ---
+r = warp('0,0,a\n0.15,0.5,b\n0.65,1.0,c\n', '--strict')
+assert r.returncode == 0 and 'SLOW-SYLLABLE' in r.stdout, r.stdout
+assert 'BAD-SYLLABLE 0' in r.stdout and 'SLOW 1' in r.stdout, r.stdout
+# gap secant exactly at floor: trough noted, segment not SLOW-GAP
+r = warp('0,0,a\n0.5,0.5,a-end,gap\n0.7,1.0,b\n1.2,1.5,end\n', '--strict')
+assert r.returncode == 0 and 'slow-trough' in r.stdout, r.stdout
+assert 'SLOW-GAP' not in r.stdout and 'SLOW 0 slow-trough 1' in r.stdout, r.stdout
+# slow gap secant under floor flags SLOW-GAP; --slow-floor 0 disables
+r = warp('0,0,a\n0.5,0.5,a-end,gap\n0.65,1.0,b\n1.15,1.5,end\n', '--strict')
+assert r.returncode == 0 and 'SLOW-GAP' in r.stdout, r.stdout
+r = warp('0,0,a\n0.15,0.5,b\n0.65,1.0,c\n', '--slow-floor', '0')
+assert 'SLOW-SYLLABLE' not in r.stdout and 'SLOW 0' in r.stdout, r.stdout
+# custom floor + json counts; bad floor is usage error
+r = warp('0,0,a\n0.15,0.5,b\n0.65,1.0,c\n', '--slow-floor', '0.25', '--json')
+assert json.loads(r.stdout)['slow'] == 0, r.stdout
+r = warp('0,0,a\n1,1,b\n', '--slow-floor', '1.5')
+assert r.returncode == 2, (r.returncode, r.stdout, r.stderr)
+print('SYL_WARP-SLOW-OK')
