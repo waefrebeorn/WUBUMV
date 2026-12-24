@@ -96,6 +96,7 @@ static int read_anchors(const char *path, Anchor *a) {
     while (fgets(line, sizeof line, f) && n < MAXA) {
         double tx, sx; char lab[64] = "";
         if (sscanf(line, " %lf , %lf , %63[^\n]", &tx, &sx, lab) < 2) continue;
+        if (!isfinite(tx) || !isfinite(sx) || tx < 0 || sx < 0) continue;
         a[n].x = sx; a[n].y = tx; /* x=song time, y=take time */
         snprintf(a[n].label, 64, "%s", lab[0] ? lab : "-"); n++;
     }
