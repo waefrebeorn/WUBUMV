@@ -14,6 +14,7 @@ For local agents using this repo. Read in order, then work. Plain language only.
 12. 12_DECISION_TREES — song arrives / take wrong / blocked
 13. 13_PER_MV_LESSONS — what each production taught
 14. 14_TIMELINE — how the rules were earned, in order
+15. 15_PLATES_AND_STORYBOARDS — lyrics to plates to scenes, deep method
 Short version: lyrics are the script, likeness lives in images, singing and
 action are separate takes, something happens every 3 seconds, finish the
 whole thing, push it, verify it, report plainly.
