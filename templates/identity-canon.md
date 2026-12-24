@@ -1,4 +1,4 @@
-> Read first: SAUCE/02, 11, 15, 17, 18. Real person? Likeness comes from
+> Read first: SAUCE/02, 11, 15, 17, 18, 24, 25, 26, 27. Real person? Likeness comes from
 > reference images only — never describe them, never name them in a prompt.
 > Invented character? Canon text is allowed and must be marked as such.
 > Action follows the lyrics. Something happens every ~3 seconds. Singing
@@ -86,6 +86,14 @@ black stick figure(s) showing the pose, no face, no costume, no likeness
 in the plate. The plate carries where and what; the references (Track A)
 or canon text (Track B) carry who. Plate prompt shape is in
 `templates/scene-plan.md`; plate types P1–P8 are in SAUCE/15 §5.
+
+## Singing takes for this character
+Singing and action are separate takes, cut together. A singing take
+must pass the singing gate and per-syllable time-morph sync
+(SAUCE/24/25/26/27) before anyone calls it lip-synced; a face too
+small, dark, bearded, or in profile makes mouth verification
+INCONCLUSIVE, so keep the face large and facing camera in singing
+close-ups and say so plainly when verification cannot confirm.
 
 ## Ban list for this character
 No text, no watermark, no logos, no extra limbs, no morphing, face

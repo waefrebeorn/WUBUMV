@@ -1,4 +1,4 @@
-> Read first: SAUCE/02, 11, 15, 17, 18. Real person? Likeness comes from
+> Read first: SAUCE/02, 11, 15, 17, 18, 24, 25, 26, 27. Real person? Likeness comes from
 > reference images only — never describe them, never name them in a prompt.
 > Invented character? Canon text is allowed and must be marked as such.
 > Action follows the lyrics. Something happens every ~3 seconds. Singing
@@ -128,6 +128,19 @@ Climax: the strongest shot, on the biggest musical moment. Final image
 that changes how the first one reads. Energy per section. Each chorus
 bigger than the last — say how. Lead's face on screen no more than half
 the runtime (under ~40% where sync insurance matters).>
+
+## Sync and assembly (locked before firing, run after takes land)
+Singing slots only through the singing gate (SAUCE/24: lips/SINGING
+slots, known song span, contact sheet viewed). Sync is per syllable
+(SAUCE/25): canonical song-words, word list eyeballed, one anchor per
+syllable, syllable speed 25–300% and gap speed 25–200% or the render
+refuses. Dead time is time-morphed only — never jump-cut, faded,
+ghosted, or frozen; syllable onsets never move to make a gap fit.
+A refused render (.REFUSED.mp4) is inspection only. Mouth verification
+that reads INCONCLUSIVE, or whose lag is not near 0, is reported as
+inconclusive — never as measured lip-sync; eye/ear decides
+(SAUCE/25/26/27). Plan singing takes whose duration approximates
+their song span; a 10s take against a ~5s span mostly refuses.
 
 ## Before / after (look block)
 BEFORE (fails — hype words, no camera facts): "cinematic close-up, 8K,

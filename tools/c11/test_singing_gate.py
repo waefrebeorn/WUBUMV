@@ -31,9 +31,10 @@ os.write(fd, b"| S01 | 0.00-5.00 | lips |\n"
              b"| S04 | 18.48-25.04 | lips |\n"
              b"| S08 | 50.44-44.80 | lips |\n"
              b"| S11 | 82.54-88.72 | SINGING |\n"
-             b"| S12 | 88.72-96.04 | cover |\n")
+             b"| S12 | 88.72-96.04 | cover |\n"
+             b"| S13 | 96.04-102.00 | SINGER |\n")
 os.close(fd)
-assert slots(fn) == [('S04', 18.48, 25.04), ('S11', 82.54, 88.72)], slots(fn)
+assert slots(fn) == [('S04', 18.48, 25.04), ('S11', 82.54, 88.72), ('S13', 96.04, 102.0)], slots(fn)
 os.unlink(fn)
 
 print('TESTS-OK singing_gate')

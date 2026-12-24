@@ -35,6 +35,8 @@ sanitize: all
 	/tmp/lint_cast_san /dev/null >/dev/null; test $$? -ne 2
 	printf '## CAST\n- ALICE -- desc\n## SCENE 1 -- title\nSINGER: ALICE\nCAST LIMIT: ALICE\nALICE sings.\n' | /tmp/lint_cast_san /dev/stdin >/dev/null; test $$? -eq 0
 	printf '0.0,0.9,0.1,1.3,beautiful\n0.9,1.2,1.3,1.7,glue\n' | /tmp/syl_warp_san --lyrics - >/dev/null
+	printf '0.0,0.2,0.0,0.42,a\n0.2,0.7,0.78,1.28,b\n' | /tmp/syl_warp_san --lyrics - | grep -q '0.780,0.320,b'
+	printf '0,0,a\n0.25,1.0,b\n1.15,1.3,c\n1.4,2.3,d\n' | /tmp/syl_warp_san - --strict --peak-refuse >/dev/null; test $$? -eq 4
 	printf '0,0.0\n0.1,0.5\n0.2,0.0\n0.3,0.5\n0.4,0.0\n' > /tmp/dtw_a.csv
 	printf '0,0.0\n0.1,0.4\n0.2,0.0\n0.3,0.4\n0.4,0.0\n0.5,0.4\n' > /tmp/dtw_b.csv
 	/tmp/syl_warp_san --dtw /tmp/dtw_a.csv /tmp/dtw_b.csv --out /tmp/dtw_out.csv >/dev/null

@@ -47,10 +47,13 @@ BAD-SYLLABLE spans cut away, DTW anchor proposal from mouth-openness.
 Typed anchors (take,song,label,type): gap segments (breath/dead time)
 are TIME-MORPHED ONLY -- plateau speed ramp through the dead footage
 (ease in ~100%, peak ~243% at the 200% secant cap, ease out; planners
-borrow song time from the previous syllable tail, onsets never move).
-No jump cut, no fade, no ghost, no freeze: legacy cut anchors count
-BAD-GAP and strict refuses; hold survives only with zero dead footage,
-capped 0.5s. Easing never crosses a gap boundary. --lyrics emits the
+borrow song time from the previous syllable tail first, onsets never
+move, then from the next syllable head capped at 120ms if the tail
+is not enough). No jump cut, no fade, no ghost, no freeze: legacy
+cut anchors count BAD-GAP and strict refuses; hold survives only
+with zero dead footage, capped 0.5s. Easing never crosses a gap
+boundary. An easing peak past 300% in an in-band syllable warns by
+default; --peak-refuse makes it BAD-SYLLABLE. --lyrics emits the
 same typed gap anchors. See
 SAUCE/20_LIPSYNC_WARP.md and SAUCE/25_SYLLABLE_SYNC.md.
 ```sh
@@ -92,12 +95,16 @@ audio. Needs `ffmpeg`/`ffprobe`.
 ## syllable_sync
 
 Per-syllable lip-sync pipeline (SAUCE/25): ASR word timings both sides,
-word alignment, syllable split + envelope-refined onsets, one anchor per
-syllable into syl_warp, gap/breath segments classified and mapped
-dead-to-dead (trim excess dead footage, extend at 70% + capped hold,
-BAD-GAP refuse), render, independent mouth-motion verification
-with per-syllable error table, per-segment speed table
-(segment_table.md) and INCONCLUSIVE gate. Needs
+sub-span word alignment (best contiguous rendition when the take sings
+the line twice; discarded prefix/suffix reported, --no-sub-span for
+whole-take), syllable split + envelope-refined onsets, one anchor per
+syllable into syl_warp, gap/breath segments time-morphed (borrow from
+previous tail, then next head capped 120ms; BAD-GAP refuse), render,
+independent mouth-motion verification with per-syllable error table,
+SyncNet-style windowed offset scan (protocol mirror with hand
+features, NOT LSE-C/D -- real SyncNet needs torch/weights/face crops),
+per-segment speed table (segment_table.md) and INCONCLUSIVE gate.
+--refuse-peak refuses easing peaks past 300%. Needs
 faster-whisper + pillow in a venv (or supplied word JSONs).
 ```sh
 venv/bin/python syllable_sync.py --take take.mp4 --master master.mp4 \

@@ -11,7 +11,15 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      approximate (~100-150ms class); that is why step 3 exists and why
      verification (step 6) is independent of the anchors.
   2. Words aligned take<->song by sequence (normalized text DP).
-     Mismatched words are reported, never silently paired.
+     Mismatched words are reported, never silently paired. The
+     alignment is semi-global (sub-span selection): a take that
+     sings the line twice, or has chatter before/after, aligns the
+     best contiguous rendition and reports the discarded prefix/
+     suffix loudly instead of refusing at ~50% coverage. Ties
+     between renditions break toward the one whose word durations
+     match song tempo. --no-sub-span restores whole-take alignment.
+     Lead/tail dead footage never reaches into a discarded
+     rendition (take floor/ceiling at its boundary).
   3. Each word split into syllables (vowel-group splitter, silent-e
      and consonant+le rules). Intra-word syllable onsets are refined
      against the audio envelope: the onset is moved to the strongest
@@ -24,12 +32,18 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      raised-cosine curve -- ease in near natural, fast/slow through
      the middle of the dead time, ease out. No cut, no fade, no
      ghost, no freeze. If the song gap is too short for the 200%
-     secant cap, song time is borrowed from the previous syllable's
-     tail (compressed toward the 300% cap); syllable onsets never
-     move. Hold survives only when there is literally no dead
-     footage (hold >0.5s = BAD-GAP). syl_warp (C11) builds the
-     framemap; per-syllable speed outside 25-300% is BAD-SYLLABLE,
-     gap secant outside 25-200% is BAD-GAP, neither hidden.
+     secant cap, song time is borrowed first from the previous
+     syllable's tail (compressed toward the 300% cap, onsets never
+     move), then -- only if that is not enough -- from the next
+     syllable's head (same 300%/80ms caps, plus a 120ms ceiling
+     because it delays that onset; policy morph-borrow-next/both
+     in the segment table, never silent). Hold survives only when
+     there is literally no dead footage (hold >0.5s = BAD-GAP).
+     syl_warp (C11) builds the framemap; per-syllable speed outside
+     25-300% is BAD-SYLLABLE, gap secant outside 25-200% is
+     BAD-GAP, neither hidden. An easing peak past 300% inside an
+     in-band syllable is a warn by default; --refuse-peak makes it
+     BAD-SYLLABLE (refuse + REFUSED render).
   5. render_retime.py renders the warped take with master audio.
   6. INDEPENDENT verification: mouth-motion series extracted from the
      take's frames (ROI frame-diff, mouth region given by --mouth-roi
@@ -38,8 +52,15 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      report the mouth-motion peak offset vs the song syllable onset
      BEFORE warp (take placed at song start, no warp) and AFTER warp
      (event times pushed through the inverse framemap), plus the
-     cross-correlation lag of mouth motion vs song envelope.
-     Honest limit: ROI frame-diff is mouth *motion*, not openness,
+     cross-correlation lag of mouth motion vs song envelope, plus
+     a SyncNet-style windowed offset scan (0.4s windows, offsets
+     +-0.5s, mouth motion vs audio onset strength; best offset +
+     confidence margin + per-window offset spread, before/after).
+     Real SyncNet LSE-C/D needs torch + weights + face crops --
+     absent on this CPU shard -- so this mirrors its protocol with
+     hand features and is NOT LSE-C/D; it can falsify or support,
+     never certify. Honest limit: ROI frame-diff is mouth *motion*,
+     not openness,
      and head/camera motion leaks in. It can falsify sync; the final
      verdict is still eye/ear on the rendered clip + contact sheet.
 
@@ -161,6 +182,61 @@ def align_words(take, song):
     return pairs[::-1]
 
 
+def _pair_score(tw, sw):
+    a, b = norm(tw["word"]), norm(sw["word"])
+    if a and a == b:
+        score = 2.0
+    elif a and b and difflib.SequenceMatcher(None, a, b).ratio() > 0.6:
+        score = 0.5
+    else:
+        score = -2.0
+    # tie-break only (max 0.05 << 1.0 gap cost): a rendition whose
+    # word durations match song tempo beats an identical-text one
+    # sung at the wrong speed -- that is the sub-span choice that
+    # matters when the take sings the line twice
+    td = tw.get("end", 0) - tw.get("start", 0)
+    sd = sw.get("end", 0) - sw.get("start", 0)
+    if td > 0.02 and sd > 0.02:
+        score -= 0.05 * min(1.0, abs(math.log(td / sd)))
+    return score
+
+
+def select_take_span(take, song):
+    """Semi-global alignment: song against the best CONTIGUOUS
+    sub-span of the take. Take prefix/suffix outside the span are
+    free (second rendition, chatter); gaps/mismatches INSIDE the
+    span cost exactly as in align_words. Returns (pairs, (lo, hi))
+    with pairs as in align_words and take[lo:hi] the chosen span.
+    Equal-score renditions: earliest wins."""
+    n, m = len(take), len(song)
+    if not take or not song:
+        return [], (0, 0)
+    dp = [[0.0] * (m + 1) for _ in range(n + 1)]
+    bt = [[None] * (m + 1) for _ in range(n + 1)]
+    for j in range(1, m + 1):
+        dp[0][j] = -j; bt[0][j] = "S"
+    # dp[i][0] = 0: skipping a take prefix is free (sub-span start)
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            opts = [(dp[i - 1][j - 1] + _pair_score(take[i - 1], song[j - 1]), "D"),
+                    (dp[i - 1][j] - 1.0, "T"),
+                    (dp[i][j - 1] - 1.0, "S")]
+            dp[i][j], bt[i][j] = max(opts)
+    end_i = max(range(n + 1), key=lambda i: (dp[i][m], -i))
+    pairs, i, j = [], end_i, m
+    while j > 0:
+        step = bt[i][j]
+        if step == "D":
+            pairs.append((i - 1, j - 1)); i -= 1; j -= 1
+        elif step == "T":
+            pairs.append((i - 1, None)); i -= 1
+        else:
+            pairs.append((None, j - 1)); j -= 1
+    pairs = pairs[::-1]
+    idx = [t for t, _s in pairs if t is not None]
+    return pairs, (min(idx), max(idx) + 1) if idx else (0, 0)
+
+
 VOWELS = "aeiouy"
 
 
@@ -253,15 +329,36 @@ def _borrow_cap(prev_syl):
     return max(0.0, min(syl_song - syl_take / 3.0, syl_song - 0.08))
 
 
-def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None):
+NEXT_BORROW_MAX = 0.12  # borrowing from next delays its onset: hard ceiling
+
+
+def _borrow_cap_next(next_syl):
+    """Song seconds borrowable from the next syllable's head: same
+    300%/80ms caps as the tail, plus NEXT_BORROW_MAX -- past ~120ms
+    the delayed onset reads as late singing, worse than BAD-GAP."""
+    if not next_syl:
+        return 0.0
+    syl_song, syl_take = next_syl
+    return max(0.0, min(syl_song - syl_take / 3.0, syl_song - 0.08,
+                        NEXT_BORROW_MAX))
+
+
+def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None,
+              next_syl=None):
     """Append ONE gap-start anchor for dead span take0..take1 ->
     song0..song1. Caller appends the closing anchor. TIME MORPHING
     ONLY: syl_warp speed-ramps through the whole take dead span.
+    Returns borrow_next: song seconds taken from the next
+    syllable's head, which the caller MUST add to that syllable's
+    onset anchor (its segment compresses; onset lands that late).
       direct       secant near natural: ramp is ~flat
       morph-fast   take dead longer: ease in, fast middle, ease out
       morph-borrow song gap too short for the 200% cap: borrow song
                    time from the previous syllable tail (gap anchor
                    starts earlier; onsets never move)
+      morph-borrow-next / -both
+                   previous tail not enough: borrow the rest from
+                   the next syllable head (capped, disclosed)
       morph-slow   take dead shorter: ease down, slow middle, ease up
       hold         no take dead footage at all (capped, BAD-GAP past
                    HOLD_MAX) -- the only non-morph case left"""
@@ -274,15 +371,22 @@ def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None):
         secant = tg / sg if sg > 0.001 else float("inf")
         if GAP_LO <= secant <= GAP_HI:
             out.append((take0, song0, label, "syllable", "transition"))
-            return
+            return 0.0
     if tg < 0.01:
         out.append((take0, song0, label, "hold", "hold-no-footage"))
-        return
-    borrow = 0.0
+        return 0.0
+    borrow = borrow_next = 0.0
     if sg < tg / GAP_HI:
-        borrow = min(tg / GAP_HI - sg, _borrow_cap(prev_syl))
-    secant = tg / (sg + borrow) if sg + borrow > 0.001 else float("inf")
-    if borrow > 0.001:
+        need = tg / GAP_HI - sg
+        borrow = min(need, _borrow_cap(prev_syl))  # onset-safe first
+        borrow_next = min(need - borrow, _borrow_cap_next(next_syl))
+    secant = tg / (sg + borrow + borrow_next) \
+        if sg + borrow + borrow_next > 0.001 else float("inf")
+    if borrow > 0.001 and borrow_next > 0.001:
+        policy = "morph-borrow-both"
+    elif borrow_next > 0.001:
+        policy = "morph-borrow-next"
+    elif borrow > 0.001:
         policy = "morph-borrow"
     elif secant > GAP_NATURAL[1]:
         policy = "morph-fast"
@@ -290,7 +394,18 @@ def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None):
         policy = "morph-slow"
     else:
         policy = "direct"
+    if sg + borrow + borrow_next <= 0.001:
+        # Zero song time for real take dead time and borrow caps
+        # exhausted (MV-32 S18: canonical "off" ends 102.50, next
+        # "off" starts 102.50, take pause 0.56s). A gap anchor here
+        # duplicates the next onset's song time: syl_warp hard-fails
+        # exit 1, no REFUSED render. Collapse instead: no anchor, so
+        # the previous syllable segment stretches over the dead take
+        # footage (continuous time-morph, no jump) and its speed
+        # verdict refuses honestly if out of band.
+        return 0.0
     out.append((take0, song0 - borrow, label, "gap", policy))
+    return borrow_next
 
 def _last_syl(w):
     """(song_dur, take_dur) of a word's last syllable, for borrowing."""
@@ -301,12 +416,26 @@ def _last_syl(w):
     return (w["song_end"] - s_on, w["take_end"] - t_on)
 
 
-def plan_segments(words, song_start, song_end, take_dur=None):
+def _first_syl(w):
+    """(song_dur, take_dur) of a word's first syllable, for borrowing."""
+    syls = w["syllables"]
+    if not syls:
+        return None
+    t_on, s_on = syls[0][1], syls[0][2]
+    t_end = syls[1][1] if len(syls) > 1 else w["take_end"]
+    s_end = syls[1][2] if len(syls) > 1 else w["song_end"]
+    return (s_end - s_on, t_end - t_on)
+
+
+def plan_segments(words, song_start, song_end, take_dur=None,
+                  take_floor=0.0, take_ceil=None):
     """Typed anchors + per-segment table for matched words.
 
     words: [{word, take_start, take_end, song_start, song_end,
              syllables: [(text, take_onset, song_onset), ...]}]
-    song times absolute. Returns (anchors, segments); anchors are
+    song times absolute. take_floor/take_ceil bound lead/tail dead
+    footage (sub-span selection: never reach into a discarded
+    rendition). Returns (anchors, segments); anchors are
     (take_s, song_s, label, type), type in syllable|gap|hold|cut and
     names the segment STARTING at that anchor (syl_warp format)."""
     if not words:
@@ -335,24 +464,33 @@ def plan_segments(words, song_start, song_end, take_dur=None):
     out = []  # (take, song, label, type, policy)
     first, last = words[0], words[-1]
     # lead-in dead time before first syllable: use take dead footage
-    # at ~natural speed; no previous syllable to borrow from
+    # at ~natural speed; no previous syllable, next-head borrow only
     sg_lead = first["song_start"] - song_start
-    lead_take0 = max(0.0, first["take_start"] - sg_lead)
+    lead_take0 = max(take_floor or 0.0, first["take_start"] - sg_lead)
+    shift = 0.0  # borrow-next delay owed to the next syllable onset
     if sg_lead >= GAP_MIN_DUR or first["take_start"] - lead_take0 >= GAP_MIN_DUR:
-        _plan_gap(out, lead_take0, song_start,
-                  first["take_start"], first["song_start"], "lead")
+        shift = _plan_gap(out, lead_take0, song_start,
+                          first["take_start"], first["song_start"], "lead",
+                          next_syl=_first_syl(first))
     for i, w in enumerate(words):
-        for txt, t_on, s_on in w["syllables"]:
-            out.append((t_on, s_on, txt, "syllable", "syllable"))
+        for k, (txt, t_on, s_on) in enumerate(w["syllables"]):
+            out.append((t_on, s_on + (shift if k == 0 else 0.0),
+                        txt, "syllable", "syllable"))
+        shift = 0.0
         if i + 1 < len(words):
             nxt = words[i + 1]
-            _plan_gap(out, w["take_end"], w["song_end"],
-                      nxt["take_start"], nxt["song_start"],
-                      norm(w["word"]) + "-end",
-                      prev_syl=_last_syl(w))
-    # tail dead time after last word
+            shift = _plan_gap(out, w["take_end"], w["song_end"],
+                              nxt["take_start"], nxt["song_start"],
+                              norm(w["word"]) + "-end",
+                              prev_syl=_last_syl(w),
+                              next_syl=_first_syl(nxt))
+    # tail dead time after last word (never into a discarded rendition)
     tail = song_end - last["song_end"]
-    take_tail = max(0.0, (take_dur - last["take_end"])) if take_dur else 0.0
+    avail_end = take_dur
+    if take_ceil is not None:
+        avail_end = take_ceil if avail_end is None \
+            else min(avail_end, take_ceil)
+    take_tail = max(0.0, (avail_end - last["take_end"])) if avail_end else 0.0
     # no forced tail floor: inventing 0.5s dead footage when song tail=0
     # forced borrow that pushed MV-24 S07 "land" to 441% peak (2026-12-24)
     take1 = last["take_end"] + min(take_tail, tail * GAP_HI)
@@ -481,27 +619,113 @@ def mouth_peaks(series, min_dist_s=0.12):
     return peaks
 
 
+def audio_onset_series(x, sr, fps=24):
+    """Per-frame audio onset strength: positive jumps of log RMS.
+    Mouth motion fires on opening; raw envelope stays high through
+    a held vowel, so onset strength is the comparable signal."""
+    hop = max(1, int(sr / fps))
+    n = len(x) // hop
+    if n < 4:
+        return np.zeros(0), np.zeros(0)
+    rms = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1))
+    log_rms = np.log(rms + 1e-4)
+    onset = np.maximum(0.0, np.diff(log_rms, prepend=log_rms[0]))
+    onset = np.convolve(onset, np.ones(3) / 3, mode="same")
+    return np.arange(n) / fps, onset
+
+
+def windowed_offset_scan(mt, mv, at, av, fps=24, win_s=0.4,
+                         hop_s=0.1, max_off_s=0.5):
+    """SyncNet-style verification, CPU-feasible form. SyncNet scores
+    short windows at every audio/video offset and reports the best
+    offset (LSE-D distance, LSE-C confidence margin); real LSE
+    needs learned embeddings (torch + weights + face crops, absent
+    here). This mirrors the protocol with hand features: 0.4s
+    windows of mouth motion vs audio onset strength, offsets
+    +-max_off_s in 1-frame steps, correlation averaged over
+    windows. Returns None when too few usable windows, else dict:
+    offset_s (audio_time - mouth_time at best match; 0 = synced,
+    negative = mouth late), score (mean corr at best offset),
+    confidence (best minus median offset score, LSE-C analogue),
+    distance (1 - score, LSE-D analogue), per-window best-offset
+    median/IQR (drift/spread), windows used. NOT LSE-C/D."""
+    mt, mv = np.asarray(mt, float), np.asarray(mv, float)
+    at, av = np.asarray(at, float), np.asarray(av, float)
+    if len(mt) < 8 or len(at) < 8:
+        return None
+    lo = max(mt[0], at[0]) + win_s / 2
+    hi = min(mt[-1], at[-1]) - win_s / 2
+    if hi - lo < 2 * hop_s:
+        return None
+    offsets = np.arange(-max_off_s, max_off_s + 1e-9, 1.0 / fps)
+    grid = np.linspace(-win_s / 2, win_s / 2, max(5, int(win_s * fps)))
+    scores = np.zeros(len(offsets))
+    win_best, used = [], 0
+    for center in np.arange(lo, hi + 1e-9, hop_s):
+        m_win = np.interp(center + grid, mt, mv)
+        if np.std(m_win) < 1e-9:
+            continue
+        corrs = np.full(len(offsets), -1.0)
+        for oi, off in enumerate(offsets):
+            a_win = np.interp(center + grid + off, at, av)
+            if np.std(a_win) < 1e-9:
+                continue
+            c = float(np.corrcoef(m_win, a_win)[0, 1])
+            corrs[oi] = c if math.isfinite(c) else -1.0
+        if corrs.max() <= -1.0:
+            continue
+        scores += corrs
+        win_best.append(float(offsets[int(np.argmax(corrs))]))
+        used += 1
+    if used < 3:
+        return None
+    scores /= used
+    bi = int(np.argmax(scores))
+    wb = np.array(win_best)
+    return {"offset_s": float(offsets[bi]), "score": float(scores[bi]),
+            "confidence": float(scores[bi] - np.median(scores)),
+            "distance": float(1.0 - scores[bi]),
+            "win_median_s": float(np.median(wb)),
+            "win_iqr_s": float(np.percentile(wb, 75)
+                               - np.percentile(wb, 25)),
+            "windows": used}
+
+
 def interp(x, xs, ys):
     return float(np.interp(x, xs, ys))
 
 
 def load_words(path):
-    """Accept bare list OR project dict {duration,segments,words}."""
+    """Canonical SONG_WORDS formats in this repo, all normalized to
+    {word,start,end}: {word,start,end} (most), {w,s,e} (MV-9..14
+    analysis/), {w,start,end} (MV-33/34), {word,t0,t1} (MV-2 base),
+    [word,start,end] triples (MV-3), bare list or dict {words:[...]}.
+    Wave-2 batch hit every one; rejecting them forced segment-ASR,
+    which is exactly what canonical song-words exist to avoid."""
     with open(path) as f:
         raw = json.load(f)
     if isinstance(raw, dict):
         raw = raw.get("words") or []
     if not isinstance(raw, list):
         raise SystemExit(f"{path}: word list must be a JSON list")
+    out = []
     for i, w in enumerate(raw):
+        if isinstance(w, (list, tuple)) and len(w) == 3:
+            w = {"word": w[0], "start": w[1], "end": w[2]}
+        elif isinstance(w, dict):
+            w = {"word": w.get("word", w.get("w")),
+                 "start": w.get("start", w.get("s", w.get("t0"))),
+                 "end": w.get("end", w.get("e", w.get("t1")))}
         if not isinstance(w, dict) or not isinstance(w.get("word"), str) \
                 or not all(isinstance(w.get(k), (int, float))
+                           and not isinstance(w[k], bool)
                            and math.isfinite(w[k]) for k in ("start", "end")):
             raise SystemExit(f"{path}: word {i} malformed (want "
                              f"{{word,start,end}} finite numbers): {w!r}")
         if w["end"] < w["start"]:
             raise SystemExit(f"{path}: word {i} ends before it starts: {w!r}")
-    return raw
+        out.append(w)
+    return out
 
 
 def parse_roi(text, flag):
@@ -532,6 +756,12 @@ def main():
     ap.add_argument("--model", default="small", help="faster-whisper model")
     ap.add_argument("--mouth-roi-end", help="ROI at take end if camera moves")
     ap.add_argument("--fps", type=int, default=24)
+    ap.add_argument("--no-sub-span", action="store_true",
+                    help="align the whole take (default: best contiguous "
+                         "rendition, for takes that sing the line twice)")
+    ap.add_argument("--refuse-peak", action="store_true",
+                    help="easing peak past 300%% inside a syllable refuses "
+                         "(default: warn only); passed to syl_warp")
     args = ap.parse_args()
 
     if not (math.isfinite(args.song_start) and math.isfinite(args.song_end)
@@ -567,14 +797,28 @@ def main():
     (out / "take_words.json").write_text(json.dumps(take_words, indent=1))
     (out / "song_words.json").write_text(json.dumps(song_words, indent=1))
 
-    pairs = align_words(take_words, song_words)
+    if args.no_sub_span:
+        pairs = align_words(take_words, song_words)
+        span = (0, len(take_words))
+    else:
+        pairs, span = select_take_span(take_words, song_words)
     matched = [(t, s) for t, s in pairs if t is not None and s is not None
                and norm(take_words[t]["word"]) and norm(take_words[t]["word"]) == norm(song_words[s]["word"])]
-    # denominator counts extra take words too: hallucinated/repeated
-    # take text must not hide behind song-only coverage
-    align_frac = len(matched) / max(1, len(song_words), len(take_words))
+    # denominator counts extra take words INSIDE the chosen span:
+    # hallucinated text must not hide behind song-only coverage.
+    # Words outside the span are a discarded rendition/chatter,
+    # reported below, not counted against alignment.
+    align_frac = len(matched) / max(1, len(song_words), span[1] - span[0])
     print(f"words: take {len(take_words)} song {len(song_words)} "
           f"exact-matched {len(matched)} ({align_frac:.0%})")
+    span_note = ""
+    if span != (0, len(take_words)):
+        pre = " ".join(w["word"] for w in take_words[:span[0]])
+        post = " ".join(w["word"] for w in take_words[span[1]:])
+        span_note = (f"SUB-SPAN selected take words {span[0]}..{span[1]-1} "
+                     f"of {len(take_words)}; discarded "
+                     f"prefix=[{pre}] suffix=[{post}]")
+        print(span_note)
     for t, s in pairs:
         if t is None or s is None or \
                 norm(take_words[t]["word"]) != norm(song_words[s]["word"]):
@@ -638,8 +882,14 @@ def main():
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "csv=p=0", str(args.take)], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     take_dur = float(probe.stdout.strip()) if probe.returncode == 0 and probe.stdout.strip() else None
+    # dead footage may use the breath next to a discarded rendition
+    # but never the rendition itself
+    take_floor = take_words[span[0] - 1]["end"] if span[0] > 0 else 0.0
+    take_ceil = take_words[span[1]]["start"] if span[1] < len(take_words) else None
     anchors, segments = plan_segments(words_plan, args.song_start,
-                                      args.song_end, take_dur)
+                                      args.song_end, take_dur,
+                                      take_floor=take_floor,
+                                      take_ceil=take_ceil)
     with open(out / "anchors.csv", "w") as f:
         f.write("# take_s,song_s,label,type (type = segment starting here)\n")
         for t_s, s_s, lab, typ in anchors:
@@ -663,15 +913,21 @@ def main():
     print(f"syllables anchored: {len(rows)} ({len(anchors)} typed anchors, "
           f"{sum(1 for g in segments if g['type'] != 'syllable')} gap/hold/cut segments)")
 
-    warp = run([str(HERE / "syl_warp"), str(out / "anchors.csv"),
-                "--fps", str(args.fps), "--out", str(out / "framemap.csv")])
+    warp_cmd = [str(HERE / "syl_warp"), str(out / "anchors.csv"),
+                "--fps", str(args.fps), "--out", str(out / "framemap.csv")]
+    if args.refuse_peak:
+        warp_cmd.append("--peak-refuse")
+    warp = run(warp_cmd)
     print(warp.stdout.strip())
     bad = not (re.search(r"BAD-SYLLABLE 0\b", warp.stdout)
                and re.search(r"BAD-GAP 0\b", warp.stdout))
 
     # --- independent verification: mouth motion (not used in anchors)
+    first_take = take_words[matched[0][0]]["start"]
     series = [s for s in mouth_series(args.take, roi, out, fps=args.fps, roi_end=roi_end)
-              if s[0] <= last_take + 0.1]  # singing span only, not outro motion
+              if first_take - 0.5 <= s[0] <= last_take + 0.1]
+    # chosen rendition only: a discarded rendition's mouth peaks
+    # must not pollute before/after errors (sub-span selection)
     with open(out / "mouth_series.csv", "w") as f:
         f.write("take_s,mouth_motion,roi_mean\n")
         for t_s, mv, mean in series:
@@ -698,12 +954,14 @@ def main():
              "mouth peak err BEFORE (ms) | AFTER (ms) |",
              "|---|---|---|---|---|---|"]
     errs_b, errs_a = [], []
+    # before: unwarped take aligned at its first syllable (a chosen
+    # second rendition starts seconds in; placing it at song start
+    # would fake a huge before-error)
+    offset0 = rows[0]["take_s"] - rows[0]["song_rel_s"] if rows else 0.0
     for i, r in enumerate(rows):
         onset_rel = r["song_rel_s"]
-        # before: take placed at song start unwarped; mouth peak nearest
-        # the syllable's expected position = onset_rel in take time
-        cand_b = [(abs(p[0] - onset_rel), p[0]) for p in peaks
-                  if abs(p[0] - onset_rel) <= 0.35]
+        cand_b = [(abs(p[0] - onset_rel - offset0), p[0] - offset0) for p in peaks
+                  if abs(p[0] - onset_rel - offset0) <= 0.35]
         cand_a = [(abs(after_time(p[0]) - args.song_start - onset_rel),
                    after_time(p[0]) - args.song_start) for p in peaks
                   if abs(after_time(p[0]) - args.song_start - onset_rel) <= 0.35]
@@ -738,23 +996,55 @@ def main():
             c = float(np.corrcoef(vals, ev)[0, 1])
             return c if math.isfinite(c) else -1.0
         return max(((corr(lag), lag) for lag in np.arange(-0.5, 0.51, 1/24)))
-    cb = lag_scan(mv, mt)
+    cb = lag_scan(mv, mt - offset0)
     mv_after = np.interp(take_ts, mt, mv)
     ca = lag_scan(mv_after, np.array(song_ts) - args.song_start)
+    # SyncNet-style windowed offset scan (protocol mirror, not LSE)
+    onset_t, onset_v = audio_onset_series(song_x, sr, fps=args.fps)
+    scan_b = windowed_offset_scan(mt - offset0, mv, onset_t, onset_v,
+                                  fps=args.fps)
+    scan_a = windowed_offset_scan(np.array(song_ts) - args.song_start,
+                                  mv_after, onset_t, onset_v,
+                                  fps=args.fps)
+    def scan_line(tag, sc):
+        if sc is None:
+            return f"Windowed offset scan {tag}: too few usable windows\n"
+        return (f"Windowed offset scan {tag}: best offset "
+                f"{sc['offset_s']*1000:+.0f}ms (audio-mouth; 0=synced) "
+                f"score {sc['score']:.2f} confidence {sc['confidence']:.2f} "
+                f"distance {sc['distance']:.2f} per-window median "
+                f"{sc['win_median_s']*1000:+.0f}ms IQR "
+                f"{sc['win_iqr_s']*1000:.0f}ms ({sc['windows']} windows; "
+                f"SyncNet-style protocol, hand features, NOT LSE-C/D)\n")
+    # a confident windowed disagreement falsifies a usable verdict;
+    # a confident near-zero scan supports but never certifies
+    scan_falsifies = bool(scan_a and scan_a["confidence"] >= 0.15
+                          and abs(scan_a["offset_s"]) > 2 / args.fps)
+    scan_supports = bool(scan_a and scan_a["confidence"] >= 0.2
+                         and scan_a["score"] >= 0.3
+                         and abs(scan_a["offset_s"]) <= 1 / args.fps)
     corr_ok = all(math.isfinite(c[0]) for c in (cb, ca))
     # judge the AFTER number: max(before,after) called MV-24 S19
     # "usable" on before=0.30 while after=0.20 (2026-12-24 batch)
     inconclusive = (not corr_ok) or ca[0] < 0.3
     lag_ok = corr_ok and abs(ca[1]) <= 2 / 24  # within 2 frames of 0
-    summary = (f"Mouth/envelope corr BEFORE: {cb[0]:.2f} at lag {cb[1]*1000:+.0f}ms; "
+    summary = (((span_note + "\n") if span_note else "")
+               + f"Mouth/envelope corr BEFORE: {cb[0]:.2f} at lag {cb[1]*1000:+.0f}ms; "
                f"AFTER: {ca[0]:.2f} at lag {ca[1]*1000:+.0f}ms\n"
+               + scan_line("BEFORE", scan_b) + scan_line("AFTER", scan_a)
                + ("VERDICT: INCONCLUSIVE mouth verification (corr<0.3: face too "
                   "small/dark/bearded for ROI motion). Anchors are ASR-syllable "
                   "exact by construction; do NOT claim measured lip-sync. "
                   "Eye/ear on render decides.\n" if inconclusive else
-                  ("VERDICT: mouth signal usable AND after-lag near 0.\n" if lag_ok else
+                  ("VERDICT: mouth signal usable AND after-lag near 0"
+                   + (" BUT windowed scan confidently disagrees — does NOT "
+                      "confirm sync; eye/ear decides.\n" if scan_falsifies
+                      else ".\n") if lag_ok else
                   "VERDICT: mouth corr present but after-lag NOT near 0 — "
                   "does NOT confirm sync; eye/ear decides.\n"))
+               + ("Windowed scan supports sync (confident, offset ~0); "
+                  "supporting evidence only, not LSE-C/D certification.\n"
+                  if scan_supports and not scan_falsifies else "")
                + f"Mouth-peak error BEFORE warp: {stats(errs_b)}\n"
                f"Mouth-peak error AFTER warp:  {stats(errs_a)}\n"
                f"Note: nearest-peak within ±350ms; ROI frame-diff is mouth "

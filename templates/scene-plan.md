@@ -1,4 +1,4 @@
-> Read first: SAUCE/02, 11, 15, 17, 18, 24, 25, 26. Real person? Likeness comes from
+> Read first: SAUCE/02, 11, 15, 17, 18, 24, 25, 26, 27. Real person? Likeness comes from
 > reference images only — never describe them, never name them in a prompt.
 > Invented character? Canon text is allowed and must be marked as such.
 > Action follows the lyrics. Something happens every ~3 seconds. Singing
@@ -123,9 +123,16 @@ A prompt with no quoted line gives the model nothing to perform.
 ## Sync and assembly checklist (after takes land)
 - [ ] Singing gate run (SAUCE/24): real singing slots only, contact
       sheet viewed
-- [ ] Per-syllable sync run (SAUCE/25): word list eyeballed, no
-      BAD-SYLLABLE / BAD-GAP, refused renders not delivered
+- [ ] Per-syllable sync run (SAUCE/25): canonical song-words used
+      (projects/*/work/analysis/SONG_WORDS.json where that is where they
+      live — segment ASR alone hallucinates/drops words, SAUCE/26/27);
+      word list eyeballed for mishears, zero-duration and overlapping
+      words; label corrections disclosed, timings untouched
+- [ ] No BAD-SYLLABLE (outside 25–300%) / BAD-GAP (outside 25–200%);
+      alignment ≥80%; take duration approximates the song span and the
+      take does not sing the line twice / fuller than the span
+      (sub-span selection is unbuilt — those refuse, SAUCE/27)
 - [ ] Gaps time-morphed only — no jump cut, fade, ghost, or freeze
-      hiding dead time (SAUCE/25/26)
+      hiding dead time (SAUCE/25/26/27); .REFUSED.mp4 never delivered
 - [ ] Sync verdict per scene written down; INCONCLUSIVE named as
       inconclusive, never reported as measured lip-sync

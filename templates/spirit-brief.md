@@ -1,4 +1,4 @@
-> Read first: SAUCE/02, 11, 15, 17, 18. Real person? Likeness comes from
+> Read first: SAUCE/02, 11, 15, 17, 18, 24, 25, 26, 27. Real person? Likeness comes from
 > reference images only — never describe them, never name them in a prompt.
 > Invented character? Canon text is allowed and must be marked as such.
 > Action follows the lyrics. Something happens every ~3 seconds. Singing
@@ -60,6 +60,15 @@ the real-camera 7, stated as facts a camera could have, not adjectives.>
 ## Today's feed
 <What the feed looks like right now, and whether this video quotes it,
 answers it, or ignores it on purpose. One or two lines.>
+
+## Writing from the lyrics
+Before scenes: the lyric table (SAUCE/15 §2), one row per line —
+exact words | visible meaning that second | who | prop/set. Literal
+first; a repeated line gets the same action, bigger; a line with
+nothing to show gets a reaction, not an invented event. Storyboard
+plates are stick-figure direction plates (SAUCE/15 §§4–5), not
+likeness keyframes: the plate carries where and what, references
+carry who.
 
 ## Prompt rules this brief hands down
 Every scene prompt follows the fixed construction order in

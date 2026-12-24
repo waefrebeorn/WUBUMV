@@ -158,4 +158,26 @@ assert 'light-end,gap' in r.stdout and 'hold' not in r.stdout, r.stdout
 w = warp(r.stdout, '--strict')
 assert w.returncode == 0, w.stdout
 
+# easing peak >300% inside in-band secants: warn by default,
+# BAD-SYLLABLE + strict refuse with --peak-refuse (opt-in)
+peak_inp = ('0,0,a\n0.25,1.0,b\n1.15,1.3,c\n1.4,2.3,d\n')
+r = warp(peak_inp, '--strict')
+assert r.returncode == 0 and 'warn: easing peak' in r.stdout \
+    and 'BAD-SYLLABLE 0' in r.stdout, (r.returncode, r.stdout)
+r = warp(peak_inp, '--strict', '--peak-refuse')
+assert r.returncode == 4 and 'BAD-SYLLABLE 1' in r.stdout \
+    and '--peak-refuse' in r.stdout, (r.returncode, r.stdout)
+# --peak-refuse is anchors-mode only
+r = run('0.0,0.5,0.0,0.5,light\n', '--peak-refuse')
+assert r.returncode == 2, (r.returncode, r.stderr)
+
+# lyrics borrow-next parity with syllable_sync: prev tail cap 0.06,
+# gap need 0.18 -> next onset delayed 0.12 (0.20 -> 0.32), gap
+# anchor borrowed to 0.14; warped strict-clean, no cut/hold
+r = run('0.0,0.2,0.0,0.42,a\n0.2,0.7,0.78,1.28,b\n')
+assert '0.420,0.140,a-end,gap' in r.stdout, r.stdout
+assert '0.780,0.320,b' in r.stdout, r.stdout
+w = warp(r.stdout, '--strict')
+assert w.returncode == 0 and 'BAD-GAP 0' in w.stdout, w.stdout
+
 print('SYL_WARP-LYRICS-OK')

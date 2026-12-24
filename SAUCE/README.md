@@ -16,6 +16,7 @@ what happens, in words a person would actually use.
 [24 Singing Gate](24_SINGING_GATE.md) →
 [25 Syllable Sync](25_SYLLABLE_SYNC.md) (sync + time-morph gaps) →
 [26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md) →
+[27 Time-Morph Batch 2](27_TIME_MORPH_BATCH2.md) →
 [10 Worked Examples](10_WORKED_EXAMPLES.md)
 
 **Fixing a bad take or a face that drifted:**
@@ -27,7 +28,8 @@ what happens, in words a person would actually use.
 [23 Research Wave 2](23_RESEARCH_WAVE2.md) →
 [24 Singing Gate](24_SINGING_GATE.md) →
 [25 Syllable Sync](25_SYLLABLE_SYNC.md) →
-[26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md)
+[26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md) →
+[27 Time-Morph Batch 2](27_TIME_MORPH_BATCH2.md)
 
 **Writing a show / episode / story:**
 [05 Synthesis Index](05_SYNTHESIS_INDEX.md) → [06 Casting Law](06_CASTING_LAW.md)
@@ -49,7 +51,7 @@ do from these docs, and what was fixed).
 **New here, read everything:** 01 → 02 → 03 → 04 → 05 → 06 → 07 →
 08 → 09 → 10 → 11 → 12 → 13 → [14 Timeline](14_TIMELINE.md) (when each
 rule was set; newer beats older) → 15 → 16 → 17 → 18 → 19 →
-20 → 21 → 22 → 23 → 24 → [25 Syllable Sync](25_SYLLABLE_SYNC.md) → [26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md).
+20 → 21 → 22 → 23 → 24 → [25 Syllable Sync](25_SYLLABLE_SYNC.md) → [26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md) → [27 Time-Morph Batch 2](27_TIME_MORPH_BATCH2.md).
 
 ## The short version
 The lyrics are the script: show what the line says when it plays.
@@ -57,8 +59,9 @@ Likeness comes from the reference images, never from describing the
 person in text. Singing and action are separate takes; cutting between
 them fixes weak parts of each. Something happens every 3 seconds.
 Singing sync is per syllable (25); dead time is time-morphed, never
-jump-cut, faded, ghosted, or frozen (25/26), and no take is called
-lip-synced on an envelope number alone (24/25). Finish the whole
+jump-cut, faded, ghosted, or frozen (25/26/27), and no take is called
+lip-synced on an envelope number alone (24/25). Refused renders
+(.REFUSED.mp4) are inspection only, never deliverable (26/27). Finish the whole
 thing, push it, check it landed on the remote, and report plainly. Work that only exists on this machine might as well
 not exist.
 

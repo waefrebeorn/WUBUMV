@@ -38,7 +38,7 @@ import numpy as np
 def slots(plan_path):
     out = []
     for line in open(plan_path):
-        if not re.search(r"\b(lips|SINGING)\b", line):
+        if not re.search(r"\b(lips|SINGING|SINGER)\b", line):  # MV-30/31 kind=SINGER
             continue
         m = re.search(r"(\d+\.\d+)\s*[–-]\s*(\d+\.\d+)", line)
         sc = re.search(r"\bS(\d+)\b", line)

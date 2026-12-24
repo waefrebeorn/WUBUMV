@@ -128,3 +128,44 @@ framemap.csv, mouth_series.csv, error_table.md, contact.jpg (+render).
   dead time instead of dissolving; no single-frame jump, no ghost.
   Contact sheet viewed, singing throughout. Mouth verification
   still INCONCLUSIVE on this scene; eye/ear decides.
+
+## Wave 2 code (2026-12-24, not yet pushed at time of writing)
+
+Four upgrades, all tested (`make test` + `make sanitize` in tools/c11):
+
+1. **Sub-span selection** (`select_take_span` in syllable_sync.py):
+   semi-global DP aligns the song against the best contiguous span
+   of the take. A take that sings the line twice no longer refuses
+   at ~50% coverage: the better rendition is chosen (text score
+   first, word-duration tempo match breaks ties, earliest wins
+   exact ties), discarded prefix/suffix printed and written to
+   error_table.md, alignment % counts only inside-span extras.
+   Lead/tail dead footage stops at the discarded rendition's
+   boundary (take floor/ceiling); mouth verification reads only
+   the chosen rendition. `--no-sub-span` = old whole-take alignment.
+2. **Borrow from next syllable**: gap planning borrows previous
+   tail first (onset-safe); only if insufficient, borrows the rest
+   from the next syllable's head -- same 300%/80ms caps plus a
+   120ms ceiling because it delays that onset. Policies
+   `morph-borrow-next` / `morph-borrow-both` in segment_table.md.
+   Parity in `syl_warp --lyrics`. Still no cut/fade/hold.
+3. **Easing peak refuse option**: peak past 300% inside an in-band
+   syllable stays `warn: easing peak` by default;
+   `syl_warp --peak-refuse` (syllable_sync `--refuse-peak`) makes
+   it BAD-SYLLABLE, so strict/refuse/REFUSED-render follow.
+4. **SyncNet-style verification, CPU form**: real LSE-C/D needs
+   torch + SyncNet weights + face crops (absent on this shard;
+   Keenable check 2026-12-24: syncnet-python is PyTorch 2 based).
+   Implemented the protocol instead: 0.4s windows, offsets ±0.5s
+   in 1-frame steps, mouth motion vs audio onset strength
+   (positive log-RMS jumps), mean correlation per offset, best
+   offset + confidence margin (best − median) + distance (1 −
+   score) + per-window offset median/IQR, before and after warp.
+   A confident after-scan disagreement (>2 frames) downgrades a
+   usable verdict; a confident near-zero scan supports but never
+   certifies. Named NOT LSE-C/D everywhere it prints.
+
+Research basis (Keenable 2026-12-24): SyncNet LSE-C/LSE-D is the
+lip-sync evaluation standard (Wav2Lip protocol); semi-global /
+Smith-Waterman-family alignment is the standard shape for matching
+a known lyric sequence inside a longer transcript.

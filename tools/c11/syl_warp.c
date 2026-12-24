@@ -35,7 +35,11 @@
  *   fade, no ghost, no freeze. Secant band 25%-200% default (peak
  *   ~243% mid-gap); planners borrow song time from the previous
  *   syllable's tail so a zero song gap still gets ramp room without
- *   moving any syllable onset. Hold = song time on one take frame
+ *   moving any syllable onset, then (only if the tail is not
+ *   enough) from the next syllable's head, capped at 120 ms
+ *   because that delays its onset. --peak-refuse turns an easing
+ *   peak past --max (default 300%) inside an in-band syllable from
+ *   warn into BAD-SYLLABLE. Hold = song time on one take frame
  *   (dy=0, only when there is literally no dead footage, --hold-max).
  *   Cut = legacy jump cut: parsed, counted BAD-GAP, strict refuses;
  *   replan it as a time-morph gap. Syllable runs keep monotone-cubic
@@ -438,6 +442,7 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
     fprintf(o, "# lyric anchors: even syllable split inside word spans"
                " -- proposal, verify against mouth/envelope\n");
     double last_song = -1e9, last_take = -1e9;
+    double pending_shift = 0; /* borrow-next delay for next onset */
     int emitted = 0, dropped = 0, total_syl = 0, force_next = 0, gaps = 0;
     for (int i = 0; i < n; i++) {
         char parts[16][32];
@@ -446,7 +451,8 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
         total_syl += k;
         for (int j = 0; j < k; j++) {
             double frac = (double)j / k;
-            double song = w[i].s0 + (w[i].s1 - w[i].s0) * frac;
+            double song = w[i].s0 + (w[i].s1 - w[i].s0) * frac
+                        + (j == 0 ? pending_shift : 0);
             double take = w[i].t0 + (w[i].t1 - w[i].t0) * frac;
             if (!force_next && emitted && (song - last_song < 0.03 || take - last_take < 0.03)) {
                 dropped++; continue;
@@ -460,25 +466,42 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
             fprintf(o, "%.3f,%.3f,%s\n", take, song, label);
             last_song = song; last_take = take; emitted++;
         }
+        pending_shift = 0;
         /* Gap/breath between words: TIME MORPHING ONLY. One gap
          * anchor spanning the whole take dead span; syl_warp ramps
          * speed through it (ease in, fast/slow middle, ease out).
          * If the song gap is too short for the 200% secant cap,
          * borrow song time from this word's last syllable tail
-         * (compress it toward the 300% syllable cap) -- onsets never
-         * move, nothing is cut, faded, or held. */
+         * (compress it toward the 300% syllable cap, onsets never
+         * move); only if the tail is not enough, borrow the rest
+         * from the next syllable's head (same caps + 120 ms ceiling,
+         * delays that onset -- parity with syllable_sync.py).
+         * Nothing is cut, faded, or held. */
         if (i + 1 < n) {
             double sg = w[i+1].s0 - w[i].s1, tg = w[i+1].t0 - w[i].t1;
             if ((sg >= 0.12 || tg >= 0.12) && sg >= 0 && tg >= 0) {
                 gaps++;
-                double borrow = 0;
+                double borrow = 0, borrow_next = 0;
                 if (tg >= 0.01 && sg < tg / 2.0) {
+                    double need = tg / 2.0 - sg;
                     double syl_song = (w[i].s1 - w[i].s0) / k;
                     double syl_take = (w[i].t1 - w[i].t0) / k;
                     double cap = syl_song - syl_take / 3.0;
                     if (cap > syl_song - 0.08) cap = syl_song - 0.08;
-                    borrow = tg / 2.0 - sg;
-                    if (borrow > cap) borrow = cap > 0 ? cap : 0;
+                    borrow = need < cap ? need : (cap > 0 ? cap : 0);
+                    if (need > borrow) {
+                        char np[16][32];
+                        int nk = split_syllables(w[i+1].word, np, 16);
+                        if (w[i+1].syl_override > 0) nk = w[i+1].syl_override;
+                        double ns = (w[i+1].s1 - w[i+1].s0) / nk;
+                        double nt = (w[i+1].t1 - w[i+1].t0) / nk;
+                        double ncap = ns - nt / 3.0;
+                        if (ncap > ns - 0.08) ncap = ns - 0.08;
+                        if (ncap > 0.12) ncap = 0.12;
+                        borrow_next = need - borrow;
+                        if (borrow_next > ncap)
+                            borrow_next = ncap > 0 ? ncap : 0;
+                    }
                 }
                 const char *wt = tg < 0.01 ? "hold" : "gap";
                 if (w[i].s1 - borrow <= last_song || w[i].t1 <= last_take) {
@@ -486,6 +509,7 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
                 } else {
                     fprintf(o, "%.3f,%.3f,%s-end,%s\n", w[i].t1, w[i].s1 - borrow, w[i].word, wt);
                     last_song = w[i].s1 - borrow; last_take = w[i].t1; emitted++;
+                    pending_shift = borrow_next;
                 }
                 force_next = 1; /* next onset closes the gap: never drop */
             }
@@ -637,7 +661,7 @@ static int parse_num(const char *val, double *dst) {
 int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0, lyric_tail = 0.4;
     double gap_min = 0.25, gap_max = 2.0, hold_max = 0.5;
-    const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0, lyrics = 0; const char *ff = NULL;
+    const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0, lyrics = 0, peak_refuse = 0; const char *ff = NULL;
     for (int i = 1; i < argc; i++) {
         const char *arg = argv[i];
         if (!strcmp(arg, "--help")) {
@@ -654,6 +678,7 @@ int main(int argc, char **argv) {
                  "  --warn-hi F    warn above this speed, default 2.0\n"
                  "  --out FILE     framemap.csv in anchors mode; anchors.csv with --dtw/--lyrics\n"
                  "  --strict       exit 4 if any BAD-SYLLABLE span is found\n"
+                 "  --peak-refuse  easing peak past --max is BAD-SYLLABLE, not warn\n"
                  "  --json         print one JSON summary object and nothing else\n"
                  "  --ffmpeg FILE  write setpts expression, take_s -> song_s (ffmpeg-ready)\n"
                  "  --dtw          propose anchors from openness + envelope series\n"
@@ -672,6 +697,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(arg, "--dtw")) dtw = 1;
         else if (!strcmp(arg, "--lyrics")) lyrics = 1;
         else if (!strcmp(arg, "--strict")) strict = 1;
+        else if (!strcmp(arg, "--peak-refuse")) peak_refuse = 1;
         else if (!strcmp(arg, "--json")) json = 1;
         else if (!strcmp(arg, "--fps") || !strcmp(arg, "--min") || !strcmp(arg, "--max")
                  || !strcmp(arg, "--warn-lo") || !strcmp(arg, "--warn-hi")
@@ -711,8 +737,8 @@ int main(int argc, char **argv) {
         || !isfinite(gap_min) || !isfinite(gap_max) || !(gap_min > 0 && gap_min < 1 && gap_max > 1 && gap_max <= 4)
         || !isfinite(hold_max) || !(hold_max >= 0 && hold_max <= 5))
         { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn/spacing)\n"); return 2; }
-    if ((lyrics || dtw) && (json || strict || ff)) {
-        fprintf(stderr, "--json/--strict/--ffmpeg only apply to anchors mode\n"); return 2;
+    if ((lyrics || dtw) && (json || strict || ff || peak_refuse)) {
+        fprintf(stderr, "--json/--strict/--ffmpeg/--peak-refuse only apply to anchors mode\n"); return 2;
     }
     if (lyrics && dtw) { fprintf(stderr, "--lyrics and --dtw are mutually exclusive\n"); return 2; }
     if (lyrics) {
@@ -796,6 +822,15 @@ int main(int argc, char **argv) {
                            + (-6*u2+6*u)*ys[i+1] + (3*u2-2*u)*dx*d[i+1]) / dx;
                 lo = dv < lo ? dv : lo; hi = dv > hi ? dv : hi; }
             if (secant < vmin || secant > vmax || lo < vmin*0.67 || hi > vmax*1.5) { v = "BAD-SYLLABLE cut away"; bad++; }
+            else if (peak_refuse && hi > vmax + 1e-9) {
+                /* secant in band, easing peak past the ceiling:
+                 * warn by default, refuse only when asked */
+                static char vbuf[96];
+                snprintf(vbuf, sizeof vbuf,
+                         "BAD-SYLLABLE easing peak %.0f%% > %.0f%% (--peak-refuse)",
+                         hi * 100, vmax * 100);
+                v = vbuf; bad++;
+            }
             else if (secant < wlo || secant > whi || lo < vmin || hi > vmax) { v = "warn: easing peak"; warn++; }
         }
         gmin = lo < gmin ? lo : gmin; gmax = hi > gmax ? hi : gmax;
