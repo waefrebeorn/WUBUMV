@@ -19,3 +19,4 @@
 17. take_sync --json summary
 18. take_sync parabolic sub-step lag refinement
 19. take_sync WAV chunk bounds clamped (no OOB read)
+20. take_sync reads 16/24/32-bit PCM and float WAV

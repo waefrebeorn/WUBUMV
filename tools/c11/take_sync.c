@@ -62,14 +62,20 @@ static int load_wav(const char *path, Audio *a) {
         }
         off += 8 + (long)csize + (csize & 1);
     }
-    if (!data || format != 1 || bits != 16 || channels < 1 || sr <= 0) { free(buf); return -1; }
-    long frames = data_len / (2 * channels);
+    if (!data || channels < 1 || sr <= 0 || !((format == 1 && (bits == 16 || bits == 24 || bits == 32)) || (format == 3 && bits == 32))) { free(buf); return -1; }
+    int bytes = bits / 8;
+    long frames = data_len / (bytes * channels);
     float *mono = malloc(sizeof(float) * (size_t)frames);
     for (long i = 0; i < frames; i++) {
         double s = 0;
         for (int c = 0; c < channels; c++) {
-            int16_t v = (int16_t)rd16(data + (i * channels + c) * 2);
-            s += v / 32768.0;
+            const unsigned char *q = data + (i * channels + c) * bytes;
+            double v;
+            if (format == 3) { float fv; memcpy(&fv, q, 4); v = fv; }
+            else if (bits == 16) v = (int16_t)rd16(q) / 32768.0;
+            else if (bits == 24) { int32_t iv = q[0] | (q[1] << 8) | (q[2] << 16); if (iv & 0x800000) iv -= 0x1000000; v = iv / 8388608.0; }
+            else v = (int32_t)rd32(q) / 2147483648.0;
+            s += v;
         }
         mono[i] = (float)(s / channels);
     }
