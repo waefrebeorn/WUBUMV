@@ -1,0 +1,79 @@
+# 05 Synthesis index — 664 sources, 73 sections, as rules
+Full text: research/AGGREGATE_LEARNING_SYNTHESIS.md in WUBUMV. This index is the fast layer: each section title IS the rule. Sent link stories outrank house lore; house lore is setting, never plot. Learn how to MAKE, numbers are background. Content only, never money research unless named.
+
+- 1. The law lands in sentence 1, priced within ~20 seconds
+- 2. Show the score on something you can see
+- 3. Four engines, all dense — pick one per piece
+- 4. The price is named in one line, seconds after the weapon lands
+- 5. The twist changes what the rule means, not what the rule is
+- 6. How the good endings work
+- 7. Use one idea three times at three prices
+- 8. Show the same count in more than one place
+- 9. The bland — the failure mode, named
+- 10. Distribution fingerprints worth copying
+- 11. The body is the product being sold
+- 12. Let the other side convict itself
+- 13. Show the tool being made before it saves anyone
+- 14. Serials run on small numbers, not spectacle
+- 15. The number is worn on the body, where every close-up shows it (new in waves 9–22)
+- 16. The villain is beaten by their own rule, applied back to them (new in waves 9–22)
+- 17. The hero can lose outright, and the film ends on the loss (new in waves 9–22)
+- 18. Wordless films are now the biggest reach in the intake (new in waves 9–22)
+- 19. The post text does the stating, the video delivers the faces (new in waves 9–22)
+- 20. Serials open mid-crime with no recap, and the children notice first (new in waves 9–22)
+- 21. The main event can be withheld entirely (new in waves 9–22)
+- 22. When the maker publishes the recipe, people save the post, not just the clip (new in waves 9–22)
+- 23. One object, three jobs — and the rescue can create the villain (new in waves 9–22)
+- 24. End on the damage, the collapse, or the empty room — and hold it (new in waves 9–22)
+- 25. Keep one thing identical while everything else changes (new in waves 9–22)
+- 26. Corrections and honest flags from waves 9–22
+- 27. A wordless film can now carry a full plot, not just a mood (new in waves 23–30)
+- 28. Teach the rule on a harmless example first, then run the dangerous case (new in waves 23–30)
+- 29. The score is often a shrinking stock or a changing body, never a number (new in waves 23–30)
+- 30. What a character is made of states their class in every frame (new in waves 23–30)
+- 31. The post around the video is part of the work (new in waves 23–30)
+- 32. End by handing the decision to the audience (new in waves 23–30)
+- 33. Slow and sparse is a real alternative to the fast narrator (new in waves 23–30)
+- 34. More evidence and honest flags from waves 23–30
+- 35. Price it in writing inside the picture, so it works muted (new in the redo)
+- 36. The win is a refusal, a stall, or a no (new in the redo)
+- 37. End by re-reading the number instead of changing it (new in the redo)
+- 38. Escalate the fix, not the problem (new in the redo)
+- 39. A job done in order is a plot (new in the redo)
+- 40. Serials must work cold — restate the premise in the first seconds (new in the redo)
+- 41. A sentence can be the whole film — text posts travel on their own (new in the redo)
+- 42. The body is a place, not just a scoreboard (new in the redo)
+- 43. Nothing happening can be the film (new in the redo)
+- 44. More evidence and honest flags from the redo
+- 45. A season can drop as one long video, and a whole crime plot can run on 21 words (new in wave 12, #393–#394)
+- 46. The ending can repeat the opening with the roles swapped (new in the redo, #395–#499)
+- 47. The last line can re-read the whole film, not just the number (new in the redo, #395–#499)
+- 48. Rules tighten on screen, and some prices only appear after someone pays them (new in the redo, #395–#499)
+- 49. A refusal is worth more after a film full of yeses (new in the redo, #395–#499)
+- 50. The body is a container other people steal from, a little at a time (new in the redo, #450–#499)
+- 51. Identity is proved by habits and labels, not by faces (new in the redo, #395–#499)
+- 52. Small trades with stated amounts make the clock (new in the redo, #450–#499)
+- 53. One shot, one repeated block, and the post text doing story work (new in the redo, #450–#499)
+- 54. Showing the work beats describing it — the transparency strategy (new in the redo, #395–#499)
+- 55. Corrections and honest flags from the redo's second half (#395–#499)
+- 56. Consistency is held by one fixed wording and one reference, not by describing harder (new in the distill, #500–#654)
+- 57. The character sheet is a built object with a spec (new in the distill, #500–#654)
+- 58. Prompt structure in the guides: fixed slots, short prompts, one job per clip (new in the distill, #500–#654)
+- 59. Faces are written as muscles, and emotion words render at maximum (new in the distill, #500–#654)
+- 60. Still first, motion only, short clips joined (new in the distill, #500–#654)
+- 61. Shot design is part of consistency (new in the distill, #500–#654)
+- 62. Sound and dialogue in the guides: four layers, one speaker, short lines (new in the distill, #500–#654)
+- 63. Negative prompts and filters: name things, expect uneven support, diagnose before rewriting (new in the distill, #500–#654)
+- 64. Writing the series before generating it (new in the distill, #500–#654)
+- 65. Code, captions, and the song as timeline (new in the distill, #500–#654)
+- 66. Model routing and the real budget (new in the distill, #500–#654)
+- 67. Honest flags from the guide half (#500–#654)
+- 68. The premise gag, the unshown discovery, the looping end card (#655)
+- 69. The matched pair moves to the face; the soft ending (#656)
+- 70. Injury as the visible score (#657)
+- 71. Provenance ranks: author mark, brand bug, tool bug (#658)
+- 72. The second-checkpoint rule for measurement tools (#659–#661)
+- 73. Studied is not banked (#659–#664)
+
+## How to use
+Before writing: pick 3 sections that fit the piece, name them in the plan, obey them visibly on screen. If none fit, you are writing bland — stop and re-pick. Corrections/honest-flag sections are law too: studied is not banked, never claim a count complete without independent audit.
