@@ -32,3 +32,6 @@ fails as reproducible procedure. ~45 issues: 6 critical/blocker, rest high/med.
 Per-project HF media manifests, canonical banners MV-2..19, QC numeric
 thresholds, template alignment, archive of old wubutv README, production
 cards per show, ban list completion MV-31/32.
+
+## Re-test 2026-12-23 (paper, MV-3 / MV-37 / MV-38)
+Walkway now reaches: intake, LOCKED plan (37/38), manifest (paths UNVERIFIED), QC numbers, model routing. Remaining gaps: HF paths unverified until manifest check; MV-2..19 canonical status mostly UNKNOWN-CHECK-OPERATOR; numeric likeness/mouth thresholds proposed not measured; local denoise/LoRA values unknown; Slopcannon credit quote must be re-read live before firing.

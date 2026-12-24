@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): HELD (per doc). Newer SAUCE rules govern method; this file is project record.
+
 # MV-18 "What's a Sigma? ~Mom" — SCENE PLAN (Stage 3 contract)
 
 Song: 157.61s, 156.25 BPM. One house held all video (living room /

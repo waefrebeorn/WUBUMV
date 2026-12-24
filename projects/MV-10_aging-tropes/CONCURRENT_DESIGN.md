@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): HELD (per doc). Newer SAUCE rules govern method; this file is project record.
+
 # MV-9 + MV-10 — CONCURRENT DESIGN (the two-age project)
 
 User's concept, 2026-11-09 ~08:52 EST: "this is a deep cut — the guy in

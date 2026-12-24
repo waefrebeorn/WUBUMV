@@ -1,3 +1,5 @@
+> SAUCE ALIGNMENT: follow SAUCE/02,15,17,18; likeness in image for real people, lyric-literal, gag density, singing construction.
+
 # Production bible — <song title>
 
 ## Visual language

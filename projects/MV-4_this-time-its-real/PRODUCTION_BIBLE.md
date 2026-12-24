@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-4 Production Bible — "This Time It's Real (Futurama is cancelled)"
 
 User direction (this track only): recreate the Futurama stuff — dancing,

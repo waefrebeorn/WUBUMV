@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-7 OTAKU REBUILD — line-level plan (from LYRIC_TIMELINE.md)
 
 Character: THE NOBODY MAN as WEEB OTAKU (brief lock). Motif: THE SMALL SPARK LAMP (star lamp) x3+ eras. Every hook occurrence gets its OWN fresh take. Singing units: 1-2 lines, sung window <=~5s. Bridge U28-U30 = beat-matched montage (not mouth-sung); U31 settles back to his face. Kinetic HIGHLIGHT layer burned in post from SONG_WORDS.json carries visible timing.

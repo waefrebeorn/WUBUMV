@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-16 "Wrong for Years" — SCENE PLAN (Stage 3, the contract)
 
 Comedy engine: COMMITMENT vs THE SCREEN. One singer (GUY) has belted

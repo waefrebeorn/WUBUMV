@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-14 INTAKE — "CLIP IT" (2026-11-10 ~12:26 EST)
 
 - Track: `track.mp4` — md5 f2226f24d846e3b31a9689189c2c4352, 5,955,871 B, 161.600s, h264 824×1464 vertical Suno video, AAC. User's original kept at `workspace/user/files/DE47E718-FAA0-4A43-9892-208240E23350-CLIP IT.mp4` (never commit). The Suno video itself is a static cover (vinyl on concrete) + scrolling lyrics — the track's own visual is a lyric card, so the MV must supply ALL the motion.

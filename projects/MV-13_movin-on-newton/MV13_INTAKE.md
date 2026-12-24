@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-13 INTAKE — "Movin' On Newton" (2026-11-10 ~12:26 EST)
 
 - Track: `track.mp4` — md5 cc08e5b469ec6edc9352d0e2d67eaf9c, 7,318,390 B, 185.600s, h264 824×1464 vertical Suno video, AAC. User's original kept at `workspace/user/files/48C1A0FE-3DE2-4131-BD69-7BC838EF40C6-Movin’ On Newton.mp4` (never commit).

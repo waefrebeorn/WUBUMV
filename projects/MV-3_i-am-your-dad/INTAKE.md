@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-3 "I Am Your Dad (HE IS NOT YOUR DAD, RUN)" — intake record
 
 - **Received:** 2026-11-04 ~03:16 EST, user chat upload (an .mp4 Suno video export, not an MP3).

@@ -1,0 +1,2 @@
+# Contradiction sweep (2026-12-23)
+Precedence: newer SAUCE > older project docs. Real-person likeness = image-only, never text-described; invented character = canon paragraph allowed. Lyric-literal governs song action; represent-don't-illustrate governs non-lyric slots. Face: large in singing close-up, <40% in action/wide. Scene: <=8s generation default; longer only if lane table (18) allows. Templates aligned to SAUCE 02/15/17/18.

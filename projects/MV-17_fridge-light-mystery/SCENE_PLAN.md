@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-17 "Fridge Light Mystery" — SCENE PLAN (Stage 3)
 
 Song: 162.816s, measured 113.6 BPM (period 0.528s). Performed grid:

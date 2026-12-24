@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-9 "Gotta hold it" — LYRIC TIMELINE (measured 2026-11-09)
 
 Duration 184.0 s. 231 words. First word 14.18 s, last word 181.92 s.
