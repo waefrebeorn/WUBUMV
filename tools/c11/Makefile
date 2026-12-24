@@ -16,16 +16,20 @@ test: all
 	./syl_warp --help | grep -q usage; ./take_sync --help | grep -q take_sync; ./lint_cast --help | grep -q lint_cast
 	./syl_warp /tmp/anchors.csv --fps 0 2>/dev/null; test $$? -eq 2
 	python3 test_take_sync.py
+	python3 test_syl_warp.py
 	@echo TESTS-OK
 clean:
 	rm -f syl_warp take_sync lint_cast
-sanitize:
+sanitize: all
+	python3 test_take_sync.py >/dev/null
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/syl_warp_san syl_warp.c -lm
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/lint_cast_san lint_cast.c
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/take_sync_san take_sync.c -lm
 	/tmp/take_sync_san /tmp/ts_take.wav /tmp/ts_song.wav --find-start --json >/dev/null
 	printf '0,0,a\n0.5,0.5,b\n1,1,c\n' | /tmp/syl_warp_san - --out /tmp/fm.csv >/dev/null
 	/tmp/lint_cast_san /dev/null >/dev/null; test $$? -ne 2
+	printf '0.0,0.9,0.1,1.3,beautiful\n0.9,1.2,1.3,1.7,glue\n' | /tmp/syl_warp_san --lyrics - >/dev/null
+	/tmp/take_sync_san /tmp/ts2_take.wav /tmp/ts2_song.wav --song-start 10 --envelope --json --anchors-out /tmp/ts2_anchors.csv >/dev/null
 	@echo SANITIZE-OK
 bench: syl_warp
 	python3 -c "print('\\n'.join(f'{i*0.1:.2f},{i*0.1:.2f},s{i}' for i in range(2000)))" > /tmp/big.csv

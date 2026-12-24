@@ -21,6 +21,10 @@
  *   syl_warp anchors.csv [--fps 24] [--out framemap.csv]
  *            [--min 0.25] [--max 3.0] [--warn-lo 0.5] [--warn-hi 2.0]
  *   syl_warp --dtw take_open.csv song_env.csv [--band 2.0] [--out anchors.csv]
+ *   syl_warp --lyrics lyrics.csv [--out anchors.csv] [--lyric-tail 0.4]
+ * lyrics.csv rows: song_start,song_end,take_start,take_end,word[,syllables]
+ *   or onset-only song_start,take_start,word[,syllables]; syllable
+ *   onsets split evenly inside each word span (proposal anchors).
  * anchors.csv rows: take_s,song_s[,label]  (strictly increasing both)
  * openness csv rows: t_s,value             (any rate; resampled 100 Hz)
  * framemap.csv rows: song_s,take_s,speed_pct  one per output frame
@@ -194,11 +198,195 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
     return 0;
 }
 
+/* ---- lyric anchors ----
+ * Per-syllable anchors from lyric word timings, the input the
+ * workflow always assumed but no tool produced. Two row forms:
+ *   song_start,song_end,take_start,take_end,word[,syllables]
+ *   song_start,take_start,word[,syllables]   (span = to next word;
+ *                                             last word --lyric-tail)
+ * Each word span is split into syllables (vowel-group heuristic,
+ * silent-e and consonant+le handled; explicit count overrides) and
+ * syllable onsets are spaced evenly inside the span in both song
+ * and take time. Even spacing is a proposal, not a measurement:
+ * consonant clusters steal time from the vowel. The output header
+ * says so, and anchors closer than 30 ms are dropped and counted
+ * rather than emitted as speed spikes. */
+typedef struct {
+    double s0, s1, t0, t1;
+    char word[64];
+    int syl_override, has_span;
+} LyricWord;
+
+static int is_vowel_at(const char *w, int i) {
+    char c = w[i];
+    if (c >= 'A' && c <= 'Z') c = (char)(c - 'A' + 'a');
+    if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') return 1;
+    if (c == 'y' && i > 0) { /* y is a vowel only after a consonant */
+        char p = w[i-1];
+        if (p >= 'A' && p <= 'Z') p = (char)(p - 'A' + 'a');
+        return !(p == 'a' || p == 'e' || p == 'i' || p == 'o' || p == 'u' || p == 'y');
+    }
+    return 0;
+}
+static char lower_of(char c) { return (c >= 'A' && c <= 'Z') ? (char)(c - 'A' + 'a') : c; }
+
+/* Split word into syllable strings; returns count (>=1). */
+static int split_syllables(const char *word, char parts[][32], int max_parts) {
+    int len = (int)strlen(word);
+    if (len == 0) { snprintf(parts[0], 32, "-"); return 1; }
+    int gstart[32], gend[32], ng = 0;
+    for (int i = 0; i < len && ng < 32;) {
+        if (!is_vowel_at(word, i)) { i++; continue; }
+        int j = i;
+        while (j + 1 < len && is_vowel_at(word, j + 1)) j++;
+        gstart[ng] = i; gend[ng] = j; ng++;
+        i = j + 1;
+    }
+    if (ng > 1) { /* silent final e, unless consonant+le ("syllable") */
+        int last = ng - 1;
+        int consonant_le = len >= 3 && lower_of(word[len-1]) == 'e'
+            && lower_of(word[len-2]) == 'l' && !is_vowel_at(word, len - 3);
+        if (gstart[last] == gend[last] && gend[last] == len - 1
+            && lower_of(word[len-1]) == 'e' && !consonant_le)
+            ng--;
+    }
+    if (ng <= 1) { snprintf(parts[0], 32, "%.31s", word); return 1; }
+    if (ng > max_parts) ng = max_parts;
+    int bounds[33];
+    bounds[0] = 0; bounds[ng] = len;
+    for (int k = 1; k < ng; k++) {
+        int cs = gend[k-1] + 1, ce = gstart[k]; /* consonant span */
+        int span = ce - cs, b;
+        if (span <= 1) b = cs; /* onset of next syllable (or hiatus) */
+        else {
+            /* keep onset clusters together: beau-ti-ful, syl-la-ble */
+            char c1 = lower_of(word[ce-2]), c2 = lower_of(word[ce-1]);
+            int cluster = (c2 == 'l' || c2 == 'r')
+                && strchr("bcdfgkpt", c1) != NULL;
+            if (!cluster && span >= 2) {
+                char d1 = lower_of(word[ce-2]);
+                cluster = (d1 == 's' || d1 == 'c' || d1 == 't' || d1 == 'p' || d1 == 'w')
+                    && c2 == 'h';
+            }
+            b = cluster ? ce - 2 : cs + 1;
+        }
+        bounds[k] = b;
+    }
+    for (int k = 0; k < ng; k++) {
+        int n = bounds[k+1] - bounds[k];
+        if (n > 31) n = 31;
+        memcpy(parts[k], word + bounds[k], (size_t)n);
+        parts[k][n] = 0;
+        if (!parts[k][0]) snprintf(parts[k], 32, "%.27s#%d", word, (k + 1) % 100);
+    }
+    return ng;
+}
+
+static int lyrics_mode(const char *path, const char *out, double tail_s) {
+    FILE *f = !strcmp(path, "-") ? stdin : fopen(path, "r");
+    if (!f) { fprintf(stderr, "cannot read lyrics: %s\n", path); return 2; }
+    int cap = 256, n = 0, skipped = 0;
+    LyricWord *w = malloc(sizeof(LyricWord) * (size_t)cap);
+    if (!w) return 2;
+    char line[512];
+    while (fgets(line, sizeof line, f)) {
+        if (line[0] == '#' || line[0] == '\n' || line[0] == '\r') continue;
+        double a, b, c, d; char word[64] = ""; int syl = 0;
+        int got = sscanf(line, " %lf , %lf , %lf , %lf , %63[^,\r\n] , %d",
+                         &a, &b, &c, &d, word, &syl);
+        LyricWord lw;
+        memset(&lw, 0, sizeof lw);
+        if (got >= 5) {
+            lw.s0 = a; lw.s1 = b; lw.t0 = c; lw.t1 = d; lw.has_span = 1;
+        } else {
+            got = sscanf(line, " %lf , %lf , %63[^,\r\n] , %d", &a, &b, word, &syl);
+            if (got < 3) { skipped++; continue; }
+            lw.s0 = a; lw.t0 = b; lw.has_span = 0;
+        }
+        if (!isfinite(lw.s0) || !isfinite(lw.t0) || lw.s0 < 0 || lw.t0 < 0
+            || (lw.has_span && (!isfinite(lw.s1) || !isfinite(lw.t1)
+                                || lw.s1 <= lw.s0 || lw.t1 <= lw.t0))
+            || syl < 0 || syl > 16) { skipped++; continue; }
+        size_t wl = strlen(word);
+        while (wl && (word[wl-1] == ' ' || word[wl-1] == '\r')) word[--wl] = 0;
+        if (!word[0]) { skipped++; continue; }
+        snprintf(lw.word, 64, "%s", word);
+        lw.syl_override = syl;
+        if (n == cap) {
+            cap *= 2;
+            LyricWord *nw2 = realloc(w, sizeof(LyricWord) * (size_t)cap);
+            if (!nw2) { free(w); return 2; }
+            w = nw2;
+        }
+        w[n++] = lw;
+    }
+    if (f != stdin) fclose(f);
+    if (n < 1) { fprintf(stderr, "no lyric words parsed in %s\n", path); free(w); return 2; }
+    int clamped = 0;
+    for (int i = 0; i < n; i++) {
+        if (i > 0 && (w[i].s0 <= w[i-1].s0 || w[i].t0 <= w[i-1].t0)) {
+            fprintf(stderr, "lyric words not increasing at \"%s\": "
+                            "time must not run backwards\n", w[i].word);
+            free(w); return 3;
+        }
+        if (!w[i].has_span) {
+            w[i].s1 = (i + 1 < n) ? w[i+1].s0 : w[i].s0 + tail_s;
+            w[i].t1 = (i + 1 < n) ? w[i+1].t0 : w[i].t0 + tail_s;
+        } else if (i + 1 < n && (w[i].s1 > w[i+1].s0 || w[i].t1 > w[i+1].t0)) {
+            if (w[i].s1 > w[i+1].s0) w[i].s1 = w[i+1].s0;
+            if (w[i].t1 > w[i+1].t0) w[i].t1 = w[i+1].t0;
+            clamped++;
+            if (w[i].s1 <= w[i].s0 || w[i].t1 <= w[i].t0) {
+                fprintf(stderr, "lyric word \"%s\" span swallowed by next word\n", w[i].word);
+                free(w); return 3;
+            }
+        }
+    }
+    FILE *o = out ? fopen(out, "w") : stdout;
+    if (!o) { free(w); return 2; }
+    fprintf(o, "# lyric anchors: even syllable split inside word spans"
+               " -- proposal, verify against mouth/envelope\n");
+    double last_song = -1e9, last_take = -1e9;
+    int emitted = 0, dropped = 0, total_syl = 0;
+    for (int i = 0; i < n; i++) {
+        char parts[16][32];
+        int k = split_syllables(w[i].word, parts, 16);
+        if (w[i].syl_override > 0) k = w[i].syl_override;
+        total_syl += k;
+        for (int j = 0; j < k; j++) {
+            double frac = (double)j / k;
+            double song = w[i].s0 + (w[i].s1 - w[i].s0) * frac;
+            double take = w[i].t0 + (w[i].t1 - w[i].t0) * frac;
+            if (emitted && (song - last_song < 0.03 || take - last_take < 0.03)) {
+                dropped++; continue;
+            }
+            char label[64];
+            if (w[i].syl_override > 0 && k > 1)
+                snprintf(label, 64, "%.59s#%d", w[i].word, (j + 1) % 100);
+            else
+                snprintf(label, 64, "%s", k > 1 ? parts[j] : w[i].word);
+            fprintf(o, "%.3f,%.3f,%s\n", take, song, label);
+            last_song = song; last_take = take; emitted++;
+        }
+    }
+    if (w[n-1].s1 - last_song >= 0.03 && w[n-1].t1 - last_take >= 0.03) {
+        fprintf(o, "%.3f,%.3f,end\n", w[n-1].t1, w[n-1].s1);
+        emitted++;
+    } else dropped++;
+    if (out) fclose(o);
+    fprintf(out ? stdout : stderr,
+            "lyrics: %d words, %d syllables, %d anchors emitted, "
+            "%d dropped (<30 ms spacing), %d skipped rows, %d clamped spans\n",
+            n, total_syl, emitted, dropped, skipped, clamped);
+    free(w);
+    return emitted >= 2 ? 0 : 2;
+}
+
 int main(int argc, char **argv) {
-    double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0;
-    const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0; const char *ff = NULL;
+    double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0, lyric_tail = 0.4;
+    const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0, lyrics = 0; const char *ff = NULL;
     for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "--help")) { printf("syl_warp anchors.csv [--fps N] [--min F] [--max F] [--out map.csv]\n       syl_warp --dtw take_open.csv song_env.csv [--band S] [--out anchors.csv]\n"); return 0; }
+        if (!strcmp(argv[i], "--help")) { printf("usage: syl_warp anchors.csv [--fps N] [--min F] [--max F] [--out map.csv]\n       syl_warp --dtw take_open.csv song_env.csv [--band S] [--out anchors.csv]\n       syl_warp --lyrics lyrics.csv [--out anchors.csv] [--lyric-tail S]\n"); return 0; }
         else if (!strcmp(argv[i], "--version")) { printf("syl_warp 1.1\n"); return 0; }
         if (!strcmp(argv[i], "--fps") && i+1 < argc) fps = atof(argv[++i]);
         else if (!strcmp(argv[i], "--min") && i+1 < argc) vmin = atof(argv[++i]);
@@ -209,6 +397,8 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--spacing") && i+1 < argc) g_spacing = atof(argv[++i]);
         else if (!strcmp(argv[i], "--out") && i+1 < argc) out = argv[++i];
         else if (!strcmp(argv[i], "--dtw")) dtw = 1;
+        else if (!strcmp(argv[i], "--lyrics")) lyrics = 1;
+        else if (!strcmp(argv[i], "--lyric-tail") && i+1 < argc) lyric_tail = atof(argv[++i]);
         else if (!strcmp(argv[i], "--strict")) strict = 1;
         else if (!strcmp(argv[i], "--json")) json = 1;
         else if (!strcmp(argv[i], "--ffmpeg") && i+1 < argc) ff = argv[++i];
@@ -216,7 +406,12 @@ int main(int argc, char **argv) {
         else if (!dtw_b) dtw_b = argv[i];
         else { fprintf(stderr, "unexpected: %s\n", argv[i]); return 2; }
     }
+    if (!(lyric_tail > 0 && lyric_tail <= 5)) { fprintf(stderr, "invalid --lyric-tail\n"); return 2; }
     if (!(fps > 0 && fps <= 240) || !(vmin > 0 && vmin < vmax) || !(wlo >= vmin && whi <= vmax && wlo < whi) || !(band > 0)) { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn)\n"); return 2; }
+    if (lyrics) {
+        if (!in || dtw_b) { fprintf(stderr, "usage: syl_warp --lyrics lyrics.csv [--out anchors.csv]\n"); return 2; }
+        return lyrics_mode(in, out, lyric_tail);
+    }
     if (dtw) {
         if (!in || !dtw_b) { fprintf(stderr, "usage: syl_warp --dtw take_open.csv song_env.csv [--out anchors.csv]\n"); return 2; }
         return dtw_mode(in, dtw_b, band, out);

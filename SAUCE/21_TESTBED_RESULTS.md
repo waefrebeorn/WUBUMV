@@ -19,6 +19,55 @@ independent sync). No generation, no media committed.
   on periodic music aliases by one beat, so low-confidence rows are
   measurements to verify, not truth. Only MV-9 read IN SYNC raw.
 
+## What these numbers replace, and what they do not establish
+This sweep is now the measured basis for the sync numbers in
+SAUCE/17; earlier proposed/assumed sync thresholds and the early
+350 ms-cluster readings quoted in SAUCE/20's first draft are
+superseded by the table below (final method: global-lag window
+restriction, RANSAC line continuity, Theil-Sen drift).
+
+- The verdict line itself was NOT measured here. IN SYNC =
+  |lag| <= 80 ms and |drift| <= 80 ms, trusted window at
+  correlation >= 0.35, is inherited from the Slop Cannon kit's
+  take-sound-sync (healthy take reads 0 or about +21 ms there).
+  This sweep shows old raw takes almost never met it — 3 of 33
+  had |lag| <= 80 ms, 12 of 33 |drift| <= 80 ms, 1 of 33 both —
+  but it does not show 80 ms is where a viewer stops noticing.
+  Status: INHERITED-UNVALIDATED working line, kept for verdicts
+  and reporting until known-placement takes are judged by eye/ear.
+- Median |lag| 632 ms is a placement statistic, not a lipsync
+  error and not a target: s01 takes were compared against master
+  0 without their intro/vocal-entry offset removed. Median
+  |drift| 168 ms is the cleaner sync signal. Anyone quoting
+  "632 ms" as how late our mouths are is misreading the sweep.
+- Confidence split, computed from the table: high 8 (median
+  |lag| 963 ms, |drift| 145 ms), low 25 (median |lag| 460 ms,
+  |drift| 193 ms). Confidence tracks alias ambiguity, not take
+  quality — high-confidence takes are not better synced, just
+  better measured. Low-confidence lag may be off by one beat.
+- Retime, computed from the table: 15 retimed, 17
+  NOT-FIXABLE-AMBIGUOUS left alone (of 32 measured not IN SYNC).
+  After retime median |lag| 299 ms, median |drift| 94 ms;
+  IN SYNC 3 of 15, |lag| <= 80 ms 7 of 15. High-confidence
+  retimes: 6, only 1 IN SYNC after (MV-32). Several retimes
+  worsened or flipped sign (MV-31 +1160 -> -1582 ms, MV-16
+  -933 -> -1512 ms, MV-21 +460 -> -684 ms) — beat alias baked
+  into anchors. A worse after-number means revert, not re-warp.
+- Circularity stands: retime anchors came from the same windows
+  used to re-measure, so after-numbers prove warp machinery, not
+  independent sync. The synthetic closed-loop proof in SAUCE/20
+  (+9.7/-21 ms undoing a known 125% warp) has the same limit.
+  Independent verification is mouth-openness anchors or eye/ear.
+- Not measured by this sweep, still UNKNOWN in SAUCE/17:
+  mouth-openness threshold, likeness similarity, word-accuracy
+  pass line, formal LUFS target, and any perceptual sync
+  threshold. Envelope sync numbers must not stand in for them.
+- Sample limits: one take per project (s01 preferred), smallest
+  verified master, regenerated singing timbre vs song. Numbers
+  describe that sample; a take with known song-start, or action
+  takes, or a different generator may read differently. Re-run
+  the sweep rather than extrapolating.
+
 ## Per-project table
 
 | project | take | win | start s | find corr | global lag/corr | lag ms | drift ms | verdict | conf | after lag/drift |
@@ -78,7 +127,10 @@ independent sync). No generation, no media committed.
 ## Known limits
 - Envelope correlation cannot fully disambiguate beat-periodic music;
   low-confidence lags may be off by one beat. Mouth-openness anchors
-  (syl_warp --dtw) remain the independent check.
+  (syl_warp --dtw) remain the independent check. Per-syllable anchor
+  workflow from lyrics: SAUCE/20. Threshold status and confidence
+  rules for quoting these numbers: SAUCE/17.
 - find-start corr 0.30-0.49 on non-s01 takes: location is a proposal.
 - MV-37 master lives under deliveries/ with no take in manifest sample;
-  MV-1/MV-38 have no verified HF master+take pair.
+  MV-1/MV-38 have no verified HF master+take pair. NO-MEDIA means
+  unmeasured, not zero lag and not a pass.

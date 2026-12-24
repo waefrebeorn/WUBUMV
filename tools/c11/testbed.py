@@ -130,7 +130,9 @@ def run_project(proj_dir):
                and m.get("windows", 0) >= 5
                and abs(m.get("drift_ms", 9999)) <= 400
                and abs(m.get("median_lag_ms", 9999)) <= 1200
-               and (is_s01 or m.get("find_corr", 0) >= 0.5))
+               and (is_s01 or m.get("find_corr", 0) >= 0.5)
+               and m.get("confidence") != "low"
+               and m.get("confidence_score", 0) >= 0.45)
     if m.get("verdict") in ("FIXED OFFSET", "GROWING DRIFT") and not fixable:
         row["retime"] = "NOT-FIXABLE-AMBIGUOUS"
     if fixable and os.path.exists(anchors):
