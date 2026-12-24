@@ -24,4 +24,8 @@ sanitize:
 	printf '0,0,a\n0.5,0.5,b\n1,1,c\n' | /tmp/syl_warp_san - --out /tmp/fm.csv >/dev/null
 	/tmp/lint_cast_san /dev/null >/dev/null; test $$? -ne 2
 	@echo SANITIZE-OK
-.PHONY: all test clean sanitize
+bench: syl_warp
+	python3 -c "print('\\n'.join(f'{i*0.1:.2f},{i*0.1:.2f},s{i}' for i in range(2000)))" > /tmp/big.csv
+	time ./syl_warp /tmp/big.csv --out /tmp/bigmap.csv > /tmp/big.out
+	tail -2 /tmp/big.out
+.PHONY: all test clean sanitize bench

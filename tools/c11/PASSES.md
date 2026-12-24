@@ -23,3 +23,4 @@
 21. lint_cast --help and exact-arg check
 22. edge-case tests: strict, NaN, help, bad fps
 23. ASAN/UBSAN sanitize target + leak fixes, clean run
+24. bench target: 2000-anchor warp timing
