@@ -214,7 +214,7 @@ int main(int argc, char **argv) {
             for (int j = 0; j < ncast; j++) if (strcmp(limit[i], cast[j]) == 0) known = 1;
             if (ncast && !known) {
                 char msg[160];
-                snprintf(msg, sizeof msg, "CAST LIMIT names %s, not in the cast list", limit[i]);
+                snprintf(msg, sizeof msg, "CAST LIMIT names %.100s, not in the cast list", limit[i]);
                 report("cast-limit", snum, msg);
             }
         }
@@ -251,7 +251,7 @@ int main(int argc, char **argv) {
             lower_copy(nlow, cast[j], sizeof nlow);
             if (contains_word(prose, nlow)) {
                 char msg[224];
-                snprintf(msg, sizeof msg, "%s is named in the prose but not in the CAST LIMIT — the model may render them into the shot", cast[j]);
+                snprintf(msg, sizeof msg, "%.100s is named in the prose but not in the CAST LIMIT — the model may render them into the shot", cast[j]);
                 report("cast-leak", snum, msg);
             }
         }
@@ -279,11 +279,11 @@ int main(int argc, char **argv) {
                         if (at < 0 || at >= verb) continue;
                         if (singer_none) {
                             char msg[256];
-                            snprintf(msg, sizeof msg, "%s gets a vocal verb but SINGER is NONE", limit[i]);
+                            snprintf(msg, sizeof msg, "%.100s gets a vocal verb but SINGER is NONE", limit[i]);
                             report("vocal-verb", snum, msg);
                         } else if (strcmp(limit[i], singer) != 0) {
                             char msg[256];
-                            snprintf(msg, sizeof msg, "%s gets a vocal verb but is not the SINGER", limit[i]);
+                            snprintf(msg, sizeof msg, "%.100s gets a vocal verb but is not the SINGER", limit[i]);
                             report("vocal-verb", snum, msg);
                         }
                     }
