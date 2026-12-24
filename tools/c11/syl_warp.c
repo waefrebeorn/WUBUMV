@@ -305,5 +305,6 @@ int main(int argc, char **argv) {
         for (int i = 0; i < n - 1; i++) fprintf(o, "if(between(T,%.4f,%.4f),%.4f+(T-%.4f)*%.6f,", xs[i], xs[i+1], ys[i], xs[i], (ys[i+1]-ys[i])/(xs[i+1]-xs[i]));
         fprintf(o, "%.4f", ys[n-1]); for (int i = 0; i < n - 1; i++) fprintf(o, ")"); fprintf(o, "\n"); fclose(o);
         printf("ffmpeg setpts expression -> %s\n", ff); }
+    free(a); free(xs); free(ys); free(p.x); free(p.y); free(p.d);
     return (strict && bad) ? 4 : 0;
 }

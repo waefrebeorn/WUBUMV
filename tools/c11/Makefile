@@ -18,4 +18,10 @@ test: all
 	@echo TESTS-OK
 clean:
 	rm -f syl_warp take_sync lint_cast
-.PHONY: all test clean
+sanitize:
+	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/syl_warp_san syl_warp.c -lm
+	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/lint_cast_san lint_cast.c
+	printf '0,0,a\n0.5,0.5,b\n1,1,c\n' | /tmp/syl_warp_san - --out /tmp/fm.csv >/dev/null
+	/tmp/lint_cast_san /dev/null >/dev/null; test $$? -ne 2
+	@echo SANITIZE-OK
+.PHONY: all test clean sanitize
