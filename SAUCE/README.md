@@ -37,3 +37,11 @@ Lyrics are the script. Likeness lives in images, never described in text.
 Singing and action are separate takes; cut between them to repair.
 Something interesting every 3 seconds. Finish the whole thing, push it,
 verify on the remote, report plainly. Local-only work is invisible work.
+
+## Routing + precedence (audit fix 2026-12-23)
+Newer SAUCE rules win over older playbook/onboarding where they conflict.
+Real-person likeness: image only, never described. Invented character:
+canon text + refs. Lyric-literal for likeness/coal-mine; represent for
+montage/graphics. Machines: shard CPU intake/QC/assembly; workstation GPU
+local generation; cloud hosted/Slopcannon/Muse. Cloud refusal: bisect
+once, cover, or route local. See 16_WALKIN_AUDIT.md.
