@@ -5,3 +5,4 @@
 3. syl_warp --help/--version
 4. validate fps/band/speed options, reject nonsense
 5. reject NaN/inf/negative anchors
+6. CRLF-safe labels, # comment rows

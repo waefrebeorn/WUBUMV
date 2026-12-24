@@ -94,10 +94,12 @@ static int read_anchors(const char *path, Anchor *a) {
     FILE *f = fopen(path, "r"); if (!f) return -1;
     char line[256]; int n = 0;
     while (fgets(line, sizeof line, f) && n < MAXA) {
+        if (line[0] == '#') continue;
         double tx, sx; char lab[64] = "";
         if (sscanf(line, " %lf , %lf , %63[^\n]", &tx, &sx, lab) < 2) continue;
         if (!isfinite(tx) || !isfinite(sx) || tx < 0 || sx < 0) continue;
         a[n].x = sx; a[n].y = tx; /* x=song time, y=take time */
+        size_t ll = strlen(lab); while (ll && (lab[ll-1] == '\r' || lab[ll-1] == '\n' || lab[ll-1] == ' ')) lab[--ll] = 0;
         snprintf(a[n].label, 64, "%s", lab[0] ? lab : "-"); n++;
     }
     fclose(f); return n;
