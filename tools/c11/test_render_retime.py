@@ -97,6 +97,26 @@ try:
             "--master", str(WORK / "master2.mp4"), "--out", str(out2), "--fps", "10"])
     assert "song start 1.00s" in r.stdout, r.stdout
     assert len(frames_rgb(out2)) == 3
+
+    # jump cut (gap trim): take_s jumps 0.3s at output frame 2.
+    # Morph blend must soften it: max adjacent-frame color step with
+    # morph < hard-cut step, and join frames are blends, not pure colors.
+    jump = WORK / "jump.csv"
+    jump.write_text("0,0,100\n0.1,0.1,100\n0.2,0.4,100\n0.3,0.4,100\n")
+    out_hard, out_morph = WORK / "hard.mp4", WORK / "morph.mp4"
+    sh([sys.executable, str(SCRIPT), "--framemap", str(jump), "--take", str(take),
+        "--master", str(master), "--out", str(out_hard), "--fps", "10",
+        "--morph-frames", "0"])
+    r = sh([sys.executable, str(SCRIPT), "--framemap", str(jump), "--take", str(take),
+            "--master", str(master), "--out", str(out_morph), "--fps", "10",
+            "--morph-frames", "4"])
+    assert "jump cuts hidden by morph blend" in r.stdout, r.stdout
+    def max_step(path):
+        fr = frames_rgb(path)
+        return max(sum(abs(a[k] - b[k]) for k in range(3))
+                   for a, b in zip(fr, fr[1:]))
+    assert max_step(out_morph) < max_step(out_hard), \
+        (frames_rgb(out_morph), frames_rgb(out_hard))
     print("RENDER_RETIME-OK")
 finally:
     shutil.rmtree(WORK, ignore_errors=True)

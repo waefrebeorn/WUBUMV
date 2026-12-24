@@ -7,6 +7,17 @@ framemap.csv (song_s,take_s,speed_pct) -> retimed mp4:
   3. encode the mapped jpg sequence with the master's audio and length
 
 Scratch lives in the workspace (never /tmp) and is removed on exit.
+
+Jump-cut hiding (user verdict 2026-12-24: gap trim hard cut = "noooo"):
+framemap discontinuities (gap trims/cuts, take_s jumps far beyond the
+local per-frame delta) are rendered as a morph blend, not a hard cut.
+Over --morph-frames output frames centered on the join, the pre-cut
+stream (continued at its local speed) crossfades with smoothstep alpha
+into the post-cut stream (started early at its local speed) -- the
+CPU-feasible form of Premiere's Morph Cut (Keenable research
+2026-12-24: morph cut / frame interpolation is the standard talking-
+head jump-cut fix; plain dissolve ghosts, optical flow/RIFE needs GPU
+this shard lacks). --morph-frames 0 restores the hard cut.
 """
 import argparse, json, math, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -98,6 +109,9 @@ def main():
                     help="keep the take resolution instead of matching the master")
     ap.add_argument("--crf", type=int, default=18, help="x264 CRF (default 18)")
     ap.add_argument("--audio-bitrate", default="192k", help="AAC bitrate (default 192k)")
+    ap.add_argument("--morph-frames", type=int, default=8,
+                    help="morph-blend window (output frames) hiding framemap "
+                         "jump cuts from gap trims (default 8, 0 = hard cut)")
     args = ap.parse_args()
 
     framemap, take, master, out = map(Path, (args.framemap, args.take, args.master, args.out))
@@ -138,14 +152,47 @@ def main():
         if not src_frames:
             raise RuntimeError("no frames extracted from take")
 
+        def src_idx(take_s):
+            return max(0, min(len(src_frames) - 1, round(take_s * take_info["fps"])))
+
+        # Detect jump cuts: take_s delta far beyond local per-frame motion.
+        deltas_t = [rows[i][1] - rows[i - 1][1] for i in range(1, len(rows))]
+        pos = sorted(d for d in deltas_t if d > 0)
+        med = pos[len(pos) // 4] if pos else 1.0 / fps  # low quartile: cuts skew median
+        cuts = [i for i in range(1, len(rows))
+                if abs(deltas_t[i - 1]) > max(2.5 * med, 3.0 / take_info["fps"])]
+        morph = {}  # output index -> (pre_take_s, post_take_s, alpha)
+        W = max(0, args.morph_frames)
+        if W and cuts:
+            for c in cuts:
+                pre_rate = deltas_t[c - 2] if c >= 2 and abs(deltas_t[c - 2]) <= 2.5 * med else med
+                post_rate = deltas_t[c] if c < len(deltas_t) and abs(deltas_t[c]) <= 2.5 * med else med
+                for j in range(max(0, c - W // 2), min(len(rows), c + (W - W // 2))):
+                    a = (j - (c - W // 2) + 0.5) / W
+                    a = a * a * (3 - 2 * a)  # smoothstep
+                    morph[j] = (rows[c - 1][1] + (j - (c - 1)) * pre_rate,
+                                rows[c][1] + (j - c) * post_rate, a)
+            print(f"jump cuts hidden by morph blend ({W} frames): "
+                  + ", ".join(f"song {rows[c][0]:.2f}s jump {deltas_t[c-1]:+.2f}s"
+                              for c in cuts))
+
         mapped = []
         for i, (song_s, take_s, _speed) in enumerate(rows):
-            idx = max(0, min(len(src_frames) - 1, round(take_s * take_info["fps"])))
+            idx = src_idx(take_s)
             dst = out_dir / f"m_{i:06d}.jpg"
-            try:
-                os.link(src_frames[idx], dst)
-            except OSError:
-                os.symlink(src_frames[idx], dst)
+            if i in morph:
+                from PIL import Image
+                pre_s, post_s, alpha = morph[i]
+                pre = Image.open(src_frames[src_idx(pre_s)]).convert("RGB")
+                post = Image.open(src_frames[src_idx(post_s)]).convert("RGB")
+                if post.size != pre.size:
+                    post = post.resize(pre.size)
+                Image.blend(pre, post, alpha).save(dst, quality=95)
+            else:
+                try:
+                    os.link(src_frames[idx], dst)
+                except OSError:
+                    os.symlink(src_frames[idx], dst)
             mapped.append(idx)
 
         out.parent.mkdir(parents=True, exist_ok=True)

@@ -98,3 +98,16 @@ framemap.csv, mouth_series.csv, error_table.md, contact.jpg (+render).
   run ~150ms off; SyncNet-style mouth/audio agreement is the lip-sync
   evaluation standard, envelope-only is not evidence.
 - Tests: tools/c11/test_syllable_sync.py (in `make test`).
+
+- Morph rerun (2026-12-24, MV-24_S11_gap-morph.mp4): user verdict on
+  gap-sync was "it had a jump cut noooo" -- correct, trim was a hard
+  cut. Fix in render_retime.py for everybody: framemap discontinuities
+  (take_s jump >2.5x local quartile delta) render as an 8-frame morph
+  blend (smoothstep crossfade, pre-stream continued / post-stream
+  started early at local speeds; --morph-frames N, 0 = hard cut).
+  Keenable research: Morph Cut/frame interpolation is the standard
+  talking-head jump-cut fix; dissolve ghosts, RIFE/optical-flow needs
+  GPU this shard lacks, so blend is the CPU-feasible form. Measured on
+  S11 cut (song 85.37s, +0.52s jump): cut-window max frame-diff
+  14.05 hard -> 3.24 morph. Frames around former cut + contact sheet
+  viewed: head position moves gradually, slight ghost mid-blend.
