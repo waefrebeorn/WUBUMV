@@ -113,6 +113,8 @@ static int read_series(const char *path, double **t, double **v) {
     while (fgets(line, sizeof line, f)) {
         double tt, vv;
         if (sscanf(line, " %lf , %lf", &tt, &vv) < 2) continue;
+        if (!isfinite(tt) || !isfinite(vv) || tt < 0) continue;
+        if (n && tt <= (*t)[n-1]) continue; /* duplicate/unsorted time */
         if (n == cap) { cap *= 2; *t = realloc(*t, sizeof(double)*cap); *v = realloc(*v, sizeof(double)*cap); }
         (*t)[n] = tt; (*v)[n] = vv; n++;
     }

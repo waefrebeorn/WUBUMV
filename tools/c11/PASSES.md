@@ -14,3 +14,4 @@
 12. DTW memory guard with honest error
 13. DTW diagonal preference kills plateau drift
 14. DTW --spacing anchor density option
+15. series input: finite, sorted, deduped
