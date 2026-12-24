@@ -65,12 +65,17 @@ cc -O2 -std=c11 -Wall -Wextra -o syl_warp syl_warp.c -lm
 ## render_retime
 
 Renders a retimed mp4 from a `syl_warp` framemap (SAUCE/20 step 8):
-take frames are extracted to jpg, each output frame picks the take frame
+the used take span is motion-interpolated (ffmpeg minterpolate
+mci/aobmc/vsbmc, adaptive factor from slowest speed; `--interp off`
+for pure frames), each output frame picks the nearest upsampled frame
 at its mapped `take_s`, and the sequence is encoded with the master's
-audio. TIME MORPHING ONLY: this renderer never blends/fades/ghosts --
-every output frame is one real take frame (user verdict 2026-12-24:
-"FADE EWWW"). A framemap discontinuity beyond its own speed column is
-a planner bug, reported loudly, rendered pure. Scratch goes in
+audio. TIME MORPHING ONLY: never fades/ghosts/jump-cut repair (user
+verdicts 2026-12-24: "FADE EWWW", then "stuttery... need natural
+frame interpolation"). A framemap discontinuity beyond its own speed
+column is a planner bug, reported loudly, rendered as a jump.
+See SAUCE/31. Measure stutter with `stutter_metrics.py`; stitch a
+full MV (fixed scenes into master timeline, 48fps interpolated) with
+`assemble_mv.py`. Scratch goes in
 `.scratch/render_retime-<pid>` inside the
 workspace (never `/tmp`) and is deleted on exit.
 

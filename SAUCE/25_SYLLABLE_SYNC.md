@@ -62,9 +62,12 @@ Steps, in order:
      refuses -- jump cuts are banned in code, not just in taste.
    Gap secant outside 25-200% = BAD-GAP, refuse (exit 4) same as
    BAD-SYLLABLE. Easing runs break at gap boundaries. Outputs add
-   segments.csv + segment_table.md. render_retime.py NEVER blends:
-   a framemap discontinuity (step beyond its own speed column) is
-   reported as a planner bug and rendered as pure frames.
+   segments.csv + segment_table.md. render_retime.py never fades or
+   ghosts: a framemap discontinuity (step beyond its own speed
+   column) is reported as a planner bug and rendered as a jump.
+   (2026-12-24 stutter verdict: nearest-frame picking repeated/
+   dropped frames choppily, so the take is now motion-interpolated
+   before mapping -- SAUCE/31. Smoothness only, law unchanged.)
 5. render_retime.py renders warped take + master audio.
 6. Independent verification: mouth-motion series from take frames
    (ROI from a viewed contact sheet; --mouth-roi-end if camera moves).

@@ -9,12 +9,27 @@ framemap.csv (song_s,take_s,speed_pct) -> retimed mp4:
 Scratch lives in the workspace (never /tmp) and is removed on exit.
 
 TIME MORPHING ONLY (user verdicts 2026-12-24: jump cut "noooo",
-crossfade "FADE EWWW"). This renderer NEVER blends, fades, or ghosts:
-every output frame is one real take frame. Gap dead time is solved
-upstream in syl_warp/syllable_sync as a smooth speed ramp through the
-gap footage, so a correct framemap is continuous. A discontinuity
-here is a planner bug: it is reported loudly and rendered as pure
-frames (visible jump), never papered over with a fade.
+crossfade "FADE EWWW", then "stuttery syncing... need natural frame
+interpolation not choppy"). Gap dead time is solved upstream in
+syl_warp/syllable_sync as a smooth speed ramp through the gap
+footage, so a correct framemap is continuous. A discontinuity here
+is a planner bug: reported loudly, never papered over with a fade.
+
+STUTTER FIX (2026-12-24): nearest-frame picking repeats frames
+whenever speed < 100% and drops them above, in an irregular pattern
+(0,1,1,2,2,3...) -- that quantization IS the stutter. So the take
+span the framemap actually uses is first upsampled with ffmpeg
+minterpolate (mi_mode=mci, mc_mode=aobmc, vsbmc=1, scd=fdiff:
+motion-compensated interpolation between ADJACENT real frames only,
+scene-change detection stops it morphing across a cut), then each
+output frame picks the nearest upsampled frame at its mapped take_s.
+Interpolation is for smoothness only: it happens on the source
+timeline before mapping, so a framemap jump still jumps (no fade, no
+ghost dissolve, no jump-cut repair), and original frames pass
+through at their own timestamps. Factor is adaptive: the slowest
+speed in the framemap sets it (25% -> 4x, 50% -> 2x, >=100% -> 1x
+pure frames), capped by --interp-max-factor. --interp off restores
+pure nearest-frame picking. Measure with stutter_metrics.py.
 """
 import argparse, json, math, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -121,6 +136,13 @@ def main():
                     help="keep the take resolution instead of matching the master")
     ap.add_argument("--crf", type=int, default=18, help="x264 CRF (default 18)")
     ap.add_argument("--audio-bitrate", default="192k", help="AAC bitrate (default 192k)")
+    ap.add_argument("--interp", choices=("auto", "off"), default="auto",
+                    help="motion-compensated frame interpolation of the take "
+                         "before mapping (default auto: factor from slowest "
+                         "framemap speed; off = pure nearest frames, stuttery)")
+    ap.add_argument("--interp-max-factor", type=int, default=4,
+                    help="cap on interpolation factor (default 4; 720p mci "
+                         "runs ~10x realtime per synthesized frame set)")
     args = ap.parse_args()
 
     framemap, take, master, out = map(Path, (args.framemap, args.take, args.master, args.out))
@@ -167,14 +189,37 @@ def main():
         src_dir.mkdir()
         out_dir.mkdir()
 
-        run(["ffmpeg", "-v", "error", "-i", str(take), "-fps_mode", "passthrough",
-             "-q:v", "1", str(src_dir / "f_%06d.jpg")], "extract take frames")
+        # Interpolation factor from the slowest mapped speed: output
+        # step is speed/100 source frames; factor >= 100/min_speed
+        # makes every output step >= 1 upsampled frame (no repeats).
+        speeds = [v for _s, _t, v in rows if v > 0]
+        min_speed = min(speeds) if speeds else 100.0
+        factor = 1
+        if args.interp == "auto" and min_speed < 100.0:
+            factor = max(1, min(args.interp_max_factor,
+                                math.ceil(100.0 / min_speed)))
+        src_fps = take_info["fps"] * factor
+        # align trim to the take frame grid so extracted frame 0 has a
+        # known timestamp (take_lo) and src_idx stays exact
+        take_lo = max(0.0, (math.floor(min(t for _s, t, _v in rows)
+                                       * take_info["fps"]) - 1)
+                      / take_info["fps"])
+        take_hi = max(t for _s, t, _v in rows) + 1.0 / take_info["fps"]
+        extract = ["ffmpeg", "-v", "error", "-i", str(take),
+                   "-ss", f"{take_lo:.6f}", "-t", f"{take_hi - take_lo:.6f}"]
+        if factor > 1:
+            extract += ["-vf", f"minterpolate=fps={src_fps:.6f}:mi_mode=mci:"
+                               "mc_mode=aobmc:vsbmc=1:scd=fdiff:scd_threshold=10"]
+        extract += ["-fps_mode", "passthrough", "-q:v", "1",
+                    str(src_dir / "f_%06d.jpg")]
+        run(extract, "extract take frames")
         src_frames = sorted(src_dir.glob("f_*.jpg"))
         if not src_frames:
             raise RuntimeError("no frames extracted from take")
 
         def src_idx(take_s):
-            return max(0, min(len(src_frames) - 1, round(take_s * take_info["fps"])))
+            return max(0, min(len(src_frames) - 1,
+                              round((take_s - take_lo) * src_fps)))
 
         # TIME MORPHING ONLY: no blend/fade/ghost ever. A framemap
         # discontinuity is a planner bug (gap not time-morphed);
@@ -195,7 +240,7 @@ def main():
                   f"Rendering pure frames, no fade.", file=sys.stderr)
 
         clamped = sum(1 for _s, t_s, _v in rows
-                      if round(t_s * take_info["fps"]) >= len(src_frames))
+                      if round((t_s - take_lo) * src_fps) >= len(src_frames))
         if clamped:
             print(f"WARNING {clamped} framemap row(s) map past the take's "
                   f"last frame and will freeze on it", file=sys.stderr)
@@ -245,6 +290,8 @@ def main():
         print(f"retimed: {out}")
         print(f"frames: {len(rows)} at {fps:g} fps ({dur:.2f}s) | take {len(src_frames)} frames @ "
               f"{take_info['fps']:g} fps | audio: {'master' if master_info['has_audio'] else 'none'}")
+        print(f"interp: {'off (pure frames)' if factor == 1 else f'minterpolate mci/aobmc x{factor} -> {src_fps:g} fps'}"
+              f" | slowest speed {min_speed:g}%")
         print(f"mapped source frames: {mapped[0]}..{mapped[-1]} "
               f"({len(set(mapped))} unique)"
               + (f" | song start {rows[0][0]:.2f}s" if rows[0][0] > 0 else ""))

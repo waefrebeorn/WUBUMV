@@ -113,6 +113,36 @@ try:
         # none is a blend of two source colors
         assert min(sum(abs(c[k] - sc[k]) for k in range(3))
                    for sc in src_colors) < 60, (c, src_colors)
+    # STUTTER FIX: 50% slowdown of a moving box. Nearest-frame picking
+    # repeats every other frame; minterpolate (auto) must not.
+    box = WORK / "box.mp4"
+    sh(["ffmpeg", "-v", "error", "-y", "-f", "lavfi",
+        "-i", "testsrc2=size=128x96:rate=10:duration=2",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", str(box)])
+    slow = WORK / "slow.csv"
+    slow.write_text("song_s,take_s,speed_pct\n" + "\n".join(
+        f"{i/10:.4f},{i/20:.4f},50.00" for i in range(20)) + "\n")
+    def repeat_frac(path):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf",
+                            "scale=64:48,format=gray", "-f", "rawvideo", "-"],
+                           capture_output=True)
+        n = 64 * 48
+        fr = [r.stdout[i:i+n] for i in range(0, len(r.stdout)-n+1, n)]
+        d = [sum(abs(x-y) for x, y in zip(a, b))/n
+             for a, b in zip(fr, fr[1:])]
+        return sum(x < 0.35 for x in d) / len(d)
+    for mode, want in (("off", 0.3), ("auto", None)):
+        o = WORK / f"slow_{mode}.mp4"
+        r = sh([sys.executable, str(SCRIPT), "--framemap", str(slow),
+                "--take", str(box), "--master", str(master),
+                "--out", str(o), "--interp", mode])
+        rf = repeat_frac(o)
+        if want is not None:
+            assert rf > want, (mode, rf)  # off really does stutter
+            assert "pure frames" in r.stdout, r.stdout
+        else:
+            assert rf < 0.1, (mode, rf)   # auto removes the repeats
+            assert "minterpolate" in r.stdout, r.stdout
     print("RENDER_RETIME-OK")
 finally:
     shutil.rmtree(WORK, ignore_errors=True)
