@@ -50,6 +50,7 @@ static int load_wav(const char *path, Audio *a) {
     long data_len = 0;
     for (long off = 12; off + 8 <= sz;) {
         uint32_t csize = rd32(buf + off + 4);
+        if (off + 8 + (long)csize > sz) csize = (uint32_t)(sz - off - 8); /* truncated chunk: clamp, never read past EOF */
         if (memcmp(buf + off, "fmt ", 4) == 0) {
             format = rd16(buf + off + 8);
             channels = rd16(buf + off + 10);

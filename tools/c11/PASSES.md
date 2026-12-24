@@ -18,3 +18,4 @@
 16. take_sync --help, unknown-option and range checks
 17. take_sync --json summary
 18. take_sync parabolic sub-step lag refinement
+19. take_sync WAV chunk bounds clamped (no OOB read)
