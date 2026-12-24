@@ -2,6 +2,7 @@
 """Unit tests for syllable_sync pure functions (no ASR/media needed)."""
 import sys
 sys.path.insert(0, '.')
+import syllable_sync as ss
 from syllable_sync import split_syllables, align_words, syllable_onsets, plan_segments
 import numpy as np
 
@@ -79,5 +80,27 @@ types = [(x['label'], x['type'], x['policy']) for x in g]
 assert types[0][0] == 'lead' and types[0][1] == 'gap', types
 assert any(x['label'] == 'he-end' for x in g), types
 assert all(x['verdict'].startswith('ok') for x in g), g
+
+
+# zero song tail must NOT invent 0.5s dead footage (MV-24 S07 land bug)
+a, g = segs([W('land', 0, 0.6, 10, 10.8)], 10, 10.8, dur=10.0)
+assert not gap_segs(g), g
+assert a[-1][0] == 0.6 and a[-1][1] == 10.8, a
+
+# norm keeps unicode/digits; empty never exact-matches
+assert ss.norm('200') == '200' and ss.norm('caf\u00e9') == 'caf\u00e9'
+assert ss.norm('\u6771\u4eac') == '\u6771\u4eac' and ss.norm('!!!') == ''
+
+# load_words accepts project dict format; parse_roi rejects degenerate
+import json, tempfile, os
+fd, fn = tempfile.mkstemp(suffix='.json'); os.write(fd, json.dumps(
+    {"duration": 9, "words": [{"word": "he", "start": 1, "end": 2}]}).encode()); os.close(fd)
+assert ss.load_words(fn)[0]["word"] == "he"; os.unlink(fn)
+for bad_roi in ("0.5,0.5,0.4,0.9", "0.1,0.1,0.11,0.9", "x,y,z,w", "0,0,1"):
+    try:
+        ss.parse_roi(bad_roi, "--mouth-roi"); raise AssertionError(bad_roi)
+    except SystemExit:
+        pass
+assert ss.parse_roi("0.1,0.1,0.5,0.5", "--mouth-roi") == (0.1, 0.1, 0.5, 0.5)
 
 print('TESTS-OK syllable_sync')

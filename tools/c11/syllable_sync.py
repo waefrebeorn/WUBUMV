@@ -113,7 +113,9 @@ def asr_words(wav, model_name):
 
 
 def norm(w):
-    return re.sub(r"[^a-z]", "", w.lower())
+    # keep unicode letters/digits: stripping to [a-z] made non-Latin
+    # words all normalize to "" and falsely exact-match each other
+    return "".join(c for c in w.lower() if c.isalnum())
 
 
 def align_words(take, song):
@@ -131,7 +133,7 @@ def align_words(take, song):
         for j in range(1, m + 1):
             a, b = norm(take[i - 1]["word"]), norm(song[j - 1]["word"])
             sim = difflib.SequenceMatcher(None, a, b).ratio()
-            score = 2.0 if a == b else (0.5 if sim > 0.6 else -2.0)
+            score = 2.0 if a and a == b else (0.5 if sim > 0.6 else -2.0)
             opts = [(dp[i - 1][j - 1] + score, "D"),
                     (dp[i - 1][j] - 1.0, "T"),
                     (dp[i][j - 1] - 1.0, "S")]
@@ -309,7 +311,9 @@ def plan_segments(words, song_start, song_end, take_dur=None):
     # tail dead time after last word
     tail = song_end - last["song_end"]
     take_tail = max(0.0, (take_dur - last["take_end"])) if take_dur else 0.0
-    take1 = last["take_end"] + min(take_tail, max(tail * GAP_HI, 0.5))
+    # no forced tail floor: inventing 0.5s dead footage when song tail=0
+    # forced borrow that pushed MV-24 S07 "land" to 441% peak (2026-12-24)
+    take1 = last["take_end"] + min(take_tail, tail * GAP_HI)
     if tail >= GAP_MIN_DUR or take1 - last["take_end"] >= GAP_MIN_DUR:
         _plan_gap(out, last["take_end"], last["song_end"],
                   take1, song_end, norm(last["word"]) + "-end",
@@ -374,6 +378,8 @@ def mouth_series(take, roi, out_dir, fps=24, roi_end=None):
     the ROI must actually contain the mouth for the whole take."""
     frames_dir = out_dir / "mouth_frames"
     frames_dir.mkdir(exist_ok=True)
+    for old in frames_dir.glob("*.png"):  # stale frames poison reruns
+        old.unlink()
     run(["ffmpeg", "-y", "-v", "error", "-i", str(take), "-vf",
          f"fps={fps},scale=320:180,format=gray",
          str(frames_dir / "%05d.png")])
@@ -425,6 +431,26 @@ def interp(x, xs, ys):
     return float(np.interp(x, xs, ys))
 
 
+def load_words(path):
+    """Accept bare list OR project dict {duration,segments,words}."""
+    raw = json.load(open(path))
+    if isinstance(raw, dict):
+        raw = raw.get("words") or []
+    return raw
+
+
+def parse_roi(text, flag):
+    try:
+        roi = tuple(float(v) for v in text.split(","))
+    except ValueError:
+        raise SystemExit(f"bad {flag}: {text!r} (want x0,y0,x1,y1)")
+    if len(roi) != 4 or not all(0 <= v <= 1 for v in roi) \
+            or roi[2] - roi[0] < 0.02 or roi[3] - roi[1] < 0.02:
+        raise SystemExit(f"bad {flag}: {text!r} (want 0<=x0<x1<=1, "
+                         "0<=y0<y1<=1, area not degenerate)")
+    return roi
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--take", required=True)
@@ -444,8 +470,7 @@ def main():
     args = ap.parse_args()
 
     out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
-    roi = tuple(float(v) for v in args.mouth_roi.split(","))
-    assert len(roi) == 4 and all(0 <= v <= 1 for v in roi), "bad --mouth-roi"
+    roi = parse_roi(args.mouth_roi, "--mouth-roi")
 
     extract_wav(args.take, out / "take.wav")
     extract_wav(args.master, out / "song_seg.wav",
@@ -456,11 +481,11 @@ def main():
     song_env, _ = envelope(song_x, sr)
 
     if args.take_words:
-        take_words = json.load(open(args.take_words))
+        take_words = load_words(args.take_words)
     else:
         take_words = asr_words(out / "take.wav", args.model)
     if args.song_words:
-        raw = json.load(open(args.song_words))
+        raw = load_words(args.song_words)
         song_words = [{"word": w["word"].strip(),
                        "start": round(w["start"] - args.song_start, 3),
                        "end": round(w["end"] - args.song_start, 3)}
@@ -473,8 +498,10 @@ def main():
 
     pairs = align_words(take_words, song_words)
     matched = [(t, s) for t, s in pairs if t is not None and s is not None
-               and norm(take_words[t]["word"]) == norm(song_words[s]["word"])]
-    align_frac = len(matched) / max(1, len(song_words))
+               and norm(take_words[t]["word"]) and norm(take_words[t]["word"]) == norm(song_words[s]["word"])]
+    # denominator counts extra take words too: hallucinated/repeated
+    # take text must not hide behind song-only coverage
+    align_frac = len(matched) / max(1, len(song_words), len(take_words))
     print(f"words: take {len(take_words)} song {len(song_words)} "
           f"exact-matched {len(matched)} ({align_frac:.0%})")
     for t, s in pairs:
@@ -484,6 +511,11 @@ def main():
                   take_words[t]["word"] if t is not None else "-",
                   "song=", song_words[s]["word"] if s is not None else "-")
 
+    if not matched:
+        print("REFUSE: no exact-matched words — ASR failed on one side; "
+              "supply --song-words/--take-words or fix the span",
+              file=sys.stderr)
+        return 4
     # every syllable = one anchor
     rows = []
     for t, s in matched:
@@ -565,7 +597,7 @@ def main():
                and re.search(r"BAD-GAP 0\b", warp.stdout))
 
     # --- independent verification: mouth motion (not used in anchors)
-    roi_end = tuple(float(v) for v in args.mouth_roi_end.split(',')) if args.mouth_roi_end else None
+    roi_end = parse_roi(args.mouth_roi_end, "--mouth-roi-end") if args.mouth_roi_end else None
     series = [s for s in mouth_series(args.take, roi, out, fps=args.fps, roi_end=roi_end)
               if s[0] <= last_take + 0.1]  # singing span only, not outro motion
     with open(out / "mouth_series.csv", "w") as f:
@@ -629,14 +661,18 @@ def main():
     cb = lag_scan(mv, mt)
     mv_after = np.interp(take_ts, mt, mv)
     ca = lag_scan(mv_after, np.array(song_ts) - args.song_start)
-    inconclusive = max(cb[0], ca[0]) < 0.3
+    corr_ok = all(math.isfinite(c[0]) for c in (cb, ca))
+    inconclusive = (not corr_ok) or max(cb[0], ca[0]) < 0.3
+    lag_ok = corr_ok and abs(ca[1]) <= 2 / 24  # within 2 frames of 0
     summary = (f"Mouth/envelope corr BEFORE: {cb[0]:.2f} at lag {cb[1]*1000:+.0f}ms; "
                f"AFTER: {ca[0]:.2f} at lag {ca[1]*1000:+.0f}ms\n"
                + ("VERDICT: INCONCLUSIVE mouth verification (corr<0.3: face too "
                   "small/dark/bearded for ROI motion). Anchors are ASR-syllable "
                   "exact by construction; do NOT claim measured lip-sync. "
                   "Eye/ear on render decides.\n" if inconclusive else
-                  "VERDICT: mouth signal usable; lag should move toward 0 after warp.\n")
+                  ("VERDICT: mouth signal usable AND after-lag near 0.\n" if lag_ok else
+                  "VERDICT: mouth corr present but after-lag NOT near 0 — "
+                  "does NOT confirm sync; eye/ear decides.\n"))
                + f"Mouth-peak error BEFORE warp: {stats(errs_b)}\n"
                f"Mouth-peak error AFTER warp:  {stats(errs_a)}\n"
                f"Note: nearest-peak within ±350ms; ROI frame-diff is mouth "
@@ -654,17 +690,26 @@ def main():
          "fps=2,scale=320:180,tile=5x4", "-frames:v", "1",
          str(out / "contact.jpg")])
 
+    refused = bad or align_frac < 0.8
     if args.render:
+        # a refused run must not leave a deliverable-looking mp4:
+        # render to <name>.REFUSED.mp4 for inspection only
+        render_out = args.render
+        if refused:
+            render_out = (args.render[:-4] + ".REFUSED.mp4"
+                          if args.render.endswith(".mp4")
+                          else args.render + ".REFUSED")
+            print(f"REFUSED render written to {render_out} (inspection only)")
         r = run([sys.executable, str(HERE / "render_retime.py"),
                  "--framemap", str(out / "framemap.csv"),
                  "--take", str(args.take), "--master", str(args.master),
-                 "--out", str(args.render)])
+                 "--out", str(render_out)])
         print(r.stdout.strip())
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(args.render), "-vf",
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(render_out), "-vf",
              "fps=2,scale=320:180,tile=4x4", "-frames:v", "1",
-             str(args.render) + ".contact.jpg"])
+             str(render_out) + ".contact.jpg"])
 
-    if bad or align_frac < 0.8:
+    if refused:
         print("REFUSE: BAD-SYLLABLE/BAD-GAP present or alignment <80% — "
               "fix before delivering", file=sys.stderr)
         return 4
