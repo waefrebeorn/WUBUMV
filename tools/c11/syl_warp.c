@@ -135,6 +135,7 @@ static double *resample(const double *t, const double *v, int n, double t1, int 
     return o;
 }
 /* Sakoe-Chiba banded DTW; emits anchor every ~0.25 s of song time */
+static double g_spacing = 0.25;
 static int dtw_mode(const char *pa, const char *pb, double band_s, const char *out) {
     double *ta, *va, *tb, *vb;
     int na = read_series(pa, &ta, &va), nb = read_series(pb, &tb, &vb);
@@ -181,7 +182,7 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
         double song = pi[k] / 100.0, take = pj[k] / 100.0;
         /* plateau in DTW path = mouth held; emitting it would break
          * strict monotonicity, so skip non-advancing take times */
-        if ((k == np - 1 || k == 0 || song - last >= 0.25) && take > last_take && song > last) {
+        if ((k == np - 1 || k == 0 || song - last >= g_spacing) && take > last_take && song > last) {
             fprintf(o, "%.3f,%.3f,dtw\n", take, song); last = song; last_take = take; emitted++;
         }
     }
@@ -203,6 +204,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--warn-lo") && i+1 < argc) wlo = atof(argv[++i]);
         else if (!strcmp(argv[i], "--warn-hi") && i+1 < argc) whi = atof(argv[++i]);
         else if (!strcmp(argv[i], "--band") && i+1 < argc) band = atof(argv[++i]);
+        else if (!strcmp(argv[i], "--spacing") && i+1 < argc) g_spacing = atof(argv[++i]);
         else if (!strcmp(argv[i], "--out") && i+1 < argc) out = argv[++i];
         else if (!strcmp(argv[i], "--dtw")) dtw = 1;
         else if (!strcmp(argv[i], "--strict")) strict = 1;

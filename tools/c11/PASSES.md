@@ -13,3 +13,4 @@
 11. exact analytic speed extrema (no sampling miss)
 12. DTW memory guard with honest error
 13. DTW diagonal preference kills plateau drift
+14. DTW --spacing anchor density option
