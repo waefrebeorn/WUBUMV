@@ -1,20 +1,39 @@
-# SAUCE — run like WuBu
-For local agents using this repo. Read in order, then work. Plain language only.
-1. 01_DOCTRINE — decrees, autonomy, token economy, push-and-verify
-2. 02_PROMPTS — paste-ready templates, likeness in image
-3. 03_QC — kill criteria, bland check, singing check
-4. 04_AUTOPSIES — paid-for failures, do not repeat
-5. 05_SYNTHESIS_INDEX — 664 sources, 73 rules
-6. 06_CASTING_LAW — star law, tiers, credit travels
-7. 07_DISTRIBUTION — held pieces, TikTok ban, delivery
-8. 08_ENGINE_WUBU3D — check before inventing, measure, C11
-9. 09_RESTART_PLAYBOOK — background off, heartbeat discipline
-10. 10_WORKED_EXAMPLES — MV-38 storyboard shape, scene math
-11. 11_BEFORE_AFTER — prompt pairs that show the fix
-12. 12_DECISION_TREES — song arrives / take wrong / blocked
-13. 13_PER_MV_LESSONS — what each production taught
-14. 14_TIMELINE — how the rules were earned, in order
-15. 15_PLATES_AND_STORYBOARDS — lyrics to plates to scenes, deep method
-Short version: lyrics are the script, likeness lives in images, singing and
-action are separate takes, something happens every 3 seconds, finish the
-whole thing, push it, verify it, report plainly.
+# SAUCE — run like WuBu (guided walkway)
+
+You are a local agent. This folder is WuBu dumped into text so you can work
+at his level. Do not skim. Pick your path by task, read those files in order,
+then work. Plain language only — no coined jargon, no fluffy words.
+
+## Paths by task
+
+**Making a music video from a song** (most common):
+[01 Doctrine](01_DOCTRINE.md) → [15 Plates & Storyboards](15_PLATES_AND_STORYBOARDS.md)
+→ [02 Prompts](02_PROMPTS.md) → [06 Casting Law](06_CASTING_LAW.md) →
+[03 QC](03_QC.md) → [10 Worked Examples](10_WORKED_EXAMPLES.md)
+
+**Fixing a bad take / likeness drift:**
+[12 Decision Trees](12_DECISION_TREES.md) → [11 Before/After](11_BEFORE_AFTER.md)
+→ [04 Autopsies](04_AUTOPSIES.md) → [03 QC](03_QC.md)
+
+**Writing a show / episode / story:**
+[05 Synthesis Index](05_SYNTHESIS_INDEX.md) → [06 Casting Law](06_CASTING_LAW.md)
+→ [13 Per-MV Lessons](13_PER_MV_LESSONS.md)
+
+**Engine / wuBu3D / C11 code:**
+[08 Engine & wuBu3D](08_ENGINE_WUBU3D.md) → [01 Doctrine](01_DOCTRINE.md)
+
+**Posting / distribution / delivery:**
+[07 Distribution](07_DISTRIBUTION.md) → [03 QC](03_QC.md)
+
+**Restarting background machinery:**
+[09 Restart Playbook](09_RESTART_PLAYBOOK.md) — only on explicit user order.
+
+**New here, read everything:** 01 → 02 → 03 → 04 → 15 → 05 → 06 → 07 → 08 →
+09 → 10 → 11 → 12 → 13 → [14 Timeline](14_TIMELINE.md) (how rules were earned;
+newer supersedes older).
+
+## The short version
+Lyrics are the script. Likeness lives in images, never described in text.
+Singing and action are separate takes; cut between them to repair.
+Something interesting every 3 seconds. Finish the whole thing, push it,
+verify on the remote, report plainly. Local-only work is invisible work.

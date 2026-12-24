@@ -1,5 +1,7 @@
 # START HERE — point your agent at the bootleg
 
+**First read [SAUCE/README.md](SAUCE/README.md) and pick the music-video path, then come back here for the paste and job steps. Root map: [README.md](README.md).**
+
 WUBUMV is a home Slop Cannon: everything an agent needs to
 turn a finished song into a finished music video with taste,
 running on free/local tools. No credits, no queue, no
