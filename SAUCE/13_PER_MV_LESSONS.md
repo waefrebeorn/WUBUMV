@@ -1,0 +1,11 @@
+# 13 Per-MV and per-show lessons (paid for, do not repay)
+- MV-2 mouth census: most takes sing in a short burst then go still. No warp puts singing on a take that never opens its mouth. Mouth openness is the measurable signal, frame-diff is invalid.
+- MV-4/MV-8 boundary threads: licensed-property builds pause; cosplay/parody transform is the lane, state it plainly. Set pieces from licensed films are reference points, not scenes to restage.
+- MV-8 v1 held forever; v2 shipped singing center + reused footage against orders and was rejected same day; v3 accepted. Orders about reuse are literal.
+- MV-9/MV-10: hazy drug/assault material insinuated only, never explicit. Timing choices bad = run replacement visuals pack, do not defend the cut. Lyrics wrong = re-extract from audio, audio decides.
+- MV-30/MV-33/MV-37/MV-38: coal-mine family, TikTok ban. MV-34 clear.
+- MV-35/MV-36: workstation productions, not this shard. GPU work lives there.
+- MV-37: local build cancelled for likeness; operator-directed Slopcannon exception, he alone fires, once, all scenes, zero rerolls. Inside agent has no internet: operator copy-paste is the only channel; workspace text is not sent. Relay paste must be complete and paste-ready.
+- MV-38: stick plates + likeness refs work; face drifts when wig off, returns face-to-camera at take end. Lyric-literal or the operator gets mad — rightly. Whole video in one run, no stop-start checkpoints.
+- Shows: plain plot a cold viewer follows, ESL-friendly dialogue, mystery retired, beats join by therefore/but, parent writes scripts personally, gates are checklist never author. Sent stories outrank house lore. Brainrot surface, nuance buried, counters/prices/score visible.
+- Research: 664 sources closed. New material only when operator sends it. Aggregate learning for making; view counts are background. Premature completeness claim once forced redoing 315 links — audit before claiming done.
