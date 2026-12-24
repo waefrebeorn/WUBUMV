@@ -36,3 +36,17 @@ exact analytic speed extrema, DTW memory guard + diagonal preference +
 sub-step lag, WAV bounds clamp, 16/24/32-bit + float WAV. lint_cast:
 zero warnings, --help. Makefile: test edge cases, sanitize (ASAN/UBSAN),
 bench. Full log: tools/c11/PASSES.md.
+
+## Testbed on old HF takes (2026-12-24)
+Old delivered MVs are testbeds. Findings:
+- Raw waveform correlation FAILS on regenerated singing takes (MV-14 s01,
+  MV-3 s01: 0 trusted windows) — timbre differs from song. New
+  `take_sync --envelope`: rectify + 10ms smoothing + DC removal, then
+  correlate. MV-14: 15 windows; MV-3: 17 windows.
+- Beat periodicity aliases envelope lags. Largest-cluster continuity
+  filter (350ms) keeps the real cluster: MV-14 5/15, median +785ms,
+  drift -101ms; MV-3 6/17, median -832ms, drift -177ms. Both verdict
+  GROWING DRIFT — per-syllable warp territory, not a global nudge.
+- Closed loop proof: MV-14 master slice warped 125% measured drift
+  +497ms (envelope); syl_warp anchors at 80% retime, re-measured
+  median +9.7ms, drift -21ms, IN SYNC.

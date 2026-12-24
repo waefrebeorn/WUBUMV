@@ -13,7 +13,7 @@
  * under 80 ms are in sync (a healthy take reads 0 or about +21 ms).
  *
  * Build: cc -O2 -std=c11 -Wall -o take_sync take_sync.c -lm
- * Usage: ./take_sync TAKE.wav SONG.wav [--song-start SECONDS]
+ * Usage: ./take_sync TAKE.wav SONG.wav [--song-start SECONDS] [--envelope] [--json]
  *   --song-start: where the take's slice begins in the song (default 0)
  * Exit: 0 = measured (verdict on stdout), 2 = usage/IO error.
  */
@@ -106,15 +106,16 @@ static double median(double *v, int n) {
 }
 
 int main(int argc, char **argv) {
-    if (argc >= 2 && !strcmp(argv[1], "--help")) { printf("take_sync TAKE.wav SONG.wav [--song-start SECONDS]\n"); return 0; }
+    if (argc >= 2 && !strcmp(argv[1], "--help")) { printf("take_sync TAKE.wav SONG.wav [--song-start SECONDS] [--envelope] [--json]\n"); return 0; }
     if (argc < 3) {
-        fprintf(stderr, "usage: take_sync TAKE.wav SONG.wav [--song-start SECONDS]\n");
+        fprintf(stderr, "usage: take_sync TAKE.wav SONG.wav [--song-start SECONDS] [--envelope] [--json]\n");
         return 2;
     }
-    double song_start_s = 0.0; int json = 0;
+    double song_start_s = 0.0; int json = 0, envelope = 0;
     for (int i = 3; i < argc; i++) {
         if (strcmp(argv[i], "--song-start") == 0 && i + 1 < argc) song_start_s = atof(argv[++i]);
         else if (strcmp(argv[i], "--json") == 0) json = 1;
+        else if (strcmp(argv[i], "--envelope") == 0) envelope = 1;
         else { fprintf(stderr, "unknown option: %s\n", argv[i]); return 2; }
     }
     if (!(song_start_s >= 0)) { fprintf(stderr, "invalid --song-start\n"); return 2; }
@@ -123,6 +124,17 @@ int main(int argc, char **argv) {
     if (load_wav(argv[1], &take) != 0) { fprintf(stderr, "cannot read take WAV (16-bit PCM expected): %s\n", argv[1]); return 2; }
     if (load_wav(argv[2], &song) != 0) { fprintf(stderr, "cannot read song WAV (16-bit PCM expected): %s\n", argv[2]); return 2; }
 
+    if (envelope) { /* regenerated singing: timbre differs, envelope survives */
+        Audio *both[2] = { &take, &song };
+        for (int b = 0; b < 2; b++) { float *x = both[b]->x; long n = both[b]->n;
+            double acc = 0; float *y = malloc(sizeof(float)*(size_t)n);
+            for (long i = 0; i < n; i++) { acc += fabs(x[i]); if (i >= 80) acc -= fabs(x[i-80]);
+                y[i] = (float)(acc / (i < 80 ? i+1 : 80)); }
+            /* remove DC so correlation sees shape, not loudness */
+            double mean = 0; for (long i = 0; i < n; i++) mean += y[i]; mean /= n;
+            for (long i = 0; i < n; i++) y[i] = (float)(y[i] - mean);
+            free(x); both[b]->x = y; }
+    }
     long song_off = (long)(song_start_s * TARGET_SR);
     int max_win = (int)(take.n / HOP) + 1;
     double *lags = malloc(sizeof(double) * (size_t)max_win);
@@ -166,6 +178,16 @@ int main(int argc, char **argv) {
                    start / (double)TARGET_SR, lags[nw], best_corr);
             nw++;
         }
+    }
+    if (envelope && nw >= 3) { /* beat periodicity aliases lags; largest cluster wins */
+        int best_i = 0, best_c = 0;
+        for (int i = 0; i < nw; i++) { int c = 0;
+            for (int j = 0; j < nw; j++) if (fabs(lags[j] - lags[i]) <= 350.0) c++;
+            if (c > best_c) { best_c = c; best_i = i; } }
+        double ref = lags[best_i]; int kept = 0;
+        for (int i = 0; i < nw; i++) if (fabs(lags[i] - ref) <= 350.0) {
+            lags[kept] = lags[i]; corrs[kept] = corrs[i]; kept++; }
+        printf("continuity filter: %d of %d windows kept\n", kept, nw); nw = kept;
     }
     if (nw < 3) {
         printf("verdict: UNMEASURED — only %d trusted window(s); the take may be the wrong passage, or too quiet to correlate\n", nw);
