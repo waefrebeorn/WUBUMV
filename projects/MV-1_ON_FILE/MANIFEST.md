@@ -1,12 +1,6 @@
-# MV-1_ON_FILE media manifest
+# MV-1_ON_FILE media manifest — verified live 2026-12-23
 
 CDN base: `https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/<path>`
-Dataset root `manifest.json`: VERIFIED stated in repo docs.
+HF tree checked live: 114,104 files. Exact-prefix matches: 0 files (0 mp4).
 
-| item | expected path | status |
-|---|---|---|
-| master | `musicvideo/MV-1_ON_FILE/master.mp4` | UNVERIFIED-PATH |
-| takes | `musicvideo/MV-1_ON_FILE/takes/` | UNVERIFIED-PATH |
-| stills | `stills/MV-1_ON_FILE/` | UNVERIFIED-PATH |
-
-Docs mentioning HF/manifest: none in project. Verify against HF manifest.json before use; do not invent paths.
+## MISSING on HF — no matching paths live. Local/workstation only until uploaded.
