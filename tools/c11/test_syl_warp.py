@@ -62,7 +62,8 @@ r = subprocess.run(['./syl_warp', '-', '--json'],
 assert r.returncode == 0, r.stderr
 d = json.loads(r.stdout)
 assert d == {'anchors': 3, 'speed_min_pct': 100.0, 'speed_max_pct': 100.0,
-             'warn': 0, 'bad': 0}, d
+             'warn': 0, 'bad': 0, 'bad_gap': 0, 'gaps': 0, 'holds': 0,
+             'cuts': 0}, d
 
 # regression: custom --max band accepted without tripping default warn bounds
 r = subprocess.run(['./syl_warp', '-', '--max', '1.5'],
@@ -99,5 +100,43 @@ with tempfile.TemporaryDirectory() as td:
         assert len(times) == 10, times
         assert abs(times[0]) < 1e-6 and abs(times[-1] - 1.8) < 0.11, times
         assert any(abs(t - 1.0) < 0.11 for t in times), times
+
+
+# --- gap segments: dead-to-dead, trim/hold, BAD-GAP ---
+def warp(inp, *args):
+    return subprocess.run(['./syl_warp', '-', *args], input=inp,
+                          capture_output=True, text=True)
+# trim fixture: dead plays 100%, 1.4s cut, resumes 100% -- no slow pan
+r = warp('0,0,he,syllable\n0.5,0.5,light-end,gap\n0.55,0.55,gap-trim,cut\n'
+         '1.95,0.55,gap-trim,gap\n2.0,0.6,he2,syllable\n2.5,1.1,end,syllable\n',
+         '--out', '/tmp/gap_map.csv', '--strict')
+assert r.returncode == 0 and 'BAD-GAP 0' in r.stdout, r.stdout
+rows = [l.split(',') for l in open('/tmp/gap_map.csv').read().splitlines()[1:]]
+assert all(abs(float(x[2]) - 100.0) < 0.01 for x in rows), rows
+# off-speed gap (10% slow pan) is BAD-GAP and strict refuses
+r = warp('0,0,a,syllable\n0.5,0.5,a-end,gap\n0.6,1.5,b,syllable\n1.1,2.0,end,syllable\n',
+         '--strict')
+assert r.returncode == 4 and 'BAD-GAP 1' in r.stdout, (r.returncode, r.stdout)
+# hold past cap is BAD-GAP; short hold ok
+r = warp('0,0,a,syllable\n0.5,0.5,a-end,hold\n0.5,1.5,b,syllable\n1.0,2.0,end,syllable\n',
+         '--strict')
+assert r.returncode == 4 and 'BAD-GAP 1' in r.stdout, r.stdout
+r = warp('0,0,a,syllable\n0.5,0.5,a-end,hold\n0.5,0.8,b,syllable\n1.0,1.3,end,syllable\n',
+         '--strict')
+assert r.returncode == 0, r.stdout
+# dy=0 without hold type / dx=0 without cut type are errors, not warps
+for bad_in in ('0,0,a\n0.5,0.5,b\n0.5,1.0,c\n', '0,0,a\n0.5,0.5,b\n1.0,0.5,c\n'):
+    r = warp(bad_in)
+    assert r.returncode == 3, (bad_in, r.returncode, r.stdout)
+# lyrics mode emits gap anchors: take pause 1.0s vs song gap 0 -> cut
+r = run('0.0,0.5,0.0,0.5,light\n0.5,1.0,1.5,2.0,he\n')
+assert 'light-end,cut' in r.stdout and '1 gaps' in r.stderr, (r.stdout, r.stderr)
+w = warp(r.stdout, '--strict')
+assert w.returncode == 0 and 'BAD-GAP 0' in w.stdout, w.stdout
+# lyrics extend: song breath 0.5, take dead 0.2 -> gap + hold anchors
+r = run('0.0,0.5,0.0,0.5,light\n1.0,1.5,0.7,1.2,he\n')
+assert 'light-end,gap' in r.stdout and 'gap-hold,hold' in r.stdout, r.stdout
+w = warp(r.stdout, '--strict')
+assert w.returncode == 0, w.stdout
 
 print('SYL_WARP-LYRICS-OK')

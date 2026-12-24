@@ -25,7 +25,15 @@
  * lyrics.csv rows: song_start,song_end,take_start,take_end,word[,syllables]
  *   or onset-only song_start,take_start,word[,syllables]; syllable
  *   onsets split evenly inside each word span (proposal anchors).
- * anchors.csv rows: take_s,song_s[,label]  (strictly increasing both)
+ * anchors.csv rows: take_s,song_s[,label[,type]]
+ *   type = syllable (default) | gap | hold | cut, the segment STARTING
+ *   at that anchor. Gap = breath/dead time between syllables: mapped
+ *   dead-time to dead-time at near-natural speed (linear, band
+ *   70%-140% default), never cubic-smeared into a slow pan + speedup.
+ *   Hold = song time passes on one take frame (dy=0, last resort,
+ *   --hold-max). Cut = dead take footage skipped instantly (dx=0,
+ *   trim). Syllable runs keep monotone-cubic easing; easing does not
+ *   cross a gap/hold/cut boundary.
  * openness csv rows: t_s,value             (any rate; resampled 100 Hz)
  * framemap.csv rows: song_s,take_s,speed_pct  one per output frame
  * Exit: 0 ok (flags on stdout), 2 usage/IO, 3 anchors not monotone.
@@ -38,7 +46,12 @@
 
 #define MAXA 8192
 
-typedef struct { double x, y; char label[64]; } Anchor;
+enum { SEG_SYLLABLE = 0, SEG_GAP = 1, SEG_HOLD = 2, SEG_CUT = 3 };
+typedef struct { double x, y; char label[64]; int type; } Anchor;
+static const char *seg_name(int t) {
+    return t == SEG_GAP ? "gap" : t == SEG_HOLD ? "hold" :
+           t == SEG_CUT ? "cut" : "syllable";
+}
 
 /* ---- Fritsch-Carlson monotone cubic (PCHIP) ---- */
 typedef struct { int n; double *x, *y, *d; } Pchip;
@@ -78,13 +91,6 @@ static int seg_of(const Pchip *p, double t) {
     while (hi - lo > 1) { int mid = (lo + hi) / 2; if (p->x[mid] <= t) lo = mid; else hi = mid; }
     return lo;
 }
-static double pchip_eval(const Pchip *p, double t) {
-    int i = seg_of(p, t); double h = p->x[i+1] - p->x[i];
-    double u = (t - p->x[i]) / h; if (u < 0) u = 0; if (u > 1) u = 1;
-    double u2 = u*u, u3 = u2*u;
-    return (2*u3-3*u2+1)*p->y[i] + (u3-2*u2+u)*h*p->d[i]
-         + (-2*u3+3*u2)*p->y[i+1] + (u3-u2)*h*p->d[i+1];
-}
 static double pchip_deriv(const Pchip *p, double t) { /* dy/dx = speed */
     int i = seg_of(p, t); double h = p->x[i+1] - p->x[i];
     double u = (t - p->x[i]) / h; if (u < 0) u = 0; if (u > 1) u = 1;
@@ -99,10 +105,14 @@ static int read_anchors(const char *path, Anchor *a) {
     char line[256]; int n = 0;
     while (fgets(line, sizeof line, f) && n < MAXA) {
         if (line[0] == '#') continue;
-        double tx, sx; char lab[64] = "";
-        if (sscanf(line, " %lf , %lf , %63[^\n]", &tx, &sx, lab) < 2) continue;
+        double tx, sx; char lab[64] = "", typ[16] = "";
+        if (sscanf(line, " %lf , %lf , %63[^,\r\n] , %15[^,\r\n]",
+                   &tx, &sx, lab, typ) < 2) continue;
         if (!isfinite(tx) || !isfinite(sx) || tx < 0 || sx < 0) continue;
         a[n].x = sx; a[n].y = tx; /* x=song time, y=take time */
+        a[n].type = !strcmp(typ, "gap") ? SEG_GAP :
+                    !strcmp(typ, "hold") ? SEG_HOLD :
+                    !strcmp(typ, "cut") ? SEG_CUT : SEG_SYLLABLE;
         size_t ll = strlen(lab); while (ll && (lab[ll-1] == '\r' || lab[ll-1] == '\n' || lab[ll-1] == ' ')) lab[--ll] = 0;
         snprintf(a[n].label, 64, "%s", lab[0] ? lab : "-"); n++;
     }
@@ -384,7 +394,7 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
     fprintf(o, "# lyric anchors: even syllable split inside word spans"
                " -- proposal, verify against mouth/envelope\n");
     double last_song = -1e9, last_take = -1e9;
-    int emitted = 0, dropped = 0, total_syl = 0;
+    int emitted = 0, dropped = 0, total_syl = 0, force_next = 0, gaps = 0;
     for (int i = 0; i < n; i++) {
         char parts[16][32];
         int k = split_syllables(w[i].word, parts, 16);
@@ -394,9 +404,10 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
             double frac = (double)j / k;
             double song = w[i].s0 + (w[i].s1 - w[i].s0) * frac;
             double take = w[i].t0 + (w[i].t1 - w[i].t0) * frac;
-            if (emitted && (song - last_song < 0.03 || take - last_take < 0.03)) {
+            if (!force_next && emitted && (song - last_song < 0.03 || take - last_take < 0.03)) {
                 dropped++; continue;
             }
+            force_next = 0;
             char label[64];
             if (w[i].syl_override > 0 && k > 1)
                 snprintf(label, 64, "%.59s#%d", w[i].word, (j + 1) % 100);
@@ -404,6 +415,39 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
                 snprintf(label, 64, "%s", k > 1 ? parts[j] : w[i].word);
             fprintf(o, "%.3f,%.3f,%s\n", take, song, label);
             last_song = song; last_take = take; emitted++;
+        }
+        /* Gap/breath between words: dead time maps to dead time.
+         * Anchor the word end, keep gap speed near 100%: trim excess
+         * take dead footage with a cut, extend a short take gap at
+         * 70% then hold (last resort). Never let the syllable cubic
+         * smear a breath into slow-pan + speedup. */
+        if (i + 1 < n) {
+            double sg = w[i+1].s0 - w[i].s1, tg = w[i+1].t0 - w[i].t1;
+            if ((sg >= 0.12 || tg >= 0.12) && sg >= 0 && tg >= 0) {
+                gaps++;
+                double speed = sg > 0.001 ? tg / sg : 1e9;
+                const char *wt = tg < 0.01 ? "hold" :
+                                 (speed > 1.4 && sg < 0.04) ? "cut" : "gap";
+                fprintf(o, "%.3f,%.3f,%s-end,%s\n", w[i].t1, w[i].s1, w[i].word, wt);
+                last_song = w[i].s1; last_take = w[i].t1; emitted++;
+                if (speed > 1.4) { /* trim middle of take dead time */
+                    if (sg >= 0.04) {
+                        fprintf(o, "%.3f,%.3f,gap-trim,cut\n",
+                                w[i].t1 + sg / 2, w[i].s1 + sg / 2);
+                        fprintf(o, "%.3f,%.3f,gap-trim,gap\n",
+                                w[i+1].t0 - sg / 2, w[i].s1 + sg / 2);
+                        emitted += 2;
+                    } /* sg<0.04: word-end anchor already typed cut */
+                } else if (speed < 0.7 && tg >= 0.01) { /* extend + hold */
+                    double cover = tg / 0.7;
+                    if (sg - cover > 0.01) {
+                        fprintf(o, "%.3f,%.3f,gap-hold,hold\n",
+                                w[i+1].t0, w[i].s1 + cover);
+                        emitted++;
+                    }
+                }
+                force_next = 1; /* next onset closes the gap: never drop */
+            }
         }
     }
     if (w[n-1].s1 - last_song >= 0.03 && w[n-1].t1 - last_take >= 0.03) {
@@ -413,14 +457,85 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
     if (out) fclose(o);
     fprintf(out ? stdout : stderr,
             "lyrics: %d words, %d syllables, %d anchors emitted, "
-            "%d dropped (<30 ms spacing), %d skipped rows, %d clamped spans\n",
-            n, total_syl, emitted, dropped, skipped, clamped);
+            "%d dropped (<30 ms spacing), %d skipped rows, %d clamped spans, "
+            "%d gaps (dead-to-dead)\n",
+            n, total_syl, emitted, dropped, skipped, clamped, gaps);
     free(w);
     return emitted >= 2 ? 0 : 2;
 }
 
+
+/* ---- typed-segment evaluation ----
+ * Syllable segments: monotone cubic with node slopes d[] (built per
+ * syllable run, so easing never crosses a gap/hold/cut boundary).
+ * Gap segments: linear at near-natural speed (dead to dead).
+ * Hold: constant take frame. Cut: zero song duration, skipped. */
+static int seg_at(const Anchor *a, int n, double t) {
+    int i = 0;
+    while (i < n - 2 && a[i + 1].x <= t) i++;
+    while (i < n - 2 && a[i + 1].x - a[i].x <= 0) i++; /* skip cuts */
+    return i;
+}
+static double seg_eval(const Anchor *a, const double *d, int n, double t) {
+    int i = seg_at(a, n, t);
+    double h = a[i+1].x - a[i].x;
+    if (h <= 0) return a[i+1].y;
+    double u = (t - a[i].x) / h; if (u < 0) u = 0; if (u > 1) u = 1;
+    if (a[i].type != SEG_SYLLABLE)
+        return a[i].y + u * (a[i+1].y - a[i].y);
+    double u2 = u*u, u3 = u2*u;
+    return (2*u3-3*u2+1)*a[i].y + (u3-2*u2+u)*h*d[i]
+         + (-2*u3+3*u2)*a[i+1].y + (u3-u2)*h*d[i+1];
+}
+static double seg_deriv(const Anchor *a, const double *d, int n, double t) {
+    int i = seg_at(a, n, t);
+    double h = a[i+1].x - a[i].x;
+    if (h <= 0) return 0;
+    if (a[i].type != SEG_SYLLABLE) return (a[i+1].y - a[i].y) / h;
+    double u = (t - a[i].x) / h; if (u < 0) u = 0; if (u > 1) u = 1;
+    double u2 = u*u;
+    return ((6*u2-6*u)*a[i].y + (3*u2-4*u+1)*h*d[i]
+          + (-6*u2+6*u)*a[i+1].y + (3*u2-2*u)*h*d[i+1]) / h;
+}
+/* PCHIP slopes for one syllable run, band-limited: easing between a
+ * 300% syllable and a 25% neighbour otherwise spikes instantaneous
+ * speed outside the band (measured 509%). Clamp, shrink until sampled
+ * derivative is in band where the secant is, re-impose the
+ * Fritsch-Carlson disk so monotonicity survives (measured -10%). */
+static void run_slopes(const double *xs, const double *ys, int m,
+                       double vmin, double vmax, double *dout) {
+    Pchip p; if (pchip_build(&p, xs, ys, m)) { for (int i=0;i<m;i++) dout[i]=1; return; }
+    for (int i = 0; i < m; i++)
+        p.d[i] = p.d[i] < vmin ? vmin : (p.d[i] > vmax ? vmax : p.d[i]);
+    for (int pass = 0; pass < 40; pass++) {
+        int changed = 0;
+        for (int i = 0; i < m - 1; i++) {
+            double secant = (ys[i+1]-ys[i]) / (xs[i+1]-xs[i]);
+            if (secant < vmin || secant > vmax) continue;
+            for (int k = 0; k <= 16; k++) {
+                double dv = pchip_deriv(&p, xs[i] + (xs[i+1]-xs[i]) * k / 16.0);
+                if (dv > vmax) { p.d[i] *= 0.9; p.d[i+1] *= 0.9; changed = 1; break; }
+                if (dv < vmin) { p.d[i] = p.d[i]*0.9 + secant*0.1;
+                                 p.d[i+1] = p.d[i+1]*0.9 + secant*0.1; changed = 1; break; }
+            }
+        }
+        if (!changed) break;
+    }
+    for (int i = 0; i < m - 1; i++) {
+        double secant = (ys[i+1]-ys[i]) / (xs[i+1]-xs[i]);
+        if (secant <= 0) { p.d[i] = 0; p.d[i+1] = 0; continue; }
+        double aa = p.d[i]/secant, bb = p.d[i+1]/secant, r = hypot(aa, bb);
+        if (r > 3.0) { double tt = 3.0/r; p.d[i] *= tt; p.d[i+1] *= tt; }
+        if (p.d[i] < 0) p.d[i] = 0;
+    }
+    if (p.d[m-1] < 0) p.d[m-1] = 0;
+    memcpy(dout, p.d, sizeof(double) * m);
+    free(p.x); free(p.y); free(p.d);
+}
+
 int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0, lyric_tail = 0.4;
+    double gap_min = 0.7, gap_max = 1.4, hold_max = 0.5;
     const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0, lyrics = 0; const char *ff = NULL;
     for (int i = 1; i < argc; i++) {
         const char *arg = argv[i];
@@ -445,11 +560,14 @@ int main(int argc, char **argv) {
                  "  --spacing S    DTW anchor spacing in seconds, default 0.25\n"
                  "  --lyrics       build anchors from lyric word timings\n"
                  "  --lyric-tail S tail seconds for a final onset-only word, default 0.4\n"
+                 "  --gap-min F    gap (breath/dead) speed floor, default 0.7\n"
+                 "  --gap-max F    gap speed ceiling, default 1.4\n"
+                 "  --hold-max S   longest allowed frame hold in a gap, default 0.5\n"
                  "  --version      print version\n"
                  "exit: 0 ok, 2 usage/IO, 3 anchors not increasing, 4 --strict BAD-SYLLABLE");
             return 0;
         }
-        else if (!strcmp(arg, "--version")) { printf("syl_warp 1.1\n"); return 0; }
+        else if (!strcmp(arg, "--version")) { printf("syl_warp 1.2\n"); return 0; }
         else if (!strcmp(arg, "--dtw")) dtw = 1;
         else if (!strcmp(arg, "--lyrics")) lyrics = 1;
         else if (!strcmp(arg, "--strict")) strict = 1;
@@ -458,6 +576,8 @@ int main(int argc, char **argv) {
                  || !strcmp(arg, "--warn-lo") || !strcmp(arg, "--warn-hi")
                  || !strcmp(arg, "--band") || !strcmp(arg, "--spacing")
                  || !strcmp(arg, "--out") || !strcmp(arg, "--lyric-tail")
+                 || !strcmp(arg, "--gap-min") || !strcmp(arg, "--gap-max")
+                 || !strcmp(arg, "--hold-max")
                  || !strcmp(arg, "--ffmpeg")) {
             if (i + 1 >= argc) { fprintf(stderr, "%s needs a value\n", arg); return 2; }
             const char *val = argv[++i];
@@ -470,6 +590,9 @@ int main(int argc, char **argv) {
             else if (!strcmp(arg, "--spacing")) g_spacing = atof(val);
             else if (!strcmp(arg, "--out")) out = val;
             else if (!strcmp(arg, "--lyric-tail")) lyric_tail = atof(val);
+            else if (!strcmp(arg, "--gap-min")) gap_min = atof(val);
+            else if (!strcmp(arg, "--gap-max")) gap_max = atof(val);
+            else if (!strcmp(arg, "--hold-max")) hold_max = atof(val);
             else ff = val;
         }
         else if (arg[0] == '-' && arg[1]) { fprintf(stderr, "unknown option: %s\n", arg); return 2; }
@@ -484,7 +607,9 @@ int main(int argc, char **argv) {
         || !isfinite(vmin) || !isfinite(vmax) || !(vmin > 0 && vmin < vmax)
         || !isfinite(wlo) || !isfinite(whi) || !(wlo < whi)
         || !isfinite(band) || !(band > 0 && band <= 600)
-        || !isfinite(g_spacing) || !(g_spacing > 0 && g_spacing <= 10))
+        || !isfinite(g_spacing) || !(g_spacing > 0 && g_spacing <= 10)
+        || !isfinite(gap_min) || !isfinite(gap_max) || !(gap_min > 0 && gap_min < 1 && gap_max > 1 && gap_max <= 3)
+        || !isfinite(hold_max) || !(hold_max >= 0 && hold_max <= 5))
         { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn/spacing)\n"); return 2; }
     if (lyrics) {
         if (!in || dtw_b) { fprintf(stderr, "usage: syl_warp --lyrics lyrics.csv [--out anchors.csv]\n"); return 2; }
@@ -498,82 +623,102 @@ int main(int argc, char **argv) {
     Anchor *a = malloc(sizeof(Anchor) * MAXA);
     int n = read_anchors(in, a);
     if (n < 2) { fprintf(stderr, "need >=2 anchors in %s\n", in); return 2; }
-    for (int i = 1; i < n; i++)
-        if (a[i].x <= a[i-1].x || a[i].y <= a[i-1].y) {
-            fprintf(stderr, "anchors not strictly increasing at row %d (%s): time must not run backwards\n", i+1, a[i].label);
+    for (int i = 1; i < n; i++) {
+        double dx = a[i].x - a[i-1].x, dy = a[i].y - a[i-1].y;
+        int t = a[i-1].type;
+        if (dx < 0 || dy < 0 || (dx == 0 && dy == 0)
+            || (dx == 0 && t != SEG_CUT) || (dy == 0 && t != SEG_HOLD)) {
+            fprintf(stderr, "anchors not increasing at row %d (%s,%s): "
+                            "time must not run backwards; dx=0 needs cut, "
+                            "dy=0 needs hold\n", i+1, a[i].label, seg_name(t));
             return 3;
         }
+    }
     double *xs = malloc(sizeof(double)*n), *ys = malloc(sizeof(double)*n);
-    for (int i = 0; i < n; i++) { xs[i] = a[i].x; ys[i] = a[i].y; }
-    Pchip p; if (pchip_build(&p, xs, ys, n)) return 2;
-    /* Band-limit node slopes: easing between a 300% syllable and a 25%
-     * neighbour otherwise spikes instantaneous speed far outside the
-     * band (measured 509% on the fixture). Clamp slopes into the band,
-     * then shrink segment slopes until sampled derivative is in band
-     * wherever the secant itself is in band. */
-    for (int i = 0; i < n; i++) p.d[i] = p.d[i] < vmin ? vmin : (p.d[i] > vmax ? vmax : p.d[i]);
-    for (int pass = 0; pass < 40; pass++) {
-        int changed = 0;
-        for (int i = 0; i < n - 1; i++) {
-            double secant = (ys[i+1]-ys[i]) / (xs[i+1]-xs[i]);
-            if (secant < vmin || secant > vmax) continue; /* BAD: flagged, not hidden */
-            for (int k = 0; k <= 16; k++) {
-                double d = pchip_deriv(&p, xs[i] + (xs[i+1]-xs[i]) * k / 16.0);
-                if (d > vmax) { p.d[i] *= 0.9; p.d[i+1] *= 0.9; changed = 1; break; }
-                if (d < vmin) { p.d[i] = p.d[i]*0.9 + secant*0.1; p.d[i+1] = p.d[i+1]*0.9 + secant*0.1; changed = 1; break; }
-            }
-        }
-        if (!changed) break;
+    double *d = malloc(sizeof(double)*n);
+    for (int i = 0; i < n; i++) { xs[i] = a[i].x; ys[i] = a[i].y; d[i] = 1.0; }
+    /* slopes per syllable run; gap/hold/cut break runs so easing
+     * never smears across dead time */
+    for (int i = 0; i < n - 1;) {
+        if (a[i].type != SEG_SYLLABLE) { i++; continue; }
+        int j = i;
+        while (j < n - 1 && a[j].type == SEG_SYLLABLE) j++;
+        /* run = segments i..j-1, anchors i..j */
+        if (j - i >= 1) run_slopes(xs + i, ys + i, j - i + 1, vmin, vmax, d + i);
+        i = j;
     }
-    /* re-impose Fritsch-Carlson disk: band-limiting must never break
-     * monotonicity (measured -10% speed before this pass) */
-    for (int i = 0; i < n - 1; i++) {
-        double secant = (ys[i+1]-ys[i]) / (xs[i+1]-xs[i]);
-        double a = p.d[i]/secant, b = p.d[i+1]/secant, r = hypot(a,b);
-        if (r > 3.0) { double t = 3.0/r; p.d[i] *= t; p.d[i+1] *= t; }
-        if (p.d[i] < 0) p.d[i] = 0;
-    }
-    if (p.d[n-1] < 0) p.d[n-1] = 0;
 
-    int bad = 0, warn = 0; double gmin = 1e9, gmax = 0;
-    if (!json) printf("syllable  song_span        take_span        speed%%   verdict\n");
+    int bad = 0, bad_gap = 0, warn = 0, gaps = 0, holds = 0, cuts = 0;
+    double gmin = 1e9, gmax = 0;
+    if (!json) printf("segment   type     song_span        take_span        speed%%   verdict\n");
     for (int i = 0; i < n - 1; i++) {
-        double secant = (ys[i+1]-ys[i]) / (xs[i+1]-xs[i]);
-        /* exact extrema: derivative is quadratic in u; check ends + vertex */
-        double lo = 1e9, hi = 0;
-        double cand[3] = {0.0, 1.0, -1.0};
-        { double h = xs[i+1]-xs[i], sec = (ys[i+1]-ys[i])/h;
-          double A = 6*sec - 3*(p.d[i]+p.d[i+1]), B = -6*sec + 4*p.d[i] + 2*p.d[i+1];
-          if (fabs(A) > 1e-12) { double u = -B/(2*A); if (u > 0 && u < 1) cand[2] = u; } }
-        for (int k = 0; k < 3; k++) { if (cand[k] < 0) continue;
-            double d = pchip_deriv(&p, xs[i] + (xs[i+1]-xs[i]) * cand[k]);
-            lo = d < lo ? d : lo; hi = d > hi ? d : hi; }
-        gmin = lo < gmin ? lo : gmin; gmax = hi > gmax ? hi : gmax;
+        double dx = xs[i+1]-xs[i], dy = ys[i+1]-ys[i];
+        double secant = dx > 0 ? dy / dx : 0;
+        double lo = secant, hi = secant;
         const char *v = "ok";
-        if (secant < vmin || secant > vmax || lo < vmin*0.67 || hi > vmax*1.5) { v = "BAD-SYLLABLE cut away"; bad++; }
-        else if (secant < wlo || secant > whi || lo < vmin || hi > vmax) { v = "warn: easing peak"; warn++; }
-        if (!json) printf("%-9s %6.3f-%6.3f  %6.3f-%6.3f  %6.1f  [%5.1f..%5.1f] %s\n",
-               a[i].label, xs[i], xs[i+1], ys[i], ys[i+1], secant*100, lo*100, hi*100, v);
+        if (a[i].type == SEG_CUT) {
+            cuts++; v = "trim dead footage";
+            if (!json) printf("%-9s %-8s %6.3f-%6.3f  %6.3f-%6.3f  %6s  %s (%.3fs skipped)\n",
+                   a[i].label, seg_name(a[i].type), xs[i], xs[i+1], ys[i], ys[i+1], "-", v, dy);
+            continue;
+        }
+        if (a[i].type == SEG_HOLD) {
+            holds++;
+            if (dx > hold_max) { v = "BAD-GAP hold too long: cut away"; bad_gap++; }
+            else v = "hold (last resort)";
+            if (!json) printf("%-9s %-8s %6.3f-%6.3f  %6.3f-%6.3f  %6.1f  %s (%.3fs)\n",
+                   a[i].label, seg_name(a[i].type), xs[i], xs[i+1], ys[i], ys[i+1], 0.0, v, dx);
+            continue;
+        }
+        if (a[i].type == SEG_GAP) {
+            gaps++;
+            if (secant < gap_min - 0.005 || secant > gap_max + 0.005) { v = "BAD-GAP dead time off-speed"; bad_gap++; }
+            else if (secant < 0.85 || secant > 1.18) { v = "warn: gap off natural"; warn++; }
+        } else {
+            /* exact extrema: derivative quadratic in u; ends + vertex */
+            lo = 1e9; hi = 0;
+            double cand[3] = {0.0, 1.0, -1.0};
+            { double sec = secant;
+              double A = 6*sec - 3*(d[i]+d[i+1]), B = -6*sec + 4*d[i] + 2*d[i+1];
+              if (fabs(A) > 1e-12) { double u = -B/(2*A); if (u > 0 && u < 1) cand[2] = u; } }
+            for (int k = 0; k < 3; k++) { if (cand[k] < 0) continue;
+                double u = cand[k], u2 = u*u;
+                double dv = ((6*u2-6*u)*ys[i] + (3*u2-4*u+1)*dx*d[i]
+                           + (-6*u2+6*u)*ys[i+1] + (3*u2-2*u)*dx*d[i+1]) / dx;
+                lo = dv < lo ? dv : lo; hi = dv > hi ? dv : hi; }
+            if (secant < vmin || secant > vmax || lo < vmin*0.67 || hi > vmax*1.5) { v = "BAD-SYLLABLE cut away"; bad++; }
+            else if (secant < wlo || secant > whi || lo < vmin || hi > vmax) { v = "warn: easing peak"; warn++; }
+        }
+        gmin = lo < gmin ? lo : gmin; gmax = hi > gmax ? hi : gmax;
+        if (!json) printf("%-9s %-8s %6.3f-%6.3f  %6.3f-%6.3f  %6.1f  [%5.1f..%5.1f] %s\n",
+               a[i].label, seg_name(a[i].type), xs[i], xs[i+1], ys[i], ys[i+1], secant*100, lo*100, hi*100, v);
     }
+    if (gmin > gmax) { gmin = 0; gmax = 0; }
     if (!json) {
-        printf("anchors %d | speed range %.1f%%..%.1f%% | warn %d | BAD-SYLLABLE %d\n",
-               n, gmin*100, gmax*100, warn, bad);
+        printf("anchors %d | speed range %.1f%%..%.1f%% | warn %d | BAD-SYLLABLE %d | BAD-GAP %d | gaps %d holds %d cuts %d\n",
+               n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts);
         if (bad) printf("verdict: %d syllable(s) outside %.0f%%-%.0f%% — do not warp them; cut to action take for those spans\n",
                         bad, vmin*100, vmax*100);
-        else printf("verdict: warp usable across %.0f%%-%.0f%% band with per-syllable easing\n", vmin*100, vmax*100);
+        if (bad_gap) printf("verdict: %d gap(s) not dead-to-dead at natural speed — trim/extend dead footage or cut away; do not slow-pan\n",
+                        bad_gap);
+        if (!bad && !bad_gap) printf("verdict: warp usable across %.0f%%-%.0f%% band with per-syllable easing, gaps dead-to-dead\n", vmin*100, vmax*100);
     }
 
-    if (json) printf("{\"anchors\":%d,\"speed_min_pct\":%.2f,\"speed_max_pct\":%.2f,\"warn\":%d,\"bad\":%d}\n", n, gmin*100, gmax*100, warn, bad);
+    if (json) printf("{\"anchors\":%d,\"speed_min_pct\":%.2f,\"speed_max_pct\":%.2f,\"warn\":%d,\"bad\":%d,\"bad_gap\":%d,\"gaps\":%d,\"holds\":%d,\"cuts\":%d}\n", n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts);
     if (out) {
         FILE *o = fopen(out, "w"); if (!o) return 2;
         fprintf(o, "song_s,take_s,speed_pct\n");
         int frames = (int)((xs[n-1] - xs[0]) * fps) + 1;
         for (int f = 0; f < frames; f++) {
             double t = xs[0] + f / fps;
-            fprintf(o, "%.4f,%.4f,%.2f\n", t, pchip_eval(&p, t), pchip_deriv(&p, t)*100);
+            fprintf(o, "%.4f,%.4f,%.2f\n", t, seg_eval(a, d, n, t), seg_deriv(a, d, n, t)*100);
         }
         fclose(o);
         if (!json) printf("framemap: %d frames at %.0f fps -> %s\n", frames, fps, out);
+    }
+    if (ff && (holds || cuts)) {
+        fprintf(stderr, "--ffmpeg setpts cannot express hold/cut segments; use the framemap\n");
+        return 2;
     }
     if (ff) { FILE *o = fopen(ff, "w"); if (!o) return 2;
         /* setpts maps input T (take_s) to output pts (song_s), which is
@@ -587,6 +732,6 @@ int main(int argc, char **argv) {
         for (int i = 0; i < n; i++) fprintf(o, ")");
         fprintf(o, ")/TB\n"); fclose(o);
         if (!json) printf("ffmpeg setpts expression (take_s -> song_s) -> %s\n", ff); }
-    free(a); free(xs); free(ys); free(p.x); free(p.y); free(p.d);
-    return (strict && bad) ? 4 : 0;
+    free(a); free(xs); free(ys); free(d);
+    return (strict && (bad || bad_gap)) ? 4 : 0;
 }

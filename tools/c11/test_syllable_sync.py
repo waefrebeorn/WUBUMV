@@ -2,7 +2,7 @@
 """Unit tests for syllable_sync pure functions (no ASR/media needed)."""
 import sys
 sys.path.insert(0, '.')
-from syllable_sync import split_syllables, align_words, syllable_onsets
+from syllable_sync import split_syllables, align_words, syllable_onsets, plan_segments
 import numpy as np
 
 assert split_syllables('victims') == ['vic', 'tims']
@@ -24,4 +24,57 @@ assert (2, None) in pairs, pairs  # gap reported, not silently paired
 env = np.zeros(200); env[60:80] = 1.0
 on = syllable_onsets({'word': 'victims', 'start': 0.0, 'end': 1.0}, env, 0.01)
 assert on[0] == ('vic', 0.0) and 0.35 < on[1][1] < 0.55, on
+
+# --- gap/breath timing: dead time maps to dead time ---
+def W(word, t0, t1, s0, s1):
+    return {'word': word, 'take_start': t0, 'take_end': t1,
+            'song_start': s0, 'song_end': s1,
+            'syllables': [(word, t0, s0)]}
+def segs(words, s0, s1, dur=None):
+    a, g = plan_segments(words, s0, s1, dur)
+    return a, g
+def gap_segs(g):
+    return [x for x in g if x['type'] in ('gap', 'hold', 'cut')]
+
+# direct: song breath 0.5s, take breath 0.55s -> gap at 110%, no cut/hold
+a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 1.05, 1.5, 11.0, 11.5)], 10, 11.5)
+gs = gap_segs(g)
+assert len(gs) == 1 and gs[0]['policy'] == 'direct' and gs[0]['speed_pct'] == 110.0, gs
+assert ('light-end', 'gap') in [(x[2], x[3]) for x in a], a
+
+# trim: take pause 1.0s, song gap 0 -> cut dead, syllables untouched 100%
+a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 1.5, 2.0, 10.5, 11.0)], 10, 11.0)
+gs = gap_segs(g)
+assert len(gs) == 1 and gs[0]['type'] == 'cut' and gs[0]['policy'] == 'trim-all', gs
+assert all(x['speed_pct'] in (100.0, None) for x in g), g  # no slow pan anywhere
+
+# trim-middle: take dead 1.5s, song breath 0.5s -> 100% + cut + 100%
+a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 2.0, 2.5, 11.0, 11.5)], 10, 11.5)
+gs = gap_segs(g)
+assert [x['type'] for x in gs] == ['gap', 'cut', 'gap'], gs
+assert all(x['speed_pct'] in (100.0, None) for x in gs), gs
+
+# extend: take dead 0.2s, song breath 0.5s -> 70% floor + short hold
+a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.7, 1.2, 11.0, 11.5)], 10, 11.5)
+gs = gap_segs(g)
+assert [x['type'] for x in gs] == ['gap', 'hold'], gs
+assert gs[0]['speed_pct'] == 70.0 and gs[1]['verdict'] == 'ok', gs
+assert gs[1]['song1'] - gs[1]['song0'] < 0.5, gs
+
+# no take dead, long song breath -> hold past cap = BAD-GAP, not slow pan
+a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.5, 1.0, 11.5, 12.0)], 10, 12.0)
+gs = gap_segs(g)
+assert gs and gs[0]['type'] == 'hold' and 'BAD-GAP' in gs[0]['verdict'], gs
+
+# small transition stays syllable-typed (easing allowed, no gap machinery)
+a, g = segs([W('a', 0, 0.4, 10, 10.4), W('b', 0.45, 0.9, 10.45, 10.9)], 10, 10.9)
+assert not gap_segs(g), g
+
+# lead-in + tail dead time classified too
+a, g = segs([W('he', 1.0, 1.5, 10.5, 11.0)], 10.0, 11.6, dur=2.2)
+types = [(x['label'], x['type'], x['policy']) for x in g]
+assert types[0][0] == 'lead' and types[0][1] == 'gap', types
+assert any(x['label'] == 'he-end' for x in g), types
+assert all(x['verdict'] == 'ok' or x['type'] == 'cut' for x in g), g
+
 print('TESTS-OK syllable_sync')

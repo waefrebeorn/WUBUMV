@@ -44,7 +44,11 @@ inventing a number.
 Per-syllable timing spline warp: monotone cubic (Fritsch-Carlson)
 through syllable anchors, speed band 25%-300% checked per syllable,
 BAD-SYLLABLE spans cut away, DTW anchor proposal from mouth-openness.
-See SAUCE/20_LIPSYNC_WARP.md.
+Typed anchors (take,song,label,type): gap segments (breath/dead time)
+play linear dead-to-dead at 70%-140% (BAD-GAP outside), hold = frame
+hold capped 0.5s, cut = dead footage trimmed instantly; easing never
+crosses a gap boundary. --lyrics emits typed gap anchors. See
+SAUCE/20_LIPSYNC_WARP.md and SAUCE/25_SYLLABLE_SYNC.md.
 ```sh
 cc -O2 -std=c11 -Wall -Wextra -o syl_warp syl_warp.c -lm
 ./syl_warp anchors.csv --fps 24 --out framemap.csv
@@ -81,8 +85,11 @@ audio. Needs `ffmpeg`/`ffprobe`.
 
 Per-syllable lip-sync pipeline (SAUCE/25): ASR word timings both sides,
 word alignment, syllable split + envelope-refined onsets, one anchor per
-syllable into syl_warp, render, independent mouth-motion verification
-with per-syllable error table and INCONCLUSIVE gate. Needs
+syllable into syl_warp, gap/breath segments classified and mapped
+dead-to-dead (trim excess dead footage, extend at 70% + capped hold,
+BAD-GAP refuse), render, independent mouth-motion verification
+with per-syllable error table, per-segment speed table
+(segment_table.md) and INCONCLUSIVE gate. Needs
 faster-whisper + pillow in a venv (or supplied word JSONs).
 ```sh
 venv/bin/python syllable_sync.py --take take.mp4 --master master.mp4 \

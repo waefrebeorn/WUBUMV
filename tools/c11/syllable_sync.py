@@ -17,8 +17,15 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      against the audio envelope: the onset is moved to the strongest
      envelope rise near the proportional position. Every syllable
      becomes one anchor (take_s, song_s).
-  4. syl_warp (C11) builds the monotone-cubic framemap; per-syllable
-     speed outside 25-300% is flagged BAD-SYLLABLE, not hidden.
+  4. Segments are classified syllable vs gap (breath/dead time
+     between words, lead-in, tail). Gaps map dead-time to dead-time
+     at near-natural speed (70-140%, linear): excess take dead
+     footage is trimmed with a cut, a short take gap is extended at
+     70% then held (hold >0.5s = BAD-GAP, cut away). The syllable
+     cubic never smears a breath into slow-pan + speedup (user
+     verdict 2026-12-24). syl_warp (C11) builds the framemap;
+     per-syllable speed outside 25-300% is BAD-SYLLABLE, gap speed
+     outside 70-140% is BAD-GAP, neither hidden.
   5. render_retime.py renders the warped take with master audio.
   6. INDEPENDENT verification: mouth-motion series extracted from the
      take's frames (ROI frame-diff, mouth region given by --mouth-roi
@@ -41,7 +48,8 @@ Usage:
   song ASR), --take-words words.json (skips take ASR), --model small.
 
 Outputs in --out-dir: take_words.json, song_words.json, syllables.csv,
-anchors.csv, framemap.csv, mouth_series.csv, error_table.md,
+anchors.csv, segments.csv, segment_table.md, framemap.csv,
+mouth_series.csv, error_table.md,
 contact.jpg. Exit 4 if any BAD-SYLLABLE or word alignment < 80%.
 """
 import argparse, difflib, json, math, os, re, subprocess, sys, wave
@@ -211,6 +219,125 @@ def syllable_onsets(word, env, hop_s):
     return onsets
 
 
+GAP_MIN_DUR = 0.12   # either side this long = a real gap, not a transition
+GAP_LO, GAP_HI = 0.7, 1.4   # dead time plays near natural speed
+HOLD_MAX = 0.5       # frame hold is last resort, capped
+
+
+def _plan_gap(out, take0, song0, take1, song1, label):
+    """Append the gap-start anchor (+ trim/hold intermediates) for the
+    dead span take0..take1 -> song0..song1. Caller appends the closing
+    anchor (next syllable onset / end). Dead maps to dead:
+      direct  speed already 70-140%: play it, linear
+      trim    take dead longer: play at 100%, cut the middle out
+      extend  take dead shorter: play at 70% floor, hold the rest
+      hold    no take dead at all: hold one frame (capped, BAD-GAP
+              past HOLD_MAX -- cut away instead of slow-panning)"""
+    sg, tg = song1 - song0, take1 - take0
+    if sg < GAP_MIN_DUR and tg < GAP_MIN_DUR:
+        out.append((take0, song0, label, "syllable", "transition"))
+        return
+    speed = tg / sg if sg > 0.001 else float("inf")
+    if tg < 0.01:
+        out.append((take0, song0, label, "hold", "extend-hold"))
+    elif speed > GAP_HI:
+        if sg < 0.04:
+            out.append((take0, song0, label, "cut", "trim-all"))
+        else:
+            out.append((take0, song0, label, "gap", "trim"))
+            out.append((take0 + sg / 2, song0 + sg / 2, "gap-trim", "cut", "trim"))
+            out.append((take1 - sg / 2, song0 + sg / 2, "gap-trim", "gap", "trim"))
+    elif speed < GAP_LO:
+        out.append((take0, song0, label, "gap", "extend"))
+        cover = tg / GAP_LO
+        if sg - cover > 0.01:
+            out.append((take1, song0 + cover, "gap-hold", "hold", "extend-hold"))
+    else:
+        out.append((take0, song0, label, "gap", "direct"))
+
+
+def plan_segments(words, song_start, song_end, take_dur=None):
+    """Typed anchors + per-segment table for matched words.
+
+    words: [{word, take_start, take_end, song_start, song_end,
+             syllables: [(text, take_onset, song_onset), ...]}]
+    song times absolute. Returns (anchors, segments); anchors are
+    (take_s, song_s, label, type), type in syllable|gap|hold|cut and
+    names the segment STARTING at that anchor (syl_warp format)."""
+    out = []  # (take, song, label, type, policy)
+    first, last = words[0], words[-1]
+    # lead-in dead time before first syllable
+    lead_take0 = max(0.0, first["take_start"] -
+                     max((first["song_start"] - song_start) * GAP_HI, 0.5))
+    if first["song_start"] - song_start >= 0.005 or \
+            first["take_start"] - lead_take0 >= GAP_MIN_DUR:
+        _plan_gap(out, lead_take0, song_start,
+                  first["take_start"], first["song_start"], "lead")
+    for i, w in enumerate(words):
+        for txt, t_on, s_on in w["syllables"]:
+            out.append((t_on, s_on, txt, "syllable", "syllable"))
+        if i + 1 < len(words):
+            nxt = words[i + 1]
+            _plan_gap(out, w["take_end"], w["song_end"],
+                      nxt["take_start"], nxt["song_start"],
+                      norm(w["word"]) + "-end")
+    # tail dead time after last word
+    tail = song_end - last["song_end"]
+    take_tail = max(0.0, (take_dur - last["take_end"])) if take_dur else 0.0
+    take1 = last["take_end"] + min(take_tail, max(tail * GAP_HI, 0.5))
+    if tail >= 0.005 or take1 - last["take_end"] >= GAP_MIN_DUR:
+        _plan_gap(out, last["take_end"], last["song_end"],
+                  take1, song_end, norm(last["word"]) + "-end")
+        out.append((take1, song_end, "end", "syllable", "end"))
+    else:
+        out.append((last["take_end"], song_end, "end", "syllable", "end"))
+    # drop exact duplicates (word-end == next onset etc.), loudly in table
+    anchors, policies = [], []
+    for t_s, s_s, lab, typ, pol in out:
+        if anchors and abs(t_s - anchors[-1][0]) < 0.001 and \
+                abs(s_s - anchors[-1][1]) < 0.001:
+            # contiguous ASR: word-end == next onset; the segment that
+            # follows is the next syllable, so its label/type wins
+            if typ == "syllable":
+                anchors[-1] = (anchors[-1][0], anchors[-1][1], lab, typ)
+                policies[-1] = pol
+            continue
+        anchors.append((round(t_s, 4), round(s_s, 4), lab, typ))
+        policies.append(pol)
+    segments = []
+    for i in range(len(anchors) - 1):
+        t0, s0, lab, typ = anchors[i]
+        t1, s1 = anchors[i + 1][0], anchors[i + 1][1]
+        dx, dy = s1 - s0, t1 - t0
+        speed = dy / dx if dx > 0.001 else None
+        if typ == "cut":
+            verdict = "trim"
+        elif typ == "hold":
+            verdict = "ok" if dx <= HOLD_MAX else "BAD-GAP hold>0.5s"
+        elif typ == "gap":
+            verdict = "ok" if speed is not None and GAP_LO - 0.005 <= speed <= GAP_HI + 0.005 \
+                else "BAD-GAP"
+        else:
+            verdict = "ok" if speed is not None and 0.25 <= speed <= 3.0 \
+                else "BAD-SYLLABLE"
+        segments.append({"label": lab, "type": typ, "policy": policies[i],
+                         "song0": s0, "song1": s1, "take0": t0, "take1": t1,
+                         "speed_pct": round(speed * 100, 1) if speed is not None else None,
+                         "verdict": verdict})
+    return anchors, segments
+
+
+def segment_table_md(segments):
+    lines = ["| segment | type | policy | song span | take span | speed % | verdict |",
+             "|---|---|---|---|---|---|---|"]
+    for g in segments:
+        lines.append(
+            f"| {g['label']} | {g['type']} | {g['policy']} | "
+            f"{g['song0']:.3f}-{g['song1']:.3f} | {g['take0']:.3f}-{g['take1']:.3f} | "
+            f"{g['speed_pct'] if g['speed_pct'] is not None else '-'} | {g['verdict']} |")
+    return "\n".join(lines)
+
+
 def mouth_series(take, roi, out_dir, fps=24, roi_end=None):
     """Per-frame mouth-motion (ROI frame-diff) + darkness proxy.
     roi = (x0,y0,x1,y1) fractions. Eyeball a contact sheet first:
@@ -342,7 +469,7 @@ def main():
                          "song_rel_s": round(s_on, 3),
                          "song_s": round(args.song_start + s_on, 3)})
     rows.sort(key=lambda r: r["song_s"])
-    # enforce strictly increasing both sides; drop violators loudly
+    # enforce strictly increasing syllable onsets; drop violators loudly
     clean, dropped = [], []
     for r in rows:
         if clean and (r["take_s"] <= clean[-1]["take_s"] + 0.02 or
@@ -353,28 +480,59 @@ def main():
     for r in dropped:
         print(f"  DROPPED non-increasing anchor {r}")
     rows = clean
-    # endpoints: slot start/end so the warp covers the whole span
-    anchors = [(max(0.0, rows[0]["take_s"] - 0.0), args.song_start, "start")]
-    anchors += [(r["take_s"], r["song_s"], r["syllable"]) for r in rows[1:]] \
-        if abs(rows[0]["song_s"] - args.song_start) < 0.02 else \
-        [(r["take_s"], r["song_s"], r["syllable"]) for r in rows]
-    last_take = matched and take_words[matched[-1][0]]["end"]
-    anchors.append((round(last_take, 3), args.song_end, "end"))
+    kept = {(r["word"], r["take_s"]) for r in rows}
+    # typed segment plan: syllables + gap/breath dead-to-dead
+    words_plan = []
+    for t, s_ in matched:
+        tw, sw = take_words[t], song_words[s_]
+        t_syl = syllable_onsets(tw, take_env, hop)
+        s_syl = syllable_onsets(sw, song_env, hop)
+        n = min(len(t_syl), len(s_syl))
+        syl = [(txt, t_on, args.song_start + s_on)
+               for (txt, t_on), (_x, s_on) in zip(t_syl[:n], s_syl[:n])
+               if (norm(tw["word"]), round(t_on, 3)) in kept]
+        if not syl:
+            continue
+        words_plan.append({
+            "word": tw["word"], "take_start": tw["start"],
+            "take_end": tw["end"],
+            "song_start": args.song_start + sw["start"],
+            "song_end": args.song_start + sw["end"],
+            "syllables": syl})
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(args.take)], capture_output=True, text=True)
+    take_dur = float(probe.stdout.strip()) if probe.returncode == 0 and probe.stdout.strip() else None
+    anchors, segments = plan_segments(words_plan, args.song_start,
+                                      args.song_end, take_dur)
     with open(out / "anchors.csv", "w") as f:
-        f.write("# take_s,song_s,syllable (per-syllable anchors)\n")
-        for t_s, s_s, lab in anchors:
-            f.write(f"{t_s:.3f},{s_s:.3f},{lab}\n")
+        f.write("# take_s,song_s,label,type (type = segment starting here)\n")
+        for t_s, s_s, lab, typ in anchors:
+            f.write(f"{t_s:.4f},{s_s:.4f},{lab},{typ}\n")
+    with open(out / "segments.csv", "w") as f:
+        f.write("label,type,policy,song0,song1,take0,take1,speed_pct,verdict\n")
+        for g in segments:
+            f.write(f"{g['label']},{g['type']},{g['policy']},{g['song0']:.3f},"
+                    f"{g['song1']:.3f},{g['take0']:.3f},{g['take1']:.3f},"
+                    f"{g['speed_pct']},{g['verdict']}\n")
+    seg_table = segment_table_md(segments)
+    (out / "segment_table.md").write_text(
+        "# Per-segment speed table (syllable vs gap)\n\n" + seg_table + "\n")
+    print(seg_table)
     with open(out / "syllables.csv", "w") as f:
         f.write("syllable,word,take_s,song_rel_s,song_s\n")
         for r in rows:
             f.write(f"{r['syllable']},{r['word']},{r['take_s']},"
                     f"{r['song_rel_s']},{r['song_s']}\n")
-    print(f"syllables anchored: {len(rows)} (+start/end = {len(anchors)} anchors)")
+    last_take = matched and take_words[matched[-1][0]]["end"]
+    print(f"syllables anchored: {len(rows)} ({len(anchors)} typed anchors, "
+          f"{sum(1 for g in segments if g['type'] != 'syllable')} gap/hold/cut segments)")
 
     warp = run([str(HERE / "syl_warp"), str(out / "anchors.csv"),
                 "--fps", str(args.fps), "--out", str(out / "framemap.csv")])
     print(warp.stdout.strip())
-    bad = not re.search(r"BAD-SYLLABLE 0\b", warp.stdout)
+    bad = not (re.search(r"BAD-SYLLABLE 0\b", warp.stdout)
+               and re.search(r"BAD-GAP 0\b", warp.stdout))
 
     # --- independent verification: mouth motion (not used in anchors)
     roi_end = tuple(float(v) for v in args.mouth_roi_end.split(',')) if args.mouth_roi_end else None
@@ -458,7 +616,8 @@ def main():
     print(summary)
     (out / "error_table.md").write_text(
         "# Per-syllable error table\n\n" + "\n".join(table) +
-        "\n\n" + summary + "\n")
+        "\n\n# Per-segment speed table (syllable vs gap)\n\n" +
+        seg_table + "\n\n" + summary + "\n")
 
     # contact sheet of the take for ROI eyeball
     run(["ffmpeg", "-y", "-v", "error", "-i", str(args.take), "-vf",
@@ -476,7 +635,7 @@ def main():
              str(args.render) + ".contact.jpg"])
 
     if bad or align_frac < 0.8:
-        print("REFUSE: BAD-SYLLABLE present or alignment <80% — "
+        print("REFUSE: BAD-SYLLABLE/BAD-GAP present or alignment <80% — "
               "fix before delivering", file=sys.stderr)
         return 4
     return 0

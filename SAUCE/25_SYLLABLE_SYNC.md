@@ -32,6 +32,28 @@ Steps, in order:
    onset dragged 100ms early, 620% BAD-SYLLABLE).
 4. One anchor per syllable -> syl_warp monotone-cubic framemap.
    Per-syllable speed outside 25-300% = BAD-SYLLABLE, refuse.
+4b. Gap/breath segments (user order 2026-12-24: use the dead time
+   between syllables in the footage for the dead time in the music;
+   no super-slow pan over a frame then speedup). Segments between
+   words (plus lead-in/tail) are classified syllable vs gap: either
+   side >=0.12s = gap. Typed anchors (take,song,label,type; type =
+   segment starting there): syllable|gap|hold|cut. Gap policy, dead
+   to dead at near-natural speed, linear, band 70-140%:
+   - direct: speed in band, play the breath as-is
+   - trim: take dead longer -> play at 100%, cut the middle
+     (song gap ~0: cut it all)
+   - extend: take dead shorter -> play at 70% floor, hold the rest
+   - hold: no take dead -> hold one frame; hold >0.5s = BAD-GAP,
+     cut away, never slow-pan
+   Gap speed outside 70-140% = BAD-GAP, refuse (exit 4) same as
+   BAD-SYLLABLE. Easing runs break at gap/hold/cut boundaries, so
+   the cubic cannot smear across dead time. Outputs add
+   segments.csv + segment_table.md (per-segment speed table).
+   syl_warp --lyrics emits the same typed gap anchors from word
+   spans. Research (Keenable 2026-12-24): breath/pause is its own
+   timed event in forced alignment (breath timestamps in aligners);
+   dialog editing keeps/shrinks pauses, never stretches picture
+   over them -- cut on the breath, picture and sound together.
 5. render_retime.py renders warped take + master audio.
 6. Independent verification: mouth-motion series from take frames
    (ROI from a viewed contact sheet; --mouth-roi-end if camera moves).
@@ -49,6 +71,13 @@ framemap.csv, mouth_series.csv, error_table.md, contact.jpg (+render).
 - Warp speeds 25.2-284%, 0 BAD-SYLLABLE, 3 easing warns (of, he, fight).
   Take sang slower with a pause before second "He" (take 3.58-4.08);
   that syllable compresses to 27% — real, disclosed, inside band.
+- Gap rerun (2026-12-24, MV-24_S11_gap-sync.mp4): that 0.50s take
+  pause is now classified gap (song gap 0) and trimmed by cut --
+  dead footage skipped, not smeared. Segment table: light 72%,
+  light-end cut 0.500s skipped, he 27.3% (song holds "He" 0.88s vs
+  take 0.24s -- a held syllable, not a gap), BAD-GAP 0, contact
+  sheet viewed singing throughout. Mouth verification still
+  INCONCLUSIVE (corr 0.19->0.25); eye/ear decides.
 - Rendered 6.21s clip, contact sheet viewed: singing to camera
   throughout.
 - Independent mouth verification INCONCLUSIVE on this scene: mouth/
