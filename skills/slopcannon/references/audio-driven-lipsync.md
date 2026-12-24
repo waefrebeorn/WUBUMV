@@ -9,6 +9,14 @@ by the user on 2026-12-14 — it never worked and was a hallucinated route. The
 whole recipe was deleted with it.
 Do not rebuild it, do not re-propose it under a new name, and do not put the
 words in a plan as a fallback. If a plan needs it, the plan is wrong.
+The route keeps coming back under library names — Wav2Lip (ONNX or torch),
+"audio-driven lipsync", any face-crop -> redraw-mouth -> paste-back pass — and
+the ruling is the same for all of them. Permanent ban (user, 2026-12-15): the
+model files and every script built from it were deleted; never re-download.
+Quick way to see such a model is not doing what its name claims: feed one
+fixed frame the silence mel and the speech mel, then measure the pixel
+difference in the mouth band; if it is near zero the model is just reproducing
+the input face.
 
 Two genuine sync sources remain:
 
