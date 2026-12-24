@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-2 v6 — 10-second-fit + proper-cut plan (user order 2026-11-02 23:29 EST)
 
 User order, verbatim in substance: "fix all to fit within 10 sec and

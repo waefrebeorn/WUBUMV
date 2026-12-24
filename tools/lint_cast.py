@@ -14,9 +14,12 @@ Checks, per scene block in a plan file:
      in that scene's CAST LIMIT (a name in the prose is how an extra
      character gets rendered into the shot).
   3. Every non-singer visible in the scene carries a recognised
-     closed-mouth form. Recognised forms ONLY (the hosted validator's
-     set): "mouth remains closed", "mouths stay closed",
+     closed-mouth form. Recognised forms ONLY (the one list,
+     SAUCE/02 section 4): "mouth remains closed",
+     "mouth remains closed and still", "mouths stay closed",
      "closed-mouth", "remains silent", "stays vocally silent".
+     (The regex below also tolerates remain/stay/kept variants when
+     reading old plans; write only the six forms above.)
      "with mouth closed" is NOT recognised and is flagged.
   4. A visible-vocal verb (sings / raps / whispers / lip-syncs /
      performs the line) attached to anyone but the scene's SINGER

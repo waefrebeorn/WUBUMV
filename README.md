@@ -1,50 +1,103 @@
-# WUBUMV — the Slop Cannon bootleg
+# WUBUMV — music videos for ~ WuBu ~
 
-The music room of the ~ WuBu ~ network, and the local
-replacement for Slopcannon: everything needed to turn a
-finished song into a finished music video with taste —
-method, prompt craft, character vault, research corpus,
-tools, and the full paper trail of 34 productions.
+How to turn a finished song into a finished music video: method, prompts,
+characters, research, tools, and the records for MV-1 through MV-38.
+Text and code only. Media lives on Hugging Face
+(`WaefreBeorn/wubutv-network-media`) and the workstations.
 
-**Point your agent at this repo and give it a song.**
-`START_HERE.md` has the paste, the step-by-step job, and the
-templates. **New here yourself? Read `ONBOARDING.md` first.** It has the read
-order and the standing laws. The one law to know before
-anything else: **bland is the failure mode.** A guy staring
-at the screen talking is not a music video. Every scene is a
-named event, the lead's face is on screen no more than about
-half the runtime, non-singing slots get visual forms, frame 0
-is the peak image, and nobody looks into the lens unless the
-shot asks for it. The craft for all of that is in the
-playbook (§4, §12) and `research/prompt-craft/PROMPT_CRAFT.md`.
+**Agent, new here? Read [START_HERE.md](START_HERE.md) first. It tells you
+what to read next and the order to work in.**
+Human, new here? Read [ONBOARDING.md](ONBOARDING.md).
 
-## The doors
+## Contents
+[Read order](#read-order) · [SAUCE index](#sauce-index) ·
+[Projects](#projects) · [Tools](#tools) · [Rules](#rules) ·
+[Start a new MV](#start-a-new-mv)
 
-- `START_HERE.md` — the walkthrough: paste, job steps, templates.
-- `ONBOARDING.md` — read order + standing laws.
+## Read order
+This is the canonical entry order; START_HERE and SAUCE/README
+repeat it. Inside step 2, follow the SAUCE path for your task.
+1. [START_HERE.md](START_HERE.md) — the paste to give an agent, the job
+   steps, the templates.
+2. [SAUCE/README.md](SAUCE/README.md) — the short version of everything
+   WuBu learned. Pick the path for your task.
+3. [ONBOARDING.md](ONBOARDING.md) — the standing rules. Taste first.
+4. [THE_WUBU_MV_PLAYBOOK.md](THE_WUBU_MV_PLAYBOOK.md) — the full method.
+5. [THE_SINGING_TAKE_GUIDE.md](THE_SINGING_TAKE_GUIDE.md) — singing takes.
+6. [research/prompt-craft/PROMPT_CRAFT.md](research/prompt-craft/PROMPT_CRAFT.md)
+   — how to write the prompts.
+7. [MIND_PALACE.md](MIND_PALACE.md) — map of this repo.
+8. [HISTORY.md](HISTORY.md) — past eras, and what the old work is for.
+
+## SAUCE index
+[SAUCE/](SAUCE/README.md) 01 Doctrine · 02 Prompts · 03 QC · 04 Autopsies ·
+05 Synthesis Index · 06 Casting Law · 07 Distribution · 08 Engine/wuBu3D ·
+09 Restart Playbook · 10 Worked Examples · 11 Before/After ·
+12 Decision Trees · 13 Per-MV Lessons · 14 Timeline ·
+15 Plates & Storyboards · 16 Walk-in Audit · 17 QC Numbers ·
+18 Model Routing · 19 Contradiction Sweep · 20 Lipsync Warp ·
+21 Testbed Results · 22 Research Lipsync · 23 Research Wave 2 ·
+24 Singing Gate · 25 Syllable Sync · 26 Time-Morph Other Scenes ·
+27 Time-Morph Batch 2 · 28 Time-Morph Wave 2 · 29 Time-Morph Wave 3.
+Which files to read for which job: [SAUCE/README.md](SAUCE/README.md).
+
+## Projects
+`projects/` — 36 folders: MV-1…MV-34 plus MV-37 and MV-38 (MV-35/36
+are workstation productions, note only, no folder): notes, storyboards,
+records.
+See [projects/README.md](projects/README.md) and
+[projects/ASSETS.md](projects/ASSETS.md). Latest:
+[MV-38 glue-smooth-on](projects/MV-38_glue-smooth-on/) — action follows the
+lyrics, stick-figure plates, singing and action takes kept separate.
+MV-35/36 were made on the workstation
+([note](projects/MV-35-36_WORKSTATION_NOTE.md)). MV-37 is the user's
+Slopcannon project. Never fire it yourself.
+
+## Tools
+- `tools/` — C11 tools (lint_cast, take_sync, syl_warp) plus
+  `tools/c11/syllable_sync.py` (per-syllable sync, time-morph gaps),
+  `singing_gate.py`, `render_retime.py`, lyrics extraction,
+  tempo/energy measurement, visual forms, wubuwizard.
 - `templates/` — spirit brief, production bible, identity canon, scene plan.
-- `MIND_PALACE.md` — the repo as a building; the map.
-- `THE_WUBU_MV_PLAYBOOK.md` — the complete method.
-- `research/prompt-craft/PROMPT_CRAFT.md` — prompting
-  workflows and the taste dynamic (how to be a better
-  Slopcannon, not how to run theirs).
-- `SLOPVAULT/` — the Slopcannon-world character vault,
-  tiered by viral evidence; who to cast for crossovers.
-- `WUBU3D_BRAINROT_SLATE.md` — stories in the audience's
-  register: simple Roblox/brainrot surface, nuance buried.
-- `research/AGGREGATE_LEARNING_SYNTHESIS.md` — what 664
-  studied sources taught, distilled.
-- `projects/` — MV-1…MV-34 past work: dossiers, paper trails, `ASSETS.md`.
-- `HISTORY.md` — the eras, and what the old work is for.
+- `skills/` — slopcannon, video-api-mastery, visual-mv-forms.
+- `SLOPVAULT/` — Slopcannon characters ranked by real audience evidence.
+  Cast crossovers from here. Credit the maker.
+- `research/` — 664 studied sources and the
+  [synthesis](research/AGGREGATE_LEARNING_SYNTHESIS.md) drawn from them.
+- `docs/` — architecture, operations, failures and fixes.
+- `WUBU3D_*.md` — animation canon, brainrot slate, rejected stories.
 
 ## Rules
+- Bland is the failure. Every scene has a named event, something happens
+  every 3 seconds, and frame 0 is the strongest image.
+- The lyrics are the script. Follow them.
+- A real person's likeness comes from reference images, never from a text
+  description.
+- Text and code only on GitHub. Never pay. CPU-first, free and local.
+- Push finished work at once and check it landed on the remote.
+  Exception: a swarm/coordinator assignment that says do not push —
+  leave the working tree for the coordinator to integrate; that
+  instruction beats this rule for that assignment only.
+- Newest wins: where rules conflict, the newest dated rule wins;
+  inside SAUCE the higher-numbered file wins over a lower one, and
+  SAUCE wins over older playbook/onboarding text (SAUCE/19).
+- Plain language. No invented jargon.
+- Held pieces and TikTok bans: [SAUCE/07](SAUCE/07_DISTRIBUTION.md).
+  Check before posting anything.
 
-- Text and code only — no audio, no video, no Suno tracks.
-  Media lives in the HF dataset
-  `WaefreBeorn/wubutv-network-media` and on the workstations.
-- One 16:9 master per MV; the song is the tempo gospel.
-- Never pay. Free and local only.
-- SLERM: rebuilt from scratch, not forked; reuse the user's
-  own modules where they exist.
-- Finished work is pushed the moment it lands and verified
-  on the remote. Work on one machine is work nobody can see.
+## Start a new MV
+1. Read [START_HERE.md](START_HERE.md), then the SAUCE path
+   "Making a music video".
+2. Measure the song: duration, BPM, sections in bars.
+3. Storyboard from the lyrics
+   ([SAUCE/15](SAUCE/15_PLATES_AND_STORYBOARDS.md)). Cast from SLOPVAULT.
+   Plates first. Singing takes and action takes separate.
+4. Sync singing takes per syllable ([SAUCE/25](SAUCE/25_SYLLABLE_SYNC.md));
+   gaps are time-morphed, never jump-cut or faded
+   ([SAUCE/26](SAUCE/26_TIME_MORPH_OTHER_SCENES.md),
+   [27](SAUCE/27_TIME_MORPH_BATCH2.md),
+   [28](SAUCE/28_TIME_MORPH_WAVE2.md),
+   [29](SAUCE/29_TIME_MORPH_WAVE3.md)). Run the singing
+   gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
+5. Make the whole video. Do not stop halfway for approval. Check it cold.
+   Push, verify on the remote, report.

@@ -1,5 +1,7 @@
 # MV-37 tools (scrubbed export)
-WuBu music-video pipeline tools for MV-37 (187s parody MV). All paths scrubbed to $WUBU_HOME; no tokens/creds included. Read HANDOFF_comfyui_agent.md in the project root for the full method + website/tool catalog.
+WuBu music-video pipeline tools for MV-37 (187s parody MV). All paths scrubbed to $WUBU_HOME; no tokens/creds included. Read `docs/MV37_HANDOFF_COMFYUI.md` (repo root docs/) for the full method + website/tool catalog.
+
+**Operator-only firing:** `fire_wrap37.py` and `local9222_panel.mjs` spend generation and use browser-profile credentials. Never run them unless an assignment names them explicitly. The other tools here are measurement/assembly.
 
 - asr37.py — ASR helper. Patches PyAV open() (metadata_errors kwarg breaks faster-whisper on PyAV 19), transcribes wav -> JSON words. Usage: python asr37.py <wav>
 - gate37c.py — take gate: tile sheet + ASR word-match vs sheet line + freeze scan. Usage: python gate37c.py <take_name> "<sheet line>" [song_span_s]

@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-15 "Unread DMs" — SCENE PLAN (Stage 3, the contract)
 
 Graphics-first build (user directive 2): the spine is music-timed

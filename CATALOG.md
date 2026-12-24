@@ -1,8 +1,13 @@
 # Catalog — everything in the repo, counted
 
-Generated 2026-12-14 by direct count; purposes from the wing
-indexes. Totals: **12,316 files**, text and code only. The map is
-`MIND_PALACE.md`; this is the inventory that stands behind it.
+Recounted 2026-12-24 by `git ls-files` (tracked files only;
+untracked working files are not counted); purposes from the wing
+indexes. Totals: **12,343 tracked files**, text and code only:
+projects 9,522 · research 2,489 · tools 219 · SAUCE 30 · studio 24 ·
+skills 18 · root files 15 · SLOPVAULT 12 · docs 8 · templates 4 ·
+.github 2. The map is `MIND_PALACE.md`; this is the inventory that
+stands behind it. Recount the same way before trusting these numbers
+after new work lands.
 
 ## Root (the canon and the doors)
 
@@ -10,6 +15,8 @@ indexes. Totals: **12,316 files**, text and code only. The map is
 | --- | --- |
 | `README.md` | The front door |
 | `START_HERE.md` | Point-your-agent walkthrough: paste, job steps, templates |
+| `SAUCE/` | 29 numbered files + README (30 tracked): doctrine, prompts, QC, storyboards from lyrics (15), singing gate (24), per-syllable sync (25), time-morph run logs (26/27/28/29). Start at `SAUCE/README.md` |
+| `OPERATOR_DECISIONS.md` | Open decisions only the operator can make |
 | `templates/` | Spirit brief, production bible, identity canon, scene plan |
 | `HISTORY.md` | Eras: production, research, the bootleg — what the old work is |
 | `ONBOARDING.md` | Onboarding: read order + standing laws |
@@ -25,23 +32,24 @@ indexes. Totals: **12,316 files**, text and code only. The map is
 | `MIGRATION.md` | Founding record (historical) |
 | `LICENSE` | The house licence |
 
-## projects/ — 9,461 files
+## projects/ — 9,522 files
 
-34 project folders (MV-1…MV-34), each holding its full paper
-trail plus a `PROJECT.md` dossier, and
+36 project folders (MV-1…MV-34, MV-37, MV-38), each holding its
+full paper trail plus a `PROJECT.md` dossier, plus 5 files at the
+projects/ root (README, ASSETS, KICKSTAND, MONDO_INDEX, and
 `MV-35-36_WORKSTATION_NOTE.md` for the two workstation
-productions. Index: `projects/README.md`.
+productions). Index: `projects/README.md`.
 
-## research/ — 2,612 files
+## research/ — 2,489 files
 
-Reading core at the root: `AGGREGATE_LEARNING_SYNTHESIS.md`
+Reading core at the root (6 files): `AGGREGATE_LEARNING_SYNTHESIS.md`
 (distilled through SOURCES #664), `SESSION_LESSONS.md`,
 `CONSISTENCY_RESEARCH.md`, `INDEX.md`, `README.md`,
 `NEW_AGENT_WALKWAY.md` (pointer).
 
 | Folder | Files | Contents |
 | --- | ---: | --- |
-| `session-notes/` | 1,617 | Raw session store: notes and verbatim captures (the `raw/` subfolders are evidence, kept as captured) |
+| `session-notes/` | 1,529 | Raw session store: notes and verbatim captures (the `raw/` subfolders are evidence, kept as captured) |
 | `lilypads/` | 674 | Maker studies, one folder per creator |
 | `detection-research/` | 26 | Motion/sync detection research |
 | `visual-forms/` | 23 | The visual-forms library + SOURCES ledger copy |
@@ -80,6 +88,7 @@ Reading core at the root: `AGGREGATE_LEARNING_SYNTHESIS.md`
 | `prompts-cinematic-styles-shooting-20261127/` | 2 | Cinematic styles & shooting craft |
 | `miles-mazy-china-tactics-20261118/` | 2 | The China tactics study |
 | `media-capabilities-survey-2026-11-12/` | 2 | Media capabilities survey |
+| `prompt-craft/` | 2 | Prompting workflows + taste dynamic (PROMPT_CRAFT.md) |
 | `factory-monetization-20261204/` | 2 | The monetization study — CLOSED by user order 2026-12-04 |
 | `devils-advocate-pass4-20261127/` | 2 | Devil's-advocate pass 4 |
 | `blender-skills-eval-20261117/` | 2 | Blender skills evaluation |
@@ -97,18 +106,32 @@ Reading core at the root: `AGGREGATE_LEARNING_SYNTHESIS.md`
 | `conversion-prep-20261127/` | 1 | Conversion prep |
 | `backup-manifest-20261127/` | 1 | Backup manifest |
 | `agent-reach-eval-20261117/` | 1 | Agent-reach evaluation |
+| `cpu/` | 1 | CPU-lane research note |
 
-## tools/ — 205 files
+## tools/ — 219 files
 
 The C11 audio core (`c11_tsm`, `c11_superflux`, `c11_mir`,
 `c11_casa`, `c11_flow`, `c11_sep`, `c11_voice`, `c11_vibrato`),
-the cannon tools (`lint_cast.py`, `c11/`), lyrics, tempo-energy,
-mdx_stemact, wubuwizard, selfimprove, visual-forms,
+the cannon tools (`lint_cast.py`, `c11/` — including
+`syllable_sync.py`, `singing_gate.py`, `syl_warp.c`,
+`render_retime.py` and their tests, SAUCE/24/25/26/27/28/29), lyrics,
+mv37 (operator-only fire/assembly tools — never fire yourself),
+tempo-energy, mdx_stemact, wubuwizard, selfimprove, visual-forms,
 hyperframes-proof. Index: `tools/README.md`.
 
-## studio/ — 24 files · skills/ — 18 files · docs/ — 7 files
+## studio/ — 24 files · skills/ — 18 files · docs/ — 8 files
 
 Pose library, event library, shared cast (`studio/README.md`);
 slopcannon, video-api-mastery, visual-mv-forms
 (`skills/README.md`); architecture, getting-started, operations,
 failures-and-fixes, mv36-state (`docs/README.md`).
+
+## The rest — SAUCE 30 · root 15 · SLOPVAULT 12 · templates 4 · .github 2
+
+SAUCE is counted in the root table above (29 numbered + README).
+Root files: the 14 documents in that table plus `.gitignore`.
+SLOPVAULT: the 114-character census and crossover protocol.
+Templates: spirit brief, production bible, identity canon, scene
+plan — all pointing at SAUCE/15 (lyrics/storyboards) and
+SAUCE/24/25/26/27/28/29 (singing gate, per-syllable time-morph sync).
+.github: 2 workflow/config files.

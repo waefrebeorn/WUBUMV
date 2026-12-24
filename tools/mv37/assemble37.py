@@ -4,9 +4,9 @@ Per-slot conform (trim/tpad, 1280x720 24fps CFR CRF18, silent) -> concat copy ->
 Usage: python assemble37.py <segments.json> <out_name>
 segments.json: [{"take": name, "t0": sec, "t1": sec, "label": str}] in timeline order; every slot must be covered contiguously from 0.
 """
-import json, pathlib, re, subprocess, sys
-P = pathlib.Path(r"$WUBU_HOME/wubu/loremotion/projects/MV-37_intake_20261213")
-FF = r"$WUBU_HOME/wubu/tools/bin/ffmpeg.exe"
+import json, os, pathlib, re, subprocess, sys
+P = pathlib.Path(os.path.expandvars(r"$WUBU_HOME/wubu/loremotion/projects/MV-37_intake_20261213"))
+FF = os.path.expandvars(r"$WUBU_HOME/wubu/tools/bin/ffmpeg.exe")
 MASTER = str(P/"track.mp3")
 ASS = str((P/"work/qc_g1/karaoke37.ass").resolve()).replace("\\","/").replace(":","\\:")
 def run(cmd, tag=""):

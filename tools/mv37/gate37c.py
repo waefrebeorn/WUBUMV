@@ -1,6 +1,6 @@
-import json, pathlib, re, subprocess, sys
-P = pathlib.Path(r"$WUBU_HOME/wubu/loremotion/projects/MV-37_intake_20261213")
-FF = r"$WUBU_HOME/wubu/tools/bin/ffmpeg.exe"
+import json, os, pathlib, re, subprocess, sys
+P = pathlib.Path(os.path.expandvars(r"$WUBU_HOME/wubu/loremotion/projects/MV-37_intake_20261213"))
+FF = os.path.expandvars(r"$WUBU_HOME/wubu/tools/bin/ffmpeg.exe")
 def norm(s): return re.findall(r"[a-z0-9']+", s.lower())
 def sim(a,b):
     A,B=set(a),set(b); return round(len(A&B)/max(len(A|B),1),2)

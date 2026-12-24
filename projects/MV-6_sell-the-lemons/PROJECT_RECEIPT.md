@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-6 "Sell the Lemons" — Stage 0 Receipt (2026-11-06)
 
 - Track: user's own Suno export, received 2026-11-06 ~05:37 EST with verbatim lyrics + 5 game stills + a (dead) video share link.

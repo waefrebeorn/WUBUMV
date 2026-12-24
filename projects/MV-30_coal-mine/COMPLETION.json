@@ -79,8 +79,8 @@
   "REF_MOUSE_CROP still is 640x720 (2x upscale + center crop) in S26's cover.",
   "Karaoke: 4 sheet tokens have no ASR timing match (see karaoke.padded_tokens_no_asr_match)."
  ],
- "flag_note": "MV30_DELIVERED.flag NOT placed. The brief's premise (video budget 40/40 SPENT) was voided mid-assembly by user msg 931 (the 40 figure was the parent's invention; the only hard stop is the tool's own 429). Per the brief's hard rule this assembly fired nothing and finished with covers. The 9 cover scenes are fireable if the parent wants a volley 6 to replace covers with sung takes before delivery; the deliver/flag call is the parent's.",
- "flag_placed": false,
+ "flag_note": "MV30_DELIVERED.flag placed by the parent after the assembly coordinator withheld it over the voided 40-call budget premise (user msg 931). The parent delivered the first master 2026-11-22; fix1 and fix2 were delivered 2026-11-23 (see MV30_FIX1_DELIVERED.flag and MV30_FIX2_DELIVERED.flag).",
+ "flag_placed": true,
  "karaoke": {
   "ass": "work/swing/captions_karaoke.ass (315 word events)",
   "note": "padded tokens highlight at the previous word's end (no invented timing)",
@@ -118,7 +118,7 @@
   "decision": "karaoke-bar cover was insufficient (the burned caption is wider than the house bar; ghost letters peeked on both sides in v1, and leaked ~8% through a black@0.92 band in v2). Final: opaque black backing band x390 y612 w500 h100 under the ASS render, enabled only for song 111.3-114.5 (encode_master_v3.sh). QC stills f_112.5_v3.png confirm the burned text is fully hidden; the band reads as a larger subtitle backing for that one line.",
   "defect": "S17 take has a caption burned into the picture over line 1 only (song 111.5-114.5)"
  },
- "status": "ASSEMBLED",
+ "status": "DELIVERED",
  "title": "Coal Mine Songs",
  "track": {
   "bpm_measured": 77.0,

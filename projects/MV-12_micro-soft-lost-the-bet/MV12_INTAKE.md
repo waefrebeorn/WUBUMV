@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-12 "Micro Soft (Lost the Bet)" — INTAKE
 
 ## Receipt (2026-11-10 ~07:31 EST)

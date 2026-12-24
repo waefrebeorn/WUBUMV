@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-11 "Water hit my balls" — AUDIO ANALYSIS
 
 Track: `track.mp4` — md5 `18273d7a593e623b720105df195bede2`, 172.42s, 824x1464 (9:16 Suno video), h264 + AAC 48k stereo. Suno style prompt in `suno_prompt.txt`; lyrics verbatim in `lyrics.txt`.

@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): HELD/REJECTED versions exist - check SAUCE/13, MV-8 v1 never posts. Newer SAUCE rules govern method; this file is project record.
+
 # MV-8 — Scene Plan (Stage 3: the contract)
 
 Built from the MEASURED Stage 1 record (`LYRIC_TIMELINE.md`,

@@ -11,8 +11,10 @@ and leave with a master.
 
 ## The main corridor — a song walks through
 
-**The Foyer** — `README.md`, `ONBOARDING.md`, this palace, and
-`CATALOG.md` (the full inventory, counted).
+**The Foyer** — `START_HERE.md` (the agent walkway), `SAUCE/`
+(the short version of everything learned, 01–26 — start at
+`SAUCE/README.md`), `README.md`, `ONBOARDING.md`, this palace, and
+`CATALOG.md` (the inventory; counts dated inside it).
 The front door. The rules of the house are carved over it: text
 and code only, never media; the song is the tempo gospel; one
 16:9 master per video; everything rebuilt from scratch (SLERM),
@@ -22,18 +24,21 @@ never forked.
 its sleeve. Intake sheets, lyric timelines and audio analyses for
 every project live in that project's folder in the Project Vault
 (below). The method is playbook §1–§3. The standing lesson on the
-wall: *measure the song before you plan anything* — Whisper word
-timestamps are the clock of record, and a plan built on a lyric
-sheet alone is fiction.
+wall: *measure the song before you plan anything* — word timings come
+from the audio (standing hybrid in `tools/lyrics/`, SAUCE/15 §1;
+forced alignment against the true lyrics), never from the lyric
+sheet alone, and estimated timings stay flagged as estimates.
 
 **Room 2 · The Measurement Lab** — a metronome, a stopwatch, and
 two clocks that only agree at certain frames. `tools/` holds the
 measuring instruments: the C11 audio core (`tools/c11_tsm`,
 `c11_superflux`, `c11_mir`, `c11_casa`, `c11_flow`, `c11_sep`,
 `c11_voice`, `c11_vibrato`), the lyric tools (`tools/lyrics/`),
-tempo and energy (`tools/tempo-energy/`), and the sync measurers
-(`tools/c11/take_sync.c`, `tools/lint_cast.py` +
-`tools/c11/lint_cast.c`). The lab's research wing is
+tempo and energy (`tools/tempo-energy/`), and the sync tools
+(`tools/c11/take_sync.c`, `tools/c11/syllable_sync.py` +
+`syl_warp.c` for per-syllable sync with time-morph gaps,
+`tools/c11/singing_gate.py`, `tools/lint_cast.py` +
+`tools/c11/lint_cast.c`; SAUCE/24–26). The lab's research wing is
 `research/video-api-lab/` and `research/detection-research/` —
 what the generators and detectors measurably do, as opposed to
 what their docs claim. Rule of the room: *if you haven't measured
@@ -65,9 +70,10 @@ character refs (at most 3 for motion), face closeups, location
 plates, crowd sheets, hero props.
 
 **Room 6 · The Planning Desk** — a long desk, a ruler, a red
-pencil. Timed plans are drawn here: scenes of 5–15 seconds on the
-frame grid, each cut owning a range of the song, owned ranges
-tiling the song exactly. The desk's instruments are the plan
+pencil. Timed plans are drawn here: scenes of 8 seconds or less
+by default (longer only where SAUCE/18 allows), each cut owning
+a range of the song, owned ranges tiling the song exactly.
+Storyboard method: SAUCE/15. The desk's instruments are the plan
 validators (`tools/lint_cast.py`, `tools/c11/lint_cast.c`) —
 cast limits checked, mouths accounted for, no vocal verb on a
 non-singer. *Lint before firing* is stencilled on the desk.
@@ -111,9 +117,9 @@ project dossiers (the Vault, below) and in
 
 ## The side wings
 
-**The Project Vault** — `projects/`. Thirty-four numbered rooms,
-MV-1 to MV-34, one per video, plus a note on the two workstation
-productions (MV-35/36). Each room holds the full paper trail —
+**The Project Vault** — `projects/`. Thirty-six folders:
+MV-1 to MV-34 plus MV-37 and MV-38, plus a note on the two
+workstation productions (MV-35/36, no folders). Each room holds the full paper trail —
 intake, analysis, lyric timeline, plan, take history, cutlist,
 QC record — and a `PROJECT.md` dossier telling how that video
 was actually made, gaps stated plainly. Index:
@@ -161,7 +167,9 @@ through.
 | Poses, events, shared cast | `studio/` |
 | Pipeline skills | `skills/` |
 | How the repo itself runs | `docs/` |
-| Start a production | `START_HERE.md` + `templates/` |
+| Start a production | `START_HERE.md` + `SAUCE/README.md` path 1 + `templates/` |
+| Sync a singing take | `SAUCE/25` + `tools/c11/syllable_sync.py` (gate: `SAUCE/24`) |
+| Which rule wins | `SAUCE/19_CONTRADICTION_SWEEP.md` |
 | Onboarding | `ONBOARDING.md` |
 | The eras / what old work is | `HISTORY.md` |
 | Project assets + HF pointers | `projects/ASSETS.md` |

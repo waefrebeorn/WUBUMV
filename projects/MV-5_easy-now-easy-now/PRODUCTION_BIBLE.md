@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): UNKNOWN-CHECK-OPERATOR. Newer SAUCE rules govern method; this file is project record.
+
 # MV-5 Production Bible — "Easy now, easy now (THE VOICE)"
 
 User direction (this track only): a black cat singing to a girl on a bicycle,

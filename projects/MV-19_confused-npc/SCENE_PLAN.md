@@ -1,3 +1,5 @@
+> CANONICAL STATUS (2026-12-23 audit): HELD (per doc). Newer SAUCE rules govern method; this file is project record.
+
 # MV-19 — SCENE PLAN (36 scenes, 48 performed lines, 153.600s)
 
 World: ONE apartment (living room + kitchenette + hall nook), held

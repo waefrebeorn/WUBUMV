@@ -1,7 +1,8 @@
-# The MV project archive — MV-1 to MV-34 (past work)
+# The MV project archive — MV-1 to MV-34, MV-37 and MV-38
 
 Every music video WuBu produced in the production era (and one that was
-only ever planned) has a folder here. **These are not finished products
+only ever planned) has a folder here, along with the later in-progress
+builds MV-37 and MV-38. **These are not finished products
 on a shelf — they are the record of what was done**: what each video
 was, how it was made, what failed, what the user ruled, and what assets
 it left behind. Read them as raw material and evidence, verdicts and
@@ -80,6 +81,8 @@ text only.
 | MV-32 | Fries In The Bag | The coal-mine lyric stock restaged as "The First Shift," a hire-to-walkout plot on one fry-line set. Transliterated prompt lines landed 3/3; untransliterated ones improvised. Fix2 is a capped, assembly-only re-render. |
 | MV-33 | Glue Your Shit Smooth On | The coal-mine song as a baroque court piece. The hook doublet was refused in every spelling, so those spans ship as assembly covers by ruling. **Never on TikTok** (same rule as MV-30). |
 | MV-34 | Jensen's Back | A 60-second boardroom anthem — the catalogue's shortest. The render performs only 25 of the sheet's 60 lines, so the plan restaged just the performed structure. Photoreal stills were refused 6/6; description-only went 10/10. Not TikTok-banned — the song is the boardroom song; the mine connection is only the other projects' staging. |
+| MV-37 | Jingle Balls | A cancelled 2026-12 build, now locked as a 20-scene one-volley plan: Theo Von as Santa, real reference sheets only, singing and action mouth states kept separate. The first volley landed 3 of 6 before the user cancelled; nothing shipped, and the coal-mine song keeps its TikTok ban. |
+| MV-38 | Glue Your Shit Smooth On (It Is Not Over) | The coal-mine song restaged as a baroque court piece: 18th-century Theo treating glue-stick applications as high ceremony. Locked as 20 scenes, one volley, singing takes and stick-figure action plates kept separate; no master yet and nothing on HF. |
 
 ## Beyond the archive
 
