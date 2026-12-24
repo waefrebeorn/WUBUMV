@@ -21,3 +21,4 @@
 19. take_sync WAV chunk bounds clamped (no OOB read)
 20. take_sync reads 16/24/32-bit PCM and float WAV
 21. lint_cast --help and exact-arg check
+22. edge-case tests: strict, NaN, help, bad fps

@@ -11,6 +11,10 @@ test: all
 	printf '0,0,a\n0.5,0.5,b\n1,1,c\n' > /tmp/anchors.csv
 	./syl_warp /tmp/anchors.csv --out /tmp/framemap.csv | grep -q 'warp usable'
 	./lint_cast /dev/null; test $$? -ne 2
+	printf '0,0,a\n0.1,1,b\n' | ./syl_warp - --strict >/dev/null; test $$? -eq 4
+	printf 'nan,0,x\n0,0,a\n1,1,b\n' | ./syl_warp - | grep -q 'anchors 2'
+	./syl_warp --help | grep -q usage; ./take_sync --help | grep -q take_sync; ./lint_cast --help | grep -q lint_cast
+	./syl_warp /tmp/anchors.csv --fps 0 2>/dev/null; test $$? -eq 2
 	@echo TESTS-OK
 clean:
 	rm -f syl_warp take_sync lint_cast
