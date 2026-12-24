@@ -142,6 +142,17 @@ int main(int argc, char **argv) {
             if (corr > best_corr) { best_corr = corr; best_lag = (double)lag; }
         }
         if (best_corr >= MIN_CORR) {
+            /* parabolic refinement around best lag (5ms grid -> sub-ms) */
+            double cm = -2, cp = -2;
+            for (int sgn = -1; sgn <= 1; sgn += 2) {
+                long s0 = song_off + start + (long)best_lag + sgn * 40;
+                if (s0 < 0 || s0 + WIN > song.n) continue;
+                double num = 0, es = 0;
+                for (long i = 0; i < WIN; i += 2) { num += (double)take.x[start+i]*song.x[s0+i]; es += (double)song.x[s0+i]*song.x[s0+i]; }
+                if (es > 1e-9) { double c = num / sqrt((et/2.0)*es); if (sgn < 0) cm = c; else cp = c; }
+            }
+            if (cm > -1.5 && cp > -1.5) { double den = cm - 2*best_corr + cp;
+                if (fabs(den) > 1e-12) { double off = 0.5*(cm-cp)/den; if (off > -1 && off < 1) best_lag += off * 40; } }
             lags[nw] = best_lag * 1000.0 / TARGET_SR;
             corrs[nw] = best_corr;
             printf("window %5.2fs  lag %+8.1f ms  corr %.2f\n",
