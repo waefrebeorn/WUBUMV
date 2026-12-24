@@ -18,6 +18,7 @@ test: all
 	./syl_warp /tmp/anchors.csv --fps 0 2>/dev/null; test $$? -eq 2
 	python3 test_take_sync.py
 	python3 test_syl_warp.py
+	python3 test_syllable_sync.py
 	@if command -v ffmpeg >/dev/null; then python3 test_render_retime.py; else echo 'render_retime: skipped (no ffmpeg)'; fi
 	@echo TESTS-OK
 clean:

@@ -76,3 +76,16 @@ framemap reproduces the source colors in reversed order with master
 audio present, scratch is cleaned up, `/tmp` scratch is refused, a
 non-increasing framemap is refused, and a non-zero song start seeks the
 audio. Needs `ffmpeg`/`ffprobe`.
+
+## syllable_sync
+
+Per-syllable lip-sync pipeline (SAUCE/25): ASR word timings both sides,
+word alignment, syllable split + envelope-refined onsets, one anchor per
+syllable into syl_warp, render, independent mouth-motion verification
+with per-syllable error table and INCONCLUSIVE gate. Needs
+faster-whisper + pillow in a venv (or supplied word JSONs).
+```sh
+venv/bin/python syllable_sync.py --take take.mp4 --master master.mp4 \
+    --song-start 82.54 --song-end 88.72 --mouth-roi 0.12,0.08,0.30,0.28 \
+    --out-dir work/s11 --render out.mp4
+```

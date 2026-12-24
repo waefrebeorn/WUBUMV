@@ -1,0 +1,486 @@
+#!/usr/bin/env python3
+"""Per-syllable lip-sync pipeline: the reusable tool, not a one-off.
+
+Why this exists (user verdict 2026-12-24): envelope-correlation retimes
+were delivered as "lip-synced" and were not. A global lag/drift number
+cannot sync syllables. This pipeline anchors EVERY syllable:
+
+  1. Word timings on BOTH sides: song segment (from the master, or a
+     supplied SONG_WORDS.json) and the take's own sung audio, via
+     faster-whisper ASR with word timestamps. Whisper word times are
+     approximate (~100-150ms class); that is why step 3 exists and why
+     verification (step 6) is independent of the anchors.
+  2. Words aligned take<->song by sequence (normalized text DP).
+     Mismatched words are reported, never silently paired.
+  3. Each word split into syllables (vowel-group splitter, silent-e
+     and consonant+le rules). Intra-word syllable onsets are refined
+     against the audio envelope: the onset is moved to the strongest
+     envelope rise near the proportional position. Every syllable
+     becomes one anchor (take_s, song_s).
+  4. syl_warp (C11) builds the monotone-cubic framemap; per-syllable
+     speed outside 25-300% is flagged BAD-SYLLABLE, not hidden.
+  5. render_retime.py renders the warped take with master audio.
+  6. INDEPENDENT verification: mouth-motion series extracted from the
+     take's frames (ROI frame-diff, mouth region given by --mouth-roi
+     after eyeballing a contact sheet). Mouth events are NOT used to
+     build anchors, so this check is not circular. Per syllable we
+     report the mouth-motion peak offset vs the song syllable onset
+     BEFORE warp (take placed at song start, no warp) and AFTER warp
+     (event times pushed through the inverse framemap), plus the
+     cross-correlation lag of mouth motion vs song envelope.
+     Honest limit: ROI frame-diff is mouth *motion*, not openness,
+     and head/camera motion leaks in. It can falsify sync; the final
+     verdict is still eye/ear on the rendered clip + contact sheet.
+
+Usage:
+  syllable_sync.py --take take.mp4 --master master.mp4 \
+      --song-start 82.54 --song-end 88.72 \
+      --mouth-roi 0.08,0.05,0.30,0.35 \
+      --out-dir work/s11 --render out.mp4
+  Optional: --song-words SONG_WORDS.json (absolute song times; skips
+  song ASR), --take-words words.json (skips take ASR), --model small.
+
+Outputs in --out-dir: take_words.json, song_words.json, syllables.csv,
+anchors.csv, framemap.csv, mouth_series.csv, error_table.md,
+contact.jpg. Exit 4 if any BAD-SYLLABLE or word alignment < 80%.
+"""
+import argparse, difflib, json, math, os, re, subprocess, sys, wave
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+
+
+def run(cmd, **kw):
+    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if r.returncode != 0:
+        raise SystemExit(f"failed: {' '.join(map(str, cmd))}\n{r.stderr[-800:]}")
+    return r
+
+
+def extract_wav(src, dst, start=None, dur=None):
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    if start is not None:
+        cmd += ["-ss", f"{start:.3f}"]
+    cmd += ["-i", str(src)]
+    if dur is not None:
+        cmd += ["-t", f"{dur:.3f}"]
+    cmd += ["-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(dst)]
+    run(cmd)
+
+
+def read_wav(path):
+    f = wave.open(str(path))
+    x = np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16)
+    return x.astype(np.float64) / 32768.0, f.getframerate()
+
+
+def asr_words(wav, model_name):
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        raise SystemExit(
+            "faster-whisper not installed. Install into a venv:\n"
+            "  python3 -m venv venv && venv/bin/pip install faster-whisper\n"
+            "or supply --take-words/--song-words JSON instead.")
+    x, _ = read_wav(wav)
+    m = WhisperModel(model_name, device="cpu", compute_type="int8",
+                     cpu_threads=2)
+    segs, _info = m.transcribe(x.astype(np.float32), language="en",
+                               word_timestamps=True, beam_size=1,
+                               condition_on_previous_text=False,
+                               vad_filter=False)
+    words = []
+    for s in segs:
+        for w in s.words or []:
+            words.append({"word": w.word.strip(), "start": round(w.start, 3),
+                          "end": round(w.end, 3),
+                          "p": round(w.probability, 3)})
+    return words
+
+
+def norm(w):
+    return re.sub(r"[^a-z]", "", w.lower())
+
+
+def align_words(take, song):
+    """DP sequence alignment on normalized text. Returns pairs of
+    indices (take_i, song_i); either may be None for gaps."""
+    n, m = len(take), len(song)
+    NEG = -1e9
+    dp = [[0.0] * (m + 1) for _ in range(n + 1)]
+    bt = [[None] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        dp[i][0] = -i; bt[i][0] = "T"
+    for j in range(1, m + 1):
+        dp[0][j] = -j; bt[0][j] = "S"
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            a, b = norm(take[i - 1]["word"]), norm(song[j - 1]["word"])
+            sim = difflib.SequenceMatcher(None, a, b).ratio()
+            score = 2.0 if a == b else (0.5 if sim > 0.6 else -2.0)
+            opts = [(dp[i - 1][j - 1] + score, "D"),
+                    (dp[i - 1][j] - 1.0, "T"),
+                    (dp[i][j - 1] - 1.0, "S")]
+            dp[i][j], bt[i][j] = max(opts)
+    pairs, i, j = [], n, m
+    while i > 0 or j > 0:
+        step = bt[i][j]
+        if step == "D":
+            pairs.append((i - 1, j - 1)); i -= 1; j -= 1
+        elif step == "T":
+            pairs.append((i - 1, None)); i -= 1
+        else:
+            pairs.append((None, j - 1)); j -= 1
+    return pairs[::-1]
+
+
+VOWELS = "aeiouy"
+
+
+def split_syllables(word):
+    """Vowel-group syllable splitter. Returns list of syllable strings.
+    victims->[vic,tims], better->[bet,ter], glue->[glue], light->[light]."""
+    w = norm(word)
+    if not w:
+        return [word]
+    groups = [m.span() for m in re.finditer(r"[aeiouy]+", w)]
+    # silent final e: not its own syllable unless consonant+le
+    # silent e, also in -es/-ed endings (likes, wanted->want+ed is real)
+    if len(groups) > 1 and re.search(r"[^aeiouy]es$", w) and not re.search(r"(s|x|z|ch|sh)es$", w):
+        groups = groups[:-1]
+    if len(groups) > 1 and w.endswith("e") and groups[-1][1] == len(w):
+        if not (len(w) >= 3 and w[-2] == "l" and w[-3] not in VOWELS):
+            groups = groups[:-1]
+    if len(groups) <= 1:
+        return [w]
+    cuts = []
+    for (s1, e1), (s2, e2) in zip(groups, groups[1:]):
+        cons = s2 - e1  # consonants between vowel groups
+        # one consonant goes with next syllable; cluster splits inside
+        cuts.append(e1 + max(0, cons - 1) if cons > 1 else e1)
+    out, prev = [], 0
+    for c in cuts:
+        out.append(w[prev:c]); prev = c
+    out.append(w[prev:])
+    return [s for s in out if s]
+
+
+def envelope(x, sr, hop_s=0.01):
+    hop = int(sr * hop_s)
+    n = len(x) // hop
+    e = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1))
+    k = np.ones(5) / 5
+    return np.convolve(e, k, mode="same"), hop_s
+
+
+def refine_onset(env, hop_s, t_guess, lo, hi):
+    """Move an intra-word syllable onset to the strongest envelope
+    rise within [lo,hi] near the guess. Falls back to the guess."""
+    i0, i1 = max(1, int(lo / hop_s)), min(len(env) - 1, int(hi / hop_s))
+    if i1 - i0 < 3:
+        return t_guess
+    rise = np.diff(env[i0 - 1:i1 + 1])
+    # weight rises by closeness to the proportional guess
+    ts = (np.arange(i0, i1 + 1)) * hop_s
+    w = np.exp(-((ts - t_guess) ** 2) / (2 * 0.04 ** 2))
+    j = int(np.argmax(rise * w))
+    if rise[j] <= 0:
+        return t_guess
+    return float(ts[j])
+
+
+def syllable_onsets(word, env, hop_s):
+    """[(syllable_text, onset_s)] for one ASR word, envelope-refined."""
+    syls = split_syllables(word["word"])
+    start, end = word["start"], word["end"]
+    if len(syls) == 1:
+        return [(syls[0], start)]
+    total = sum(len(s) for s in syls)
+    onsets, acc = [], 0
+    for k, s in enumerate(syls):
+        if k == 0:
+            onsets.append((s, start))
+        else:
+            guess = start + (end - start) * acc / total
+            lo = max(onsets[-1][1] + 0.05, guess - 0.06)  # refine +-60ms only; wider chases beats
+            hi = min(end - 0.05 * (len(syls) - k), guess + 0.06)
+            onsets.append((s, refine_onset(env, hop_s, guess, lo, hi)))
+        acc += len(s)
+    return onsets
+
+
+def mouth_series(take, roi, out_dir, fps=24, roi_end=None):
+    """Per-frame mouth-motion (ROI frame-diff) + darkness proxy.
+    roi = (x0,y0,x1,y1) fractions. Eyeball a contact sheet first:
+    the ROI must actually contain the mouth for the whole take."""
+    frames_dir = out_dir / "mouth_frames"
+    frames_dir.mkdir(exist_ok=True)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(take), "-vf",
+         f"fps={fps},scale=320:180,format=gray",
+         str(frames_dir / "%05d.png")])
+    from PIL import Image
+    files = sorted(frames_dir.glob("*.png"))
+    series = []
+    prev = None
+    for i, fn in enumerate(files):
+        a = np.asarray(Image.open(fn), dtype=np.float64)
+        h, w = a.shape
+        if roi_end:  # camera moves: interpolate ROI across the take
+            f = i / max(1, len(files) - 1)
+            x0, y0, x1, y1 = [roi[k] + f * (roi_end[k] - roi[k]) for k in range(4)]
+        else:
+            x0, y0, x1, y1 = roi
+        crop = a[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+        if prev is not None and prev.shape != crop.shape:
+            hh, ww = min(prev.shape[0], crop.shape[0]), min(prev.shape[1], crop.shape[1])
+            motion = float(np.abs(crop[:hh, :ww] - prev[:hh, :ww]).mean())
+        elif prev is not None:
+            motion = float(np.abs(crop - prev).mean())
+        else:
+            motion = 0.0
+        prev = crop
+        series.append((i / fps, motion, float(crop.mean())))
+    return series
+
+
+def mouth_peaks(series, min_dist_s=0.12):
+    """Local maxima of mouth motion above median+0.5*MAD-ish threshold."""
+    t = np.array([s[0] for s in series])
+    v = np.array([s[1] for s in series])
+    if len(v) < 5:
+        return []
+    vs = np.convolve(v, np.ones(3) / 3, mode="same")
+    thr = np.median(vs) + 0.25 * (np.percentile(vs, 90) - np.median(vs))
+    peaks = []
+    for i in range(1, len(vs) - 1):
+        if vs[i] >= vs[i - 1] and vs[i] >= vs[i + 1] and vs[i] > thr:
+            if peaks and t[i] - peaks[-1][0] < min_dist_s:
+                if vs[i] > peaks[-1][1]:
+                    peaks[-1] = (float(t[i]), float(vs[i]))
+            else:
+                peaks.append((float(t[i]), float(vs[i])))
+    return peaks
+
+
+def interp(x, xs, ys):
+    return float(np.interp(x, xs, ys))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--take", required=True)
+    ap.add_argument("--master", required=True)
+    ap.add_argument("--song-start", type=float, required=True)
+    ap.add_argument("--song-end", type=float, required=True)
+    ap.add_argument("--mouth-roi", default="0.25,0.45,0.75,0.95",
+                    help="x0,y0,x1,y1 fractions containing the mouth; "
+                         "check on a contact sheet, do not guess blind")
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--render", help="output mp4 (optional)")
+    ap.add_argument("--song-words", help="JSON word list, absolute song times")
+    ap.add_argument("--take-words", help="JSON word list, take-relative times")
+    ap.add_argument("--model", default="small", help="faster-whisper model")
+    ap.add_argument("--mouth-roi-end", help="ROI at take end if camera moves")
+    ap.add_argument("--fps", type=int, default=24)
+    args = ap.parse_args()
+
+    out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
+    roi = tuple(float(v) for v in args.mouth_roi.split(","))
+    assert len(roi) == 4 and all(0 <= v <= 1 for v in roi), "bad --mouth-roi"
+
+    extract_wav(args.take, out / "take.wav")
+    extract_wav(args.master, out / "song_seg.wav",
+                args.song_start, args.song_end - args.song_start)
+    take_x, sr = read_wav(out / "take.wav")
+    song_x, _ = read_wav(out / "song_seg.wav")
+    take_env, hop = envelope(take_x, sr)
+    song_env, _ = envelope(song_x, sr)
+
+    if args.take_words:
+        take_words = json.load(open(args.take_words))
+    else:
+        take_words = asr_words(out / "take.wav", args.model)
+    if args.song_words:
+        raw = json.load(open(args.song_words))
+        song_words = [{"word": w["word"].strip(),
+                       "start": round(w["start"] - args.song_start, 3),
+                       "end": round(w["end"] - args.song_start, 3)}
+                      for w in raw
+                      if args.song_start - 0.05 <= w["start"] < args.song_end]
+    else:
+        song_words = asr_words(out / "song_seg.wav", args.model)
+    json.dump(take_words, open(out / "take_words.json", "w"), indent=1)
+    json.dump(song_words, open(out / "song_words.json", "w"), indent=1)
+
+    pairs = align_words(take_words, song_words)
+    matched = [(t, s) for t, s in pairs if t is not None and s is not None
+               and norm(take_words[t]["word"]) == norm(song_words[s]["word"])]
+    align_frac = len(matched) / max(1, len(song_words))
+    print(f"words: take {len(take_words)} song {len(song_words)} "
+          f"exact-matched {len(matched)} ({align_frac:.0%})")
+    for t, s in pairs:
+        if t is None or s is None or \
+                norm(take_words[t]["word"]) != norm(song_words[s]["word"]):
+            print("  MISMATCH take=",
+                  take_words[t]["word"] if t is not None else "-",
+                  "song=", song_words[s]["word"] if s is not None else "-")
+
+    # every syllable = one anchor
+    rows = []
+    for t, s in matched:
+        tw, sw = take_words[t], song_words[s]
+        t_syl = syllable_onsets(tw, take_env, hop)
+        s_syl = syllable_onsets(sw, song_env, hop)
+        if len(t_syl) != len(s_syl):  # same text => same split; guard anyway
+            n = min(len(t_syl), len(s_syl))
+            t_syl, s_syl = t_syl[:n], s_syl[:n]
+        for (txt, t_on), (_st, s_on) in zip(t_syl, s_syl):
+            rows.append({"syllable": txt, "word": norm(tw["word"]),
+                         "take_s": round(t_on, 3),
+                         "song_rel_s": round(s_on, 3),
+                         "song_s": round(args.song_start + s_on, 3)})
+    rows.sort(key=lambda r: r["song_s"])
+    # enforce strictly increasing both sides; drop violators loudly
+    clean, dropped = [], []
+    for r in rows:
+        if clean and (r["take_s"] <= clean[-1]["take_s"] + 0.02 or
+                      r["song_s"] <= clean[-1]["song_s"] + 0.02):
+            dropped.append(r)
+        else:
+            clean.append(r)
+    for r in dropped:
+        print(f"  DROPPED non-increasing anchor {r}")
+    rows = clean
+    # endpoints: slot start/end so the warp covers the whole span
+    anchors = [(max(0.0, rows[0]["take_s"] - 0.0), args.song_start, "start")]
+    anchors += [(r["take_s"], r["song_s"], r["syllable"]) for r in rows[1:]] \
+        if abs(rows[0]["song_s"] - args.song_start) < 0.02 else \
+        [(r["take_s"], r["song_s"], r["syllable"]) for r in rows]
+    last_take = matched and take_words[matched[-1][0]]["end"]
+    anchors.append((round(last_take, 3), args.song_end, "end"))
+    with open(out / "anchors.csv", "w") as f:
+        f.write("# take_s,song_s,syllable (per-syllable anchors)\n")
+        for t_s, s_s, lab in anchors:
+            f.write(f"{t_s:.3f},{s_s:.3f},{lab}\n")
+    with open(out / "syllables.csv", "w") as f:
+        f.write("syllable,word,take_s,song_rel_s,song_s\n")
+        for r in rows:
+            f.write(f"{r['syllable']},{r['word']},{r['take_s']},"
+                    f"{r['song_rel_s']},{r['song_s']}\n")
+    print(f"syllables anchored: {len(rows)} (+start/end = {len(anchors)} anchors)")
+
+    warp = run([str(HERE / "syl_warp"), str(out / "anchors.csv"),
+                "--fps", str(args.fps), "--out", str(out / "framemap.csv")])
+    print(warp.stdout.strip())
+    bad = not re.search(r"BAD-SYLLABLE 0\b", warp.stdout)
+
+    # --- independent verification: mouth motion (not used in anchors)
+    roi_end = tuple(float(v) for v in args.mouth_roi_end.split(',')) if args.mouth_roi_end else None
+    series = [s for s in mouth_series(args.take, roi, out, fps=args.fps, roi_end=roi_end)
+              if s[0] <= last_take + 0.1]  # singing span only, not outro motion
+    with open(out / "mouth_series.csv", "w") as f:
+        f.write("take_s,mouth_motion,roi_mean\n")
+        for t_s, mv, mean in series:
+            f.write(f"{t_s:.3f},{mv:.3f},{mean:.1f}\n")
+    peaks = mouth_peaks(series)
+    print(f"mouth-motion peaks: {len(peaks)} in ROI {roi}")
+
+    fmap = []
+    for line in open(out / "framemap.csv"):
+        if line.startswith("#") or not line.strip():
+            continue
+        p = line.split(",")
+        try:
+            fmap.append((float(p[0]), float(p[1])))
+        except ValueError:
+            continue  # header
+    song_ts = [r[0] for r in fmap]; take_ts = [r[1] for r in fmap]
+
+    def after_time(take_t):
+        """Song time at which a take event appears after warp."""
+        return interp(take_t, take_ts, song_ts)
+
+    table = ["| # | syllable | song onset (rel) | take onset | "
+             "mouth peak err BEFORE (ms) | AFTER (ms) |",
+             "|---|---|---|---|---|---|"]
+    errs_b, errs_a = [], []
+    for i, r in enumerate(rows):
+        onset_rel = r["song_rel_s"]
+        # before: take placed at song start unwarped; mouth peak nearest
+        # the syllable's expected position = onset_rel in take time
+        cand_b = [(abs(p[0] - onset_rel), p[0]) for p in peaks
+                  if abs(p[0] - onset_rel) <= 0.35]
+        cand_a = [(abs(after_time(p[0]) - args.song_start - onset_rel),
+                   after_time(p[0]) - args.song_start) for p in peaks
+                  if abs(after_time(p[0]) - args.song_start - onset_rel) <= 0.35]
+        eb = (min(cand_b)[1] - onset_rel) * 1000 if cand_b else None
+        ea = (min(cand_a)[1] - onset_rel) * 1000 if cand_a else None
+        if eb is not None: errs_b.append(abs(eb))
+        if ea is not None: errs_a.append(abs(ea))
+        table.append(f"| {i+1} | {r['syllable']} ({r['word']}) | "
+                     f"{onset_rel:.2f} | {r['take_s']:.2f} | "
+                     f"{eb:+.0f} | {ea:+.0f} |" if eb is not None and ea is not None
+                     else f"| {i+1} | {r['syllable']} ({r['word']}) | "
+                          f"{onset_rel:.2f} | {r['take_s']:.2f} | "
+                          f"{'no peak' if eb is None else f'{eb:+.0f}'} | "
+                          f"{'no peak' if ea is None else f'{ea:+.0f}'} |")
+    def stats(e):
+        return (f"n={len(e)} median |err| {np.median(e):.0f}ms "
+                f"mean {np.mean(e):.0f}ms max {np.max(e):.0f}ms") if e else "n=0"
+    # correlation lag scan: mouth motion vs song envelope, before/after
+    mt = np.array([s_[0] for s_ in series]); mv = np.array([s_[1] for s_ in series])
+    def env_at(ts):
+        return np.array([np.sqrt((song_x[max(0, int(t_ * sr)):int((t_ + 1/24) * sr)] ** 2).mean())
+                         if 0 <= t_ < len(song_x) / sr else 0.0 for t_ in ts])
+    def lag_scan(vals, ts):
+        best = max(((float(np.corrcoef(vals, env_at(ts + lag))[0, 1]), lag)
+                    for lag in np.arange(-0.5, 0.51, 1/24)))
+        return best
+    cb = lag_scan(mv, mt)
+    mv_after = np.interp(take_ts, mt, mv)
+    ca = lag_scan(mv_after, np.array(song_ts) - args.song_start)
+    inconclusive = max(cb[0], ca[0]) < 0.3
+    summary = (f"Mouth/envelope corr BEFORE: {cb[0]:.2f} at lag {cb[1]*1000:+.0f}ms; "
+               f"AFTER: {ca[0]:.2f} at lag {ca[1]*1000:+.0f}ms\n"
+               + ("VERDICT: INCONCLUSIVE mouth verification (corr<0.3: face too "
+                  "small/dark/bearded for ROI motion). Anchors are ASR-syllable "
+                  "exact by construction; do NOT claim measured lip-sync. "
+                  "Eye/ear on render decides.\n" if inconclusive else
+                  "VERDICT: mouth signal usable; lag should move toward 0 after warp.\n")
+               + f"Mouth-peak error BEFORE warp: {stats(errs_b)}\n"
+               f"Mouth-peak error AFTER warp:  {stats(errs_a)}\n"
+               f"Note: nearest-peak within ±350ms; ROI frame-diff is mouth "
+               f"motion, not openness; head/camera motion leaks in. "
+               f"Anchors came from ASR syllable onsets, mouth peaks did "
+               f"not, so this check is independent but coarse.")
+    print(summary)
+    (out / "error_table.md").write_text(
+        "# Per-syllable error table\n\n" + "\n".join(table) +
+        "\n\n" + summary + "\n")
+
+    # contact sheet of the take for ROI eyeball
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(args.take), "-vf",
+         "fps=2,scale=320:180,tile=5x4", "-frames:v", "1",
+         str(out / "contact.jpg")])
+
+    if args.render:
+        r = run([sys.executable, str(HERE / "render_retime.py"),
+                 "--framemap", str(out / "framemap.csv"),
+                 "--take", str(args.take), "--master", str(args.master),
+                 "--out", str(args.render)])
+        print(r.stdout.strip())
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(args.render), "-vf",
+             "fps=2,scale=320:180,tile=4x4", "-frames:v", "1",
+             str(args.render) + ".contact.jpg"])
+
+    if bad or align_frac < 0.8:
+        print("REFUSE: BAD-SYLLABLE present or alignment <80% — "
+              "fix before delivering", file=sys.stderr)
+        return 4
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
