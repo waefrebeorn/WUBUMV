@@ -99,13 +99,17 @@ static double median(double *v, int n) {
 }
 
 int main(int argc, char **argv) {
+    if (argc >= 2 && !strcmp(argv[1], "--help")) { printf("take_sync TAKE.wav SONG.wav [--song-start SECONDS]\n"); return 0; }
     if (argc < 3) {
         fprintf(stderr, "usage: take_sync TAKE.wav SONG.wav [--song-start SECONDS]\n");
         return 2;
     }
     double song_start_s = 0.0;
-    for (int i = 3; i + 1 < argc; i++)
-        if (strcmp(argv[i], "--song-start") == 0) song_start_s = atof(argv[i + 1]);
+    for (int i = 3; i < argc; i++) {
+        if (strcmp(argv[i], "--song-start") == 0 && i + 1 < argc) song_start_s = atof(argv[++i]);
+        else { fprintf(stderr, "unknown option: %s\n", argv[i]); return 2; }
+    }
+    if (!(song_start_s >= 0)) { fprintf(stderr, "invalid --song-start\n"); return 2; }
 
     Audio take, song;
     if (load_wav(argv[1], &take) != 0) { fprintf(stderr, "cannot read take WAV (16-bit PCM expected): %s\n", argv[1]); return 2; }

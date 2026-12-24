@@ -15,3 +15,4 @@
 13. DTW diagonal preference kills plateau drift
 14. DTW --spacing anchor density option
 15. series input: finite, sorted, deduped
+16. take_sync --help, unknown-option and range checks
