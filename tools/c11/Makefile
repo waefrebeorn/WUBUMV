@@ -26,6 +26,6 @@ sanitize:
 	@echo SANITIZE-OK
 bench: syl_warp
 	python3 -c "print('\\n'.join(f'{i*0.1:.2f},{i*0.1:.2f},s{i}' for i in range(2000)))" > /tmp/big.csv
-	time ./syl_warp /tmp/big.csv --out /tmp/bigmap.csv > /tmp/big.out
+	@start=$$(date +%s%N); ./syl_warp /tmp/big.csv --out /tmp/bigmap.csv > /tmp/big.out; end=$$(date +%s%N); echo bench $$(( (end-start)/1000000 )) ms
 	tail -2 /tmp/big.out
 .PHONY: all test clean sanitize bench

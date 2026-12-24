@@ -25,3 +25,4 @@
 23. ASAN/UBSAN sanitize target + leak fixes, clean run
 24. bench target: 2000-anchor warp timing
 25. docs: SAUCE/20 tool upgrades + pass log complete
+26. bench target fixed (portable timing, no time binary).
