@@ -26,3 +26,13 @@
 24. bench target: 2000-anchor warp timing
 25. docs: SAUCE/20 tool upgrades + pass log complete
 26. bench target fixed (portable timing, no time binary).
+
+## Testbed sweep passes (2026-12-24, all old MVs)
+- Exact resampling to 8 kHz (44.1 kHz integer decimation skewed lags ~10%)
+- --find-start envelope scan + second-peak ambiguity + low-confidence flag
+- --anchors-out for syl_warp, full-span endpoints at median lag
+- Pure JSON in --json mode (was window lines + JSON), confidence field
+- Global whole-take envelope lag restricts window search +/-250 ms (beat alias)
+- RANSAC line continuity (100 ms inliers, slope cap 80 ms/s) replaces 350 ms cluster
+- Robust Theil-Sen drift; WAV guards; test_take_sync.py known-answer tests
+- testbed.py: all projects, stream-extract audio (masters fill /tmp), retime gate

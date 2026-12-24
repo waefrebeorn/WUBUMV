@@ -27,7 +27,9 @@ window; a healthy take reads 0 or about +21 ms).
 
 ```sh
 cc -O2 -std=c11 -Wall -o take_sync take_sync.c -lm
-./take_sync TAKE.wav SONG.wav --song-start 12.5
+./take_sync TAKE.wav SONG.wav --song-start 12.5 --envelope --anchors-out anchors.csv
+./take_sync TAKE.wav SONG.wav --find-start --json   # locate take in song
+python3 testbed.py --jobs 3   # sweep every old MV project (HF testbed)
 ```
 
 Verified against synthetic fixtures with known answers, the way

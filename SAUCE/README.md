@@ -18,7 +18,8 @@ what happens, in words a person would actually use.
 **Fixing a bad take or a face that drifted:**
 [12 Decision Trees](12_DECISION_TREES.md) → [11 Before/After](11_BEFORE_AFTER.md)
 → [04 Autopsies](04_AUTOPSIES.md) → [03 QC](03_QC.md) →
-[19 Contradiction Sweep](19_CONTRADICTION_SWEEP.md) (when rules conflict)
+[19 Contradiction Sweep](19_CONTRADICTION_SWEEP.md) (when rules conflict) →
+[20 Lipsync Warp](20_LIPSYNC_WARP.md) → [21 Testbed Results](21_TESTBED_RESULTS.md) (every old MV measured)
 
 **Writing a show / episode / story:**
 [05 Synthesis Index](05_SYNTHESIS_INDEX.md) → [06 Casting Law](06_CASTING_LAW.md)
