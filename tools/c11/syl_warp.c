@@ -145,8 +145,10 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
     double *B = resample(tb, vb, nb, dur_b, mb);
     int band = (int)(band_s * 100);
     /* cost rows over song (mb) x take (ma), banded on scaled diagonal */
+    if ((double)mb * ma > 4e8) { fprintf(stderr, "dtw series too long for memory (%.0f cells); split the take\n", (double)mb*ma); return 2; }
     float *cost = malloc(sizeof(float) * (size_t)mb * ma);
     signed char *step = malloc((size_t)mb * ma);
+    if (!cost || !step) { fprintf(stderr, "dtw out of memory\n"); return 2; }
     for (long i = 0; i < (long)mb * ma; i++) cost[i] = 1e30f;
     for (int i = 0; i < mb; i++) {
         int jc = (int)((double)i * (ma - 1) / (mb - 1));
