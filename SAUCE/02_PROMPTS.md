@@ -177,7 +177,7 @@ sentence, add the sentence or cut the person from the frame.
 
 **Closed-mouth forms are a closed set.** Write silent mouths only as:
 "mouth remains closed", "mouth remains closed and still", "mouths
-stay closed", "remains silent", "stays vocally silent". "With mouth
+stay closed", "closed-mouth", "remains silent", "stays vocally silent". "With mouth
 closed" is not a recognized form — do not use it. After every sung
 line write the closure: "His lips close the moment the line ends."
 Lines end with ordinary punctuation, no ellipses.

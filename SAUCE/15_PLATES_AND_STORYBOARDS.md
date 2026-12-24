@@ -226,7 +226,7 @@ state, line quoted again, ban list). The slot rules:
   ending: "His lips close the moment the line ends." For
   non-singers use only the closed set (02 §4, the one list):
   "mouth remains closed", "mouth remains closed and still", "mouths
-  stay closed", "remains silent", "stays vocally silent" — "with
+  stay closed", "closed-mouth", "remains silent", "stays vocally silent" — "with
   mouth closed" is not a recognized form. A guest
   sharing frame gets the closed-mouth sentence twice. One singer
   per prompt. Call-and-response is two takes (11, pair 8).

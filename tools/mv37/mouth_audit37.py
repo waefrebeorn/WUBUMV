@@ -6,9 +6,9 @@ vision verdict can check: mouth OPEN at/just-before word onsets, CLOSED only at 
 no jaw anticipating audio by >2 frames (research rule), no frozen-open holds.
 Vision verdict stays human (vision_analyze) — this tool only assembles evidence.
 """
-import json, pathlib, subprocess, sys
-P = pathlib.Path(r"$WUBU_HOME/wubu/loremotion/projects/MV-37_intake_20261213")
-FF = r"$WUBU_HOME/wubu/tools/bin/ffmpeg.exe"
+import json, os, pathlib, subprocess, sys
+P = pathlib.Path(os.path.expandvars(r"$WUBU_HOME/wubu/loremotion/projects/MV-37_intake_20261213"))
+FF = os.path.expandvars(r"$WUBU_HOME/wubu/tools/bin/ffmpeg.exe")
 OUT = P/"work/qc_g1/mouth"; OUT.mkdir(parents=True, exist_ok=True)
 TIMES = [0.3,1.2,2.1,3.0,3.9,4.8]
 def main():

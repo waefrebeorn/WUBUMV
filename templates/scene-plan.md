@@ -74,8 +74,8 @@ Rules for every row:
   TWICE in the prompt (name-hook line: the name once in total,
   SAUCE/15 §6), add the articulation clause, name who keeps their
   mouth closed (closed set only: "mouth remains closed", "mouth
-  remains closed and still", "mouths stay closed", "remains silent",
-  "stays vocally silent" — SAUCE/02 §4), and write the closure: "His
+  remains closed and still", "mouths stay closed", "closed-mouth",
+  "remains silent", "stays vocally silent" — SAUCE/02 §4), and write the closure: "His
   lips close the moment the line ends." Budget: words ≤ 2.5 ×
   vocal-window seconds (not take duration). Business
   before the first word or after the last, never on the vocal window.
@@ -169,7 +169,7 @@ A prompt with no quoted line gives the model nothing to perform.
       search order project-root SONG_WORDS.json, then
       work/analysis/SONG_WORDS.json, then stop and make them by
       forced alignment (segment ASR alone hallucinates/drops words,
-      SAUCE/26/27/28);
+      SAUCE/26/27/28/29);
       word list eyeballed for mishears, zero-duration and overlapping
       words; label corrections disclosed, timings untouched
 - [ ] No BAD-SYLLABLE (outside 25–300%) / BAD-GAP (outside 25–200%);
@@ -178,7 +178,7 @@ A prompt with no quoted line gives the model nothing to perform.
       selection picks the better rendition (SAUCE/25 wave 2); check
       the discarded prefix/suffix it prints is really discardable
 - [ ] Gaps time-morphed only — no jump cut, fade, ghost, or freeze
-      hiding dead time (SAUCE/25/26/27/28); .REFUSED.mp4 never delivered
+      hiding dead time (SAUCE/25/26/27/28/29); .REFUSED.mp4 never delivered
 - [ ] Singing gate includes scene 1 when marked SINGING/lips/SINGER
       (SAUCE/24); intro/cover slots excluded by kind, not by number
 - [ ] Sync verdict per scene written down; INCONCLUSIVE named as

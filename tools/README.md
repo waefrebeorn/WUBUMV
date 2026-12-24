@@ -17,8 +17,8 @@ answers before it is trusted.
 - `c11/syllable_sync.py` + `c11/syl_warp.c` + `c11/render_retime.py`
   — per-syllable lip-sync: one anchor per syllable, gaps
   time-morphed only (no jump cuts, fades, or freezes), refused
-  takes rendered as `.REFUSED.mp4`. Method: `SAUCE/25`, run log
-  `SAUCE/26`.
+  takes rendered as `.REFUSED.mp4`. Method: `SAUCE/25`, run logs
+  `SAUCE/26`/`27`/`28`/`29`.
 - `c11/singing_gate.py` — proves a slot is really singing (vocal
   fraction, mouth motion, contact sheet) before delivery.
   Method: `SAUCE/24`.
@@ -44,8 +44,16 @@ answers before it is trusted.
 
 ## Production support
 
+- `mv37/` — MV-37 assembly/gate/ASR helpers plus a fire wrapper.
+  OPERATOR-ONLY: the fire wrapper spends generation and reads
+  browser-profile credentials — never run it yourself, on any
+  assignment that does not name it. Paths are `$WUBU_HOME`-relative
+  workstation paths. See `mv37/README.md`.
 - `selfimprove/` — the Reflexion tooling: take gating, fire
-  wrappers, the improvement library builder.
+  wrappers, the improvement library builder. Pinned to the
+  workstation's MV-36 folder (hardcoded Windows paths) — it does
+  not run on this shard; adapt the constants before any reuse,
+  and treat its fire wrapper as operator-only like `mv37/`.
 - `visual-forms/` — code-rendered visual forms: kinetic type
   (`kinetic_ass.py`), countdown and visualizer proof renders.
 - `hyperframes-proof/` — the HyperFrames bumper proof.

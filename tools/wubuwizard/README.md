@@ -18,7 +18,8 @@ fallback segmenter, not the faster one. (c11_sep is the fast path.)
 `UVR-MDX-NET-Voc_FT.onnx` (66 MB) is a third-party model file — fetch
 it from the UVR / audio-separator model hub (`UVR-MDX-NET-Voc_FT.onnx`)
 and point the runner at it. A copy also lives in the original workspace
-under `tools/audio-separator-models/`.
+under `tools/audio-separator-models/` in that original workspace —
+that path does not exist in this repo; do not go looking for it here.
 
 ## Traps (banked)
 

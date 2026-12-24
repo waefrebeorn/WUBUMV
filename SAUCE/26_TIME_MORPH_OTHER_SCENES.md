@@ -54,6 +54,10 @@ ROI frame-diff is not).
    2 frames of 0, else explicit does-not-confirm verdict.
 
 ## Open gaps (next hill-climb)
+[Wave-4 audit pointer: sub-span selection and borrow-next landed in
+27/28, neighbour-stretch in 29 — the borrow and 10s-take gaps below
+are partly closed there. Easing-peak policy, hold<=0.5s, ASR
+hallucination, and mouth verification remain open as written.]
 - Borrow only from previous syllable: long take pause after a
   short syllable (S12) or held first syllable (MV-15 s08) has no
   in-band morph. Spread-borrow / lead-in borrow unbuilt.

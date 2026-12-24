@@ -2,8 +2,8 @@
 
 Recounted 2026-12-24 by `git ls-files` (tracked files only;
 untracked working files are not counted); purposes from the wing
-indexes. Totals: **12,341 tracked files**, text and code only:
-projects 9,522 · research 2,489 · tools 219 · SAUCE 28 · studio 24 ·
+indexes. Totals: **12,343 tracked files**, text and code only:
+projects 9,522 · research 2,489 · tools 219 · SAUCE 30 · studio 24 ·
 skills 18 · root files 15 · SLOPVAULT 12 · docs 8 · templates 4 ·
 .github 2. The map is `MIND_PALACE.md`; this is the inventory that
 stands behind it. Recount the same way before trusting these numbers
@@ -15,7 +15,7 @@ after new work lands.
 | --- | --- |
 | `README.md` | The front door |
 | `START_HERE.md` | Point-your-agent walkthrough: paste, job steps, templates |
-| `SAUCE/` | 27 numbered files + README (28 tracked): doctrine, prompts, QC, storyboards from lyrics (15), singing gate (24), per-syllable sync (25), time-morph other scenes (26), time-morph batch 2 (27). Start at `SAUCE/README.md` |
+| `SAUCE/` | 29 numbered files + README (30 tracked): doctrine, prompts, QC, storyboards from lyrics (15), singing gate (24), per-syllable sync (25), time-morph run logs (26/27/28/29). Start at `SAUCE/README.md` |
 | `OPERATOR_DECISIONS.md` | Open decisions only the operator can make |
 | `templates/` | Spirit brief, production bible, identity canon, scene plan |
 | `HISTORY.md` | Eras: production, research, the bootleg — what the old work is |
@@ -114,7 +114,8 @@ The C11 audio core (`c11_tsm`, `c11_superflux`, `c11_mir`,
 `c11_casa`, `c11_flow`, `c11_sep`, `c11_voice`, `c11_vibrato`),
 the cannon tools (`lint_cast.py`, `c11/` — including
 `syllable_sync.py`, `singing_gate.py`, `syl_warp.c`,
-`render_retime.py` and their tests, SAUCE/24/25/26/27), lyrics,
+`render_retime.py` and their tests, SAUCE/24/25/26/27/28/29), lyrics,
+mv37 (operator-only fire/assembly tools — never fire yourself),
 tempo-energy, mdx_stemact, wubuwizard, selfimprove, visual-forms,
 hyperframes-proof. Index: `tools/README.md`.
 
@@ -125,12 +126,12 @@ slopcannon, video-api-mastery, visual-mv-forms
 (`skills/README.md`); architecture, getting-started, operations,
 failures-and-fixes, mv36-state (`docs/README.md`).
 
-## The rest — SAUCE 28 · root 15 · SLOPVAULT 12 · templates 4 · .github 2
+## The rest — SAUCE 30 · root 15 · SLOPVAULT 12 · templates 4 · .github 2
 
-SAUCE is counted in the root table above (27 numbered + README).
+SAUCE is counted in the root table above (29 numbered + README).
 Root files: the 14 documents in that table plus `.gitignore`.
 SLOPVAULT: the 114-character census and crossover protocol.
 Templates: spirit brief, production bible, identity canon, scene
 plan — all pointing at SAUCE/15 (lyrics/storyboards) and
-SAUCE/24/25/26/27 (singing gate, per-syllable time-morph sync).
+SAUCE/24/25/26/27/28/29 (singing gate, per-syllable time-morph sync).
 .github: 2 workflow/config files.

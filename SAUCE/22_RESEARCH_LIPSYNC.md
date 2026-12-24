@@ -48,6 +48,8 @@ robust line fit instead of trusting every window. The gaps are specific:
 7. Render policy for the warp is unspecified. Frame sampling, blending
    and optical flow fail in different speed ranges [17][18]; a 25%
    syllable and a 300% syllable need different rendering, not one setpts.
+   [Resolved against blending/flow by SAUCE/25 §4b: real frames only;
+   see §6 banner.]
 
 ## 1. DTW alignment (syl_warp --dtw)
 
@@ -286,8 +288,15 @@ atempo=0.5,atempo=0.5 with double WSOLA artifacts.
 
 ## 6. Video retiming / rendering the warp
 
-**[OPEN]** — the per-speed render policy table below is not yet written
-into SAUCE/20.
+**[SUPERSEDED 2026-12-24 by SAUCE/25 §4b — read this first.]** The
+blend/mci policy proposed below is BANNED, not open: frame blending
+averages neighbouring frames (ghost double images — Keenable check
+2026-12-24, mediacoding.dev minterpolate guide) and optical flow
+invents mouth shapes; the operator's verdict was time-morphing only,
+never fade/blend/ghost/freeze. Rendering is real take frames only
+(render_retime.py never blends). The table below stays as the record
+of what was considered and why it fails on mouths; do not implement
+the 50-80% / 25-50% rows.
 
 Speed here is playback speed (take-seconds per song-second): 300% drops
 2 of 3 frames, 25% holds each frame 4× at 24 fps.

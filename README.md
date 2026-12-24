@@ -38,7 +38,7 @@ repeat it. Inside step 2, follow the SAUCE path for your task.
 18 Model Routing · 19 Contradiction Sweep · 20 Lipsync Warp ·
 21 Testbed Results · 22 Research Lipsync · 23 Research Wave 2 ·
 24 Singing Gate · 25 Syllable Sync · 26 Time-Morph Other Scenes ·
-27 Time-Morph Batch 2 · 28 Time-Morph Wave 2.
+27 Time-Morph Batch 2 · 28 Time-Morph Wave 2 · 29 Time-Morph Wave 3.
 Which files to read for which job: [SAUCE/README.md](SAUCE/README.md).
 
 ## Projects
@@ -96,7 +96,8 @@ Slopcannon project. Never fire it yourself.
    gaps are time-morphed, never jump-cut or faded
    ([SAUCE/26](SAUCE/26_TIME_MORPH_OTHER_SCENES.md),
    [27](SAUCE/27_TIME_MORPH_BATCH2.md),
-   [28](SAUCE/28_TIME_MORPH_WAVE2.md)). Run the singing
+   [28](SAUCE/28_TIME_MORPH_WAVE2.md),
+   [29](SAUCE/29_TIME_MORPH_WAVE3.md)). Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.
    Push, verify on the remote, report.

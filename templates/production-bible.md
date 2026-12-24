@@ -52,7 +52,8 @@ call-and-response is two takes. For every scene, name who sings and who
 keeps their mouth closed.>
 
 Mouth states are a closed set of forms — use only these:
-"mouth remains closed", "mouths stay closed", "closed-mouth",
+"mouth remains closed", "mouth remains closed and still",
+"mouths stay closed", "closed-mouth",
 "remains silent", "stays vocally silent". ("With mouth closed" does not
 bind.) After every sung line: "His lips close the moment the line ends."
 Off-screen line: "From X to Y an off-screen voice speaks; [NAME]'s mouth

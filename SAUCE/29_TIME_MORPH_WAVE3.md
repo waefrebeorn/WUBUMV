@@ -6,7 +6,8 @@ Pipeline tools/c11/syllable_sync.py, time-morph only, singing gate
 first, canonical SONG_WORDS always. Videos + segment/error tables +
 contacts in ~/workspace/your_files/ (media never committed). Driver
 + full results: ~/workspace/.scratch-wave3/ (driver.py, results.json).
-NOT pushed (parent integrates).
+Committed locally in the wave-3 commit; remote push is the
+parent's call (wave-4 audit note).
 
 ## Counts
 - Retry SAUCE/27 pipeline refusals, same inputs: 15 run,

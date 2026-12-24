@@ -68,9 +68,9 @@ Likeness comes from the reference images, never from describing the
 person in text. Singing and action are separate takes; cutting between
 them fixes weak parts of each. Something happens every 3 seconds.
 Singing sync is per syllable (25); dead time is time-morphed, never
-jump-cut, faded, ghosted, or frozen (25/26/27/28), and no take is called
+jump-cut, faded, ghosted, or frozen (25/26/27/28/29), and no take is called
 lip-synced on an envelope number alone (24/25). Refused renders
-(.REFUSED.mp4) are inspection only, never deliverable (26/27/28). Finish the whole
+(.REFUSED.mp4) are inspection only, never deliverable (26/27/28/29). Finish the whole
 thing, push it, check it landed on the remote, and report plainly. Work that only exists on this machine might as well
 not exist. Exception: a swarm/coordinator assignment that says do
 not push — leave the working tree for the coordinator; that beats
@@ -80,7 +80,7 @@ the push rule for that assignment only.
 Newest wins: the newest dated rule wins; inside SAUCE the
 higher-numbered file wins over a lower one, and SAUCE rules win over
 older playbooks and onboarding docs where they conflict. A dated run
-log (26/27/28) records what happened then; a later file's method
+log (26/27/28/29) records what happened then; a later file's method
 supersedes its method claims, not its measurements. Real-person likeness: image only, never described in
 text. Invented character: canon text plus references. Show the lyric
 exactly for likeness/coal-mine songs; suggest without illustrating for

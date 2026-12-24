@@ -11,8 +11,8 @@ profile-to-camera). Mouth verification INCONCLUSIVE/lag-not-near-0
 class as wave 1 — per-syllable ASR anchors exact by construction,
 measured lip-sync NOT claimed; eye/ear decides. Videos + segment/
 error tables + contacts in ~/workspace/your_files/ (media never
-committed). NOT pushed (parent integrates; sibling agents editing
-same tree concurrently).
+committed). Committed locally in the wave-2 commit; remote push is
+the parent's call (wave-4 audit note).
 
 ## Delivered (exit 0, BAD 0/0)
 - MV-22 S09 51.76-57.32, MV-33 S10 61.70-67.90, MV-9 S02 14.18-20.90

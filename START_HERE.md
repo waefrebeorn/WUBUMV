@@ -105,7 +105,7 @@ Give your agent this, with the song attached:
    words by forced alignment before syncing (segment ASR only
    screens). Cut on downbeats. Keep the lead's face under half the
    runtime (the star drives every scene; the face need not be in
-   every scene — SAUCE/06). (SAUCE/20, 24, 25, 26, 27, 28;
+   every scene — SAUCE/06). (SAUCE/20, 24, 25, 26, 27, 28, 29;
    prompt-craft §5.)
 10. **Type in code.** Lyrics, counters, and titles are rendered in code
     from the alignment. Never generate text in an image.
@@ -122,7 +122,7 @@ Give your agent this, with the song attached:
 - The full method: `THE_WUBU_MV_PLAYBOOK.md`
   (§4 scene plan and §12 visual forms are how you avoid bland)
 - Singing: `THE_SINGING_TAKE_GUIDE.md`, then `SAUCE/24` (singing gate),
-  `SAUCE/25` (per-syllable sync + time-morph), `SAUCE/26`/`27`/`28`
+  `SAUCE/25` (per-syllable sync + time-morph), `SAUCE/26`/`27`/`28`/`29`
   (run logs; newest method wins)
 - Characters: `SLOPVAULT/` · Stories: `WUBU3D_BRAINROT_SLATE.md`
 - Evidence: `research/AGGREGATE_LEARNING_SYNTHESIS.md`

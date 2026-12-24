@@ -10,7 +10,11 @@ into this repo can run, not a one-off model effort.
 ## The tool: tools/c11/syllable_sync.py
 
 ```
-python3 -m venv venv && venv/bin/pip install faster-whisper pillow
+python3 -m venv venv && venv/bin/pip install faster-whisper==1.2.1 av==18.1.0 pillow
+# av pinned <19: PyAV 19 removed av.open(metadata_errors=...), which
+# faster-whisper 1.2.1 still passes — a fresh unpinned install fails
+# at first decode (tools/lyrics/README.md; Keenable check 2026-12-24,
+# github.com/SYSTRAN/faster-whisper/issues/1738).
 venv/bin/python tools/c11/syllable_sync.py \
   --take take.mp4 --master master.mp4 \
   --song-start 82.54 --song-end 88.72 \

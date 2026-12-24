@@ -1,7 +1,7 @@
-import json, pathlib, subprocess, statistics
+import json, os, pathlib, subprocess, statistics
 from collections import Counter
 P=pathlib.Path(".")
-r=subprocess.run([r"$WUBU_HOME/wubu/tools/bin/ffprobe.exe","-v","error","-show_entries","format=duration","-of","json","track.mp3"],capture_output=True,text=True)
+r=subprocess.run([os.path.expandvars(r"$WUBU_HOME/wubu/tools/bin/ffprobe.exe"),"-v","error","-show_entries","format=duration","-of","json","track.mp3"],capture_output=True,text=True)
 dur=float(json.loads(r.stdout)["format"]["duration"])
 tl=json.loads((P/"LYRIC_TIMELINE.json").read_text())
 durs=[L["end"]-L["start"] for L in tl]

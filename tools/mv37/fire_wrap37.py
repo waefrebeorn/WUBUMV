@@ -1,8 +1,8 @@
-import json, pathlib, subprocess, sys, time
-P=pathlib.Path(r"$WUBU_HOME/wubu/loremotion/projects/MV-37_intake_20261213")
-PYEXE=r"$WUBU_HOME/AppData/Local/hermes/tools/python-3.14.9+20261021-win32-x64/python.exe"
-POSTER=r"$WUBU_HOME/wubu/repos/wubutv-network/musicvideo/c11/poster.py"
-MVFIRE=r"$WUBU_HOME/wubu/repos/wubutv-network/musicvideo/c11/bin/mvfire.exe"
+import json, os, pathlib, subprocess, sys, time
+P=pathlib.Path(os.path.expandvars(r"$WUBU_HOME/wubu/loremotion/projects/MV-37_intake_20261213"))
+PYEXE=os.path.expandvars(r"$WUBU_HOME/AppData/Local/hermes/tools/python-3.14.9+20261021-win32-x64/python.exe")
+POSTER=os.path.expandvars(r"$WUBU_HOME/wubu/repos/wubutv-network/musicvideo/c11/poster.py")
+MVFIRE=os.path.expandvars(r"$WUBU_HOME/wubu/repos/wubutv-network/musicvideo/c11/bin/mvfire.exe")
 TAKES=P/"takes"; WORK=P/"work"; CREDS=str(WORK/"creds37.json")
 TAKES.mkdir(exist_ok=True); WORK.mkdir(exist_ok=True)
 def refresh():
