@@ -124,7 +124,8 @@ static void report(const char *check, int scene, const char *msg) {
 }
 
 int main(int argc, char **argv) {
-    if (argc < 2) {
+    if (argc >= 2 && !strcmp(argv[1], "--help")) { printf("lint_cast PLAN.md  (exit 0 clean, 1 findings, 2 usage/IO)\n"); return 0; }
+    if (argc != 2) {
         fprintf(stderr, "usage: lint_cast PLAN.md\n");
         return 2;
     }
