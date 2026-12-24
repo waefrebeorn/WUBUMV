@@ -189,6 +189,8 @@ int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0;
     const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0;
     for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--help")) { printf("syl_warp anchors.csv [--fps N] [--min F] [--max F] [--out map.csv]\n       syl_warp --dtw take_open.csv song_env.csv [--band S] [--out anchors.csv]\n"); return 0; }
+        else if (!strcmp(argv[i], "--version")) { printf("syl_warp 1.1\n"); return 0; }
         if (!strcmp(argv[i], "--fps") && i+1 < argc) fps = atof(argv[++i]);
         else if (!strcmp(argv[i], "--min") && i+1 < argc) vmin = atof(argv[++i]);
         else if (!strcmp(argv[i], "--max") && i+1 < argc) vmax = atof(argv[++i]);
