@@ -20,8 +20,11 @@ venv/bin/python tools/c11/syllable_sync.py \
 ```
 
 Steps, in order:
-1. Word timings BOTH sides: song segment (master audio ASR, or the
-   project's SONG_WORDS.json) and the take's own sung audio (ASR).
+1. Word timings BOTH sides: canonical song words (search order:
+   project-root SONG_WORDS.json, then work/analysis/SONG_WORDS.json,
+   then stop and make them by forced alignment — segment ASR alone
+   only screens, it hallucinates/drops words) and the take's own
+   sung audio (ASR).
    Whisper word times are approximate; never present them as exact.
 2. Words aligned take<->song by sequence DP. Mismatches printed,
    never silently paired. Alignment <80% = refuse (exit 4).
@@ -75,8 +78,13 @@ framemap.csv, mouth_series.csv, error_table.md, contact.jpg (+render).
 - Warp speeds 25.2-284%, 0 BAD-SYLLABLE, 3 easing warns (of, he, fight).
   Take sang slower with a pause before second "He" (take 3.58-4.08);
   that syllable compresses to 27% — real, disclosed, inside band.
-- Gap rerun (2026-12-24, MV-24_S11_gap-sync.mp4): that 0.50s take
-  pause is now classified gap (song gap 0) and trimmed by cut --
+- **HISTORY — superseded trim/fade attempts below (this bullet, the
+  morph-rerun bullet under Rules, and the fade numbers): record of
+  what the user rejected, NOT method. Current law is §4b above and
+  the time-morph rerun: time-morph only, never trim-by-cut, fade,
+  blend, ghost, or freeze.**
+  Gap rerun (2026-12-24, MV-24_S11_gap-sync.mp4): that 0.50s take
+  pause was then classified gap (song gap 0) and trimmed by cut --
   dead footage skipped, not smeared. Segment table: light 72%,
   light-end cut 0.500s skipped, he 27.3% (song holds "He" 0.88s vs
   take 0.24s -- a held syllable, not a gap), BAD-GAP 0, contact
@@ -103,8 +111,9 @@ framemap.csv, mouth_series.csv, error_table.md, contact.jpg (+render).
   evaluation standard, envelope-only is not evidence.
 - Tests: tools/c11/test_syllable_sync.py (in `make test`).
 
-- Morph rerun (2026-12-24, MV-24_S11_gap-morph.mp4) -- SUPERSEDED
-  by time-morph below, fade rejected: user verdict on
+- **HISTORY (superseded, do not use):** Morph rerun (2026-12-24,
+  MV-24_S11_gap-morph.mp4) -- SUPERSEDED by time-morph below, fade
+  rejected: user verdict on
   gap-sync was "it had a jump cut noooo" -- correct, trim was a hard
   cut. Fix in render_retime.py for everybody: framemap discontinuities
   (take_s jump >2.5x local quartile delta) render as an 8-frame morph
@@ -129,7 +138,11 @@ framemap.csv, mouth_series.csv, error_table.md, contact.jpg (+render).
   Contact sheet viewed, singing throughout. Mouth verification
   still INCONCLUSIVE on this scene; eye/ear decides.
 
-## Wave 2 code (2026-12-24, not yet pushed at time of writing)
+## Wave 2 code (2026-12-24, built and tested; in tree)
+Status, consistent everywhere: sub-span selection is BUILT (this
+section). Older "sub-span selection unbuilt" lines in 26/27 and
+older guide/template text describe those runs at that time and are
+superseded as method by this section (newest wins).
 
 Four upgrades, all tested (`make test` + `make sanitize` in tools/c11):
 

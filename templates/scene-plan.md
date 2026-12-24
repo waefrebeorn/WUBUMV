@@ -1,10 +1,25 @@
-> Read first: SAUCE/02, 11, 15, 17, 18, 24, 25, 26, 27. Real person? Likeness comes from
+> Read first: SAUCE/02, 11, 15, 17, 18, 24, 25, 26, 27, 28 (newest wins). Real person? Likeness comes from
 > reference images only — never describe them, never name them in a prompt.
 > Invented character? Canon text is allowed and must be marked as such.
 > Action follows the lyrics. Something happens every ~3 seconds. Singing
 > takes and action takes are made separately and cut together.
 
 # Scene plan — <song title>
+
+## Header block (fill every line; UNKNOWN is an answer, blank is not)
+- Song: <title / file / duration measured from audio / BPM measured /
+  first downbeat> — no audio yet? Write PROVISIONAL on every span
+  (paper lane, START_HERE) and invent no timings.
+- Lane: <hosted / local likeness / Slopcannon-prep / paper-only>
+- Star: <who; real person (sheets only) or invented (canon text);
+  sheet paths + maker credit> · Guests (max 2/scene): <who + credit>
+- Lyric source: <sheet / forced alignment / ASR-screened only> ·
+  SONG_WORDS: <project-root first, else work/analysis/, else NONE —
+  make canonical words before syncing>
+- Aspect/delivery: <16:9 master / other> · Held/ban check (SAUCE/07):
+  <checked, result>
+- Face budget: star drives every scene; lead face on screen ≤ half
+  the runtime (count it in the table notes, do not eyeball it).
 
 First, the song grid: <BPM measured from the audio, first downbeat,
 sections with timestamps, energy per section, visual family per section,
@@ -13,7 +28,17 @@ by default (longer only where SAUCE/18 routing allows), never cut through
 a word. Fast cuts are shots inside a scene, not
 new scenes. Takes inside a scene stay short: 8s or less on the likeness
 lane; on the hosted lane fire only 5-second or 10-second durations,
-stated in text ("exactly 5 seconds"). Cuts on bar lines, gag hits on
+stated in text ("exactly 5 seconds").
+
+**Duration trap — three different numbers, never conflate them:**
+(1) scene span = song seconds the slot covers; (2) take duration =
+what you fire (hosted: exactly 5 or 10s; likeness lane: ≤8s);
+(3) vocal window = seconds the line is actually sung inside the take.
+A 6.2s span does not mean fire 6.2s, and a 10s take does not get
+10s of screen time or 25 words. Plan the cover for span-minus-take
+(cutaway/reaction/varied cut) in the row; never stretch the song,
+never cram the line to fill the take. Word budget counts the vocal
+window only: words ≤ 2.5 × vocal-window seconds. Cuts on bar lines, gag hits on
 downbeats. Count scenes, cuts, and events before generating: an event
 every ~3s, 1.5–2.5 events per scene (lyric action, gag reaction,
 closing beat to camera). First 3 seconds packed: hook + gag + likeness.
@@ -27,17 +52,32 @@ dirty double meanings stay in the words, not the picture. A repeated
 line gets the same action, bigger each time. A line with nothing to show
 gets a reaction, not an invented event.
 
-| # | Span | Lyric | Job | Event (5 words) | Type | Opening / Middle / Ending | Camera | References (right three) |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 0:00–0:0X | | hook | | SINGING or ACTION or CUTAWAY + form | | shot size, focal length, height/side, move + reason, gaze target | identity sheets + one composition + max 2 guests, one job each |
+Lyric type (one per row): LITERAL (show it that second) ·
+DOUBLE (literal picture, dirty meaning stays in words) · NAME-HOOK
+(name once in total) · REPEAT (same action, bigger) · SUGGEST
+(montage/graphics, no literal illustration) · INSTRUMENTAL (action/
+cutaway, mouth rests) · NO-LYRIC (reaction, no invented event).
+
+| # | Span (song s) | Take dur / vocal window | Lyric | Lyric type | Job | Event (5 words) | Events | Type | Opening / Middle / Ending | Camera | Mouths (every person) | Binds (right three) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0:00–0:0X | 5s / 0.0–3.2s | | LITERAL | hook | | 2 | SINGING or ACTION or CUTAWAY + form | | shot size, focal length, height/side, move + reason, gaze target | star sings; guest mouth remains closed | identity sheets + one composition + max 2 guests, one job each |
+
+Guest bind rows: under the table, one line per guest per scene —
+`S01 guest1: [ImageN] only for guest face; job: reacts; mouth:
+mouth remains closed` (closed set only, SAUCE/02 §4). A guest named
+in a row with no bind row is not ready to fire; an unbound guest
+becomes a second copy of the star.
 
 Rules for every row:
 - Singing scene: give the exact timing cue —
   `At 00:02.180, LEAD (S1) sings, [English]Exact lyric.` — quote the line
   TWICE in the prompt (name-hook line: the name once in total,
   SAUCE/15 §6), add the articulation clause, name who keeps their
-  mouth closed ("mouth remains closed"), and write the closure: "His
-  lips close the moment the line ends." Budget 2.5 words/sec. Business
+  mouth closed (closed set only: "mouth remains closed", "mouth
+  remains closed and still", "mouths stay closed", "remains silent",
+  "stays vocally silent" — SAUCE/02 §4), and write the closure: "His
+  lips close the moment the line ends." Budget: words ≤ 2.5 ×
+  vocal-window seconds (not take duration). Business
   before the first word or after the last, never on the vocal window.
   Frame 0 already mid-performance.
 - Action scene: name its stick plate. Mouth remains closed throughout.
@@ -48,7 +88,9 @@ Rules for every row:
 - Every row states its mouth state for every visible character, its
   binds with one job per reference, and its event count. A row missing
   any of the three is not ready to fire.
-- The lead's face is on screen no more than half the runtime.
+- The lead's face is on screen no more than half the runtime. The
+  star still drives every scene (SAUCE/06) — back, hands, silhouette,
+  reaction cutaway, and props carry scenes the face sits out.
 - No two scenes in a row share event type, motif, location, or
   composition. One thing changes per cut.
 - Real person: no description, no name — likeness opening + binds only.
@@ -123,16 +165,21 @@ A prompt with no quoted line gives the model nothing to perform.
 ## Sync and assembly checklist (after takes land)
 - [ ] Singing gate run (SAUCE/24): real singing slots only, contact
       sheet viewed
-- [ ] Per-syllable sync run (SAUCE/25): canonical song-words used
-      (projects/*/work/analysis/SONG_WORDS.json where that is where they
-      live — segment ASR alone hallucinates/drops words, SAUCE/26/27);
+- [ ] Per-syllable sync run (SAUCE/25): canonical song-words used,
+      search order project-root SONG_WORDS.json, then
+      work/analysis/SONG_WORDS.json, then stop and make them by
+      forced alignment (segment ASR alone hallucinates/drops words,
+      SAUCE/26/27/28);
       word list eyeballed for mishears, zero-duration and overlapping
       words; label corrections disclosed, timings untouched
 - [ ] No BAD-SYLLABLE (outside 25–300%) / BAD-GAP (outside 25–200%);
       alignment ≥80%; take duration approximates the song span and the
-      take does not sing the line twice / fuller than the span
-      (sub-span selection is unbuilt — those refuse, SAUCE/27)
+      take singing the line twice / fuller than the span: sub-span
+      selection picks the better rendition (SAUCE/25 wave 2); check
+      the discarded prefix/suffix it prints is really discardable
 - [ ] Gaps time-morphed only — no jump cut, fade, ghost, or freeze
-      hiding dead time (SAUCE/25/26/27); .REFUSED.mp4 never delivered
+      hiding dead time (SAUCE/25/26/27/28); .REFUSED.mp4 never delivered
+- [ ] Singing gate includes scene 1 when marked SINGING/lips/SINGER
+      (SAUCE/24); intro/cover slots excluded by kind, not by number
 - [ ] Sync verdict per scene written down; INCONCLUSIVE named as
       inconclusive, never reported as measured lip-sync

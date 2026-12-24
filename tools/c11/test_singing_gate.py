@@ -24,7 +24,7 @@ assert win < 0.70, (whole, win)
 assert vocal_fracs(np.zeros(10), span_s=1.0)[1] == 0.0
 assert vocal_fracs(np.array([]), span_s=1.0) == (0.0, 0.0)
 
-# slots: lips/SINGING only, scene>1, reversed span dropped, deduped
+# slots: lips/SINGING/SINGER only, S01 included, reversed dropped, deduped
 fd, fn = tempfile.mkstemp(suffix='.md')
 os.write(fd, b"| S01 | 0.00-5.00 | lips |\n"
              b"| S04 | 18.48-25.04 | lips |\n"
@@ -34,7 +34,7 @@ os.write(fd, b"| S01 | 0.00-5.00 | lips |\n"
              b"| S12 | 88.72-96.04 | cover |\n"
              b"| S13 | 96.04-102.00 | SINGER |\n")
 os.close(fd)
-assert slots(fn) == [('S04', 18.48, 25.04), ('S11', 82.54, 88.72), ('S13', 96.04, 102.0)], slots(fn)
+assert slots(fn) == [('S01', 0.0, 5.0), ('S04', 18.48, 25.04), ('S11', 82.54, 88.72), ('S13', 96.04, 102.0)], slots(fn)
 os.unlink(fn)
 
 print('TESTS-OK singing_gate')

@@ -15,6 +15,8 @@ Human, new here? Read [ONBOARDING.md](ONBOARDING.md).
 [Start a new MV](#start-a-new-mv)
 
 ## Read order
+This is the canonical entry order; START_HERE and SAUCE/README
+repeat it. Inside step 2, follow the SAUCE path for your task.
 1. [START_HERE.md](START_HERE.md) — the paste to give an agent, the job
    steps, the templates.
 2. [SAUCE/README.md](SAUCE/README.md) — the short version of everything
@@ -35,7 +37,8 @@ Human, new here? Read [ONBOARDING.md](ONBOARDING.md).
 15 Plates & Storyboards · 16 Walk-in Audit · 17 QC Numbers ·
 18 Model Routing · 19 Contradiction Sweep · 20 Lipsync Warp ·
 21 Testbed Results · 22 Research Lipsync · 23 Research Wave 2 ·
-24 Singing Gate · 25 Syllable Sync · 26 Time-Morph Other Scenes.
+24 Singing Gate · 25 Syllable Sync · 26 Time-Morph Other Scenes ·
+27 Time-Morph Batch 2 · 28 Time-Morph Wave 2.
 Which files to read for which job: [SAUCE/README.md](SAUCE/README.md).
 
 ## Projects
@@ -72,6 +75,12 @@ Slopcannon project. Never fire it yourself.
   description.
 - Text and code only on GitHub. Never pay. CPU-first, free and local.
 - Push finished work at once and check it landed on the remote.
+  Exception: a swarm/coordinator assignment that says do not push —
+  leave the working tree for the coordinator to integrate; that
+  instruction beats this rule for that assignment only.
+- Newest wins: where rules conflict, the newest dated rule wins;
+  inside SAUCE the higher-numbered file wins over a lower one, and
+  SAUCE wins over older playbook/onboarding text (SAUCE/19).
 - Plain language. No invented jargon.
 - Held pieces and TikTok bans: [SAUCE/07](SAUCE/07_DISTRIBUTION.md).
   Check before posting anything.
@@ -85,7 +94,9 @@ Slopcannon project. Never fire it yourself.
    Plates first. Singing takes and action takes separate.
 4. Sync singing takes per syllable ([SAUCE/25](SAUCE/25_SYLLABLE_SYNC.md));
    gaps are time-morphed, never jump-cut or faded
-   ([SAUCE/26](SAUCE/26_TIME_MORPH_OTHER_SCENES.md)). Run the singing
+   ([SAUCE/26](SAUCE/26_TIME_MORPH_OTHER_SCENES.md),
+   [27](SAUCE/27_TIME_MORPH_BATCH2.md),
+   [28](SAUCE/28_TIME_MORPH_WAVE2.md)). Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.
    Push, verify on the remote, report.

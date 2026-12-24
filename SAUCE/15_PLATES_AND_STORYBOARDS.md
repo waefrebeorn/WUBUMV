@@ -215,7 +215,7 @@ state, line quoted again, ban list). The slot rules:
   mouth shapes on every syllable, visible jaw drop, lips forming
   distinct shapes, no still mouth." Never use these words; they
   still the mouth: whisper, mumble, hushed, softly, under breath.
-- Word budget: 2.5 words per second, so an 8s clip holds 8–15 words.
+- Word budget: words ≤ 2.5 × vocal-window seconds (the seconds actually sung, not take duration; an 8s clip with business margins typically holds 8–15 words because its window is ~3–6s).
   A line that does not fit splits across two takes. Never cram it in
   and never speed it up.
 - Other action (pointing, walking, handling props, camera moves,
@@ -224,9 +224,10 @@ state, line quoted again, ban list). The slot rules:
   from the mouth.
 - Mouth state for every person, every second (02 §4). Write the
   ending: "His lips close the moment the line ends." For
-  non-singers use only the closed set: "mouth remains closed",
-  "mouth remains closed and still", "mouths stay closed", "remains
-  silent" — "with mouth closed" is not a recognized form. A guest
+  non-singers use only the closed set (02 §4, the one list):
+  "mouth remains closed", "mouth remains closed and still", "mouths
+  stay closed", "remains silent", "stays vocally silent" — "with
+  mouth closed" is not a recognized form. A guest
   sharing frame gets the closed-mouth sentence twice. One singer
   per prompt. Call-and-response is two takes (11, pair 8).
 - Frame 0 is already mid-performance: mouth open on the first word,

@@ -117,8 +117,7 @@ name: "He sings that line alone — nobody else sings." If the song
 hits the name hook again, that hit is a separate take or a reaction
 cutaway; the audio carries it, the prompt does not repeat it.
 
-**Word budget**: 2.5 words per second. An 8s clip holds 8–15 sung
-words. A line that does not fit splits across two takes. Never cram
+**Word budget**: words ≤ 2.5 × vocal-window seconds (the seconds actually sung, not take duration; an 8s clip with business margins typically holds 8–15 words because its window is ~3–6s). A line that does not fit splits across two takes. Never cram
 it in, never ask for it faster. Frame 0 is already mid-performance:
 mouth open on the first word, expression already on the face — write
 emotion as what the face does (brows up, grin held, jaw set) plus

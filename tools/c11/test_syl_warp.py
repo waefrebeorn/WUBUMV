@@ -180,4 +180,16 @@ assert '0.780,0.320,b' in r.stdout, r.stdout
 w = warp(r.stdout, '--strict')
 assert w.returncode == 0 and 'BAD-GAP 0' in w.stdout, w.stdout
 
+# lyrics neighbour-stretch parity: no take dead, 1.0s song breath,
+# merged prev syllable 0.5/1.5=33% in band -> NO hold/gap anchor
+r = run('0.0,0.5,0.0,0.5,light\n1.5,2.0,0.5,1.0,he\n')
+assert 'light-end' not in r.stdout and 'hold' not in r.stdout, r.stdout
+w = warp(r.stdout, '--strict')
+assert w.returncode == 0 and 'BAD-GAP 0' in w.stdout, w.stdout
+# merged out of band (0.5/2.5=20%) -> hold anchor stays, strict refuses
+r = run('0.0,0.5,0.0,0.5,light\n2.5,3.0,0.5,1.0,he\n')
+assert 'light-end,hold' in r.stdout, r.stdout
+w = warp(r.stdout, '--strict')
+assert w.returncode == 4 and 'BAD-GAP 1' in w.stdout, w.stdout
+
 print('SYL_WARP-LYRICS-OK')

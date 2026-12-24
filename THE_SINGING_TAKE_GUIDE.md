@@ -53,7 +53,7 @@ Every WuBu singing prompt is fully self-contained — identity, framing, and voc
 5. **Action ordering.** Any entrance, camera move, or secondary action goes BEFORE the first word or AFTER the last word — never stacked on the vocal window. Never stack a loud described event (splash, impact, shout, object interaction) on a vocal window: the model generates sound for the described event and the mouth follows that instead of the lyric. Camera: "steady camera" or "locked-off camera" unless a deliberate post-vocal move is required.
 6. **End state + closure.** "After the final word, the mouth closes and stays closed for the remainder of the clip" — plus a stable end pose, so assembly has a clean frame to cut on. Close with the anti-text/anti-artifact stack ("no text, no logos, no extra limbs, no morphing").
 
-**Word budget:** performed speech runs ~2.5 words per second. An 8-second clip holds roughly 8–15 words; a 10-second take ~13–15 words loaded. One line, one speaker per clip by default. If the line does not fit the window at 2.5 words/sec, the slot is split across two takes — the line is never crammed and never sped up.
+**Word budget:** words ≤ 2.5 × vocal-window seconds (the seconds actually sung, not take duration; an 8s clip with business margins typically holds 8–15 words because its window is ~3–6s). A 10s take is not 25 words — its vocal window decides. One line, one speaker per clip by default. If the line does not fit the window at 2.5 words/sec, the slot is split across two takes — the line is never crammed and never sped up.
 
 **Prose order outranks timestamps.** The model follows the order of the shot's prose over numeric onsets. Entrances, reveals, and set pieces sit entirely before the first word or after the last. When a line conflicts with a staged event, MOVE THE LINE LATER in the prose rather than restating the timestamp harder. Self-check (the whale test): read the vehicle's prose in order and ask, at each sentence, what the mouth would be doing. If the answer is ever "something else", rewrite.
 
@@ -62,7 +62,7 @@ Every WuBu singing prompt is fully self-contained — identity, framing, and voc
 Singing is only half the mouth's job. The other half is every mouth that must NOT sing, and every second nobody sings. WuBu's system:
 
 - **Mouth state is affirmed for EVERY shot, on a per-second timeline.** Sung shots quote the exact words with delivery behaviour. Non-sung shots close with a mouth affirmation. Silence seconds are written out, never skipped — an unwritten second is a second the model fills with invented lip movement.
-- **Closed mouths are a closed set of forms.** Silent mouths are written ONLY as: "mouth remains closed", "mouths stay closed", "closed-mouth", "remains silent", "stays vocally silent". ("With mouth closed" is not a recognized form — it does not bind.) After every sung or spoken line, write the closure: **"His lips close the moment the line ends."** Lines end with ordinary punctuation — no ellipses (an ellipsis reads as trailing off, and the mouth trails with it).
+- **Closed mouths are a closed set of forms.** Silent mouths are written ONLY as the closed set (SAUCE/02 §4): "mouth remains closed", "mouth remains closed and still", "mouths stay closed", "remains silent", "stays vocally silent". ("With mouth closed" is not a recognized form — it does not bind.) After every sung or spoken line, write the closure: **"His lips close the moment the line ends."** Lines end with ordinary punctuation — no ellipses (an ellipsis reads as trailing off, and the mouth trails with it).
 - **Off-screen lines** take the timed form: "From X to Y an off-screen voice speaks; [NAME]'s mouth stays closed during it" — or "says in an off-screen voiceover".
 - **Instrumental and non-vocal spans** are written positively: "mouth remains closed and still throughout", or the full silent-scene form: "nobody speaks, shouts or calls out; only breathing, impacts and footsteps". During non-vocal moments the character still lives — smile, breathe, blink, sway — but the mouth rests. Random lip movement over an instrumental is as much a failure as a still mouth over a lyric.
 - **Call-and-response is two takes, never one prompt.** The call is quoted as OFF-SCREEN audio in the timed form (the responder's mouth closed during it), then the answer is performed in its own take with its own tells. Two singers never share a prompt.
@@ -129,7 +129,7 @@ Construction order, fixed (section 2): likeness/canon + framing → binds, one j
 
 ## 6. THE EVIDENCE — WHAT WUBU MEASURED
 
-- **The MV-2 mouth census.** Early WuBu production measured all 27 takes of a video frame by frame (frames every 0.5s, picture only): only a minority of takes showed a mouth open across most of their length. The dominant pattern was a short visible-singing burst, then a closed-mouth gesture, a turn-away, or a smile-hold. One take never clearly opened its mouth in 10 seconds. Lesson, now law: **word-level retiming routinely stretched song words across picture that is visibly not singing — and no retime can put singing on a take that never opens its mouth.** The fixes that came out of that census are this guide plus the 2026-12-24 sync stack: performance-window vehicles, the singing gate (SAUCE/24), per-syllable anchors with time-morphed gaps (section 7A, SAUCE/25/26/27), and refire-or-restage for the never-sings take instead of retime heroics.
+- **The MV-2 mouth census.** Early WuBu production measured all 27 takes of a video frame by frame (frames every 0.5s, picture only): only a minority of takes showed a mouth open across most of their length. The dominant pattern was a short visible-singing burst, then a closed-mouth gesture, a turn-away, or a smile-hold. One take never clearly opened its mouth in 10 seconds. Lesson, now law: **word-level retiming routinely stretched song words across picture that is visibly not singing — and no retime can put singing on a take that never opens its mouth.** The fixes that came out of that census are this guide plus the 2026-12-24 sync stack: performance-window vehicles, the singing gate (SAUCE/24), per-syllable anchors with time-morphed gaps (section 7A, SAUCE/25/26/27/28), and refire-or-restage for the never-sings take instead of retime heroics.
 - **Quoted speech is performed verbatim** (lab V-01, performed back at ASR p=0.994) — the line in quotes is the strongest singing instruction the tool accepts. Unprompted audio is a lottery; never plan around it in either direction.
 - **Transliteration performs.** Sung lines in prompt text are written phonetically, as performed, not as spelled — the generator performs what it can pronounce. A line refused in standard spelling landed when carried by transliteration only (MV-33); a transliterated hook was performed back in true wording (MV-34). The true lyric sheet stays the QC authority; transliteration lives only inside prompt text.
 - **Plain verbs land; intensifiers refuse.** On the description-only route (MV-34), the takes that landed used plain verbs and solo staging; intensifier language ("erupts", "burst open", "TWICE… louder… BIGGER") and maximal crowd staging refused. Performance energy is written as tells and behaviour, never as stacked superlatives.
@@ -148,7 +148,7 @@ A take is not a singing take because the prompt asked. It is a singing take when
 
 ## 7A. AFTER THE TAKE LANDS — PER-SYLLABLE SYNC, TIME-MORPH ONLY
 
-This section is the current law (2026-12-24, SAUCE/24/25/26/27) and
+This section is the current law (2026-12-24, SAUCE/24/25/26/27/28) and
 beats any older word-landmark, envelope, or chunk-warp advice anywhere
 in this repo. A global lag/drift number cannot sync syllables, and
 after-numbers computed from the same anchors used to retime are
@@ -159,7 +159,9 @@ circular — envelope retimes delivered as "lip-synced" were not.
    guessing, which aliases by beats). Contact sheet of the final
    viewed: singing to camera throughout, or it does not ship.
 2. **Canonical song words, eyeballed.** Use the project's
-   SONG_WORDS.json (MV-15…20 keep it in `work/analysis/`); song-segment
+   SONG_WORDS.json — search order project root first, then
+   `work/analysis/` (MV-15…20), then stop and make canonical words
+   by forced alignment; song-segment
    ASR in isolation hallucinates and drops words (MV-20 S09 shipped
    BAD 0/0 on a mishear — BAD counts do not replace reading the word
    list). Fix label spellings only, disclose every correction, never
@@ -169,9 +171,10 @@ circular — envelope retimes delivered as "lip-synced" were not.
 3. **One anchor per syllable** (`tools/c11/syllable_sync.py`): take and
    song words aligned by sequence, mismatches printed, alignment under
    80% refuses. A take that sings the line twice or fuller than its
-   span refuses honestly — sub-span selection is unbuilt (SAUCE/27).
-   Pick takes whose duration approximates the span; 10s takes against
-   ~5s spans mostly refuse.
+   span goes through sub-span selection (SAUCE/25 wave 2): the better
+   rendition is chosen, discarded prefix/suffix printed — verify the
+   discard before trusting it. Still pick takes whose duration
+   approximates the span; 10s takes against ~5s spans mostly refuse.
 4. **Bands refuse, they do not warn-and-ship.** Per-syllable speed
    outside 25–300% is BAD-SYLLABLE; gap speed outside 25–200% is
    BAD-GAP; either refuses (exit 4) and the render is written

@@ -1,12 +1,31 @@
 # START HERE — make a music video in WUBUMV
 
-**New agent? Do this in order:**
+**New agent? Canonical entry order** (same in README and
+SAUCE/README — one order, not three):
 1. Read this file.
 2. Read [SAUCE/README.md](SAUCE/README.md) and follow path 1,
-   "Making a music video".
+   "Making a music video" (task order inside this step).
 3. Read [ONBOARDING.md](ONBOARDING.md), taste sections first.
-4. Come back here and work the steps below.
+4. [THE_WUBU_MV_PLAYBOOK.md](THE_WUBU_MV_PLAYBOOK.md), then
+   [THE_SINGING_TAKE_GUIDE.md](THE_SINGING_TAKE_GUIDE.md), then
+   `research/prompt-craft/PROMPT_CRAFT.md`.
+5. Come back here and work the steps below.
 Repo map: [README.md](README.md).
+
+**Minimum reading** (small job, paper lane, or first pass — the floor,
+not the ceiling): this file + SAUCE/README path for your task +
+SAUCE/01 + SAUCE/15 + ONBOARDING taste sections. Singing work adds
+SAUCE/24 + SAUCE/25 before any sync claim. Anything past planning
+reads the full canonical order above.
+
+**Paper lane — no song, or no generation ordered:** paper-make it.
+Deliver the spirit brief, production bible, identity locks, lyric
+table, and scene plan (templates/), with spans marked PROVISIONAL
+when there is no audio to measure — never invent a BPM, duration, or
+word timing and present it as measured. No plates, no takes, no
+sync numbers, no delivery claim. State plainly what is missing
+(song file / lyrics / cast sheets / generation order) and what
+changes when it arrives. The bland check still runs on the plan.
 
 WUBUMV is a home version of Slop Cannon: everything an agent needs to turn
 a finished song into a finished music video, on free/local tools. No
@@ -78,9 +97,16 @@ Give your agent this, with the song attached:
    time-morphed only — never jump-cut, faded, ghosted, or frozen
    (SAUCE/25 §4b, SAUCE/26). A global lag/drift or envelope number
    alone is not lip-sync and must never be reported as one. Before
-   delivery run the singing gate (SAUCE/24): only real singing slots,
-   contact sheet viewed. Cut on downbeats. Keep the lead's face under
-   half the runtime. (SAUCE/20, 24, 25, 26; prompt-craft §5.)
+   delivery run the singing gate (SAUCE/24): only real singing slots
+   — scene 1 included when marked SINGING/lips/SINGER; intro/cover
+   slots never gate — contact sheet viewed. Song-words search order:
+   project-root `SONG_WORDS.json` first, then
+   `work/analysis/SONG_WORDS.json`; neither exists = make canonical
+   words by forced alignment before syncing (segment ASR only
+   screens). Cut on downbeats. Keep the lead's face under half the
+   runtime (the star drives every scene; the face need not be in
+   every scene — SAUCE/06). (SAUCE/20, 24, 25, 26, 27, 28;
+   prompt-craft §5.)
 10. **Type in code.** Lyrics, counters, and titles are rendered in code
     from the alignment. Never generate text in an image.
 11. **Master and record.** One 16:9 master. List its flaws honestly in
@@ -96,7 +122,8 @@ Give your agent this, with the song attached:
 - The full method: `THE_WUBU_MV_PLAYBOOK.md`
   (§4 scene plan and §12 visual forms are how you avoid bland)
 - Singing: `THE_SINGING_TAKE_GUIDE.md`, then `SAUCE/24` (singing gate),
-  `SAUCE/25` (per-syllable sync + time-morph), `SAUCE/26` (run log)
+  `SAUCE/25` (per-syllable sync + time-morph), `SAUCE/26`/`27`/`28`
+  (run logs; newest method wins)
 - Characters: `SLOPVAULT/` · Stories: `WUBU3D_BRAINROT_SLATE.md`
 - Evidence: `research/AGGREGATE_LEARNING_SYNTHESIS.md`
   (664 studied sources), `projects/` (past productions, with assets

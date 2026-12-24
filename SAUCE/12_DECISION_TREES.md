@@ -1,6 +1,16 @@
 # 12 Decision trees for local agents
 
 Find your situation. Follow the steps in order.
+
+## Singing-fix card (check in this order, fix one thing)
+| Symptom | First check | Fix |
+|---|---|---|
+| Mouth still over lyric | Line quoted twice? Timed vocal window? Articulation clause verbatim? Business on the window? Mouth-stilling word? | Restore the missing piece (02 §2); move business off-window; refire |
+| Guest mouths along | Closed-mouth sentence present twice, closed-set form (02 §4)? Guest bind row exists? | Add both sentences + bind row; guest half-step back, softer focus |
+| Wrong words sung | Take ASR vs canonical SONG_WORDS (root, else work/analysis/) | Wrong line = reject/refire; label spelling fixes disclosed, timings untouched |
+| Sync refuses (BAD-*) | Speeds outside 25–300% syllable / 25–200% gap, alignment <80%, discarded sub-span | Pick a take nearer span duration; verify sub-span discard; never ship .REFUSED.mp4 |
+| Dead time in take | Gap/breath span | Time-morph only (25 §4b) — never cut, fade, ghost, freeze |
+| Scene 1 singing not gated | Kind marked SINGING/lips/SINGER? | Gate includes scene 1 by kind (24); intro/cover excluded by kind |
 ## New song arrives
 1. Measure the audio first: duration, BPM, loud and quiet sections.
    A BPM stated in a prompt or filename may be wrong. Trust the audio.
@@ -73,8 +83,9 @@ Find your situation. Follow the steps in order.
 - A guest mouth moves during the star's line (or the star mouths
   along during a guest's): the closed-mouth sentence was missing,
   stated once, or written in an unrecognized form. Use only
-  "mouth remains closed" / "mouth remains closed and still" /
-  "mouths stay closed" / "remains silent", state it after the
+  the closed set (02 §4): "mouth remains closed" / "mouth remains
+  closed and still" / "mouths stay closed" / "remains silent" /
+  "stays vocally silent", state it after the
   window and again near the end, put the non-singer half a step
   behind in softer focus. One singer per prompt; call-and-response
   is two takes (11, pair 8).

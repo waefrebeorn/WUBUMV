@@ -41,8 +41,7 @@ of old takes is a description of those takes, never a target.
 - Face under 40% of the frame in action takes; face large in a
   singing medium close-up. The two cases are different; that split
   resolves the old contradiction — see 19.
-- Singing: line quoted twice; 2.5 words/sec budget; 8s clip holds 8-15
-  words; lips close at line end; frame 0 mid-performance; one singer/prompt.
+- Singing: line quoted twice; word budget words ≤ 2.5 × vocal-window seconds (the seconds actually sung, not take duration; an 8s clip with business margins typically holds 8–15 words because its window is ~3–6s); lips close at line end; frame 0 mid-performance; one singer/prompt.
 - References attached per scene: identity sheets + 1 composition +
   max 2 guests. State one job per reference ("[Image1] only for his
   face").

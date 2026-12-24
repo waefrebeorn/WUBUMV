@@ -8,7 +8,8 @@ singing from intro/talking, no frame QC before delivery.
 
 Gate rules (all must pass before a retimed clip is delivered):
 1. Scene kind is lips/SINGING in the project SCENE_PLAN/CUTLIST,
-   with a known song span. s01/intro/cover/motion/insert = refuse.
+   with a known song span. Scene 1 gates when marked singing
+   (hook scene); intro/cover/motion/insert kinds = refuse.
    Never guess placement with --find-start for delivery; envelope
    find-start aliases by beats and lands on intros.
 2. Take audio vocal presence: >=70% of 50ms frames above -26dB rel
@@ -42,7 +43,7 @@ def slots(plan_path):
             continue
         m = re.search(r"(\d+\.\d+)\s*[–-]\s*(\d+\.\d+)", line)
         sc = re.search(r"\bS(\d+)\b", line)
-        if m and sc and int(sc.group(1)) > 1:
+        if m and sc and int(sc.group(1)) >= 1:  # S01 gates if singing-kind
             a, b = float(m.group(1)), float(m.group(2))
             if b > a:  # reversed/empty span is a plan typo, not a slot
                 out.append((f"S{int(sc.group(1)):02d}", a, b))

@@ -6,6 +6,11 @@ below, read those files in order, then work. Plain language only: say
 what happens, in words a person would actually use.
 
 ## Paths by task
+Canonical entry order (same in README and START_HERE): START_HERE →
+this file's path for your task → ONBOARDING (taste first) →
+THE_WUBU_MV_PLAYBOOK → THE_SINGING_TAKE_GUIDE →
+research/prompt-craft/PROMPT_CRAFT. The paths below are the task
+order inside step 2, not a rival entry order.
 
 **Making a music video from a song** (most common):
 [18 Model Routing](18_MODEL_ROUTING.md) (pick where it runs first) →
@@ -17,6 +22,8 @@ what happens, in words a person would actually use.
 [25 Syllable Sync](25_SYLLABLE_SYNC.md) (sync + time-morph gaps) →
 [26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md) →
 [27 Time-Morph Batch 2](27_TIME_MORPH_BATCH2.md) →
+[28 Time-Morph Wave 2](28_TIME_MORPH_WAVE2.md) →
+[29 Time-Morph Wave 3](29_TIME_MORPH_WAVE3.md) →
 [10 Worked Examples](10_WORKED_EXAMPLES.md)
 
 **Fixing a bad take or a face that drifted:**
@@ -29,7 +36,9 @@ what happens, in words a person would actually use.
 [24 Singing Gate](24_SINGING_GATE.md) →
 [25 Syllable Sync](25_SYLLABLE_SYNC.md) →
 [26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md) →
-[27 Time-Morph Batch 2](27_TIME_MORPH_BATCH2.md)
+[27 Time-Morph Batch 2](27_TIME_MORPH_BATCH2.md) →
+[28 Time-Morph Wave 2](28_TIME_MORPH_WAVE2.md) →
+[29 Time-Morph Wave 3](29_TIME_MORPH_WAVE3.md)
 
 **Writing a show / episode / story:**
 [05 Synthesis Index](05_SYNTHESIS_INDEX.md) → [06 Casting Law](06_CASTING_LAW.md)
@@ -51,7 +60,7 @@ do from these docs, and what was fixed).
 **New here, read everything:** 01 → 02 → 03 → 04 → 05 → 06 → 07 →
 08 → 09 → 10 → 11 → 12 → 13 → [14 Timeline](14_TIMELINE.md) (when each
 rule was set; newer beats older) → 15 → 16 → 17 → 18 → 19 →
-20 → 21 → 22 → 23 → 24 → [25 Syllable Sync](25_SYLLABLE_SYNC.md) → [26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md) → [27 Time-Morph Batch 2](27_TIME_MORPH_BATCH2.md).
+20 → 21 → 22 → 23 → 24 → [25 Syllable Sync](25_SYLLABLE_SYNC.md) → [26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md) → [27 Time-Morph Batch 2](27_TIME_MORPH_BATCH2.md) → [28 Time-Morph Wave 2](28_TIME_MORPH_WAVE2.md) → [29 Time-Morph Wave 3](29_TIME_MORPH_WAVE3.md).
 
 ## The short version
 The lyrics are the script: show what the line says when it plays.
@@ -59,15 +68,20 @@ Likeness comes from the reference images, never from describing the
 person in text. Singing and action are separate takes; cutting between
 them fixes weak parts of each. Something happens every 3 seconds.
 Singing sync is per syllable (25); dead time is time-morphed, never
-jump-cut, faded, ghosted, or frozen (25/26/27), and no take is called
+jump-cut, faded, ghosted, or frozen (25/26/27/28), and no take is called
 lip-synced on an envelope number alone (24/25). Refused renders
-(.REFUSED.mp4) are inspection only, never deliverable (26/27). Finish the whole
+(.REFUSED.mp4) are inspection only, never deliverable (26/27/28). Finish the whole
 thing, push it, check it landed on the remote, and report plainly. Work that only exists on this machine might as well
-not exist.
+not exist. Exception: a swarm/coordinator assignment that says do
+not push — leave the working tree for the coordinator; that beats
+the push rule for that assignment only.
 
 ## Routing and which rule wins (audit fix 2026-12-23)
-Newer SAUCE rules win over older playbooks and onboarding docs where
-they conflict. Real-person likeness: image only, never described in
+Newest wins: the newest dated rule wins; inside SAUCE the
+higher-numbered file wins over a lower one, and SAUCE rules win over
+older playbooks and onboarding docs where they conflict. A dated run
+log (26/27/28) records what happened then; a later file's method
+supersedes its method claims, not its measurements. Real-person likeness: image only, never described in
 text. Invented character: canon text plus references. Show the lyric
 exactly for likeness/coal-mine songs; suggest without illustrating for
 montage and graphics. Machines: this CPU machine does intake, QC, and

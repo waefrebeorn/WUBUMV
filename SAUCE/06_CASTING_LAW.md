@@ -1,6 +1,10 @@
 # 06 Character and casting law
 ## Star law
-- One star, in every scene. Guests only react. Max 2 guests per scene.
+- One star drives every scene; guests only react; max 2 guests per
+  scene. Driving ≠ face on screen: lead face ≤ half the runtime
+  (back/hands/silhouette/props/reaction cutaways carry the rest),
+  face large in singing close-ups, under 40% of frame in action.
+  Both rules apply; neither cancels the other (19).
   Attach: identity sheet + one composition + max 2 guests.
 - Likeness tiers are hard flags, not suggestions. The Theo family is
   trend-watch/study only in house builds; cast them only where the operator

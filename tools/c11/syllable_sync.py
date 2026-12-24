@@ -360,8 +360,15 @@ def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None,
                    previous tail not enough: borrow the rest from
                    the next syllable head (capped, disclosed)
       morph-slow   take dead shorter: ease down, slow middle, ease up
-      hold         no take dead footage at all (capped, BAD-GAP past
-                   HOLD_MAX) -- the only non-morph case left"""
+      neighbour-stretch
+                   gap secant out of band (or no dead footage) but
+                   prev syllable + dead span merged is inside the
+                   25-300% syllable band: no gap anchor, the prev
+                   syllable segment stretches/compresses over the
+                   dead span as one eased morph. Onsets unmoved,
+                   no freeze; merged speed is the verdict.
+      hold         no take dead footage and merged speed out of
+                   band (capped, BAD-GAP past HOLD_MAX)"""
     sg, tg = song1 - song0, take1 - take0
     if sg < GAP_MIN_DUR and tg < GAP_MIN_DUR:
         # tiny transition only if its secant is sane: a 20ms song
@@ -372,16 +379,31 @@ def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None,
         if GAP_LO <= secant <= GAP_HI:
             out.append((take0, song0, label, "syllable", "transition"))
             return 0.0
-    if tg < 0.01:
-        out.append((take0, song0, label, "hold", "hold-no-footage"))
-        return 0.0
     borrow = borrow_next = 0.0
-    if sg < tg / GAP_HI:
+    if tg >= 0.01 and sg < tg / GAP_HI:
         need = tg / GAP_HI - sg
         borrow = min(need, _borrow_cap(prev_syl))  # onset-safe first
         borrow_next = min(need - borrow, _borrow_cap_next(next_syl))
     secant = tg / (sg + borrow + borrow_next) \
         if sg + borrow + borrow_next > 0.001 else float("inf")
+    if prev_syl and out and out[-1][3] == "syllable" and \
+            max(sg, tg) >= GAP_MIN_DUR and \
+            (tg < 0.01 or not GAP_LO <= secant <= GAP_HI):
+        # neighbour-stretch (wave3): a hold freezes, a BAD-GAP secant
+        # refuses, but prev syllable + dead span as ONE eased segment
+        # may sit inside the syllable band (MV-20 S05 gap 500% with
+        # borrow caps exhausted; MV-18 S12 hold 0.82s stays refused:
+        # merged 11%). Collapse: no gap anchor, next onset unmoved,
+        # merged segment speed carries the verdict honestly.
+        merged = (prev_syl[1] + tg) / (prev_syl[0] + sg) \
+            if prev_syl[0] + sg > 0.001 else float("inf")
+        if 0.25 <= merged <= 3.0:
+            t_s, s_s, lab, typ, pol = out[-1]
+            out[-1] = (t_s, s_s, lab, typ, pol + "+neighbour-stretch")
+            return 0.0
+    if tg < 0.01:
+        out.append((take0, song0, label, "hold", "hold-no-footage"))
+        return 0.0
     if borrow > 0.001 and borrow_next > 0.001:
         policy = "morph-borrow-both"
     elif borrow_next > 0.001:

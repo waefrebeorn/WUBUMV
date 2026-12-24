@@ -65,10 +65,26 @@ gs = gap_segs(g)
 assert [x['type'] for x in gs] == ['gap'] and gs[0]['policy'] == 'morph-slow', gs
 assert gs[0]['speed_pct'] == 40.0 and 'time-morph' in gs[0]['verdict'], gs
 
-# no take dead, long song breath -> hold past cap = BAD-GAP, not slow pan
+# no take dead, long song breath: neighbour-stretch merges prev
+# syllable + breath into one eased segment (0.5/(0.5+1.0)=33%, in
+# syllable band) -- slow morph, NO freeze, onsets unmoved (wave3)
 a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.5, 1.0, 11.5, 12.0)], 10, 12.0)
+assert not gap_segs(g), g
+light = [x for x in g if x['label'] == 'light'][0]
+assert light['policy'] == 'syllable+neighbour-stretch', light
+assert abs(light['speed_pct'] - 33.3) < 0.1 and light['verdict'] == 'ok', light
+assert [x[1] for x in a] == [10, 11.5, 12.0], a  # he onset unmoved
+# merged speed out of band (0.5/2.5=20%) -> hold past cap = BAD-GAP
+a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.5, 1.0, 12.5, 13.0)], 10, 13.0)
 gs = gap_segs(g)
 assert gs and gs[0]['type'] == 'hold' and 'BAD-GAP' in gs[0]['verdict'], gs
+# gap secant >200% with borrow caps exhausted (short prev syllable,
+# long take pause) but merged in syllable band -> neighbour-stretch
+a, g = segs([W('off', 0, 0.9, 10, 11.0), W('your', 2.9, 3.2, 11.0, 11.3)], 10, 11.3)
+assert not gap_segs(g), g
+off = [x for x in g if x['label'] == 'off'][0]
+assert 'neighbour-stretch' in off['policy'] and off['verdict'] == 'ok', off
+assert off['speed_pct'] == 290.0, off  # merged speed, not 244% gap secant
 
 # small transition stays syllable-typed (easing allowed, no gap machinery)
 a, g = segs([W('a', 0, 0.4, 10, 10.4), W('b', 0.45, 0.9, 10.45, 10.9)], 10, 10.9)
@@ -115,6 +131,7 @@ assert all(x['verdict'].startswith('ok') for x in g), g
 # contiguous words (zero gap both sides) still dedupe to syllables only
 a, g = segs([W('a', 0, 0.4, 10, 10.4), W('b', 0.4, 0.9, 10.4, 10.9)], 10, 10.9)
 assert not gap_segs(g) and all(x['verdict'] == 'ok' for x in g), g
+assert all(x['policy'] == 'syllable' for x in g), g  # no stretch label noise
 
 
 # zero-duration song word dropped, not dx=0 crash (MV-15 yet, MV-17 grid)

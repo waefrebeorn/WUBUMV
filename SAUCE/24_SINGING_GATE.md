@@ -20,8 +20,10 @@ singing portions, intros, random talking. Regression. Correct.
 7. 10s intro clips are not evidence. Deliver longer singing reels.
 
 ## Fix
-tools/c11/singing_gate.py: slots only where plan kind=lips/SINGING
-and scene>1, known song span; take vocal_frac>=0.70, mouth_motion
+tools/c11/singing_gate.py: slots only where plan kind=lips/SINGING/
+SINGER with a known song span — scene 1 included when so marked
+(hook scene sings; excluding it by number let it ship ungated),
+intro/cover/motion/insert excluded by kind, not by number; take vocal_frac>=0.70, mouth_motion
 >=3.0 (singing measured 5.5-15.8); contact sheet of final viewed.
 
 Research (Keenable): singing voice activity detection is its own

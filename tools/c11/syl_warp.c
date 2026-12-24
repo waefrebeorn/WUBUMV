@@ -503,6 +503,20 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
                             borrow_next = ncap > 0 ? ncap : 0;
                     }
                 }
+                /* neighbour-stretch parity (syllable_sync.py wave3):
+                 * gap secant out of band / no dead footage, but prev
+                 * syllable + dead span merged inside 25-300% -> no
+                 * gap anchor; prev segment morphs over the breath. */
+                double secant = (sg + borrow + borrow_next > 0.001)
+                    ? tg / (sg + borrow + borrow_next) : 1e9;
+                double ps = (w[i].s1 - w[i].s0) / k;
+                double pt = (w[i].t1 - w[i].t0) / k;
+                double merged = (ps + sg > 0.001) ? (pt + tg) / (ps + sg) : 1e9;
+                if ((tg < 0.01 || secant < 0.25 || secant > 2.0) &&
+                    merged >= 0.25 && merged <= 3.0) {
+                    force_next = 1; /* next onset closes merged segment */
+                    continue;
+                }
                 const char *wt = tg < 0.01 ? "hold" : "gap";
                 if (w[i].s1 - borrow <= last_song || w[i].t1 <= last_take) {
                     dropped++; /* would run time backwards; next onset still forced */
