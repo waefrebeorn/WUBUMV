@@ -32,28 +32,32 @@ Steps, in order:
    onset dragged 100ms early, 620% BAD-SYLLABLE).
 4. One anchor per syllable -> syl_warp monotone-cubic framemap.
    Per-syllable speed outside 25-300% = BAD-SYLLABLE, refuse.
-4b. Gap/breath segments (user order 2026-12-24: use the dead time
-   between syllables in the footage for the dead time in the music;
-   no super-slow pan over a frame then speedup). Segments between
-   words (plus lead-in/tail) are classified syllable vs gap: either
-   side >=0.12s = gap. Typed anchors (take,song,label,type; type =
-   segment starting there): syllable|gap|hold|cut. Gap policy, dead
-   to dead at near-natural speed, linear, band 70-140%:
-   - direct: speed in band, play the breath as-is
-   - trim: take dead longer -> play at 100%, cut the middle
-     (song gap ~0: cut it all)
-   - extend: take dead shorter -> play at 70% floor, hold the rest
-   - hold: no take dead -> hold one frame; hold >0.5s = BAD-GAP,
-     cut away, never slow-pan
-   Gap speed outside 70-140% = BAD-GAP, refuse (exit 4) same as
-   BAD-SYLLABLE. Easing runs break at gap/hold/cut boundaries, so
-   the cubic cannot smear across dead time. Outputs add
-   segments.csv + segment_table.md (per-segment speed table).
-   syl_warp --lyrics emits the same typed gap anchors from word
-   spans. Research (Keenable 2026-12-24): breath/pause is its own
-   timed event in forced alignment (breath timestamps in aligners);
-   dialog editing keeps/shrinks pauses, never stretches picture
-   over them -- cut on the breath, picture and sound together.
+4b. Gap/breath segments: TIME MORPHING ONLY. User verdicts
+   2026-12-24 in order: dead time in footage must serve dead time in
+   music; trim-by-cut = "it had a jump cut noooo"; crossfade fix =
+   "FADE EWWW / TIME MORPHING ONLY". So gaps are never cut, faded,
+   ghosted, or frozen. Segments between words (plus lead-in/tail)
+   classified syllable vs gap (either side >=0.12s = gap). Typed
+   anchors (take,song,label,type): syllable|gap|hold|cut.
+   syl_warp evaluates a gap as a plateau speed ramp through the
+   whole take dead span: ease in at ~100% (edge), fast/slow plateau
+   mid-gap (peak ~243% at the 200% secant cap; trough when
+   stretching), ease back out. Analytic integral, take time
+   continuous/monotone, every output frame a real take frame.
+   Policies (planner, syllable_sync + syl_warp --lyrics):
+   - direct: secant near natural, ramp ~flat
+   - morph-fast / morph-slow: ramp carries the mismatch
+   - morph-borrow: song gap too short for the 200% cap -> borrow
+     song time from the previous syllable's tail (compress toward
+     300% cap, keep >=80ms); syllable onsets NEVER move
+   - hold: only when there is literally no dead footage; >0.5s =
+     BAD-GAP. Legacy cut anchors parse but count BAD-GAP, strict
+     refuses -- jump cuts are banned in code, not just in taste.
+   Gap secant outside 25-200% = BAD-GAP, refuse (exit 4) same as
+   BAD-SYLLABLE. Easing runs break at gap boundaries. Outputs add
+   segments.csv + segment_table.md. render_retime.py NEVER blends:
+   a framemap discontinuity (step beyond its own speed column) is
+   reported as a planner bug and rendered as pure frames.
 5. render_retime.py renders warped take + master audio.
 6. Independent verification: mouth-motion series from take frames
    (ROI from a viewed contact sheet; --mouth-roi-end if camera moves).
@@ -99,7 +103,8 @@ framemap.csv, mouth_series.csv, error_table.md, contact.jpg (+render).
   evaluation standard, envelope-only is not evidence.
 - Tests: tools/c11/test_syllable_sync.py (in `make test`).
 
-- Morph rerun (2026-12-24, MV-24_S11_gap-morph.mp4): user verdict on
+- Morph rerun (2026-12-24, MV-24_S11_gap-morph.mp4) -- SUPERSEDED
+  by time-morph below, fade rejected: user verdict on
   gap-sync was "it had a jump cut noooo" -- correct, trim was a hard
   cut. Fix in render_retime.py for everybody: framemap discontinuities
   (take_s jump >2.5x local quartile delta) render as an 8-frame morph
@@ -111,3 +116,15 @@ framemap.csv, mouth_series.csv, error_table.md, contact.jpg (+render).
   S11 cut (song 85.37s, +0.52s jump): cut-window max frame-diff
   14.05 hard -> 3.24 morph. Frames around former cut + contact sheet
   viewed: head position moves gradually, slight ghost mid-blend.
+
+- Time-morph rerun (2026-12-24, MV-24_S11_time-morph.mp4): fade
+  rejected, blend code deleted from render_retime.py. The 0.50s take
+  pause (song gap 0) now borrows 0.25s from "light" (72%->144%),
+  gap secant 200%, speed ramp 100%->243% plateau->100%, "he" onset
+  unmoved at 85.36; tail gap same treatment. Zero cuts/holds,
+  BAD-GAP 0, strict passes. Gap-window max adjacent frame-diff:
+  hard cut 14.47, fade 3.59 (ghosted, rejected), time-morph 6.55 --
+  higher than the fade because real frames fast-forward through the
+  dead time instead of dissolving; no single-frame jump, no ghost.
+  Contact sheet viewed, singing throughout. Mouth verification
+  still INCONCLUSIVE on this scene; eye/ear decides.

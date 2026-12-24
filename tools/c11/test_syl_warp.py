@@ -102,22 +102,39 @@ with tempfile.TemporaryDirectory() as td:
         assert any(abs(t - 1.0) < 0.11 for t in times), times
 
 
-# --- gap segments: dead-to-dead, trim/hold, BAD-GAP ---
+# --- gap segments: TIME MORPHING ONLY, no cut/fade/hold ---
 def warp(inp, *args):
     return subprocess.run(['./syl_warp', '-', *args], input=inp,
                           capture_output=True, text=True)
-# trim fixture: dead plays 100%, 1.4s cut, resumes 100% -- no slow pan
-r = warp('0,0,he,syllable\n0.5,0.5,light-end,gap\n0.55,0.55,gap-trim,cut\n'
-         '1.95,0.55,gap-trim,gap\n2.0,0.6,he2,syllable\n2.5,1.1,end,syllable\n',
-         '--out', '/tmp/gap_map.csv', '--strict')
-assert r.returncode == 0 and 'BAD-GAP 0' in r.stdout, r.stdout
+# time-morph fixture: 0.5s take dead in 0.25s song (secant 200%):
+# plateau ramp 100% -> ~243% mid-gap -> 100%, take time continuous
+r = warp('0,0,he,syllable\n0.36,0.5,light-end,gap\n'
+         '0.86,0.75,he2,syllable\n1.1,1.25,end,syllable\n',
+         '--out', '/tmp/gap_map.csv', '--strict', '--fps', '100')
+assert r.returncode == 0 and 'BAD-GAP 0' in r.stdout and 'time-morph' in r.stdout, r.stdout
 rows = [l.split(',') for l in open('/tmp/gap_map.csv').read().splitlines()[1:]]
-assert all(abs(float(x[2]) - 100.0) < 0.01 for x in rows), rows
-# off-speed gap (10% slow pan) is BAD-GAP and strict refuses
-r = warp('0,0,a,syllable\n0.5,0.5,a-end,gap\n0.6,1.5,b,syllable\n1.1,2.0,end,syllable\n',
+gap_rows = [x for x in rows if 0.5 <= float(x[0]) <= 0.75]
+speeds = [float(x[2]) for x in gap_rows]
+assert abs(speeds[0] - 100) < 5 and abs(speeds[-2] - 100) < 8, speeds  # [-1] is next syllable
+assert 230 < max(speeds) < 260, speeds  # plateau peak, not a spike
+deltas = [float(rows[i][1]) - float(rows[i-1][1]) for i in range(1, len(rows))]
+assert max(deltas) < 0.05, deltas  # continuous: no jump cut anywhere
+# legacy cut anchor = BAD-GAP, strict refuses (jump cuts banned)
+r = warp('0,0,he,syllable\n0.5,0.5,light-end,cut\n1.0,0.5,he2,syllable\n'
+         '1.5,1.0,end,syllable\n', '--strict')
+assert r.returncode == 4 and 'BAD-GAP 1' in r.stdout and 'jump cut' in r.stdout, r.stdout
+# secant past morph cap (500%) is BAD-GAP: borrow more or cut away
+r = warp('0,0,a,syllable\n0.5,0.5,a-end,gap\n1.5,0.7,b,syllable\n2.0,1.2,end,syllable\n',
          '--strict')
 assert r.returncode == 4 and 'BAD-GAP 1' in r.stdout, (r.returncode, r.stdout)
-# hold past cap is BAD-GAP; short hold ok
+# morph-slow: 0.2s dead stretched over 0.5s song (40%) ramps, no hold
+r = warp('0,0,a,syllable\n0.5,0.5,a-end,gap\n0.7,1.0,b,syllable\n1.2,1.5,end,syllable\n',
+         '--strict', '--out', '/tmp/gap_map2.csv', '--fps', '100')
+assert r.returncode == 0 and 'BAD-GAP 0' in r.stdout, r.stdout
+rows = [l.split(',') for l in open('/tmp/gap_map2.csv').read().splitlines()[1:]]
+speeds = [float(x[2]) for x in rows if 0.5 <= float(x[0]) <= 1.0]
+assert min(speeds) > 5 and abs(speeds[0] - 64) < 5, speeds  # trough, never freeze
+# hold past cap is BAD-GAP; short hold (no footage) ok
 r = warp('0,0,a,syllable\n0.5,0.5,a-end,hold\n0.5,1.5,b,syllable\n1.0,2.0,end,syllable\n',
          '--strict')
 assert r.returncode == 4 and 'BAD-GAP 1' in r.stdout, r.stdout
@@ -128,14 +145,16 @@ assert r.returncode == 0, r.stdout
 for bad_in in ('0,0,a\n0.5,0.5,b\n0.5,1.0,c\n', '0,0,a\n0.5,0.5,b\n1.0,0.5,c\n'):
     r = warp(bad_in)
     assert r.returncode == 3, (bad_in, r.returncode, r.stdout)
-# lyrics mode emits gap anchors: take pause 1.0s vs song gap 0 -> cut
-r = run('0.0,0.5,0.0,0.5,light\n0.5,1.0,1.5,2.0,he\n')
-assert 'light-end,cut' in r.stdout and '1 gaps' in r.stderr, (r.stdout, r.stderr)
+# lyrics: take pause 0.5s vs song gap 0 -> time-morph gap borrowing
+# 0.25s from light's tail (anchor at song 0.25), NO cut anchor
+r = run('0.0,0.5,0.0,0.5,light\n0.5,1.0,1.0,1.5,he\n')
+assert 'light-end,gap' in r.stdout and 'cut' not in r.stdout and '1 gaps' in r.stderr, (r.stdout, r.stderr)
+assert '0.500,0.250,light-end,gap' in r.stdout, r.stdout
 w = warp(r.stdout, '--strict')
 assert w.returncode == 0 and 'BAD-GAP 0' in w.stdout, w.stdout
-# lyrics extend: song breath 0.5, take dead 0.2 -> gap + hold anchors
+# lyrics extend: song breath 0.5, take dead 0.2 -> morph-slow gap, no hold
 r = run('0.0,0.5,0.0,0.5,light\n1.0,1.5,0.7,1.2,he\n')
-assert 'light-end,gap' in r.stdout and 'gap-hold,hold' in r.stdout, r.stdout
+assert 'light-end,gap' in r.stdout and 'hold' not in r.stdout, r.stdout
 w = warp(r.stdout, '--strict')
 assert w.returncode == 0, w.stdout
 

@@ -25,7 +25,7 @@ env = np.zeros(200); env[60:80] = 1.0
 on = syllable_onsets({'word': 'victims', 'start': 0.0, 'end': 1.0}, env, 0.01)
 assert on[0] == ('vic', 0.0) and 0.35 < on[1][1] < 0.55, on
 
-# --- gap/breath timing: dead time maps to dead time ---
+# --- gap/breath timing: TIME MORPHING ONLY, no cut/fade/hold ---
 def W(word, t0, t1, s0, s1):
     return {'word': word, 'take_start': t0, 'take_end': t1,
             'song_start': s0, 'song_end': s1,
@@ -42,24 +42,27 @@ gs = gap_segs(g)
 assert len(gs) == 1 and gs[0]['policy'] == 'direct' and gs[0]['speed_pct'] == 110.0, gs
 assert ('light-end', 'gap') in [(x[2], x[3]) for x in a], a
 
-# trim: take pause 1.0s, song gap 0 -> cut dead, syllables untouched 100%
-a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 1.5, 2.0, 10.5, 11.0)], 10, 11.0)
+# morph-borrow: take pause 0.5s, song gap 0, prev syllable slow (72%)
+# -> borrow 0.25s from light's tail, ramp 100->243->100, onsets unmoved
+a, g = segs([W('light', 0, 0.36, 10, 10.5), W('he', 0.86, 1.1, 10.5, 11.0)], 10, 11.0)
 gs = gap_segs(g)
-assert len(gs) == 1 and gs[0]['type'] == 'cut' and gs[0]['policy'] == 'trim-all', gs
-assert all(x['speed_pct'] in (100.0, None) for x in g), g  # no slow pan anywhere
+assert len(gs) == 1 and gs[0]['type'] == 'gap' and gs[0]['policy'] == 'morph-borrow', gs
+assert gs[0]['speed_pct'] == 200.0 and 'time-morph' in gs[0]['verdict'], gs
+assert gs[0]['song0'] == 10.25 and gs[0]['song1'] == 10.5, gs  # he onset unmoved
+light = [x for x in g if x['label'] == 'light'][0]
+assert light['speed_pct'] == 144.0, light  # tail compressed 72% -> 144%
+assert not any(x['type'] in ('cut', 'hold') for x in g), g
 
-# trim-middle: take dead 1.5s, song breath 0.5s -> 100% + cut + 100%
+# morph-fast/borrow: take dead 1.5s, song breath 0.5s -> borrow 0.25, secant 200%
 a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 2.0, 2.5, 11.0, 11.5)], 10, 11.5)
 gs = gap_segs(g)
-assert [x['type'] for x in gs] == ['gap', 'cut', 'gap'], gs
-assert all(x['speed_pct'] in (100.0, None) for x in gs), gs
+assert [x['type'] for x in gs] == ['gap'] and gs[0]['speed_pct'] == 200.0, gs
 
-# extend: take dead 0.2s, song breath 0.5s -> 70% floor + short hold
+# morph-slow: take dead 0.2s, song breath 0.5s -> ramp down, NO hold
 a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.7, 1.2, 11.0, 11.5)], 10, 11.5)
 gs = gap_segs(g)
-assert [x['type'] for x in gs] == ['gap', 'hold'], gs
-assert gs[0]['speed_pct'] == 70.0 and gs[1]['verdict'] == 'ok', gs
-assert gs[1]['song1'] - gs[1]['song0'] < 0.5, gs
+assert [x['type'] for x in gs] == ['gap'] and gs[0]['policy'] == 'morph-slow', gs
+assert gs[0]['speed_pct'] == 40.0 and 'time-morph' in gs[0]['verdict'], gs
 
 # no take dead, long song breath -> hold past cap = BAD-GAP, not slow pan
 a, g = segs([W('light', 0, 0.5, 10, 10.5), W('he', 0.5, 1.0, 11.5, 12.0)], 10, 12.0)
@@ -75,6 +78,6 @@ a, g = segs([W('he', 1.0, 1.5, 10.5, 11.0)], 10.0, 11.6, dur=2.2)
 types = [(x['label'], x['type'], x['policy']) for x in g]
 assert types[0][0] == 'lead' and types[0][1] == 'gap', types
 assert any(x['label'] == 'he-end' for x in g), types
-assert all(x['verdict'] == 'ok' or x['type'] == 'cut' for x in g), g
+assert all(x['verdict'].startswith('ok') for x in g), g
 
 print('TESTS-OK syllable_sync')

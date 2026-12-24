@@ -18,14 +18,18 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      envelope rise near the proportional position. Every syllable
      becomes one anchor (take_s, song_s).
   4. Segments are classified syllable vs gap (breath/dead time
-     between words, lead-in, tail). Gaps map dead-time to dead-time
-     at near-natural speed (70-140%, linear): excess take dead
-     footage is trimmed with a cut, a short take gap is extended at
-     70% then held (hold >0.5s = BAD-GAP, cut away). The syllable
-     cubic never smears a breath into slow-pan + speedup (user
-     verdict 2026-12-24). syl_warp (C11) builds the framemap;
-     per-syllable speed outside 25-300% is BAD-SYLLABLE, gap speed
-     outside 70-140% is BAD-GAP, neither hidden.
+     between words, lead-in, tail). Gaps are solved by TIME MORPHING
+     ONLY (user verdicts 2026-12-24: jump cut "noooo", crossfade
+     "FADE EWWW"): syl_warp ramps speed through the gap footage on a
+     raised-cosine curve -- ease in near natural, fast/slow through
+     the middle of the dead time, ease out. No cut, no fade, no
+     ghost, no freeze. If the song gap is too short for the 200%
+     secant cap, song time is borrowed from the previous syllable's
+     tail (compressed toward the 300% cap); syllable onsets never
+     move. Hold survives only when there is literally no dead
+     footage (hold >0.5s = BAD-GAP). syl_warp (C11) builds the
+     framemap; per-syllable speed outside 25-300% is BAD-SYLLABLE,
+     gap secant outside 25-200% is BAD-GAP, neither hidden.
   5. render_retime.py renders the warped take with master audio.
   6. INDEPENDENT verification: mouth-motion series extracted from the
      take's frames (ROI frame-diff, mouth region given by --mouth-roi
@@ -220,40 +224,60 @@ def syllable_onsets(word, env, hop_s):
 
 
 GAP_MIN_DUR = 0.12   # either side this long = a real gap, not a transition
-GAP_LO, GAP_HI = 0.7, 1.4   # dead time plays near natural speed
-HOLD_MAX = 0.5       # frame hold is last resort, capped
+GAP_LO, GAP_HI = 0.25, 2.0  # time-morph secant band (peak ~243% mid-gap)
+GAP_NATURAL = (0.85, 1.18)  # inside this the ramp is ~flat
+HOLD_MAX = 0.5       # frame hold only with zero dead footage, capped
 
 
-def _plan_gap(out, take0, song0, take1, song1, label):
-    """Append the gap-start anchor (+ trim/hold intermediates) for the
-    dead span take0..take1 -> song0..song1. Caller appends the closing
-    anchor (next syllable onset / end). Dead maps to dead:
-      direct  speed already 70-140%: play it, linear
-      trim    take dead longer: play at 100%, cut the middle out
-      extend  take dead shorter: play at 70% floor, hold the rest
-      hold    no take dead at all: hold one frame (capped, BAD-GAP
-              past HOLD_MAX -- cut away instead of slow-panning)"""
+def _borrow_cap(prev_syl):
+    """Song seconds borrowable from the previous syllable's tail:
+    compress it toward the 300% syllable cap, keep >=80ms of it."""
+    if not prev_syl:
+        return 0.0
+    syl_song, syl_take = prev_syl
+    return max(0.0, min(syl_song - syl_take / 3.0, syl_song - 0.08))
+
+
+def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None):
+    """Append ONE gap-start anchor for dead span take0..take1 ->
+    song0..song1. Caller appends the closing anchor. TIME MORPHING
+    ONLY: syl_warp speed-ramps through the whole take dead span.
+      direct       secant near natural: ramp is ~flat
+      morph-fast   take dead longer: ease in, fast middle, ease out
+      morph-borrow song gap too short for the 200% cap: borrow song
+                   time from the previous syllable tail (gap anchor
+                   starts earlier; onsets never move)
+      morph-slow   take dead shorter: ease down, slow middle, ease up
+      hold         no take dead footage at all (capped, BAD-GAP past
+                   HOLD_MAX) -- the only non-morph case left"""
     sg, tg = song1 - song0, take1 - take0
     if sg < GAP_MIN_DUR and tg < GAP_MIN_DUR:
         out.append((take0, song0, label, "syllable", "transition"))
         return
-    speed = tg / sg if sg > 0.001 else float("inf")
     if tg < 0.01:
-        out.append((take0, song0, label, "hold", "extend-hold"))
-    elif speed > GAP_HI:
-        if sg < 0.04:
-            out.append((take0, song0, label, "cut", "trim-all"))
-        else:
-            out.append((take0, song0, label, "gap", "trim"))
-            out.append((take0 + sg / 2, song0 + sg / 2, "gap-trim", "cut", "trim"))
-            out.append((take1 - sg / 2, song0 + sg / 2, "gap-trim", "gap", "trim"))
-    elif speed < GAP_LO:
-        out.append((take0, song0, label, "gap", "extend"))
-        cover = tg / GAP_LO
-        if sg - cover > 0.01:
-            out.append((take1, song0 + cover, "gap-hold", "hold", "extend-hold"))
+        out.append((take0, song0, label, "hold", "hold-no-footage"))
+        return
+    borrow = 0.0
+    if sg < tg / GAP_HI:
+        borrow = min(tg / GAP_HI - sg, _borrow_cap(prev_syl))
+    secant = tg / (sg + borrow) if sg + borrow > 0.001 else float("inf")
+    if borrow > 0.001:
+        policy = "morph-borrow"
+    elif secant > GAP_NATURAL[1]:
+        policy = "morph-fast"
+    elif secant < GAP_NATURAL[0]:
+        policy = "morph-slow"
     else:
-        out.append((take0, song0, label, "gap", "direct"))
+        policy = "direct"
+    out.append((take0, song0 - borrow, label, "gap", policy))
+
+def _last_syl(w):
+    """(song_dur, take_dur) of a word's last syllable, for borrowing."""
+    syls = w["syllables"]
+    if not syls:
+        return None
+    t_on, s_on = syls[-1][1], syls[-1][2]
+    return (w["song_end"] - s_on, w["take_end"] - t_on)
 
 
 def plan_segments(words, song_start, song_end, take_dur=None):
@@ -266,11 +290,11 @@ def plan_segments(words, song_start, song_end, take_dur=None):
     names the segment STARTING at that anchor (syl_warp format)."""
     out = []  # (take, song, label, type, policy)
     first, last = words[0], words[-1]
-    # lead-in dead time before first syllable
-    lead_take0 = max(0.0, first["take_start"] -
-                     max((first["song_start"] - song_start) * GAP_HI, 0.5))
-    if first["song_start"] - song_start >= 0.005 or \
-            first["take_start"] - lead_take0 >= GAP_MIN_DUR:
+    # lead-in dead time before first syllable: use take dead footage
+    # at ~natural speed; no previous syllable to borrow from
+    sg_lead = first["song_start"] - song_start
+    lead_take0 = max(0.0, first["take_start"] - sg_lead)
+    if sg_lead >= GAP_MIN_DUR or first["take_start"] - lead_take0 >= GAP_MIN_DUR:
         _plan_gap(out, lead_take0, song_start,
                   first["take_start"], first["song_start"], "lead")
     for i, w in enumerate(words):
@@ -280,14 +304,16 @@ def plan_segments(words, song_start, song_end, take_dur=None):
             nxt = words[i + 1]
             _plan_gap(out, w["take_end"], w["song_end"],
                       nxt["take_start"], nxt["song_start"],
-                      norm(w["word"]) + "-end")
+                      norm(w["word"]) + "-end",
+                      prev_syl=_last_syl(w))
     # tail dead time after last word
     tail = song_end - last["song_end"]
     take_tail = max(0.0, (take_dur - last["take_end"])) if take_dur else 0.0
     take1 = last["take_end"] + min(take_tail, max(tail * GAP_HI, 0.5))
-    if tail >= 0.005 or take1 - last["take_end"] >= GAP_MIN_DUR:
+    if tail >= GAP_MIN_DUR or take1 - last["take_end"] >= GAP_MIN_DUR:
         _plan_gap(out, last["take_end"], last["song_end"],
-                  take1, song_end, norm(last["word"]) + "-end")
+                  take1, song_end, norm(last["word"]) + "-end",
+                  prev_syl=_last_syl(last))
         out.append((take1, song_end, "end", "syllable", "end"))
     else:
         out.append((last["take_end"], song_end, "end", "syllable", "end"))
@@ -311,12 +337,16 @@ def plan_segments(words, song_start, song_end, take_dur=None):
         dx, dy = s1 - s0, t1 - t0
         speed = dy / dx if dx > 0.001 else None
         if typ == "cut":
-            verdict = "trim"
+            verdict = "BAD-GAP jump cut: replan as time-morph gap"
         elif typ == "hold":
             verdict = "ok" if dx <= HOLD_MAX else "BAD-GAP hold>0.5s"
         elif typ == "gap":
-            verdict = "ok" if speed is not None and GAP_LO - 0.005 <= speed <= GAP_HI + 0.005 \
-                else "BAD-GAP"
+            if speed is None or not (GAP_LO - 0.005 <= speed <= GAP_HI + 0.005):
+                verdict = "BAD-GAP time-morph secant out of band"
+            elif GAP_NATURAL[0] <= speed <= GAP_NATURAL[1]:
+                verdict = "ok"
+            else:
+                verdict = "ok (time-morph)"
         else:
             verdict = "ok" if speed is not None and 0.25 <= speed <= 3.0 \
                 else "BAD-SYLLABLE"

@@ -27,13 +27,19 @@
  *   onsets split evenly inside each word span (proposal anchors).
  * anchors.csv rows: take_s,song_s[,label[,type]]
  *   type = syllable (default) | gap | hold | cut, the segment STARTING
- *   at that anchor. Gap = breath/dead time between syllables: mapped
- *   dead-time to dead-time at near-natural speed (linear, band
- *   70%-140% default), never cubic-smeared into a slow pan + speedup.
- *   Hold = song time passes on one take frame (dy=0, last resort,
- *   --hold-max). Cut = dead take footage skipped instantly (dx=0,
- *   trim). Syllable runs keep monotone-cubic easing; easing does not
- *   cross a gap/hold/cut boundary.
+ *   at that anchor. Gap = breath/dead time between syllables, solved
+ *   by TIME MORPHING ONLY (user verdicts 2026-12-24: jump cut "noooo",
+ *   crossfade "FADE EWWW"): a smooth plateau speed ramp through
+ *   the gap footage -- ease in near natural speed, fast (or slow)
+ *   through the middle of the dead time, ease back out. No cut, no
+ *   fade, no ghost, no freeze. Secant band 25%-200% default (peak
+ *   ~243% mid-gap); planners borrow song time from the previous
+ *   syllable's tail so a zero song gap still gets ramp room without
+ *   moving any syllable onset. Hold = song time on one take frame
+ *   (dy=0, only when there is literally no dead footage, --hold-max).
+ *   Cut = legacy jump cut: parsed, counted BAD-GAP, strict refuses;
+ *   replan it as a time-morph gap. Syllable runs keep monotone-cubic
+ *   easing; easing does not cross a gap/hold/cut boundary.
  * openness csv rows: t_s,value             (any rate; resampled 100 Hz)
  * framemap.csv rows: song_s,take_s,speed_pct  one per output frame
  * Exit: 0 ok (flags on stdout), 2 usage/IO, 3 anchors not monotone.
@@ -416,36 +422,29 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
             fprintf(o, "%.3f,%.3f,%s\n", take, song, label);
             last_song = song; last_take = take; emitted++;
         }
-        /* Gap/breath between words: dead time maps to dead time.
-         * Anchor the word end, keep gap speed near 100%: trim excess
-         * take dead footage with a cut, extend a short take gap at
-         * 70% then hold (last resort). Never let the syllable cubic
-         * smear a breath into slow-pan + speedup. */
+        /* Gap/breath between words: TIME MORPHING ONLY. One gap
+         * anchor spanning the whole take dead span; syl_warp ramps
+         * speed through it (ease in, fast/slow middle, ease out).
+         * If the song gap is too short for the 200% secant cap,
+         * borrow song time from this word's last syllable tail
+         * (compress it toward the 300% syllable cap) -- onsets never
+         * move, nothing is cut, faded, or held. */
         if (i + 1 < n) {
             double sg = w[i+1].s0 - w[i].s1, tg = w[i+1].t0 - w[i].t1;
             if ((sg >= 0.12 || tg >= 0.12) && sg >= 0 && tg >= 0) {
                 gaps++;
-                double speed = sg > 0.001 ? tg / sg : 1e9;
-                const char *wt = tg < 0.01 ? "hold" :
-                                 (speed > 1.4 && sg < 0.04) ? "cut" : "gap";
-                fprintf(o, "%.3f,%.3f,%s-end,%s\n", w[i].t1, w[i].s1, w[i].word, wt);
-                last_song = w[i].s1; last_take = w[i].t1; emitted++;
-                if (speed > 1.4) { /* trim middle of take dead time */
-                    if (sg >= 0.04) {
-                        fprintf(o, "%.3f,%.3f,gap-trim,cut\n",
-                                w[i].t1 + sg / 2, w[i].s1 + sg / 2);
-                        fprintf(o, "%.3f,%.3f,gap-trim,gap\n",
-                                w[i+1].t0 - sg / 2, w[i].s1 + sg / 2);
-                        emitted += 2;
-                    } /* sg<0.04: word-end anchor already typed cut */
-                } else if (speed < 0.7 && tg >= 0.01) { /* extend + hold */
-                    double cover = tg / 0.7;
-                    if (sg - cover > 0.01) {
-                        fprintf(o, "%.3f,%.3f,gap-hold,hold\n",
-                                w[i+1].t0, w[i].s1 + cover);
-                        emitted++;
-                    }
+                double borrow = 0;
+                if (tg >= 0.01 && sg < tg / 2.0) {
+                    double syl_song = (w[i].s1 - w[i].s0) / k;
+                    double syl_take = (w[i].t1 - w[i].t0) / k;
+                    double cap = syl_song - syl_take / 3.0;
+                    if (cap > syl_song - 0.08) cap = syl_song - 0.08;
+                    borrow = tg / 2.0 - sg;
+                    if (borrow > cap) borrow = cap > 0 ? cap : 0;
                 }
+                const char *wt = tg < 0.01 ? "hold" : "gap";
+                fprintf(o, "%.3f,%.3f,%s-end,%s\n", w[i].t1, w[i].s1 - borrow, w[i].word, wt);
+                last_song = w[i].s1 - borrow; last_take = w[i].t1; emitted++;
                 force_next = 1; /* next onset closes the gap: never drop */
             }
         }
@@ -458,7 +457,7 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
     fprintf(out ? stdout : stderr,
             "lyrics: %d words, %d syllables, %d anchors emitted, "
             "%d dropped (<30 ms spacing), %d skipped rows, %d clamped spans, "
-            "%d gaps (dead-to-dead)\n",
+            "%d gaps (time-morph)\n",
             n, total_syl, emitted, dropped, skipped, clamped, gaps);
     free(w);
     return emitted >= 2 ? 0 : 2;
@@ -468,8 +467,48 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
 /* ---- typed-segment evaluation ----
  * Syllable segments: monotone cubic with node slopes d[] (built per
  * syllable run, so easing never crosses a gap/hold/cut boundary).
- * Gap segments: linear at near-natural speed (dead to dead).
- * Hold: constant take frame. Cut: zero song duration, skipped. */
+ * Gap segments: TIME MORPH -- plateau speed ramp
+ *   v(u) = edge + (peak-edge)*bump(u),  peak = edge+(secant-edge)/0.7
+ * so the mean speed is exactly the secant, both ends play at edge
+ * speed (100% when speeding through dead time, eased toward natural
+ * when stretching it), and the middle carries the extreme. Position
+ * is the analytic integral; take time is continuous and monotone,
+ * every output frame is a real take frame. No cut/fade/hold.
+ * Hold: constant take frame. Cut: legacy jump, skipped in eval. */
+static double gap_edge(double secant) {
+    return secant >= 1.0 ? 1.0 : (1.6 * secant < 1.0 ? 1.6 * secant : 1.0);
+}
+/* Plateau bump: smootherstep up over w, flat, smootherstep down.
+ * Integral = 1-w, so peak is far lower than a raised cosine's for
+ * the same secant (243% vs 300% at secant 200%) -- less violent
+ * fast-forward through the dead time, still C1 speed. */
+#define GAP_RAMP_W 0.3
+static double smootherstep(double t) {
+    if (t <= 0) return 0; if (t >= 1) return 1;
+    return t * t * t * (t * (t * 6 - 15) + 10);
+}
+static double smootherstep_int(double t) { /* integral 0..t */
+    if (t <= 0) return 0; if (t >= 1) return 0.5;
+    double t2 = t * t;
+    return t2 * t2 * t2 - 3 * t2 * t2 * t + 2.5 * t2 * t2;
+}
+static double gap_bump(double u) {
+    if (u < GAP_RAMP_W) return smootherstep(u / GAP_RAMP_W);
+    if (u > 1 - GAP_RAMP_W) return smootherstep((1 - u) / GAP_RAMP_W);
+    return 1.0;
+}
+static double gap_bump_int(double u) { /* integral 0..u */
+    if (u <= 0) return 0;
+    if (u >= 1) return 1 - GAP_RAMP_W;
+    if (u < GAP_RAMP_W) return GAP_RAMP_W * smootherstep_int(u / GAP_RAMP_W);
+    if (u > 1 - GAP_RAMP_W)
+        return (1 - GAP_RAMP_W) - GAP_RAMP_W * smootherstep_int((1 - u) / GAP_RAMP_W);
+    return GAP_RAMP_W * 0.5 + (u - GAP_RAMP_W);
+}
+static double gap_peak(double secant) {
+    double edge = gap_edge(secant);
+    return edge + (secant - edge) / (1 - GAP_RAMP_W);
+}
 static int seg_at(const Anchor *a, int n, double t) {
     int i = 0;
     while (i < n - 2 && a[i + 1].x <= t) i++;
@@ -481,6 +520,12 @@ static double seg_eval(const Anchor *a, const double *d, int n, double t) {
     double h = a[i+1].x - a[i].x;
     if (h <= 0) return a[i+1].y;
     double u = (t - a[i].x) / h; if (u < 0) u = 0; if (u > 1) u = 1;
+    if (a[i].type == SEG_GAP) {
+        double dy = a[i+1].y - a[i].y, secant = dy / h;
+        double edge = gap_edge(secant), peak = gap_peak(secant);
+        double shape = edge * u + (peak - edge) * gap_bump_int(u);
+        return a[i].y + dy * shape / secant;
+    }
     if (a[i].type != SEG_SYLLABLE)
         return a[i].y + u * (a[i+1].y - a[i].y);
     double u2 = u*u, u3 = u2*u;
@@ -491,8 +536,13 @@ static double seg_deriv(const Anchor *a, const double *d, int n, double t) {
     int i = seg_at(a, n, t);
     double h = a[i+1].x - a[i].x;
     if (h <= 0) return 0;
-    if (a[i].type != SEG_SYLLABLE) return (a[i+1].y - a[i].y) / h;
     double u = (t - a[i].x) / h; if (u < 0) u = 0; if (u > 1) u = 1;
+    if (a[i].type == SEG_GAP) {
+        double secant = (a[i+1].y - a[i].y) / h;
+        double edge = gap_edge(secant), peak = gap_peak(secant);
+        return edge + (peak - edge) * gap_bump(u);
+    }
+    if (a[i].type != SEG_SYLLABLE) return (a[i+1].y - a[i].y) / h;
     double u2 = u*u;
     return ((6*u2-6*u)*a[i].y + (3*u2-4*u+1)*h*d[i]
           + (-6*u2+6*u)*a[i+1].y + (3*u2-2*u)*h*d[i+1]) / h;
@@ -535,7 +585,7 @@ static void run_slopes(const double *xs, const double *ys, int m,
 
 int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0, lyric_tail = 0.4;
-    double gap_min = 0.7, gap_max = 1.4, hold_max = 0.5;
+    double gap_min = 0.25, gap_max = 2.0, hold_max = 0.5;
     const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0, lyrics = 0; const char *ff = NULL;
     for (int i = 1; i < argc; i++) {
         const char *arg = argv[i];
@@ -560,14 +610,14 @@ int main(int argc, char **argv) {
                  "  --spacing S    DTW anchor spacing in seconds, default 0.25\n"
                  "  --lyrics       build anchors from lyric word timings\n"
                  "  --lyric-tail S tail seconds for a final onset-only word, default 0.4\n"
-                 "  --gap-min F    gap (breath/dead) speed floor, default 0.7\n"
-                 "  --gap-max F    gap speed ceiling, default 1.4\n"
+                 "  --gap-min F    gap time-morph secant floor, default 0.25\n"
+                 "  --gap-max F    gap time-morph secant ceiling, default 2.0 (peak ~243%)\n"
                  "  --hold-max S   longest allowed frame hold in a gap, default 0.5\n"
                  "  --version      print version\n"
                  "exit: 0 ok, 2 usage/IO, 3 anchors not increasing, 4 --strict BAD-SYLLABLE");
             return 0;
         }
-        else if (!strcmp(arg, "--version")) { printf("syl_warp 1.2\n"); return 0; }
+        else if (!strcmp(arg, "--version")) { printf("syl_warp 1.3\n"); return 0; }
         else if (!strcmp(arg, "--dtw")) dtw = 1;
         else if (!strcmp(arg, "--lyrics")) lyrics = 1;
         else if (!strcmp(arg, "--strict")) strict = 1;
@@ -608,7 +658,7 @@ int main(int argc, char **argv) {
         || !isfinite(wlo) || !isfinite(whi) || !(wlo < whi)
         || !isfinite(band) || !(band > 0 && band <= 600)
         || !isfinite(g_spacing) || !(g_spacing > 0 && g_spacing <= 10)
-        || !isfinite(gap_min) || !isfinite(gap_max) || !(gap_min > 0 && gap_min < 1 && gap_max > 1 && gap_max <= 3)
+        || !isfinite(gap_min) || !isfinite(gap_max) || !(gap_min > 0 && gap_min < 1 && gap_max > 1 && gap_max <= 4)
         || !isfinite(hold_max) || !(hold_max >= 0 && hold_max <= 5))
         { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn/spacing)\n"); return 2; }
     if (lyrics) {
@@ -657,7 +707,7 @@ int main(int argc, char **argv) {
         double lo = secant, hi = secant;
         const char *v = "ok";
         if (a[i].type == SEG_CUT) {
-            cuts++; v = "trim dead footage";
+            cuts++; bad_gap++; v = "BAD-GAP jump cut: replan as time-morph gap";
             if (!json) printf("%-9s %-8s %6.3f-%6.3f  %6.3f-%6.3f  %6s  %s (%.3fs skipped)\n",
                    a[i].label, seg_name(a[i].type), xs[i], xs[i+1], ys[i], ys[i+1], "-", v, dy);
             continue;
@@ -672,8 +722,11 @@ int main(int argc, char **argv) {
         }
         if (a[i].type == SEG_GAP) {
             gaps++;
-            if (secant < gap_min - 0.005 || secant > gap_max + 0.005) { v = "BAD-GAP dead time off-speed"; bad_gap++; }
-            else if (secant < 0.85 || secant > 1.18) { v = "warn: gap off natural"; warn++; }
+            double edge = gap_edge(secant), peak = gap_peak(secant);
+            lo = edge < peak ? edge : peak; hi = edge > peak ? edge : peak;
+            if (secant < gap_min - 0.005 || secant > gap_max + 0.005 || hi > 3.0 || lo < 0.05)
+                { v = "BAD-GAP time-morph peak/trough out of band: borrow more song time"; bad_gap++; }
+            else if (secant < 0.85 || secant > 1.18) { v = "ok (time-morph ramp)"; }
         } else {
             /* exact extrema: derivative quadratic in u; ends + vertex */
             lo = 1e9; hi = 0;
@@ -699,9 +752,9 @@ int main(int argc, char **argv) {
                n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts);
         if (bad) printf("verdict: %d syllable(s) outside %.0f%%-%.0f%% — do not warp them; cut to action take for those spans\n",
                         bad, vmin*100, vmax*100);
-        if (bad_gap) printf("verdict: %d gap(s) not dead-to-dead at natural speed — trim/extend dead footage or cut away; do not slow-pan\n",
+        if (bad_gap) printf("verdict: %d gap(s) cannot time-morph in band — borrow song time from neighbour tails or cut away to action; never jump-cut/fade/hold\n",
                         bad_gap);
-        if (!bad && !bad_gap) printf("verdict: warp usable across %.0f%%-%.0f%% band with per-syllable easing, gaps dead-to-dead\n", vmin*100, vmax*100);
+        if (!bad && !bad_gap) printf("verdict: warp usable across %.0f%%-%.0f%% band with per-syllable easing, gaps time-morphed\n", vmin*100, vmax*100);
     }
 
     if (json) printf("{\"anchors\":%d,\"speed_min_pct\":%.2f,\"speed_max_pct\":%.2f,\"warn\":%d,\"bad\":%d,\"bad_gap\":%d,\"gaps\":%d,\"holds\":%d,\"cuts\":%d}\n", n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts);

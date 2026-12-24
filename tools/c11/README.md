@@ -45,9 +45,13 @@ Per-syllable timing spline warp: monotone cubic (Fritsch-Carlson)
 through syllable anchors, speed band 25%-300% checked per syllable,
 BAD-SYLLABLE spans cut away, DTW anchor proposal from mouth-openness.
 Typed anchors (take,song,label,type): gap segments (breath/dead time)
-play linear dead-to-dead at 70%-140% (BAD-GAP outside), hold = frame
-hold capped 0.5s, cut = dead footage trimmed instantly; easing never
-crosses a gap boundary. --lyrics emits typed gap anchors. See
+are TIME-MORPHED ONLY -- plateau speed ramp through the dead footage
+(ease in ~100%, peak ~243% at the 200% secant cap, ease out; planners
+borrow song time from the previous syllable tail, onsets never move).
+No jump cut, no fade, no ghost, no freeze: legacy cut anchors count
+BAD-GAP and strict refuses; hold survives only with zero dead footage,
+capped 0.5s. Easing never crosses a gap boundary. --lyrics emits the
+same typed gap anchors. See
 SAUCE/20_LIPSYNC_WARP.md and SAUCE/25_SYLLABLE_SYNC.md.
 ```sh
 cc -O2 -std=c11 -Wall -Wextra -o syl_warp syl_warp.c -lm
@@ -60,7 +64,11 @@ cc -O2 -std=c11 -Wall -Wextra -o syl_warp syl_warp.c -lm
 Renders a retimed mp4 from a `syl_warp` framemap (SAUCE/20 step 8):
 take frames are extracted to jpg, each output frame picks the take frame
 at its mapped `take_s`, and the sequence is encoded with the master's
-audio. Framemap jump cuts (gap trims) are hidden by an 8-frame morph blend by default (`--morph-frames N`, 0 = hard cut; user verdict 2026-12-24: hard jump cut = no). Scratch goes in `.scratch/render_retime-<pid>` inside the
+audio. TIME MORPHING ONLY: this renderer never blends/fades/ghosts --
+every output frame is one real take frame (user verdict 2026-12-24:
+"FADE EWWW"). A framemap discontinuity beyond its own speed column is
+a planner bug, reported loudly, rendered pure. Scratch goes in
+`.scratch/render_retime-<pid>` inside the
 workspace (never `/tmp`) and is deleted on exit.
 
 ```sh
