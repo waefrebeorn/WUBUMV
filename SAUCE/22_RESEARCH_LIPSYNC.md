@@ -4,7 +4,16 @@ Live web research (Keenable search+fetch) against the current tools:
 `syl_warp.c` (per-syllable PCHIP warp, 25–300% band, `--dtw` mouth-openness
 to vocal-envelope, Sakoe-Chiba band, 100 Hz) and `take_sync.c` (envelope
 correlation, global lag + RANSAC/Theil-Sen drift). Context: SAUCE/20, 21.
-Research only; nothing below is implemented yet. Citations [n] at the end.
+Citations [n] at the end.
+
+**Status (2026-12-24, after commit c1dd72b):** implemented — P0 #3
+(beat-alias margin report + scored confidence cap in `take_sync`),
+P1 #7 partly (`syl_warp --lyrics` emits syllable-onset anchors from
+lyric word times, 30 ms minimum spacing; no anchor smoothing yet), and
+P0 #5 docs partly (SAUCE/20 anchor workflow expanded, SAUCE/17 measured
+QC numbers). Everything else is still a proposal, marked **[OPEN]** in
+place. Tests: `tools/c11/Makefile` `test` passes (including
+`test_syl_warp.py`, `test_take_sync.py`).
 
 ## Verdict up front
 
@@ -41,6 +50,10 @@ robust line fit instead of trusting every window. The gaps are specific:
    syllable and a 300% syllable need different rendering, not one setpts.
 
 ## 1. DTW alignment (syl_warp --dtw)
+
+**[OPEN]** — `--dtw` still uses the classical step set with a 0.01
+penalty, forced (0,0)/(end,end) boundaries, and uniform 0.25 s anchor
+emission. None of the fixes below are implemented yet.
 
 - Classical step set {(1,0),(0,1),(1,1)} lets one element match many
   consecutive elements of the other series — vertical/horizontal runs
@@ -97,7 +110,8 @@ robust line fit instead of trusting every window. The gaps are specific:
 
 ## 2. Mouth openness measurement
 
-No openness extractor is in the repo yet; this is the spec it needs.
+**[OPEN]** — no openness extractor is in the repo yet; this is the spec
+it needs.
 
 - Two standard signals: (a) geometric mouth aspect ratio — vertical lip
   distance divided by mouth width (or inter-ocular distance) from facial
@@ -136,6 +150,14 @@ No openness extractor is in the repo yet; this is the spec it needs.
 
 ## 3. Per-syllable timing
 
+**[PARTIAL, 2026-12-24]** — `syl_warp --lyrics` now turns lyric word
+timings (span or onset form) into per-syllable anchors, splitting each
+word span evenly and dropping anchors closer than 30 ms. That is the
+allocation-inside-a-measured-span route below; it does not add anchor
+smoothing or forced alignment, and even intra-word splits remain a
+proposal. **[OPEN]**: SOFA forced alignment, 0.12 s minimum spacing,
+speed-change-penalty smoothing.
+
 - Forced alignment is the principled anchor source: SOFA is a
   singing-oriented forced aligner (wav + lyric transcription in,
   phoneme timings in TextGrid/htk out, MIT, PyTorch) and claims better
@@ -168,6 +190,12 @@ No openness extractor is in the repo yet; this is the spec it needs.
 
 ## 4. Beat aliasing in envelope correlation (take_sync)
 
+**[PARTIAL, 2026-12-24]** — item 1 below is implemented: `take_sync`
+reports `global_margin`, `alias_corr` (correlation ±1 beat either side)
+and the rival peak, and caps confidence when the margin is a near-tie.
+Items 2–5 remain **[OPEN]**. (Margin is scored at ±1 beat and against
+the rival peak, not separately at ±1 bar.)
+
 - Mechanism: autocorrelation/cross-correlation of a periodic envelope
   peaks at every multiple of the beat period; accent patterns can make
   the wrong multiple (half/double time, ±1 beat) the tallest peak.
@@ -181,32 +209,36 @@ No openness extractor is in the repo yet; this is the spec it needs.
   search to global ±250 ms, RANSAC line continuity with slope cap,
   Theil-Sen drift, second-peak ambiguity flag in `--find-start`.
 - Missing pieces, in order of value:
-  1. **Alias margin report.** For the global lag, also score lag±1 beat
+  1. **Alias margin report.** **[IMPLEMENTED 2026-12-24]** — for the
+     global lag, `take_sync` now reports `global_margin`, `alias_corr`
+     and `beat_period_ms` in text and JSON, and caps window hypotheses
+     with an alias penalty. Not separately scored at ±1 bar.
+     For the global lag, also score lag±1 beat
      and lag±1 bar (beat period from song BPM, supplied or estimated
      from envelope autocorrelation) and print best-vs-alias margin.
      `--find-start` already reports a second peak >2 s away; the
      dangerous alias is one beat away (~0.4–0.6 s), inside that radius.
      Low margin = measurement is a proposal, same language as SAUCE/21.
-  2. **Onset-flux feature.** Correlate half-wave-rectified envelope
+  2. **Onset-flux feature.** **[OPEN]** Correlate half-wave-rectified envelope
      derivative (or spectral flux [11]) alongside the envelope.
      Envelope says "loud here"; flux says "something started here",
      which is lyric-shaped, not just beat-shaped. Music alignment
      literature: onset cues improve temporal accuracy over chroma/
      envelope alone [10][11]. Cheap in C11: derivative of the existing
      100 Hz envelope, rectified, maybe log-compressed.
-  3. **Tie-break with a non-periodic witness.** When alias margin is
+  3. **Tie-break with a non-periodic witness.** **[OPEN]** When alias margin is
      low, score the candidate lags against mouth-openness onsets or
      lyric syllable times. One beat of envelope ambiguity is usually
      zero ambiguity against the actual words. This is the independent
      check SAUCE/21 already calls for; make it a number, not a hope.
-  4. **Vocal-band envelope.** Current envelope is full-band rectified
+  4. **Vocal-band envelope.** **[OPEN]** Current envelope is full-band rectified
      audio smoothed 10 ms — kick drum and bass dominate it, i.e. the
      most beat-periodic part of the song. Band-limiting to roughly
      vocal range before rectifying, and/or longer smoothing (30–50 ms),
      shifts weight from beat to syllable. Test on the testbed: the
      25 low-confidence rows are the regression set. (Recommendation to
      measure, not a literature claim.)
-  5. GCC-PHAT-style whitening sharpens correlation peaks for raw
+  5. **[OPEN]** GCC-PHAT-style whitening sharpens correlation peaks for raw
      waveform delay estimation, but our raw-waveform path already fails
      on regenerated timbre (SAUCE/20); whitening the *envelope*
      spectrum is the analogous trick and is unproven here — experiment
@@ -219,6 +251,8 @@ No openness extractor is in the repo yet; this is the spec it needs.
   stage cannot out-vote a wrong global).
 
 ## 5. Audio time-stretch — WSOLA vs phase vocoder
+
+**[OPEN]** — no shipped-audio stretch exists; guide use only.
 
 Only relevant where take audio itself is stretched (guide tracks,
 any future audio-side warp). The song is the master and is never
@@ -251,6 +285,9 @@ atempo=0.5,atempo=0.5 with double WSOLA artifacts.
   segment); do not build it in C11 unless a shipped-audio need appears.
 
 ## 6. Video retiming / rendering the warp
+
+**[OPEN]** — the per-speed render policy table below is not yet written
+into SAUCE/20.
 
 Speed here is playback speed (take-seconds per song-second): 300% drops
 2 of 3 frames, 25% holds each frame 4× at 24 fps.
@@ -293,7 +330,12 @@ Speed here is playback speed (take-seconds per song-second): 300% drops
 
 ## 7. Perception thresholds → QC numbers
 
-- ITU-R BT.1359 (newsreader clips): detectability +45 ms audio-leading
+**[OPEN]** — the asymmetric IN SYNC band and sign-check fixture below are
+not implemented yet; `take_sync` still uses the symmetric ±80 ms
+`IN_SYNC_MS` line. Measured testbed numbers live in SAUCE/17.
+
+- ITU-R BT.1359-1 (official PDF [15]; positive value = sound advanced
+  with respect to vision): detectability +45 ms audio-leading
   to −125 ms audio-lagging; acceptability +90/−185 [15][16]. Speech
   perception: systematic decrement only beyond ~80 ms audio delay;
   70% difference limens −78 ms sound-leading / +137 ms sound-lagging
@@ -319,37 +361,44 @@ Speed here is playback speed (take-seconds per song-second): 300% drops
 ## 8. Recommendations, prioritized
 
 P0 — correctness, small diffs:
-1. `syl_warp --dtw`: slope-constrained step set or real slope penalty;
+1. **[OPEN]** `syl_warp --dtw`: slope-constrained step set or real
+   slope penalty;
    diagonal weighting (2/1/1) or path-length normalization [1][2].
    Fixture: held-mouth series must not produce plateau-then-jump path.
-2. `syl_warp --dtw`: trim series to activity or open begin/end [1];
+2. **[OPEN]** `syl_warp --dtw`: trim series to activity or open begin/end [1];
    centre band on take_sync global lag when provided (`--offset`),
    default band ±0.5 s after offset, ±2 s only without one.
-3. `take_sync`: alias margin (best vs ±1 beat/±1 bar) in output + JSON;
-   LOW CONFIDENCE when margin small, regardless of absolute corr.
-4. `take_sync`: asymmetric IN SYNC band per section 7, after a
-   synthetic sign-check fixture (known +200 ms mouth-early take).
-5. Docs: anchor convention (onset definition), render policy table,
-   QC band per shot scale — into SAUCE/20 and SAUCE/17.
+3. **[IMPLEMENTED 2026-12-24, partly]** `take_sync`: alias margin in
+   output + JSON (`global_margin`, `alias_corr`, `beat_period_ms`) and
+   a scored confidence grade capped to low on a near-tie alias. Margin
+   covers ±1 beat and the rival peak; ±1 bar is not scored separately.
+4. **[OPEN]** `take_sync`: asymmetric IN SYNC band per section 7, after a
+   synthetic sign-check fixture (known +200 ms mouth-early take);
+   `IN_SYNC_MS` is still symmetric ±80 ms.
+5. **[PARTIAL 2026-12-24]** Docs: SAUCE/20 anchor workflow expanded and
+   SAUCE/17 measured QC added. Still open: explicit anchor-onset
+   convention, render policy table, QC band per shot scale.
 
 P1 — accuracy:
-6. DTW derivative channel (mouth velocity vs rectified envelope rise)
+6. **[OPEN]** DTW derivative channel (mouth velocity vs rectified envelope rise)
    + robust percentile normalization + log envelope [10][11].
-7. Anchor emission at syllable onsets with 0.12 s minimum spacing;
-   anchor smoothing with speed-change penalty before PCHIP [8][19].
-8. `take_sync --flux`: onset-flux correlation channel; vocal-band
+7. **[PARTIAL 2026-12-24]** `syl_warp --lyrics` emits syllable-onset
+   anchors from lyric word timings (even intra-word split, 30 ms minimum
+   spacing). Still open: 0.12 s minimum spacing, anchor smoothing with
+   speed-change penalty before PCHIP [8][19].
+8. **[OPEN]** `take_sync --flux`: onset-flux correlation channel; vocal-band
    envelope option. Judge both on SAUCE/21's 25 low-confidence rows —
    success = fewer low-confidence, no high-confidence row flips lag
    by a beat.
-9. Mouth-openness extractor spec (section 2): jawOpen primary, MAR
+9. **[OPEN]** Mouth-openness extractor spec (section 2): jawOpen primary, MAR
    fallback, pose gating, zero-phase smoothing, per-take percentile
    normalization [4][5][6].
 
 P2 — independent QC / only if needed:
-10. SyncNet LSE-C/LSE-D pass on masters, comparative before/after [3].
-11. SOFA forced alignment for song syllable anchors [7]; compare
+10. **[OPEN]** SyncNet LSE-C/LSE-D pass on masters, comparative before/after [3].
+11. **[OPEN]** SOFA forced alignment for song syllable anchors [7]; compare
     against lyric-timing anchors on one song before adopting.
-12. Render pre-pass: mci to 96 fps for <80% segments, mouth-crop
+12. **[OPEN]** Render pre-pass: mci to 96 fps for <80% segments, mouth-crop
     artifact check [17][18][24]. No shipped-audio stretch; if it ever
     appears, Rubber Band-class PV, not atempo beyond guide use
     [20][22][23].
@@ -388,8 +437,10 @@ https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.PchipInte
 octave errors. https://libsonare.libraz.net/docs/glossary/analysis/tempo-bpm.html
 [14] Peeters, periodicity estimation and octave errors (ICASSP 2006).
 http://recherche.ircam.fr/anasyn/peeters/ARTICLES/Peeters_2006_ICASSP_Periodicity.pdf
-[15] ITU-R BT.1359 tolerance windows (+45/−125 detect, +90/−185 accept).
-https://forasoft.com/learn/audio-for-video/articles-audio/lip-sync-itu-r-bt-1359-tolerance-windows
+[15] ITU-R BT.1359-1, Relative timing of sound and vision for
+broadcasting (1998) — detectability +45/−125 ms, acceptability
++90/−185 ms; positive value = sound advanced wrt vision.
+https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf
 [16] Subjective study of A/V desynchronization (ITU thresholds, speech
 sensitivity). https://arxiv.org/html/2212.01686v1
 [17] Boris FX, optical flow vs frame blending (speed ranges, artifacts).

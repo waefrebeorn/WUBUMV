@@ -6,11 +6,11 @@ next to the generated stuff and graphics — this is the way."*
 
 This skill is the decision layer for every MV slot that is NOT a
 mouth-sung take. Full detail lives in
-`~/workspace/wubutv-network/musicvideo/visual-forms/VISUAL_FORMS_TAXONOMY.md`
+`research/visual-forms/VISUAL_FORMS_TAXONOMY.md`
 (29 KB, per-form specs) and `KINETIC_TYPE_PLAYBOOK.md` — this file
 condenses them to decision grade and points back. Governing rules for
 sync, QC, and delivery remain the Slopcannon skill's
-(`~/workspace/custom-skills/slopcannon/SKILL.md`); where anything here
+(`skills/slopcannon/SKILL.md`); where anything here
 seems to conflict with Slopcannon, Slopcannon governs.
 
 ## When to use
@@ -75,7 +75,7 @@ Every visual-form section is built and audited as three layers
 
 1. **Picture layer** — generated takes (placed/warped per Slopcannon
    for singing; form footage for visual slots), or plates/stills.
-2. **Type layer** — kinetic type from `tools/kinetic_ass.py`, one .ass
+2. **Type layer** — kinetic type from `tools/visual-forms/kinetic_ass.py`, one .ass
    per section, preset chosen per section energy (below).
 3. **Graphic accent layer** — palette bar today; extends to shapes,
    counters, HUD ticks (ASS `\p1` drawing), particle bursts, and
@@ -151,7 +151,7 @@ Difficulty: 1 = scriptable today · 2 = half-day reusable build ·
   viable, 720p ≈ 1–2 min/frame so no long 3D sequences; EEVEE
   BLOCKED (no libEGL on this VM); Grease Pencil API present but GP
   rendering unverified (same GL abort). Full record:
-  `visual-forms/BLENDER_FEASIBILITY.md`. Remotion / HyperFrames /
+  `research/visual-forms/BLENDER_FEASIBILITY.md`. Remotion / HyperFrames /
   GSAP / Three.js / ComfyUI ⚠️ UNVERIFIED on this VM.
   Difficulty 3 today.
 - **H — Effects, procedural & background layers** (plugs, not
@@ -303,7 +303,7 @@ not new families; named forms that ride the families above. Sources:
 
 ## The 5 kinetic house moves (numbers, not adjectives)
 
-Implemented in `visual-forms/tools/kinetic_ass.py` (stdlib python3;
+Implemented in `tools/visual-forms/kinetic_ass.py` (stdlib python3;
 input = SONG_WORDS.json-shaped words + preset → .ass for ffmpeg burn).
 **Stagger is never a constant — it is the song's word-onset grid.**
 ASS has two time units: karaoke tags = centiseconds, animation tags =
@@ -346,7 +346,7 @@ two-segment fake of a back-out. For real springs, escalate to Family
 G2 code render (proof gate applies); in ASS specs, write the intent
 ("spring, damping 12") so the code port is mechanical.
 
-**Proof on disk:** `visual-forms/proof/kinetic_proof_16x9.mp4`
+**Proof on disk:** `research/visual-forms/proof/kinetic_proof_16x9.mp4`
 (10.0 s, 1280×720, 24 fps, md5 `570e4ffdca5077c31feb546483326eed`) —
 all presets frame-audited at word onsets over real MV-5 footage; the
 audit caught and fixed two real bugs (bar at frame top; HIGHLIGHT
@@ -365,15 +365,15 @@ line-bleed/slot drift). Details: `GRAPHICS_OVERLAY_NOTES.md`.
 
 ## Pointers
 - Full taxonomy (per-form specs, sync rules, feasibility table):
-  `visual-forms/VISUAL_FORMS_TAXONOMY.md`
+  `research/visual-forms/VISUAL_FORMS_TAXONOMY.md`
 - Kinetic craft (tool choice, GSAP vocabulary → ASS mapping, fonts):
-  `visual-forms/KINETIC_TYPE_PLAYBOOK.md`
-- Tool + proof + overlay notes: `visual-forms/tools/kinetic_ass.py`,
-  `visual-forms/proof/`, `visual-forms/GRAPHICS_OVERLAY_NOTES.md`
+  `research/visual-forms/KINETIC_TYPE_PLAYBOOK.md`
+- Tool + proof + overlay notes: `tools/visual-forms/kinetic_ass.py`,
+  `research/visual-forms/proof/`, `research/visual-forms/GRAPHICS_OVERLAY_NOTES.md`
 - Generator behavior for F-family footage: skill `video-api-mastery`
 - Storyboard/animatic production flow + motion rules (one motion per
-  shot, stranger test): `visual-forms/SOURCE_renproton_motion_design_studio.md`
+  shot, stranger test): `research/visual-forms/SOURCE_renproton_motion_design_studio.md`
 - Critic loop (contact-sheet QC, worst-3 fixes, 8+ bar), state lists /
   morphing container, springs on one clock:
-  `visual-forms/SOURCE_nicc0_film_crew_stack.md`
-- Index of everything: `~/workspace/wubutv-network/musicvideo/MONDO_INDEX.md`
+  `research/visual-forms/SOURCE_nicc0_film_crew_stack.md`
+- Index of everything: `projects/MONDO_INDEX.md`

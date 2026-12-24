@@ -10,7 +10,7 @@ numbers prove the warp machinery, not independent sync).
 Media stays in /tmp and is deleted per project; nothing is committed.
 Output: JSON lines to stdout / --out FILE.
 """
-import glob, json, os, re, struct, subprocess, sys, urllib.parse, urllib.request, wave
+import glob, json, os, re, shutil, struct, subprocess, sys, urllib.parse, urllib.request, wave
 
 BASE = "https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/"
 API = "https://huggingface.co/api/datasets/WaefreBeorn/wubutv-network-media/tree/main/"
@@ -116,39 +116,39 @@ def run_project(proj_dir):
         return row
     work = os.path.join(WORK, proj)
     os.makedirs(work, exist_ok=True)
-    song_wav, take_wav = f"{work}/song.wav", f"{work}/take.wav"
-    if not fetch_audio(master, song_wav):
-        row["verdict"] = "MASTER-FETCH-FAIL"; return row
-    if not fetch_audio(take, take_wav):
-        row["verdict"] = "TAKE-FETCH-FAIL"; return row
-    anchors = f"{work}/anchors.csv"
-    start_args = ["--song-start", "0"] if is_s01 else ["--find-start"]
-    m = measure(take_wav, song_wav, start_args, anchors)
-    row.update(m)
-    # retime where fixable: measured, not in sync, enough anchors
-    fixable = (m.get("verdict") in ("FIXED OFFSET", "GROWING DRIFT")
-               and m.get("windows", 0) >= 5
-               and abs(m.get("drift_ms", 9999)) <= 400
-               and abs(m.get("median_lag_ms", 9999)) <= 1200
-               and (is_s01 or m.get("find_corr", 0) >= 0.5)
-               and m.get("confidence") != "low"
-               and m.get("confidence_score", 0) >= 0.45)
-    if m.get("verdict") in ("FIXED OFFSET", "GROWING DRIFT") and not fixable:
-        row["retime"] = "NOT-FIXABLE-AMBIGUOUS"
-    if fixable and os.path.exists(anchors):
-        framemap = f"{work}/framemap.csv"
-        r = sh([os.path.join(ROOT, "tools/c11/syl_warp"), anchors,
-                "--fps", "100", "--out", framemap], 60)
-        row["warp"] = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[:120]
-        offset = warp_wav(take_wav, framemap, f"{work}/retimed.wav") if r.returncode == 0 else False
-        if offset is not False:
-            after = measure(f"{work}/retimed.wav", song_wav,
-                            ["--song-start", str(m.get("song_start_s", 0) + offset)])
-            row["after"] = after
-    for f in (song_wav, take_wav, anchors):
-        if os.path.exists(f):
-            os.remove(f)
-    return row
+    try:
+        song_wav, take_wav = f"{work}/song.wav", f"{work}/take.wav"
+        if not fetch_audio(master, song_wav):
+            row["verdict"] = "MASTER-FETCH-FAIL"; return row
+        if not fetch_audio(take, take_wav):
+            row["verdict"] = "TAKE-FETCH-FAIL"; return row
+        anchors = f"{work}/anchors.csv"
+        start_args = ["--song-start", "0"] if is_s01 else ["--find-start"]
+        m = measure(take_wav, song_wav, start_args, anchors)
+        row.update(m)
+        # retime where fixable: measured, not in sync, enough anchors
+        fixable = (m.get("verdict") in ("FIXED OFFSET", "GROWING DRIFT")
+                   and m.get("windows", 0) >= 5
+                   and abs(m.get("drift_ms", 9999)) <= 400
+                   and abs(m.get("median_lag_ms", 9999)) <= 1200
+                   and (is_s01 or m.get("find_corr", 0) >= 0.5)
+                   and m.get("confidence") != "low"
+                   and m.get("confidence_score", 0) >= 0.45)
+        if m.get("verdict") in ("FIXED OFFSET", "GROWING DRIFT") and not fixable:
+            row["retime"] = "NOT-FIXABLE-AMBIGUOUS"
+        if fixable and os.path.exists(anchors):
+            framemap = f"{work}/framemap.csv"
+            r = sh([os.path.join(ROOT, "tools/c11/syl_warp"), anchors,
+                    "--fps", "100", "--out", framemap], 60)
+            row["warp"] = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[:120]
+            offset = warp_wav(take_wav, framemap, f"{work}/retimed.wav") if r.returncode == 0 else False
+            if offset is not False:
+                after = measure(f"{work}/retimed.wav", song_wav,
+                                ["--song-start", str(m.get("song_start_s", 0) + offset)])
+                row["after"] = after
+        return row
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 def main():
     out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None

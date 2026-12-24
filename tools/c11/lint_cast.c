@@ -42,15 +42,27 @@
 static char *read_all(const char *path, long *out_len) {
     FILE *f = fopen(path, "rb");
     if (!f) return NULL;
-    fseek(f, 0, SEEK_END);
-    long n = ftell(f);
-    fseek(f, 0, SEEK_SET);
-    char *buf = malloc((size_t)n + 1);
+    size_t cap = 65536, len = 0;
+    char *buf = malloc(cap);
     if (!buf) { fclose(f); return NULL; }
-    if (n > 0 && fread(buf, 1, (size_t)n, f) != (size_t)n) { fclose(f); free(buf); return NULL; }
-    buf[n] = '\0';
+    for (;;) {
+        if (len + 1 >= cap) {
+            size_t ncap = cap * 2;
+            char *nb = realloc(buf, ncap);
+            if (!nb) { free(buf); fclose(f); return NULL; }
+            buf = nb;
+            cap = ncap;
+        }
+        size_t got = fread(buf + len, 1, cap - len - 1, f);
+        len += got;
+        if (got == 0) {
+            if (ferror(f)) { free(buf); fclose(f); return NULL; }
+            break;
+        }
+    }
+    buf[len] = '\0';
     fclose(f);
-    if (out_len) *out_len = n;
+    if (out_len) *out_len = (long)len;
     return buf;
 }
 
@@ -132,12 +144,19 @@ int main(int argc, char **argv) {
     char *text = read_all(argv[1], NULL);
     if (!text) { fprintf(stderr, "cannot read %s\n", argv[1]); return 2; }
 
+    long tlen = (long)strlen(text);
+    char *lower = malloc((size_t)tlen + 1);
+    char *cast_view = malloc((size_t)tlen + 1);
+    if (!lower || !cast_view) { free(lower); free(cast_view); free(text); return 2; }
+    memcpy(cast_view, text, (size_t)tlen + 1);
+    lower_copy(lower, text, (size_t)tlen + 1);
+
     /* ---- cast list: lines "- NAME — ..." under a "## CAST" heading ---- */
     char cast[MAX_CAST][MAX_NAME];
     int ncast = 0;
     int in_cast = 0;
     char *save = NULL;
-    for (char *line = strtok_r(text, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
+    for (char *line = strtok_r(cast_view, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
         if (strncmp(line, "## ", 3) == 0) {
             in_cast = (strncmp(line, "## CAST", 7) == 0);
             continue;
@@ -160,17 +179,10 @@ int main(int argc, char **argv) {
             }
         }
     }
+    free(cast_view);
     if (ncast == 0) report("cast", 0, "no ## CAST list parsed — declare the cast first");
 
-    /* ---- scenes: re-read the file (strtok_r consumed the buffer) ---- */
-    free(text);
-    text = read_all(argv[1], NULL);
-    if (!text) return 2;
-    /* work on a lowercased twin for prose checks, keep original for names */
-    long tlen = (long)strlen(text);
-    char *lower = malloc((size_t)tlen + 1);
-    lower_copy(lower, text, (size_t)tlen + 1);
-
+    /* ---- scenes: text and its lowercased twin are still intact ---- */
     const char *cursor = text;
     const char *lcursor = lower;
     while (1) {

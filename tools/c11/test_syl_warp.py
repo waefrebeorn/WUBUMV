@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lyric-anchor mode tests for syl_warp (--lyrics)."""
-import subprocess
+import json, subprocess
 
 def run(inp, *args):
     r = subprocess.run(['./syl_warp', '--lyrics', '-', *args],
@@ -55,4 +55,23 @@ r = run('0.0,0.05,0.0,0.05,beautiful\n0.05,0.6,0.05,0.6,glue\n')
 assert r.returncode == 0 and 'dropped' in r.stderr, r.stderr
 rows = anchors(r.stdout)
 assert all(rows[i+1][1] - rows[i][1] >= 0.03 for i in range(len(rows) - 1)), rows
+
+# regression: --json is pure JSON (no human table before it)
+r = subprocess.run(['./syl_warp', '-', '--json'],
+                   input='0,0,a\n0.5,0.5,b\n1,1,c\n', capture_output=True, text=True)
+assert r.returncode == 0, r.stderr
+d = json.loads(r.stdout)
+assert d == {'anchors': 3, 'speed_min_pct': 100.0, 'speed_max_pct': 100.0,
+             'warn': 0, 'bad': 0}, d
+
+# regression: custom --max band accepted without tripping default warn bounds
+r = subprocess.run(['./syl_warp', '-', '--max', '1.5'],
+                   input='0,0,a\n0.5,0.5,b\n1,1,c\n', capture_output=True, text=True)
+assert r.returncode == 0, r.stderr
+
+# regression: unknown options and missing option values exit 2
+for args in (['-', '--bogus'], ['-', '--fps']):
+    r = subprocess.run(['./syl_warp', *args],
+                       input='0,0,a\n0.5,0.5,b\n1,1,c\n', capture_output=True, text=True)
+    assert r.returncode == 2, (args, r.returncode, r.stdout, r.stderr)
 print('SYL_WARP-LYRICS-OK')

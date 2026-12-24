@@ -8,8 +8,9 @@
 
 First, the song grid: <BPM measured from the audio, first downbeat,
 sections with timestamps, energy per section, visual family per section,
-where the strongest shot lands>. Scenes sit between phrases, 5–15 s
-each, never cut through a word. Fast cuts are shots inside a scene, not
+where the strongest shot lands>. Scenes sit between phrases, 8 s or less
+by default (longer only where SAUCE/18 routing allows), never cut through
+a word. Fast cuts are shots inside a scene, not
 new scenes. Takes inside a scene stay short: 8s or less on the likeness
 lane; on the hosted lane fire only 5-second or 10-second durations,
 stated in text ("exactly 5 seconds"). Cuts on bar lines, gag hits on

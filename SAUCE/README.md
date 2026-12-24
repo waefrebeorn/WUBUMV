@@ -19,7 +19,8 @@ what happens, in words a person would actually use.
 [12 Decision Trees](12_DECISION_TREES.md) → [11 Before/After](11_BEFORE_AFTER.md)
 → [04 Autopsies](04_AUTOPSIES.md) → [03 QC](03_QC.md) →
 [19 Contradiction Sweep](19_CONTRADICTION_SWEEP.md) (when rules conflict) →
-[20 Lipsync Warp](20_LIPSYNC_WARP.md) → [21 Testbed Results](21_TESTBED_RESULTS.md) (every old MV measured)
+[20 Lipsync Warp](20_LIPSYNC_WARP.md) → [21 Testbed Results](21_TESTBED_RESULTS.md)
+(every old MV measured) → [22 Research Lipsync](22_RESEARCH_LIPSYNC.md)
 
 **Writing a show / episode / story:**
 [05 Synthesis Index](05_SYNTHESIS_INDEX.md) → [06 Casting Law](06_CASTING_LAW.md)
@@ -40,7 +41,8 @@ do from these docs, and what was fixed).
 
 **New here, read everything:** 01 → 02 → 03 → 04 → 15 → 05 → 06 → 07 →
 08 → 09 → 10 → 11 → 12 → 13 → [14 Timeline](14_TIMELINE.md) (when each
-rule was set; newer beats older) → 16 → 17 → 18 → 19.
+rule was set; newer beats older) → 15 → 16 → 17 → 18 → 19 →
+20 → 21 → 22.
 
 ## The short version
 The lyrics are the script: show what the line says when it plays.

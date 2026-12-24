@@ -143,19 +143,43 @@ static double *resample(const double *t, const double *v, int n, double t1, int 
 /* Sakoe-Chiba banded DTW; emits anchor every ~0.25 s of song time */
 static double g_spacing = 0.25;
 static int dtw_mode(const char *pa, const char *pb, double band_s, const char *out) {
-    double *ta, *va, *tb, *vb;
-    int na = read_series(pa, &ta, &va), nb = read_series(pb, &tb, &vb);
-    if (na < 4 || nb < 4) { fprintf(stderr, "series too short\n"); return 2; }
+    double *ta = NULL, *va = NULL, *tb = NULL, *vb = NULL;
+    int na = read_series(pa, &ta, &va);
+    if (na < 0) { fprintf(stderr, "cannot read series: %s\n", pa); return 2; }
+    int nb = read_series(pb, &tb, &vb);
+    if (nb < 0) {
+        fprintf(stderr, "cannot read series: %s\n", pb);
+        free(ta); free(va);
+        return 2;
+    }
+    if (na < 4 || nb < 4) {
+        fprintf(stderr, "series too short\n");
+        free(ta); free(va); free(tb); free(vb);
+        return 2;
+    }
     double dur_a = ta[na-1], dur_b = tb[nb-1];
     int ma = (int)(dur_a * 100) + 1, mb = (int)(dur_b * 100) + 1;
+    if (ma < 2 || mb < 2) {
+        fprintf(stderr, "series too short\n");
+        free(ta); free(va); free(tb); free(vb);
+        return 2;
+    }
+    /* cost rows over song (mb) x take (ma), banded on scaled diagonal */
+    if ((double)mb * ma > 4e8) {
+        fprintf(stderr, "dtw series too long for memory (%.0f cells); split the take\n", (double)mb*ma);
+        free(ta); free(va); free(tb); free(vb);
+        return 2;
+    }
     double *A = resample(ta, va, na, dur_a, ma);
     double *B = resample(tb, vb, nb, dur_b, mb);
     int band = (int)(band_s * 100);
-    /* cost rows over song (mb) x take (ma), banded on scaled diagonal */
-    if ((double)mb * ma > 4e8) { fprintf(stderr, "dtw series too long for memory (%.0f cells); split the take\n", (double)mb*ma); return 2; }
     float *cost = malloc(sizeof(float) * (size_t)mb * ma);
     signed char *step = malloc((size_t)mb * ma);
-    if (!cost || !step) { fprintf(stderr, "dtw out of memory\n"); return 2; }
+    if (!A || !B || !cost || !step) {
+        fprintf(stderr, "dtw out of memory\n");
+        free(ta); free(va); free(tb); free(vb); free(A); free(B); free(cost); free(step);
+        return 2;
+    }
     for (long i = 0; i < (long)mb * ma; i++) cost[i] = 1e30f;
     for (int i = 0; i < mb; i++) {
         int jc = (int)((double)i * (ma - 1) / (mb - 1));
@@ -173,6 +197,12 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
     /* backtrack */
     int cap = mb + ma, np = 0;
     int *pi = malloc(sizeof(int)*cap), *pj = malloc(sizeof(int)*cap);
+    if (!pi || !pj) {
+        fprintf(stderr, "dtw out of memory\n");
+        free(ta); free(va); free(tb); free(vb); free(A); free(B);
+        free(cost); free(step); free(pi); free(pj);
+        return 2;
+    }
     int i = mb - 1, j = ma - 1;
     while (i > 0 || j > 0) {
         pi[np] = i; pj[np] = j; np++;
@@ -182,7 +212,11 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
     }
     pi[np] = 0; pj[np] = 0; np++;
     FILE *o = out ? fopen(out, "w") : stdout;
-    if (!o) return 2;
+    if (!o) {
+        free(ta); free(va); free(tb); free(vb); free(A); free(B);
+        free(cost); free(step); free(pi); free(pj);
+        return 2;
+    }
     double last = -1, last_take = -1; int emitted = 0;
     for (int k = np - 1; k >= 0; k--) {
         double song = pi[k] / 100.0, take = pj[k] / 100.0;
@@ -193,8 +227,11 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
         }
     }
     if (out) fclose(o);
+    double path_cost = cost[(long)(mb-1)*ma+ma-1];
+    free(pi); free(pj); free(step); free(cost); free(A); free(B);
+    free(ta); free(va); free(tb); free(vb);
     printf("dtw: %d anchors proposed (band %.2fs), path cost %.1f\n",
-           emitted, band_s, cost[(long)(mb-1)*ma+ma-1]);
+           emitted, band_s, path_cost);
     return 0;
 }
 
@@ -386,28 +423,69 @@ int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0, lyric_tail = 0.4;
     const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0, lyrics = 0; const char *ff = NULL;
     for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "--help")) { printf("usage: syl_warp anchors.csv [--fps N] [--min F] [--max F] [--out map.csv]\n       syl_warp --dtw take_open.csv song_env.csv [--band S] [--out anchors.csv]\n       syl_warp --lyrics lyrics.csv [--out anchors.csv] [--lyric-tail S]\n"); return 0; }
-        else if (!strcmp(argv[i], "--version")) { printf("syl_warp 1.1\n"); return 0; }
-        if (!strcmp(argv[i], "--fps") && i+1 < argc) fps = atof(argv[++i]);
-        else if (!strcmp(argv[i], "--min") && i+1 < argc) vmin = atof(argv[++i]);
-        else if (!strcmp(argv[i], "--max") && i+1 < argc) vmax = atof(argv[++i]);
-        else if (!strcmp(argv[i], "--warn-lo") && i+1 < argc) wlo = atof(argv[++i]);
-        else if (!strcmp(argv[i], "--warn-hi") && i+1 < argc) whi = atof(argv[++i]);
-        else if (!strcmp(argv[i], "--band") && i+1 < argc) band = atof(argv[++i]);
-        else if (!strcmp(argv[i], "--spacing") && i+1 < argc) g_spacing = atof(argv[++i]);
-        else if (!strcmp(argv[i], "--out") && i+1 < argc) out = argv[++i];
-        else if (!strcmp(argv[i], "--dtw")) dtw = 1;
-        else if (!strcmp(argv[i], "--lyrics")) lyrics = 1;
-        else if (!strcmp(argv[i], "--lyric-tail") && i+1 < argc) lyric_tail = atof(argv[++i]);
-        else if (!strcmp(argv[i], "--strict")) strict = 1;
-        else if (!strcmp(argv[i], "--json")) json = 1;
-        else if (!strcmp(argv[i], "--ffmpeg") && i+1 < argc) ff = argv[++i];
-        else if (!in) in = argv[i];
-        else if (!dtw_b) dtw_b = argv[i];
-        else { fprintf(stderr, "unexpected: %s\n", argv[i]); return 2; }
+        const char *arg = argv[i];
+        if (!strcmp(arg, "--help")) {
+            puts("usage: syl_warp anchors.csv [--fps N] [--min F] [--max F] [--warn-lo F] [--warn-hi F]\n"
+                 "                    [--out map.csv] [--strict] [--json] [--ffmpeg FILE]\n"
+                 "       syl_warp --dtw take_open.csv song_env.csv [--band S] [--spacing S] [--out anchors.csv]\n"
+                 "       syl_warp --lyrics lyrics.csv [--out anchors.csv] [--lyric-tail S]\n"
+                 "\n"
+                 "options:\n"
+                 "  --fps N        output frame rate, default 24 (0 < N <= 240)\n"
+                 "  --min F        usable speed floor, default 0.25\n"
+                 "  --max F        usable speed ceiling, default 3.0\n"
+                 "  --warn-lo F    warn below this speed, default 0.5\n"
+                 "  --warn-hi F    warn above this speed, default 2.0\n"
+                 "  --out FILE     framemap.csv in anchors mode; anchors.csv with --dtw/--lyrics\n"
+                 "  --strict       exit 4 if any BAD-SYLLABLE span is found\n"
+                 "  --json         print one JSON summary object and nothing else\n"
+                 "  --ffmpeg FILE  write an ffmpeg setpts expression\n"
+                 "  --dtw          propose anchors from openness + envelope series\n"
+                 "  --band S       DTW Sakoe-Chiba band in seconds, default 2.0\n"
+                 "  --spacing S    DTW anchor spacing in seconds, default 0.25\n"
+                 "  --lyrics       build anchors from lyric word timings\n"
+                 "  --lyric-tail S tail seconds for a final onset-only word, default 0.4\n"
+                 "  --version      print version\n"
+                 "exit: 0 ok, 2 usage/IO, 3 anchors not increasing, 4 --strict BAD-SYLLABLE");
+            return 0;
+        }
+        else if (!strcmp(arg, "--version")) { printf("syl_warp 1.1\n"); return 0; }
+        else if (!strcmp(arg, "--dtw")) dtw = 1;
+        else if (!strcmp(arg, "--lyrics")) lyrics = 1;
+        else if (!strcmp(arg, "--strict")) strict = 1;
+        else if (!strcmp(arg, "--json")) json = 1;
+        else if (!strcmp(arg, "--fps") || !strcmp(arg, "--min") || !strcmp(arg, "--max")
+                 || !strcmp(arg, "--warn-lo") || !strcmp(arg, "--warn-hi")
+                 || !strcmp(arg, "--band") || !strcmp(arg, "--spacing")
+                 || !strcmp(arg, "--out") || !strcmp(arg, "--lyric-tail")
+                 || !strcmp(arg, "--ffmpeg")) {
+            if (i + 1 >= argc) { fprintf(stderr, "%s needs a value\n", arg); return 2; }
+            const char *val = argv[++i];
+            if (!strcmp(arg, "--fps")) fps = atof(val);
+            else if (!strcmp(arg, "--min")) vmin = atof(val);
+            else if (!strcmp(arg, "--max")) vmax = atof(val);
+            else if (!strcmp(arg, "--warn-lo")) wlo = atof(val);
+            else if (!strcmp(arg, "--warn-hi")) whi = atof(val);
+            else if (!strcmp(arg, "--band")) band = atof(val);
+            else if (!strcmp(arg, "--spacing")) g_spacing = atof(val);
+            else if (!strcmp(arg, "--out")) out = val;
+            else if (!strcmp(arg, "--lyric-tail")) lyric_tail = atof(val);
+            else ff = val;
+        }
+        else if (arg[0] == '-' && arg[1]) { fprintf(stderr, "unknown option: %s\n", arg); return 2; }
+        else if (!in) in = arg;
+        else if (!dtw_b) dtw_b = arg;
+        else { fprintf(stderr, "unexpected: %s\n", arg); return 2; }
     }
     if (!(lyric_tail > 0 && lyric_tail <= 5)) { fprintf(stderr, "invalid --lyric-tail\n"); return 2; }
-    if (!(fps > 0 && fps <= 240) || !(vmin > 0 && vmin < vmax) || !(wlo >= vmin && whi <= vmax && wlo < whi) || !(band > 0)) { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn)\n"); return 2; }
+    if (wlo < vmin) wlo = vmin;
+    if (whi > vmax) whi = vmax;
+    if (!isfinite(fps) || !(fps > 0 && fps <= 240)
+        || !isfinite(vmin) || !isfinite(vmax) || !(vmin > 0 && vmin < vmax)
+        || !isfinite(wlo) || !isfinite(whi) || !(wlo < whi)
+        || !isfinite(band) || !(band > 0 && band <= 600)
+        || !isfinite(g_spacing) || !(g_spacing > 0 && g_spacing <= 10))
+        { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn/spacing)\n"); return 2; }
     if (lyrics) {
         if (!in || dtw_b) { fprintf(stderr, "usage: syl_warp --lyrics lyrics.csv [--out anchors.csv]\n"); return 2; }
         return lyrics_mode(in, out, lyric_tail);
@@ -458,7 +536,7 @@ int main(int argc, char **argv) {
     if (p.d[n-1] < 0) p.d[n-1] = 0;
 
     int bad = 0, warn = 0; double gmin = 1e9, gmax = 0;
-    printf("syllable  song_span        take_span        speed%%   verdict\n");
+    if (!json) printf("syllable  song_span        take_span        speed%%   verdict\n");
     for (int i = 0; i < n - 1; i++) {
         double secant = (ys[i+1]-ys[i]) / (xs[i+1]-xs[i]);
         /* exact extrema: derivative is quadratic in u; check ends + vertex */
@@ -474,14 +552,16 @@ int main(int argc, char **argv) {
         const char *v = "ok";
         if (secant < vmin || secant > vmax || lo < vmin*0.67 || hi > vmax*1.5) { v = "BAD-SYLLABLE cut away"; bad++; }
         else if (secant < wlo || secant > whi || lo < vmin || hi > vmax) { v = "warn: easing peak"; warn++; }
-        printf("%-9s %6.3f-%6.3f  %6.3f-%6.3f  %6.1f  [%5.1f..%5.1f] %s\n",
+        if (!json) printf("%-9s %6.3f-%6.3f  %6.3f-%6.3f  %6.1f  [%5.1f..%5.1f] %s\n",
                a[i].label, xs[i], xs[i+1], ys[i], ys[i+1], secant*100, lo*100, hi*100, v);
     }
-    printf("anchors %d | speed range %.1f%%..%.1f%% | warn %d | BAD-SYLLABLE %d\n",
-           n, gmin*100, gmax*100, warn, bad);
-    if (bad) printf("verdict: %d syllable(s) outside %.0f%%-%.0f%% — do not warp them; cut to action take for those spans\n",
-                    bad, vmin*100, vmax*100);
-    else printf("verdict: warp usable across %.0f%%-%.0f%% band with per-syllable easing\n", vmin*100, vmax*100);
+    if (!json) {
+        printf("anchors %d | speed range %.1f%%..%.1f%% | warn %d | BAD-SYLLABLE %d\n",
+               n, gmin*100, gmax*100, warn, bad);
+        if (bad) printf("verdict: %d syllable(s) outside %.0f%%-%.0f%% — do not warp them; cut to action take for those spans\n",
+                        bad, vmin*100, vmax*100);
+        else printf("verdict: warp usable across %.0f%%-%.0f%% band with per-syllable easing\n", vmin*100, vmax*100);
+    }
 
     if (json) printf("{\"anchors\":%d,\"speed_min_pct\":%.2f,\"speed_max_pct\":%.2f,\"warn\":%d,\"bad\":%d}\n", n, gmin*100, gmax*100, warn, bad);
     if (out) {
@@ -493,13 +573,13 @@ int main(int argc, char **argv) {
             fprintf(o, "%.4f,%.4f,%.2f\n", t, pchip_eval(&p, t), pchip_deriv(&p, t)*100);
         }
         fclose(o);
-        printf("framemap: %d frames at %.0f fps -> %s\n", frames, fps, out);
+        if (!json) printf("framemap: %d frames at %.0f fps -> %s\n", frames, fps, out);
     }
     if (ff) { FILE *o = fopen(ff, "w"); if (!o) return 2;
         fprintf(o, "# setpts expression: take_time(song_time) piecewise over anchors\n");
         for (int i = 0; i < n - 1; i++) fprintf(o, "if(between(T,%.4f,%.4f),%.4f+(T-%.4f)*%.6f,", xs[i], xs[i+1], ys[i], xs[i], (ys[i+1]-ys[i])/(xs[i+1]-xs[i]));
         fprintf(o, "%.4f", ys[n-1]); for (int i = 0; i < n - 1; i++) fprintf(o, ")"); fprintf(o, "\n"); fclose(o);
-        printf("ffmpeg setpts expression -> %s\n", ff); }
+        if (!json) printf("ffmpeg setpts expression -> %s\n", ff); }
     free(a); free(xs); free(ys); free(p.x); free(p.y); free(p.d);
     return (strict && bad) ? 4 : 0;
 }

@@ -28,7 +28,7 @@ onsets from the audio, take-side onsets from the mouth. The lyric
 sheet supplies spelling and syllable splits only — never timing.
 
 1. Song-side word times, from audio. Use the standing hybrid
-   (tools/lyrics, SAUCE/15 §5): faster-whisper large-v3-turbo,
+   (tools/lyrics, SAUCE/15 §1): faster-whisper large-v3-turbo,
    int8, pinned "en", condition_on_previous_text=False, beam 1,
    NO VAD, no_repeat_ngram suppression OFF on hooks. The audio
    decides; if word timing cannot be got, flag estimates as

@@ -48,8 +48,9 @@ Give your agent this, with the song attached:
    rules are. A real person's likeness comes from reference images only.
    Never describe them in text.
 5. **Scene plan.** Fill in `templates/scene-plan.md` against the beat
-   grid: numbered scenes between phrases (5–15 s, never cut through a
-   word), each with a story job, a named event, opening/middle/ending,
+   grid: numbered scenes between phrases (8 s or less by default, longer
+   only where SAUCE/18 allows, never cut through a word), each with a
+   story job, a named event, opening/middle/ending,
    SINGING or CUTAWAY with a chosen visual form, the right three
    references (not the whole bank), and exact timing cues for sung lines.
 6. **Bland check.** Answer the eight questions in `ONBOARDING.md`. A plan

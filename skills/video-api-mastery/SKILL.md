@@ -4,14 +4,14 @@ Built 2026-11-06 from the video-api lab battery: 2 generated reference
 images + 3 generated videos, every claim frame-probed (colour-probe
 pixel fractions + pixel MAE against the refs; cross-image controls
 ≈ 111 MAE). Evidence of record:
-`~/workspace/wubutv-network/musicvideo/video-api-lab/VIDEO_API_AUDIT.md`,
+`research/video-api-lab/VIDEO_API_AUDIT.md`,
 `IMAGE_REF_PLAYBOOK.md`, `TEST_LOG.md` (same dir; harness `measure.py`
 kept alongside). Where this skill and a lab file disagree, the lab
 file wins — it is the measurement, this is the distillation.
 
 This skill governs HOW the generator behaves. It does not govern what
 ships: sync, QC gates, edit rules, and hard stops live in the
-Slopcannon skill (`~/workspace/custom-skills/slopcannon/SKILL.md`),
+Slopcannon skill (`skills/slopcannon/SKILL.md`),
 which is governing wherever the two overlap.
 
 ## When to use
@@ -583,10 +583,10 @@ not override anything measured on our tool.
   is synthesis from video breakdowns, not creators' prompts.
 
 ## Evidence pointers
-- Full audit (claims + numbers): `video-api-lab/VIDEO_API_AUDIT.md`
-- Recipes in full: `video-api-lab/IMAGE_REF_PLAYBOOK.md`
+- Full audit (claims + numbers): `research/video-api-lab/VIDEO_API_AUDIT.md`
+- Recipes in full: `research/video-api-lab/IMAGE_REF_PLAYBOOK.md`
 - Every call logged (prompts, md5s, snapshot IDs, frame md5s):
-  `video-api-lab/TEST_LOG.md`
-- Probe harness: `video-api-lab/measure.py`; refs/videos/frames kept
+  `research/video-api-lab/TEST_LOG.md`
+- Probe harness: `research/video-api-lab/measure.py`; refs/videos/frames kept
   in the lab dir.
-- Index of everything: `~/workspace/wubutv-network/musicvideo/MONDO_INDEX.md`
+- Index of everything: `projects/MONDO_INDEX.md`

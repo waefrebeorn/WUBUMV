@@ -18,10 +18,13 @@ reader (human or agent) can learn the system in order.
 
 ## Where things live
 
-- `projects/` — MV-1…MV-21 shipped histories and ledgers.
+- `projects/` — MV-1…MV-38 shipped histories and ledgers.
 - `skills/` — slopcannon, video-api-mastery, visual-mv-forms (agent skills).
 - `tools/` — C11 audio core (`c11_tsm` warp, `c11_sep`, `c11_superflux`,
-  `c11_voice`, `c11_vibrato`, `c11_mir`, `c11_casa`, `c11_flow`) + lyrics/tempo tools.
+  `c11_voice`, `c11_vibrato`, `c11_mir`, `c11_casa`, `c11_flow`) +
+  lyrics/tempo tools; `tools/c11/` (`lint_cast`, `take_sync`, `syl_warp`);
+  `tools/selfimprove/` mirror (build_lib, fire_wrap, gate_take, search_bank,
+  reflexion_tools).
 - `studio/event-library/` — event library.
 - `research/` — research notes.
 - Live MV production (takes, QC maps, volley builders) stays in

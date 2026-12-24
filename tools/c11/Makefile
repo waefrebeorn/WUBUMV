@@ -14,6 +14,7 @@ test: all
 	printf '0,0,a\n0.1,1,b\n' | ./syl_warp - --strict >/dev/null; test $$? -eq 4
 	printf 'nan,0,x\n0,0,a\n1,1,b\n' | ./syl_warp - | grep -q 'anchors 2'
 	./syl_warp --help | grep -q usage; ./take_sync --help | grep -q take_sync; ./lint_cast --help | grep -q lint_cast
+	printf '## CAST\n- ALICE -- desc\n## SCENE 1 -- title\nSINGER: ALICE\nCAST LIMIT: ALICE\nALICE sings.\n' | ./lint_cast /dev/stdin >/dev/null; test $$? -eq 0
 	./syl_warp /tmp/anchors.csv --fps 0 2>/dev/null; test $$? -eq 2
 	python3 test_take_sync.py
 	python3 test_syl_warp.py
@@ -28,11 +29,16 @@ sanitize: all
 	/tmp/take_sync_san /tmp/ts_take.wav /tmp/ts_song.wav --find-start --json >/dev/null
 	printf '0,0,a\n0.5,0.5,b\n1,1,c\n' | /tmp/syl_warp_san - --out /tmp/fm.csv >/dev/null
 	/tmp/lint_cast_san /dev/null >/dev/null; test $$? -ne 2
+	printf '## CAST\n- ALICE -- desc\n## SCENE 1 -- title\nSINGER: ALICE\nCAST LIMIT: ALICE\nALICE sings.\n' | /tmp/lint_cast_san /dev/stdin >/dev/null; test $$? -eq 0
 	printf '0.0,0.9,0.1,1.3,beautiful\n0.9,1.2,1.3,1.7,glue\n' | /tmp/syl_warp_san --lyrics - >/dev/null
+	printf '0,0.0\n0.1,0.5\n0.2,0.0\n0.3,0.5\n0.4,0.0\n' > /tmp/dtw_a.csv
+	printf '0,0.0\n0.1,0.4\n0.2,0.0\n0.3,0.4\n0.4,0.0\n0.5,0.4\n' > /tmp/dtw_b.csv
+	/tmp/syl_warp_san --dtw /tmp/dtw_a.csv /tmp/dtw_b.csv --out /tmp/dtw_out.csv >/dev/null
+	rm -f /tmp/dtw_a.csv /tmp/dtw_b.csv /tmp/dtw_out.csv
 	/tmp/take_sync_san /tmp/ts2_take.wav /tmp/ts2_song.wav --song-start 10 --envelope --json --anchors-out /tmp/ts2_anchors.csv >/dev/null
 	@echo SANITIZE-OK
 bench: syl_warp
 	python3 -c "print('\\n'.join(f'{i*0.1:.2f},{i*0.1:.2f},s{i}' for i in range(2000)))" > /tmp/big.csv
-	@start=$$(date +%s%N); ./syl_warp /tmp/big.csv --out /tmp/bigmap.csv > /tmp/big.out; end=$$(date +%s%N); echo bench $$(( (end-start)/1000000 )) ms
+	@python3 -c "import pathlib, subprocess, time; t=time.perf_counter(); o=subprocess.run(['./syl_warp','/tmp/big.csv','--out','/tmp/bigmap.csv'], capture_output=True, text=True, check=True).stdout; pathlib.Path('/tmp/big.out').write_text(o); print('bench %d ms' % ((time.perf_counter()-t)*1000))"
 	tail -2 /tmp/big.out
 .PHONY: all test clean sanitize bench

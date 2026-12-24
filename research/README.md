@@ -1,7 +1,10 @@
 # Research — the library
 
-The study corpus behind the music videos: 664 registered sources,
-studied in full, distilled into rules. This index divides the
+The study corpus behind the music videos: 659 entries in the local
+source ledger (`visual-forms/SOURCES.md`, numbered #1–#658 with #93
+listed twice); six further sources (#659–#664) are registered in the
+wubutv-network master registry. Each entry is either distilled into
+rules or records a documented retrieval failure. This index divides the
 library into wings. The repo-level map is `../MIND_PALACE.md`;
 the file-level map is `INDEX.md` beside this file.
 
@@ -58,7 +61,8 @@ Prompting and visuals: `brainrot-prompting-20261127/`,
 `prompts-cinematic-styles-shooting-20261127/`,
 `popping-visuals-mv-playbook-20261115/`,
 `panels-reference-workflows-20261115/`,
-`motion-moment-detection-20261115/`, `ALGO_MAX/`.
+`motion-moment-detection-20261115/`, `ALGO_MAX/`,
+`prompt-craft/` — the prompting workflow and Director's Wiki map.
 The standalone method files of Oct–Nov 2026 live in
 `methods-2026/` (writers' room, conversation continuity, dynamic
 graphics, joint cohesion, the first-second doctrine, the lore and
@@ -70,7 +74,7 @@ long arcs, and the rest — indexed in its README).
 - `media-capabilities-survey-2026-11-12/`,
   `agent-reach-eval-20261117/`, `blender-skills-eval-20261117/`,
   `hyperframes-eval-20261117/`, `detection-research/`,
-  `mv-tools/`, `tsm-driedger-2014/`.
+  `tsm-driedger-2014/`, `cpu/` — CPU/shard measurements.
 
 ## The ops wing (how the research machine itself ran)
 

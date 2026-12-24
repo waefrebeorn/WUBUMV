@@ -33,7 +33,8 @@ Human, new here? Read [ONBOARDING.md](ONBOARDING.md).
 09 Restart Playbook · 10 Worked Examples · 11 Before/After ·
 12 Decision Trees · 13 Per-MV Lessons · 14 Timeline ·
 15 Plates & Storyboards · 16 Walk-in Audit · 17 QC Numbers ·
-18 Model Routing · 19 Contradiction Sweep.
+18 Model Routing · 19 Contradiction Sweep · 20 Lipsync Warp ·
+21 Testbed Results · 22 Research Lipsync.
 Which files to read for which job: [SAUCE/README.md](SAUCE/README.md).
 
 ## Projects

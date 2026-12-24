@@ -44,19 +44,19 @@ reads the x264 SEI from the delivered file, not the encode command.
 
 This engine governs every MV build. Two companion skills carry the
 measured knowledge it leans on — read them where they apply:
-`~/workspace/custom-skills/video-api-mastery/SKILL.md` (measured
+`skills/video-api-mastery/SKILL.md` (measured
 behavior of the generator itself: image refs are strong conditioners,
 never frame sources; character identity is the strongest carrier;
 duration/aspect steer exactly by text; audio is always synthesized —
 before any generation call using image refs, a specific duration or
 aspect, or multiple images) and
-`~/workspace/custom-skills/visual-mv-forms/SKILL.md` (visual-first
+`skills/visual-mv-forms/SKILL.md` (visual-first
 forms beyond singing — kinetic typography, visualizers, montage,
 graphic systems, stills in motion, code-rendered graphics, countdown
 forms — for structural slots, rap/bridge sections, instrumentals, and
 hooks; kinetic type/graphics are an ASSEMBLY layer in post, never
 generated in-clip text). One-page map of the whole set:
-`wubutv-network/musicvideo/MONDO_INDEX.md`. Where a companion skill
+`projects/MONDO_INDEX.md`. Where a companion skill
 and this engine disagree, this engine governs.
 
 ## WORD-SYNC (2026-11-04, user standard) — the whole game
@@ -432,7 +432,7 @@ events and same events makes a bland video"): a scene row that is a
 subject at a place ("at the pier, she sings") is an atmosphere, not
 a scene. Before the banger test, every row of the scene table
 carries an EVENT column naming one happening from the studio Event
-Library (~/workspace/wubumv/studio/event-library/EVENT_LIBRARY.md —
+Library (`studio/event-library/EVENT_LIBRARY.md` —
 64 events, 12 families) — start → peak → payoff, the peak on a
 named beat or word. (1) DISTINCT WITHIN THE VIDEO: no library event
 repeats across the plan's rows; a returning motif is staged as a

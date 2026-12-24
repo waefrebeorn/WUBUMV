@@ -17,7 +17,7 @@
   (trend-watch only).
 - Tier 1, cast these first: AirBudd universe, Cannon Boyz via Roll1er
   (WigPig is the most castable, UNC's natural scene partner), bone.
-- Tier 2: 22 real-but-small. Tier 3: 68 with no viral footprint. Do not
+- Tier 2: 25 real-but-small. Tier 3: 65 with no viral footprint. Do not
   cast Tier 3 and hope.
 - Claudia (open license including commercial use, credit appreciated) is
   the first outside guest candidate.

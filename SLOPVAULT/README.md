@@ -44,7 +44,7 @@ scraped). The good ones:
   originals (Nigel Batt, Kiwilo, Derek Mercer, Jean Phil),
   insatiable goods' cast. No viral spike found; castable on
   craft.
-- **Tier 3 — no viral footprint found** (68 characters,
+- **Tier 3 — no viral footprint found** (65 characters,
   checked by name 2026-12-14). In the index, not carded.
   Any of them jumps tiers the week a video pops; the trend
   check is how we notice.
