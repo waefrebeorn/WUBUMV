@@ -10,7 +10,7 @@ numbers prove the warp machinery, not independent sync).
 Media stays in /tmp and is deleted per project; nothing is committed.
 Output: JSON lines to stdout / --out FILE.
 """
-import glob, json, os, re, shutil, struct, subprocess, sys, urllib.parse, urllib.request, wave
+import glob, json, math, os, re, shutil, struct, subprocess, sys, tempfile, urllib.parse, urllib.request, wave
 
 BASE = "https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media/resolve/main/"
 API = "https://huggingface.co/api/datasets/WaefreBeorn/wubutv-network-media/tree/main/"
@@ -21,7 +21,11 @@ def sh(cmd, timeout=300):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
 
 def candidates(proj_dir):
-    txt = open(os.path.join(proj_dir, "MANIFEST.md")).read()
+    try:
+        with open(os.path.join(proj_dir, "MANIFEST.md")) as f:
+            txt = f.read()
+    except OSError:
+        return None, None, False
     paths = re.findall(r"VERIFIED `([^`]+)`", txt)
     masters = [p for p in paths if "/masters/" in p and p.endswith(".mp4")]
     takes = [p for p in paths if "/takes/" in p and p.endswith(".mp4")]
@@ -29,14 +33,14 @@ def candidates(proj_dir):
         b = os.path.basename(p)
         return (0 if "_chat" in b else 1 if "50mb" in b else 2, len(b))
     master = sorted(masters, key=pref)[0] if masters else None
-    s01 = [p for p in takes if re.search(r"s0?1[-_]", os.path.basename(p))]
-    take = (s01 or takes or [None])[0]
+    s01 = sorted(p for p in takes if re.search(r"s0?1[-_]", os.path.basename(p)))
+    take = (s01 or sorted(takes) or [None])[0]
     return master, take, bool(s01)
 
 def api_first_take(proj):
     """Manifest sample had no take: ask HF tree for the takes folder."""
     try:
-        with urllib.request.urlopen(API + f"musicvideo/{proj}/takes?limit=100", timeout=30) as r:
+        with urllib.request.urlopen(API + "musicvideo/" + urllib.parse.quote(proj) + "/takes?limit=100", timeout=30) as r:
             items = json.load(r)
         mp4 = [i["path"] for i in items if i["path"].endswith(".mp4")]
         s01 = [p for p in mp4 if re.search(r"s0?1[-_]", os.path.basename(p))]
@@ -53,7 +57,7 @@ def fetch_audio(path, out_wav):
     if r.returncode == 0 and os.path.exists(out_wav) and os.path.getsize(out_wav) > 10000:
         return True
     mp4 = out_wav + ".mp4"
-    r = sh(["curl", "-sL", "--retry", "2", "--max-time", "240", "-o", mp4, url], 300)
+    r = sh(["curl", "-fsSL", "--retry", "2", "--max-time", "240", "-o", mp4, url], 300)
     if r.returncode != 0 or not os.path.exists(mp4) or os.path.getsize(mp4) < 10000:
         if os.path.exists(mp4):
             os.remove(mp4)
@@ -79,15 +83,23 @@ def measure(take_wav, song_wav, start_args, anchors=None):
 def warp_wav(take_wav, framemap, out_wav):
     """Resample take audio through syl_warp framemap (song_rel -> take)."""
     rows = []
-    for line in open(framemap):
-        p = line.strip().split(",")
-        if len(p) >= 2:
-            try: rows.append((float(p[0]), float(p[1])))
-            except ValueError: pass
-    if len(rows) < 2:
+    with open(framemap) as f:
+        for line in f:
+            p = line.strip().split(",")
+            if len(p) >= 2:
+                try:
+                    a, b = float(p[0]), float(p[1])
+                except ValueError:
+                    continue
+                if math.isfinite(a) and math.isfinite(b) and a >= 0 and b >= 0:
+                    rows.append((a, b))
+    if len(rows) < 2 or any(rows[i][0] <= rows[i-1][0] for i in range(1, len(rows))):
         return False
-    w = wave.open(take_wav); sr = w.getframerate(); n = w.getnframes()
-    raw = w.readframes(n); w.close()
+    with wave.open(take_wav) as w:
+        if w.getsampwidth() != 2 or w.getnchannels() != 1:
+            return False
+        sr = w.getframerate(); n = w.getnframes()
+        raw = w.readframes(n)
     x = struct.unpack("<%dh" % (len(raw) // 2), raw)
     dur = rows[-1][0]
     out = []  # output t=0 is song_rel rows[0][0]; caller offsets start
@@ -101,8 +113,10 @@ def warp_wav(take_wav, framemap, out_wav):
         pos = (a0 + frac * (a1 - a0)) * sr
         lo = int(pos); hi = min(lo + 1, len(x) - 1)
         out.append(int(x[lo] + (x[hi] - x[lo]) * (pos - lo)) if 0 <= lo < len(x) else 0)
-    w = wave.open(out_wav, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-    w.writeframes(struct.pack("<%dh" % len(out), *out)); w.close()
+    out = [max(-32768, min(32767, v)) for v in out]
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(struct.pack("<%dh" % len(out), *out))
     return rows[0][0]
 
 def run_project(proj_dir):
@@ -114,8 +128,8 @@ def run_project(proj_dir):
     if not master or not take:
         row["verdict"] = "NO-MEDIA"
         return row
-    work = os.path.join(WORK, proj)
-    os.makedirs(work, exist_ok=True)
+    os.makedirs(WORK, exist_ok=True)
+    work = tempfile.mkdtemp(prefix=proj + "-", dir=WORK)  # unique: parallel sweeps must not rmtree each other
     try:
         song_wav, take_wav = f"{work}/song.wav", f"{work}/take.wav"
         if not fetch_audio(master, song_wav):
@@ -151,11 +165,31 @@ def run_project(proj_dir):
         shutil.rmtree(work, ignore_errors=True)
 
 def main():
-    out_path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None
-    skip = {out_path}
-    if "--jobs" in sys.argv:
-        skip.add(sys.argv[sys.argv.index("--jobs") + 1])
-    only = [a for a in sys.argv[1:] if not a.startswith("--") and a not in skip]
+    argv = sys.argv[1:]
+    out_path, jobs, only = None, 1, []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("--out", "--jobs"):
+            if i + 1 >= len(argv):
+                print(f"usage: testbed.py [--out FILE] [--jobs N] [MV-xx ...] ({a} needs a value)", file=sys.stderr)
+                return 2
+            if a == "--out":
+                out_path = argv[i + 1]
+            else:
+                try:
+                    jobs = int(argv[i + 1])
+                except ValueError:
+                    jobs = 0
+                if jobs < 1:
+                    print("usage: --jobs must be a positive integer", file=sys.stderr)
+                    return 2
+            i += 2
+        elif a.startswith("--"):
+            print(f"usage: testbed.py [--out FILE] [--jobs N] [MV-xx ...] (unknown {a})", file=sys.stderr)
+            return 2
+        else:
+            only.append(a); i += 1
     dirs = sorted(d for d in glob.glob(os.path.join(ROOT, "projects", "MV-*"))
                   if os.path.isdir(d) and os.path.exists(os.path.join(d, "MANIFEST.md")))
     dirs = [d for d in dirs if not only or os.path.basename(d) in only]
@@ -165,9 +199,8 @@ def main():
         except Exception as e:  # keep the sweep going, record honestly
             return {"project": os.path.basename(d), "verdict": "ERROR", "error": str(e)[:200]}
     rows = []
-    if "--jobs" in sys.argv:
+    if jobs > 1:
         from concurrent.futures import ThreadPoolExecutor
-        jobs = int(sys.argv[sys.argv.index("--jobs") + 1])
         with ThreadPoolExecutor(max_workers=jobs) as ex:
             for row in ex.map(safe, dirs):
                 rows.append(row); print(json.dumps(row), flush=True)
@@ -178,6 +211,7 @@ def main():
         with open(out_path, "w") as f:
             for r in rows:
                 f.write(json.dumps(r) + "\n")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

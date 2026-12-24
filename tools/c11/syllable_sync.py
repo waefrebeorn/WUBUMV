@@ -65,7 +65,8 @@ HERE = Path(__file__).resolve().parent
 
 
 def run(cmd, **kw):
-    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    r = subprocess.run(cmd, capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL, **kw)
     if r.returncode != 0:
         raise SystemExit(f"failed: {' '.join(map(str, cmd))}\n{r.stderr[-800:]}")
     return r
@@ -83,9 +84,14 @@ def extract_wav(src, dst, start=None, dur=None):
 
 
 def read_wav(path):
-    f = wave.open(str(path))
-    x = np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16)
-    return x.astype(np.float64) / 32768.0, f.getframerate()
+    with wave.open(str(path)) as f:
+        if f.getsampwidth() != 2 or f.getnchannels() != 1:
+            raise SystemExit(f"{path}: expected mono 16-bit WAV")
+        x = np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16)
+        sr = f.getframerate()
+    if len(x) == 0 or sr <= 0:
+        raise SystemExit(f"{path}: empty WAV")
+    return x.astype(np.float64) / 32768.0, sr
 
 
 def asr_words(wav, model_name):
@@ -122,7 +128,8 @@ def align_words(take, song):
     """DP sequence alignment on normalized text. Returns pairs of
     indices (take_i, song_i); either may be None for gaps."""
     n, m = len(take), len(song)
-    NEG = -1e9
+    tnorm = [norm(w["word"]) for w in take]
+    snorm = [norm(w["word"]) for w in song]
     dp = [[0.0] * (m + 1) for _ in range(n + 1)]
     bt = [[None] * (m + 1) for _ in range(n + 1)]
     for i in range(1, n + 1):
@@ -131,9 +138,13 @@ def align_words(take, song):
         dp[0][j] = -j; bt[0][j] = "S"
     for i in range(1, n + 1):
         for j in range(1, m + 1):
-            a, b = norm(take[i - 1]["word"]), norm(song[j - 1]["word"])
-            sim = difflib.SequenceMatcher(None, a, b).ratio()
-            score = 2.0 if a and a == b else (0.5 if sim > 0.6 else -2.0)
+            a, b = tnorm[i - 1], snorm[j - 1]
+            if a and a == b:
+                score = 2.0
+            elif a and b and difflib.SequenceMatcher(None, a, b).ratio() > 0.6:
+                score = 0.5
+            else:
+                score = -2.0
             opts = [(dp[i - 1][j - 1] + score, "D"),
                     (dp[i - 1][j] - 1.0, "T"),
                     (dp[i][j - 1] - 1.0, "S")]
@@ -182,8 +193,10 @@ def split_syllables(word):
 
 
 def envelope(x, sr, hop_s=0.01):
-    hop = int(sr * hop_s)
+    hop = max(1, int(sr * hop_s))
     n = len(x) // hop
+    if n == 0:
+        return np.zeros(0), hop_s
     e = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1))
     k = np.ones(5) / 5
     return np.convolve(e, k, mode="same"), hop_s
@@ -209,7 +222,7 @@ def syllable_onsets(word, env, hop_s):
     """[(syllable_text, onset_s)] for one ASR word, envelope-refined."""
     syls = split_syllables(word["word"])
     start, end = word["start"], word["end"]
-    if len(syls) == 1:
+    if len(syls) == 1 or end <= start:
         return [(syls[0], start)]
     total = sum(len(s) for s in syls)
     onsets, acc = [], 0
@@ -254,8 +267,14 @@ def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None):
                    HOLD_MAX) -- the only non-morph case left"""
     sg, tg = song1 - song0, take1 - take0
     if sg < GAP_MIN_DUR and tg < GAP_MIN_DUR:
-        out.append((take0, song0, label, "syllable", "transition"))
-        return
+        # tiny transition only if its secant is sane: a 20ms song
+        # gap with a 120ms take pause is dead time, not a syllable --
+        # as "transition" it scored 600% BAD-SYLLABLE and refused
+        # MV-24 S21 whole. Fall through: gap morph/borrow handles it.
+        secant = tg / sg if sg > 0.001 else float("inf")
+        if GAP_LO <= secant <= GAP_HI:
+            out.append((take0, song0, label, "syllable", "transition"))
+            return
     if tg < 0.01:
         out.append((take0, song0, label, "hold", "hold-no-footage"))
         return
@@ -290,6 +309,29 @@ def plan_segments(words, song_start, song_end, take_dur=None):
     song times absolute. Returns (anchors, segments); anchors are
     (take_s, song_s, label, type), type in syllable|gap|hold|cut and
     names the segment STARTING at that anchor (syl_warp format)."""
+    if not words:
+        raise ValueError("plan_segments: no matched words")
+    if not (math.isfinite(song_start) and math.isfinite(song_end)
+            and song_end > song_start):
+        raise ValueError(f"plan_segments: bad song span {song_start}..{song_end}")
+    # zero-duration song words (canonical grids collapse words to a
+    # point: MV-15 "yet" 63.12-63.12, MV-17 four words at 48.68)
+    # make dx=0 anchors syl_warp hard-fails on (exit 1, no REFUSED
+    # render). Drop them: the next word's onset anchor covers the
+    # instant; alignment % still counts them, so refuse stays honest.
+    words = [dict(w) for w in words if w["song_end"] > w["song_start"]
+             and w["syllables"]]
+    if not words:
+        raise ValueError("plan_segments: all matched words zero-duration")
+    # overlapping word timings (canonical grid: MV-16 "singing" ends
+    # 60.02, "the" starts 60.00) are ASR noise, not a crash: clamp
+    # each word end to the next word's start, both sides.
+    for cur, nxt in zip(words, words[1:]):
+        cur["song_end"] = min(cur["song_end"], nxt["song_start"])
+        cur["take_end"] = min(cur["take_end"], nxt["take_start"])
+    words = [w for w in words if w["song_end"] > w["song_start"]]
+    if not words:
+        raise ValueError("plan_segments: all matched words zero-duration")
     out = []  # (take, song, label, type, policy)
     first, last = words[0], words[-1]
     # lead-in dead time before first syllable: use take dead footage
@@ -334,6 +376,15 @@ def plan_segments(words, song_start, song_end, take_dur=None):
             continue
         anchors.append((round(t_s, 4), round(s_s, 4), lab, typ))
         policies.append(pol)
+    for i in range(1, len(anchors)):
+        if anchors[i][0] < anchors[i-1][0] - 1e-9 or \
+                anchors[i][1] < anchors[i-1][1] - 1e-9:
+            raise ValueError(
+                f"plan_segments: anchors run backwards at "
+                f"{anchors[i-1][2]}->{anchors[i][2]} "
+                f"(take {anchors[i-1][0]}->{anchors[i][0]}, "
+                f"song {anchors[i-1][1]}->{anchors[i][1]}); "
+                f"word timings overlap or are out of order")
     segments = []
     for i in range(len(anchors) - 1):
         t0, s0, lab, typ = anchors[i]
@@ -366,7 +417,7 @@ def segment_table_md(segments):
              "|---|---|---|---|---|---|---|"]
     for g in segments:
         lines.append(
-            f"| {g['label']} | {g['type']} | {g['policy']} | "
+            f"| {str(g['label']).replace('|', '/')} | {g['type']} | {g['policy']} | "
             f"{g['song0']:.3f}-{g['song1']:.3f} | {g['take0']:.3f}-{g['take1']:.3f} | "
             f"{g['speed_pct'] if g['speed_pct'] is not None else '-'} | {g['verdict']} |")
     return "\n".join(lines)
@@ -388,7 +439,8 @@ def mouth_series(take, roi, out_dir, fps=24, roi_end=None):
     series = []
     prev = None
     for i, fn in enumerate(files):
-        a = np.asarray(Image.open(fn), dtype=np.float64)
+        with Image.open(fn) as im:
+            a = np.asarray(im, dtype=np.float64)
         h, w = a.shape
         if roi_end:  # camera moves: interpolate ROI across the take
             f = i / max(1, len(files) - 1)
@@ -396,6 +448,8 @@ def mouth_series(take, roi, out_dir, fps=24, roi_end=None):
         else:
             x0, y0, x1, y1 = roi
         crop = a[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+        if crop.size == 0:
+            raise SystemExit(f"mouth ROI {roi} crops to nothing at {w}x{h}")
         if prev is not None and prev.shape != crop.shape:
             hh, ww = min(prev.shape[0], crop.shape[0]), min(prev.shape[1], crop.shape[1])
             motion = float(np.abs(crop[:hh, :ww] - prev[:hh, :ww]).mean())
@@ -433,9 +487,20 @@ def interp(x, xs, ys):
 
 def load_words(path):
     """Accept bare list OR project dict {duration,segments,words}."""
-    raw = json.load(open(path))
+    with open(path) as f:
+        raw = json.load(f)
     if isinstance(raw, dict):
         raw = raw.get("words") or []
+    if not isinstance(raw, list):
+        raise SystemExit(f"{path}: word list must be a JSON list")
+    for i, w in enumerate(raw):
+        if not isinstance(w, dict) or not isinstance(w.get("word"), str) \
+                or not all(isinstance(w.get(k), (int, float))
+                           and math.isfinite(w[k]) for k in ("start", "end")):
+            raise SystemExit(f"{path}: word {i} malformed (want "
+                             f"{{word,start,end}} finite numbers): {w!r}")
+        if w["end"] < w["start"]:
+            raise SystemExit(f"{path}: word {i} ends before it starts: {w!r}")
     return raw
 
 
@@ -469,8 +534,14 @@ def main():
     ap.add_argument("--fps", type=int, default=24)
     args = ap.parse_args()
 
+    if not (math.isfinite(args.song_start) and math.isfinite(args.song_end)
+            and 0 <= args.song_start < args.song_end):
+        raise SystemExit(f"bad song span {args.song_start}..{args.song_end}")
+    if not (1 <= args.fps <= 240):
+        raise SystemExit(f"bad --fps {args.fps} (want 1..240)")
     out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
     roi = parse_roi(args.mouth_roi, "--mouth-roi")
+    roi_end = parse_roi(args.mouth_roi_end, "--mouth-roi-end") if args.mouth_roi_end else None
 
     extract_wav(args.take, out / "take.wav")
     extract_wav(args.master, out / "song_seg.wav",
@@ -493,8 +564,8 @@ def main():
                       if args.song_start - 0.05 <= w["start"] < args.song_end]
     else:
         song_words = asr_words(out / "song_seg.wav", args.model)
-    json.dump(take_words, open(out / "take_words.json", "w"), indent=1)
-    json.dump(song_words, open(out / "song_words.json", "w"), indent=1)
+    (out / "take_words.json").write_text(json.dumps(take_words, indent=1))
+    (out / "song_words.json").write_text(json.dumps(song_words, indent=1))
 
     pairs = align_words(take_words, song_words)
     matched = [(t, s) for t, s in pairs if t is not None and s is not None
@@ -518,15 +589,16 @@ def main():
         return 4
     # every syllable = one anchor
     rows = []
-    for t, s in matched:
+    for mi, (t, s) in enumerate(matched):
         tw, sw = take_words[t], song_words[s]
         t_syl = syllable_onsets(tw, take_env, hop)
         s_syl = syllable_onsets(sw, song_env, hop)
         if len(t_syl) != len(s_syl):  # same text => same split; guard anyway
             n = min(len(t_syl), len(s_syl))
             t_syl, s_syl = t_syl[:n], s_syl[:n]
-        for (txt, t_on), (_st, s_on) in zip(t_syl, s_syl):
+        for si, ((txt, t_on), (_st, s_on)) in enumerate(zip(t_syl, s_syl)):
             rows.append({"syllable": txt, "word": norm(tw["word"]),
+                         "_mi": mi, "_si": si,
                          "take_s": round(t_on, 3),
                          "song_rel_s": round(s_on, 3),
                          "song_s": round(args.song_start + s_on, 3)})
@@ -542,17 +614,18 @@ def main():
     for r in dropped:
         print(f"  DROPPED non-increasing anchor {r}")
     rows = clean
-    kept = {(r["word"], r["take_s"]) for r in rows}
+    kept = {(r["_mi"], r["_si"]) for r in rows}
     # typed segment plan: syllables + gap/breath dead-to-dead
     words_plan = []
-    for t, s_ in matched:
+    for mi, (t, s_) in enumerate(matched):
         tw, sw = take_words[t], song_words[s_]
         t_syl = syllable_onsets(tw, take_env, hop)
         s_syl = syllable_onsets(sw, song_env, hop)
         n = min(len(t_syl), len(s_syl))
         syl = [(txt, t_on, args.song_start + s_on)
-               for (txt, t_on), (_x, s_on) in zip(t_syl[:n], s_syl[:n])
-               if (norm(tw["word"]), round(t_on, 3)) in kept]
+               for si, ((txt, t_on), (_x, s_on))
+               in enumerate(zip(t_syl[:n], s_syl[:n]))
+               if (mi, si) in kept]
         if not syl:
             continue
         words_plan.append({
@@ -563,7 +636,7 @@ def main():
             "syllables": syl})
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-         "-of", "csv=p=0", str(args.take)], capture_output=True, text=True)
+         "-of", "csv=p=0", str(args.take)], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     take_dur = float(probe.stdout.strip()) if probe.returncode == 0 and probe.stdout.strip() else None
     anchors, segments = plan_segments(words_plan, args.song_start,
                                       args.song_end, take_dur)
@@ -597,7 +670,6 @@ def main():
                and re.search(r"BAD-GAP 0\b", warp.stdout))
 
     # --- independent verification: mouth motion (not used in anchors)
-    roi_end = parse_roi(args.mouth_roi_end, "--mouth-roi-end") if args.mouth_roi_end else None
     series = [s for s in mouth_series(args.take, roi, out, fps=args.fps, roi_end=roi_end)
               if s[0] <= last_take + 0.1]  # singing span only, not outro motion
     with open(out / "mouth_series.csv", "w") as f:
@@ -652,17 +724,27 @@ def main():
     # correlation lag scan: mouth motion vs song envelope, before/after
     mt = np.array([s_[0] for s_ in series]); mv = np.array([s_[1] for s_ in series])
     def env_at(ts):
-        return np.array([np.sqrt((song_x[max(0, int(t_ * sr)):int((t_ + 1/24) * sr)] ** 2).mean())
-                         if 0 <= t_ < len(song_x) / sr else 0.0 for t_ in ts])
+        out_v = []
+        for t_ in ts:
+            seg = song_x[max(0, int(t_ * sr)):int((t_ + 1/24) * sr)] \
+                if 0 <= t_ < len(song_x) / sr else song_x[:0]
+            out_v.append(float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0)
+        return np.array(out_v)
     def lag_scan(vals, ts):
-        best = max(((float(np.corrcoef(vals, env_at(ts + lag))[0, 1]), lag)
-                    for lag in np.arange(-0.5, 0.51, 1/24)))
-        return best
+        def corr(lag):
+            ev = env_at(ts + lag)
+            if len(vals) < 3 or np.std(vals) < 1e-12 or np.std(ev) < 1e-12:
+                return -1.0
+            c = float(np.corrcoef(vals, ev)[0, 1])
+            return c if math.isfinite(c) else -1.0
+        return max(((corr(lag), lag) for lag in np.arange(-0.5, 0.51, 1/24)))
     cb = lag_scan(mv, mt)
     mv_after = np.interp(take_ts, mt, mv)
     ca = lag_scan(mv_after, np.array(song_ts) - args.song_start)
     corr_ok = all(math.isfinite(c[0]) for c in (cb, ca))
-    inconclusive = (not corr_ok) or max(cb[0], ca[0]) < 0.3
+    # judge the AFTER number: max(before,after) called MV-24 S19
+    # "usable" on before=0.30 while after=0.20 (2026-12-24 batch)
+    inconclusive = (not corr_ok) or ca[0] < 0.3
     lag_ok = corr_ok and abs(ca[1]) <= 2 / 24  # within 2 frames of 0
     summary = (f"Mouth/envelope corr BEFORE: {cb[0]:.2f} at lag {cb[1]*1000:+.0f}ms; "
                f"AFTER: {ca[0]:.2f} at lag {ca[1]*1000:+.0f}ms\n"

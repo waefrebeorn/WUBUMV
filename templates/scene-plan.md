@@ -1,4 +1,4 @@
-> Read first: SAUCE/02, 11, 15, 17, 18. Real person? Likeness comes from
+> Read first: SAUCE/02, 11, 15, 17, 18, 24, 25, 26. Real person? Likeness comes from
 > reference images only — never describe them, never name them in a prompt.
 > Invented character? Canon text is allowed and must be marked as such.
 > Action follows the lyrics. Something happens every ~3 seconds. Singing
@@ -34,7 +34,8 @@ gets a reaction, not an invented event.
 Rules for every row:
 - Singing scene: give the exact timing cue —
   `At 00:02.180, LEAD (S1) sings, [English]Exact lyric.` — quote the line
-  TWICE in the prompt, add the articulation clause, name who keeps their
+  TWICE in the prompt (name-hook line: the name once in total,
+  SAUCE/15 §6), add the articulation clause, name who keeps their
   mouth closed ("mouth remains closed"), and write the closure: "His
   lips close the moment the line ends." Budget 2.5 words/sec. Business
   before the first word or after the last, never on the vocal window.
@@ -118,3 +119,13 @@ AFTER (action): the action shape above — plate staging, one event in
 plain verbs, mouth remains closed, ends facing camera.
 Why: business is not banned; business is scheduled around the singing.
 A prompt with no quoted line gives the model nothing to perform.
+
+## Sync and assembly checklist (after takes land)
+- [ ] Singing gate run (SAUCE/24): real singing slots only, contact
+      sheet viewed
+- [ ] Per-syllable sync run (SAUCE/25): word list eyeballed, no
+      BAD-SYLLABLE / BAD-GAP, refused renders not delivered
+- [ ] Gaps time-morphed only — no jump cut, fade, ghost, or freeze
+      hiding dead time (SAUCE/25/26)
+- [ ] Sync verdict per scene written down; INCONCLUSIVE named as
+      inconclusive, never reported as measured lip-sync

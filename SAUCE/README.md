@@ -13,6 +13,9 @@ what happens, in words a person would actually use.
 [15 Plates & Storyboards](15_PLATES_AND_STORYBOARDS.md) →
 [02 Prompts](02_PROMPTS.md) → [06 Casting Law](06_CASTING_LAW.md) →
 [03 QC](03_QC.md) → [17 QC Numbers](17_QC_NUMBERS.md) →
+[24 Singing Gate](24_SINGING_GATE.md) →
+[25 Syllable Sync](25_SYLLABLE_SYNC.md) (sync + time-morph gaps) →
+[26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md) →
 [10 Worked Examples](10_WORKED_EXAMPLES.md)
 
 **Fixing a bad take or a face that drifted:**
@@ -20,7 +23,11 @@ what happens, in words a person would actually use.
 → [04 Autopsies](04_AUTOPSIES.md) → [03 QC](03_QC.md) →
 [19 Contradiction Sweep](19_CONTRADICTION_SWEEP.md) (when rules conflict) →
 [20 Lipsync Warp](20_LIPSYNC_WARP.md) → [21 Testbed Results](21_TESTBED_RESULTS.md)
-(every old MV measured) → [22 Research Lipsync](22_RESEARCH_LIPSYNC.md)
+(every old MV measured) → [22 Research Lipsync](22_RESEARCH_LIPSYNC.md) →
+[23 Research Wave 2](23_RESEARCH_WAVE2.md) →
+[24 Singing Gate](24_SINGING_GATE.md) →
+[25 Syllable Sync](25_SYLLABLE_SYNC.md) →
+[26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md)
 
 **Writing a show / episode / story:**
 [05 Synthesis Index](05_SYNTHESIS_INDEX.md) → [06 Casting Law](06_CASTING_LAW.md)
@@ -39,7 +46,7 @@ what happens, in words a person would actually use.
 [16 Walk-in Audit](16_WALKIN_AUDIT.md) (what a fresh agent could not
 do from these docs, and what was fixed).
 
-**New here, read everything:** 01 → 02 → 03 → 04 → 15 → 05 → 06 → 07 →
+**New here, read everything:** 01 → 02 → 03 → 04 → 05 → 06 → 07 →
 08 → 09 → 10 → 11 → 12 → 13 → [14 Timeline](14_TIMELINE.md) (when each
 rule was set; newer beats older) → 15 → 16 → 17 → 18 → 19 →
 20 → 21 → 22 → 23 → 24 → [25 Syllable Sync](25_SYLLABLE_SYNC.md) → [26 Time-Morph Other Scenes](26_TIME_MORPH_OTHER_SCENES.md).
@@ -49,8 +56,10 @@ The lyrics are the script: show what the line says when it plays.
 Likeness comes from the reference images, never from describing the
 person in text. Singing and action are separate takes; cutting between
 them fixes weak parts of each. Something happens every 3 seconds.
-Finish the whole thing, push it, check it landed on the remote, and
-report plainly. Work that only exists on this machine might as well
+Singing sync is per syllable (25); dead time is time-morphed, never
+jump-cut, faded, ghosted, or frozen (25/26), and no take is called
+lip-synced on an envelope number alone (24/25). Finish the whole
+thing, push it, check it landed on the remote, and report plainly. Work that only exists on this machine might as well
 not exist.
 
 ## Routing and which rule wins (audit fix 2026-12-23)

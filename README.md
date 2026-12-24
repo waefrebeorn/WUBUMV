@@ -34,11 +34,14 @@ Human, new here? Read [ONBOARDING.md](ONBOARDING.md).
 12 Decision Trees · 13 Per-MV Lessons · 14 Timeline ·
 15 Plates & Storyboards · 16 Walk-in Audit · 17 QC Numbers ·
 18 Model Routing · 19 Contradiction Sweep · 20 Lipsync Warp ·
-21 Testbed Results · 22 Research Lipsync.
+21 Testbed Results · 22 Research Lipsync · 23 Research Wave 2 ·
+24 Singing Gate · 25 Syllable Sync · 26 Time-Morph Other Scenes.
 Which files to read for which job: [SAUCE/README.md](SAUCE/README.md).
 
 ## Projects
-`projects/` — one folder per MV, MV-1…MV-38: notes, storyboards, records.
+`projects/` — 36 folders: MV-1…MV-34 plus MV-37 and MV-38 (MV-35/36
+are workstation productions, note only, no folder): notes, storyboards,
+records.
 See [projects/README.md](projects/README.md) and
 [projects/ASSETS.md](projects/ASSETS.md). Latest:
 [MV-38 glue-smooth-on](projects/MV-38_glue-smooth-on/) — action follows the
@@ -48,7 +51,9 @@ MV-35/36 were made on the workstation
 Slopcannon project. Never fire it yourself.
 
 ## Tools
-- `tools/` — C11 tools (lint_cast, take_sync), lyrics extraction,
+- `tools/` — C11 tools (lint_cast, take_sync, syl_warp) plus
+  `tools/c11/syllable_sync.py` (per-syllable sync, time-morph gaps),
+  `singing_gate.py`, `render_retime.py`, lyrics extraction,
   tempo/energy measurement, visual forms, wubuwizard.
 - `templates/` — spirit brief, production bible, identity canon, scene plan.
 - `skills/` — slopcannon, video-api-mastery, visual-mv-forms.
@@ -78,5 +83,9 @@ Slopcannon project. Never fire it yourself.
 3. Storyboard from the lyrics
    ([SAUCE/15](SAUCE/15_PLATES_AND_STORYBOARDS.md)). Cast from SLOPVAULT.
    Plates first. Singing takes and action takes separate.
-4. Make the whole video. Do not stop halfway for approval. Check it cold.
+4. Sync singing takes per syllable ([SAUCE/25](SAUCE/25_SYLLABLE_SYNC.md));
+   gaps are time-morphed, never jump-cut or faded
+   ([SAUCE/26](SAUCE/26_TIME_MORPH_OTHER_SCENES.md)). Run the singing
+   gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
+5. Make the whole video. Do not stop halfway for approval. Check it cold.
    Push, verify on the remote, report.

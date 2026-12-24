@@ -103,4 +103,30 @@ for bad_roi in ("0.5,0.5,0.4,0.9", "0.1,0.1,0.11,0.9", "x,y,z,w", "0,0,1"):
         pass
 assert ss.parse_roi("0.1,0.1,0.5,0.5", "--mouth-roi") == (0.1, 0.1, 0.5, 0.5)
 
+
+# tiny transition, extreme secant: 20ms song gap, 120ms take pause
+# is dead time -> gap morph-borrow, NOT 600% BAD-SYLLABLE (MV-24 S21)
+a, g = segs([W('you', 2.40, 2.72, 150.04, 150.26),
+             W('i', 2.84, 2.92, 150.28, 150.58)], 150.04, 150.58)
+gs = gap_segs(g)
+assert len(gs) == 1 and gs[0]['type'] == 'gap' and gs[0]['policy'] == 'morph-borrow', gs
+assert gs[0]['speed_pct'] == 200.0 and gs[0]['song1'] == 150.28, gs  # onset unmoved
+assert all(x['verdict'].startswith('ok') for x in g), g
+# contiguous words (zero gap both sides) still dedupe to syllables only
+a, g = segs([W('a', 0, 0.4, 10, 10.4), W('b', 0.4, 0.9, 10.4, 10.9)], 10, 10.9)
+assert not gap_segs(g) and all(x['verdict'] == 'ok' for x in g), g
+
+
+# zero-duration song word dropped, not dx=0 crash (MV-15 yet, MV-17 grid)
+a, g = segs([W('the', 0, 0.16, 63.12, 63.12),
+             W('group', 0.16, 0.6, 63.12, 63.8)], 63.12, 63.8)
+assert [x['label'] for x in g] == ['group'], g
+assert all(x['verdict'] == 'ok' for x in g), g
+
+
+# overlapping word ends clamp, not crash (MV-16 singing 60.02 > the 60.00)
+a, g = segs([W('singing', 0, 0.84, 59.5, 60.02),
+             W('the', 0.84, 1.0, 60.0, 60.2)], 59.5, 60.2)
+assert all(x['verdict'].startswith('ok') for x in g), g
+
 print('TESTS-OK syllable_sync')

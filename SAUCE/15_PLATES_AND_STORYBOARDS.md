@@ -308,6 +308,9 @@ the most events land where the music is loudest.
   sits between camera-facing singing frames where likeness holds.
 - More scenes and more cuts beat longer takes. Splitting a slot
   gives two camera-facing end frames and a cut point on a bar line.
+- Sync repair is not a cut: dead time inside a singing take is
+  time-morphed (25/26), never trimmed out with a jump cut or hidden
+  with a fade. Repair cuts below are between takes, on bar lines.
 - Blocked or refused scene: rewrite in this order (02 §8) — remove
   names first, then intensifiers, then crowd staging, then injury
   wording; keep the likeness opener, binds, mouth states, and ban
@@ -366,7 +369,12 @@ fresh. Any one failure kills it:
   line. A guest mouth moving during the star's line fails the take
   even if the star is perfect.
 - Assembly: cuts on bar lines, gag hits on downbeats, covers flagged,
-  whole video delivered at once. When the whole video was ordered,
+  whole video delivered at once. Singing slots are synced per
+  syllable with `tools/c11/syllable_sync.py` (25); gaps/breaths are
+  time-morphed only — a jump cut, fade, ghost blend, or freeze used
+  to hide dead time fails QC (25 §4b, 26). Run the singing gate
+  (24) and view the contact sheet before calling anything synced;
+  an envelope lag number alone is not lip-sync. When the whole video was ordered,
   never deliver it plate by plate, stopping to ask each time.
 
 ## 11. Paste-ready templates

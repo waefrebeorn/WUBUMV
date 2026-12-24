@@ -4,12 +4,19 @@ Generated 2026-12-14 by direct count; purposes from the wing
 indexes. Totals: **12,316 files**, text and code only. The map is
 `MIND_PALACE.md`; this is the inventory that stands behind it.
 
+**Stale warning (2026-12-24):** the file counts below are the
+2026-12-14 count and no longer match the tree (SAUCE/20–26, the
+syllable-sync tools, MV-37/MV-38 folders, and more landed since).
+Trust the folder layout, not the numbers, until this is recounted.
+
 ## Root (the canon and the doors)
 
 | File | What it is |
 | --- | --- |
 | `README.md` | The front door |
 | `START_HERE.md` | Point-your-agent walkthrough: paste, job steps, templates |
+| `SAUCE/` | 26 numbered files: doctrine, prompts, QC, storyboards (15), singing gate (24), syllable sync (25), time-morph (26). Start at `SAUCE/README.md` |
+| `OPERATOR_DECISIONS.md` | Open decisions only the operator can make |
 | `templates/` | Spirit brief, production bible, identity canon, scene plan |
 | `HISTORY.md` | Eras: production, research, the bootleg — what the old work is |
 | `ONBOARDING.md` | Onboarding: read order + standing laws |
@@ -27,8 +34,9 @@ indexes. Totals: **12,316 files**, text and code only. The map is
 
 ## projects/ — 9,461 files
 
-34 project folders (MV-1…MV-34), each holding its full paper
-trail plus a `PROJECT.md` dossier, and
+36 project folders (MV-1…MV-34, MV-37, MV-38; count corrected
+2026-12-24), each holding its full paper trail plus a
+`PROJECT.md` dossier, and
 `MV-35-36_WORKSTATION_NOTE.md` for the two workstation
 productions. Index: `projects/README.md`.
 

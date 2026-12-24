@@ -54,7 +54,7 @@ static int load_wav(const char *path, Audio *a) {
     if (!f) return -1;
     if (fseek(f, 0, SEEK_END) != 0) { fclose(f); return -1; }
     long sz = ftell(f);
-    if (sz < 44) { fclose(f); return -1; }
+    if (sz < 44 || sz > 2000000000L) { fclose(f); return -1; }
     fseek(f, 0, SEEK_SET);
     unsigned char *buf = malloc((size_t)sz);
     if (!buf || fread(buf, 1, (size_t)sz, f) != (size_t)sz) { fclose(f); free(buf); return -1; }
@@ -88,7 +88,7 @@ static int load_wav(const char *path, Audio *a) {
         for (int c = 0; c < channels; c++) {
             const unsigned char *q = data + (i * channels + c) * bytes;
             double v;
-            if (format == 3) { float fv; memcpy(&fv, q, 4); v = fv; }
+            if (format == 3) { float fv; memcpy(&fv, q, 4); v = isfinite(fv) ? fv : 0.0; }
             else if (bits == 16) v = (int16_t)rd16(q) / 32768.0;
             else if (bits == 24) { int32_t iv = q[0] | (q[1] << 8) | (q[2] << 16); if (iv & 0x800000) iv -= 0x1000000; v = iv / 8388608.0; }
             else v = (int32_t)rd32(q) / 2147483648.0;
@@ -107,12 +107,14 @@ static int load_wav(const char *path, Audio *a) {
     if (!out) { free(mono); return -1; }
     double ratio = (double)sr / TARGET_SR; /* input samples per output */
     for (long i = 0; i < out_n; i++) {
-        double a = i * ratio, b = a + ratio;
-        long ia = (long)a, ib = (long)b;
+        double lo_t = i * ratio, b = lo_t + ratio;
+        long ia = (long)lo_t, ib = (long)b;
+        if (ia >= frames) ia = frames - 1;
+        if (ia < 0) ia = 0;
         if (ib >= frames) ib = frames - 1;
         double s = 0, w = 0;
         for (long k = ia; k <= ib; k++) {
-            double lo = k > a ? k : a, hi = k + 1 < b ? k + 1 : b;
+            double lo = k > lo_t ? k : lo_t, hi = k + 1 < b ? k + 1 : b;
             if (hi > lo) { s += mono[k] * (hi - lo); w += hi - lo; }
         }
         out[i] = (float)(w > 0 ? s / w : mono[ia]);
@@ -164,7 +166,8 @@ static int cmp_peak_desc(const void *p, const void *q) {
 static int pick_peaks(const double *curve, long n, double x0_ms,
                       double step_ms, int halfwin, double min_sep_ms,
                       int max_out, Peak *out) {
-    Peak *cand = malloc(sizeof(Peak) * (size_t)(n > 0 ? n : 1));
+    if (n <= 0 || max_out <= 0) return 0;
+    Peak *cand = malloc(sizeof(Peak) * (size_t)n);
     if (!cand) return 0;
     int nc = 0;
     for (long i = 0; i < n; i++) {
@@ -367,6 +370,7 @@ static double alias_penalty(double lag_ms, const GlobalLag *G) {
 static int write_anchors(const char *path, const double *lags,
                          const double *wtimes, int nw, double dur,
                          const char *grade, double score) {
+    if (nw < 1) return -1;
     FILE *af = fopen(path, "w");
     if (!af) return -1;
     fprintf(af, "# take_sync confidence=%s score=%.2f windows=%d"
@@ -398,7 +402,7 @@ static int write_anchors(const char *path, const double *lags,
         fprintf(af, "%.3f,%.3f,end\n", dur, dur + med0 / 1000.0);
         wrote++;
     }
-    fclose(af);
+    if (fclose(af) != 0) return -1;
     return wrote;
 }
 
@@ -411,24 +415,36 @@ int main(int argc, char **argv) {
     double song_start_s = 0.0; int json = 0, envelope = 0, find = 0;
     const char *anchors_path = NULL;
     for (int i = 3; i < argc; i++) {
-        if (strcmp(argv[i], "--song-start") == 0 && i + 1 < argc) song_start_s = atof(argv[++i]);
+        if (strcmp(argv[i], "--song-start") == 0) {
+            if (i + 1 >= argc) { fprintf(stderr, "--song-start needs a value\n"); return 2; }
+            char *end = NULL;
+            song_start_s = strtod(argv[++i], &end);
+            if (end == argv[i] || *end != '\0') {
+                fprintf(stderr, "--song-start: not a number: %s\n", argv[i]); return 2;
+            }
+        }
         else if (strcmp(argv[i], "--json") == 0) json = 1;
         else if (strcmp(argv[i], "--envelope") == 0) envelope = 1;
         else if (strcmp(argv[i], "--find-start") == 0) { find = 1; envelope = 1; }
-        else if (strcmp(argv[i], "--anchors-out") == 0 && i + 1 < argc) anchors_path = argv[++i];
+        else if (strcmp(argv[i], "--anchors-out") == 0) {
+            if (i + 1 >= argc) { fprintf(stderr, "--anchors-out needs a value\n"); return 2; }
+            anchors_path = argv[++i];
+        }
         else { fprintf(stderr, "unknown option: %s\n", argv[i]); return 2; }
     }
-    if (!(song_start_s >= 0)) { fprintf(stderr, "invalid --song-start\n"); return 2; }
+    if (!isfinite(song_start_s) || song_start_s < 0 || song_start_s > 86400.0) {
+        fprintf(stderr, "invalid --song-start (want finite seconds 0..86400)\n"); return 2;
+    }
 
     Audio take, song;
-    if (load_wav(argv[1], &take) != 0) { fprintf(stderr, "cannot read take WAV (16-bit PCM expected): %s\n", argv[1]); return 2; }
-    if (load_wav(argv[2], &song) != 0) { fprintf(stderr, "cannot read song WAV (16-bit PCM expected): %s\n", argv[2]); return 2; }
+    if (load_wav(argv[1], &take) != 0) { fprintf(stderr, "cannot read take WAV (16/24/32-bit PCM or float32 expected): %s\n", argv[1]); return 2; }
+    if (load_wav(argv[2], &song) != 0) { fprintf(stderr, "cannot read song WAV (16/24/32-bit PCM or float32 expected): %s\n", argv[2]); free(take.x); return 2; }
 
     if (envelope) { /* regenerated singing: timbre differs, envelope survives */
         Audio *both[2] = { &take, &song };
         for (int b = 0; b < 2; b++) { float *x = both[b]->x; long n = both[b]->n;
             double acc = 0; float *y = malloc(sizeof(float)*(size_t)n);
-            if (!y) { fprintf(stderr, "out of memory\n"); return 2; }
+            if (!y) { fprintf(stderr, "out of memory\n"); free(take.x); free(song.x); return 2; }
             for (long i = 0; i < n; i++) { acc += fabs(x[i]); if (i >= 80) acc -= fabs(x[i-80]);
                 y[i] = (float)(acc / (i < 80 ? i+1 : 80)); }
             /* remove DC so correlation sees shape, not loudness */
@@ -439,7 +455,7 @@ int main(int argc, char **argv) {
     double find_corr = 0, find_second = -2; int find_ambig = 0;
     if (find) {
         double fs = find_start(&take, &song, &find_corr, &find_second, &find_ambig);
-        if (fs < 0) { fprintf(stderr, "find-start failed: take too short/silent or longer than song\n"); return 2; }
+        if (fs < 0) { fprintf(stderr, "find-start failed: take too short/silent or longer than song\n"); free(take.x); free(song.x); return 2; }
         song_start_s = fs;
         if (!json) printf("found start: %.2f s (envelope corr %.3f, second %.3f%s%s)\n", fs, find_corr, find_second,
                           find_ambig ? ", AMBIGUOUS second peak - repeated section or beat alias" : "",
@@ -636,10 +652,15 @@ int main(int argc, char **argv) {
     double drift = last_med - first_med, slope = 0;
     { /* robust drift: median pairwise slope (Theil-Sen) x time span;
        * thirds medians flip on one outlier window (MV-2 testbed) */
-        int np = nw * (nw - 1) / 2;
+        /* cap pairs: full Theil-Sen is O(nw^2) memory/time on long takes;
+         * stride-sample windows deterministically past ~400 */
+        int stride = nw > 400 ? (nw + 399) / 400 : 1;
+        long np = 0;
+        for (int i = 0; i < nw; i += stride) np += (nw - 1 - i) / stride + 1;
         double *slopes = malloc(sizeof(double) * (size_t)(np > 0 ? np : 1));
+        if (!slopes) { fprintf(stderr, "out of memory\n"); free(take.x); free(song.x); free(lags); free(corrs); free(wtimes); free(all); free(head); free(tail); return 2; }
         int k = 0;
-        for (int i = 0; i < nw; i++) for (int j = i + 1; j < nw; j++)
+        for (int i = 0; i < nw; i += stride) for (int j = i + stride; j < nw; j += stride)
             if (wtimes[j] > wtimes[i]) slopes[k++] = (lags[j] - lags[i]) / (wtimes[j] - wtimes[i]);
         if (k > 0 && wtimes[nw-1] > wtimes[0]) {
             slope = median(slopes, k);

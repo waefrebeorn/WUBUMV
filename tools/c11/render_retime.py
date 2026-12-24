@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def run(cmd, what):
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True,
+                       stdin=subprocess.DEVNULL)
     if r.returncode != 0:
         tail = "\n".join(r.stderr.strip().splitlines()[-8:])
         raise RuntimeError(f"{what} failed (ffmpeg exit {r.returncode}):\n{tail}")
@@ -38,12 +39,22 @@ def probe(path):
     a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
     if not v:
         raise RuntimeError(f"{path}: no video stream")
-    num, den = v.get("avg_frame_rate", v["r_frame_rate"]).split("/")
-    fps = float(num) / float(den) if float(den) else 0.0
+    fps = 0.0
+    for key in ("avg_frame_rate", "r_frame_rate"):
+        rate = v.get(key) or ""
+        if "/" in rate:
+            num, den = rate.split("/", 1)
+            if float(den):
+                fps = float(num) / float(den)
+                break
+    try:
+        width, height = int(v["width"]), int(v["height"])
+    except (KeyError, TypeError, ValueError):
+        raise RuntimeError(f"{path}: video stream has no usable dimensions")
     return {
         "fps": fps,
-        "width": int(v["width"]),
-        "height": int(v["height"]),
+        "width": width,
+        "height": height,
         "has_audio": a is not None,
     }
 
@@ -55,15 +66,19 @@ def load_framemap(path):
         if not s or s.startswith("#"):
             continue
         parts = [p.strip() for p in s.split(",")]
+        if not rows and parts[0].lower().startswith("song"):
+            continue  # header row (only a real header is skippable)
+        if len(parts) < 2 or len(parts) > 3:
+            raise SystemExit(f"framemap row {lineno}: want song_s,take_s[,speed_pct]: {line!r}")
         try:
             song_s, take_s = float(parts[0]), float(parts[1])
             speed = float(parts[2]) if len(parts) > 2 and parts[2] else 100.0
-        except (ValueError, IndexError):
-            if not rows:
-                continue  # header row
+        except ValueError:
             raise SystemExit(f"framemap row {lineno} is not numeric: {line!r}")
         if not all(math.isfinite(x) for x in (song_s, take_s, speed)):
             raise SystemExit(f"framemap row {lineno}: non-finite value: {line!r}")
+        if song_s < 0 or take_s < 0 or speed < 0:
+            raise SystemExit(f"framemap row {lineno}: negative value: {line!r}")
         rows.append((song_s, take_s, speed))
     if len(rows) < 2:
         raise SystemExit("framemap needs at least 2 rows")
@@ -114,8 +129,12 @@ def main():
             raise SystemExit(f"missing input: {p}")
     rows = load_framemap(framemap)
 
+    if out.resolve() in {p.resolve() for p in (framemap, take, master)}:
+        raise SystemExit(f"--out {out} would overwrite an input")
+    if not (0 <= args.crf <= 51):
+        raise SystemExit(f"bad --crf {args.crf} (want 0..51)")
     fps = args.fps if args.fps else infer_fps(rows)
-    if not math.isfinite(fps) or fps <= 0:
+    if not math.isfinite(fps) or fps <= 0 or fps > 1000:
         raise SystemExit(f"bad fps: {fps}")
     deltas = [rows[i][0] - rows[i - 1][0] for i in range(1, len(rows))]
     nominal = 1.0 / fps
@@ -130,9 +149,17 @@ def main():
 
     scratch = check_scratch(
         Path(args.scratch) if args.scratch else ROOT / ".scratch" / f"render_retime-{os.getpid()}")
-    if scratch.exists():
+    # NEVER rmtree a directory we did not create: --scratch pointing at
+    # an existing tree (workspace, repo) used to delete it wholesale.
+    marker = scratch / ".render_retime-scratch"
+    scratch_preexisting = scratch.exists()
+    if scratch_preexisting and any(scratch.iterdir()) and not marker.exists():
+        raise SystemExit(f"scratch {scratch} exists and is not ours; refusing to delete it")
+    if scratch_preexisting and marker.exists():
         shutil.rmtree(scratch)
-    scratch.mkdir(parents=True)
+        scratch_preexisting = False
+    scratch.mkdir(parents=True, exist_ok=True)
+    marker.write_text("render_retime scratch; safe to delete\n")
 
     try:
         src_dir = scratch / "src"
@@ -167,6 +194,11 @@ def main():
                   f"time-morphed; replan with syl_warp/syllable_sync. "
                   f"Rendering pure frames, no fade.", file=sys.stderr)
 
+        clamped = sum(1 for _s, t_s, _v in rows
+                      if round(t_s * take_info["fps"]) >= len(src_frames))
+        if clamped:
+            print(f"WARNING {clamped} framemap row(s) map past the take's "
+                  f"last frame and will freeze on it", file=sys.stderr)
         mapped = []
         for i, (song_s, take_s, _speed) in enumerate(rows):
             idx = src_idx(take_s)
@@ -188,9 +220,12 @@ def main():
         filters = []
         if not args.keep_size and (take_info["width"], take_info["height"]) != (
                 master_info["width"], master_info["height"]):
-            w, h = master_info["width"], master_info["height"]
+            w = master_info["width"] // 2 * 2  # yuv420p needs even dims
+            h = master_info["height"] // 2 * 2
             filters.append(f"scale={w}:{h}:force_original_aspect_ratio=decrease")
             filters.append(f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2")
+        elif take_info["width"] % 2 or take_info["height"] % 2:
+            filters.append("pad=ceil(iw/2)*2:ceil(ih/2)*2")
         if filters:
             cmd += ["-vf", ",".join(filters)]
         cmd += ["-map", "0:v:0"]
@@ -203,6 +238,9 @@ def main():
         cmd += ["-shortest", "-movflags", "+faststart", str(out)]
         run(cmd, "encode retimed video")
 
+        if len(rows) > 10 and len(set(mapped)) <= 2:
+            print("WARNING mapped source frames are (near-)frozen: "
+                  "check anchors column order (take_s,song_s)", file=sys.stderr)
         dur = len(rows) / fps
         print(f"retimed: {out}")
         print(f"frames: {len(rows)} at {fps:g} fps ({dur:.2f}s) | take {len(src_frames)} frames @ "
@@ -213,6 +251,11 @@ def main():
     finally:
         if args.keep_scratch:
             print(f"scratch kept: {scratch}", file=sys.stderr)
+        elif scratch_preexisting:
+            # caller-owned empty dir: remove only what we put in it
+            for child in scratch.iterdir():
+                shutil.rmtree(child, ignore_errors=True) if child.is_dir() \
+                    else child.unlink(missing_ok=True)
         else:
             shutil.rmtree(scratch, ignore_errors=True)
 

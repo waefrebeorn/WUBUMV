@@ -63,13 +63,17 @@ static const char *seg_name(int t) {
 typedef struct { int n; double *x, *y, *d; } Pchip;
 
 static int pchip_build(Pchip *p, const double *x, const double *y, int n) {
-    p->n = n;
-    p->x = malloc(sizeof(double) * n); p->y = malloc(sizeof(double) * n);
-    p->d = malloc(sizeof(double) * n);
-    if (!p->x || !p->y || !p->d) return -1;
-    memcpy(p->x, x, sizeof(double) * n); memcpy(p->y, y, sizeof(double) * n);
-    double *h = malloc(sizeof(double) * (n - 1));
-    double *s = malloc(sizeof(double) * (n - 1));
+    p->n = n; p->x = p->y = p->d = NULL;
+    if (n < 2) return -1;
+    p->x = malloc(sizeof(double) * (size_t)n);
+    p->y = malloc(sizeof(double) * (size_t)n);
+    p->d = malloc(sizeof(double) * (size_t)n);
+    if (!p->x || !p->y || !p->d) { free(p->x); free(p->y); free(p->d); return -1; }
+    memcpy(p->x, x, sizeof(double) * (size_t)n);
+    memcpy(p->y, y, sizeof(double) * (size_t)n);
+    double *h = malloc(sizeof(double) * (size_t)(n - 1));
+    double *s = malloc(sizeof(double) * (size_t)(n - 1));
+    if (!h || !s) { free(h); free(s); free(p->x); free(p->y); free(p->d); return -1; }
     for (int i = 0; i < n - 1; i++) { h[i] = x[i+1]-x[i]; s[i] = (y[i+1]-y[i])/h[i]; }
     /* Fritsch-Butland weighted harmonic mean interior slopes */
     p->d[0] = s[0]; p->d[n-1] = s[n-2];
@@ -109,12 +113,30 @@ static double pchip_deriv(const Pchip *p, double t) { /* dy/dx = speed */
 static int read_anchors(const char *path, Anchor *a) {
     FILE *f = !strcmp(path, "-") ? stdin : fopen(path, "r"); if (!f) return -1;
     char line[256]; int n = 0;
-    while (fgets(line, sizeof line, f) && n < MAXA) {
+    while (fgets(line, sizeof line, f)) {
+        size_t llen = strlen(line);
+        if (llen && line[llen-1] != '\n' && !feof(f)) {
+            int ch; while ((ch = fgetc(f)) != EOF && ch != '\n') {}
+            fprintf(stderr, "anchor row too long, skipped\n"); continue;
+        }
         if (line[0] == '#') continue;
         double tx, sx; char lab[64] = "", typ[16] = "";
         if (sscanf(line, " %lf , %lf , %63[^,\r\n] , %15[^,\r\n]",
                    &tx, &sx, lab, typ) < 2) continue;
         if (!isfinite(tx) || !isfinite(sx) || tx < 0 || sx < 0) continue;
+        size_t tl = strlen(typ);
+        while (tl && (typ[tl-1] == ' ' || typ[tl-1] == '\t')) typ[--tl] = 0;
+        if (typ[0] && strcmp(typ, "gap") && strcmp(typ, "hold")
+            && strcmp(typ, "cut") && strcmp(typ, "syllable")) {
+            fprintf(stderr, "unknown segment type \"%s\" (want syllable|gap|hold|cut)\n", typ);
+            if (f != stdin) fclose(f);
+            return -2;
+        }
+        if (n >= MAXA) {
+            fprintf(stderr, "too many anchors (>%d); split the take\n", MAXA);
+            if (f != stdin) fclose(f);
+            return -2;
+        }
         a[n].x = sx; a[n].y = tx; /* x=song time, y=take time */
         a[n].type = !strcmp(typ, "gap") ? SEG_GAP :
                     !strcmp(typ, "hold") ? SEG_HOLD :
@@ -126,23 +148,32 @@ static int read_anchors(const char *path, Anchor *a) {
     return n;
 }
 static int read_series(const char *path, double **t, double **v) {
-    FILE *f = fopen(path, "r"); if (!f) return -1;
+    FILE *f = !strcmp(path, "-") ? stdin : fopen(path, "r"); if (!f) return -1;
     int cap = 65536, n = 0;
-    *t = malloc(sizeof(double)*cap); *v = malloc(sizeof(double)*cap);
+    *t = malloc(sizeof(double)*(size_t)cap); *v = malloc(sizeof(double)*(size_t)cap);
+    if (!*t || !*v) { free(*t); free(*v); *t = *v = NULL; if (f != stdin) fclose(f); return -1; }
     char line[256];
     while (fgets(line, sizeof line, f)) {
         double tt, vv;
         if (sscanf(line, " %lf , %lf", &tt, &vv) < 2) continue;
         if (!isfinite(tt) || !isfinite(vv) || tt < 0) continue;
         if (n && tt <= (*t)[n-1]) continue; /* duplicate/unsorted time */
-        if (n == cap) { cap *= 2; *t = realloc(*t, sizeof(double)*cap); *v = realloc(*v, sizeof(double)*cap); }
+        if (n == cap) {
+            if (cap > (1 << 28)) { free(*t); free(*v); *t = *v = NULL; if (f != stdin) fclose(f); return -1; }
+            cap *= 2;
+            double *nt = realloc(*t, sizeof(double)*(size_t)cap);
+            double *nv = realloc(*v, sizeof(double)*(size_t)cap);
+            if (!nt || !nv) { free(nt ? nt : *t); free(nv ? nv : *v); *t = *v = NULL; if (f != stdin) fclose(f); return -1; }
+            *t = nt; *v = nv;
+        }
         (*t)[n] = tt; (*v)[n] = vv; n++;
     }
-    fclose(f); return n;
+    if (f != stdin) fclose(f);
+    return n;
 }
 /* resample to 100 Hz, z-normalize */
 static double *resample(const double *t, const double *v, int n, double t1, int m) {
-    double *o = malloc(sizeof(double)*m); int j = 0;
+    double *o = malloc(sizeof(double)*(size_t)m); if (!o) return NULL; int j = 0;
     for (int i = 0; i < m; i++) {
         double tt = t1 * i / (m - 1);
         while (j < n - 2 && t[j+1] < tt) j++;
@@ -190,7 +221,7 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
     double *B = resample(tb, vb, nb, dur_b, mb);
     int band = (int)(band_s * 100);
     float *cost = malloc(sizeof(float) * (size_t)mb * ma);
-    signed char *step = malloc((size_t)mb * ma);
+    signed char *step = calloc((size_t)mb * ma, 1);
     if (!A || !B || !cost || !step) {
         fprintf(stderr, "dtw out of memory\n");
         free(ta); free(va); free(tb); free(vb); free(A); free(B); free(cost); free(step);
@@ -209,6 +240,12 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
             if (j > 0 && cost[(long)i*ma+j-1] + 0.01f < best) { best = cost[(long)i*ma+j-1] + 0.01f; bs = 2; }
             cost[(long)i*ma+j] = best + (float)c; step[(long)i*ma+j] = bs;
         }
+    }
+    if (cost[(long)(mb-1)*ma+ma-1] >= 1e29f) {
+        fprintf(stderr, "dtw: no path inside band %.2fs (durations %.2fs vs %.2fs); widen --band\n",
+                band_s, dur_a, dur_b);
+        free(ta); free(va); free(tb); free(vb); free(A); free(B); free(cost); free(step);
+        return 2;
     }
     /* backtrack */
     int cap = mb + ma, np = 0;
@@ -248,6 +285,7 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
     free(ta); free(va); free(tb); free(vb);
     printf("dtw: %d anchors proposed (band %.2fs), path cost %.1f\n",
            emitted, band_s, path_cost);
+    if (emitted < 2) { fprintf(stderr, "dtw: fewer than 2 anchors proposed; widen --band or lower --spacing\n"); return 2; }
     return 0;
 }
 
@@ -443,8 +481,12 @@ static int lyrics_mode(const char *path, const char *out, double tail_s) {
                     if (borrow > cap) borrow = cap > 0 ? cap : 0;
                 }
                 const char *wt = tg < 0.01 ? "hold" : "gap";
-                fprintf(o, "%.3f,%.3f,%s-end,%s\n", w[i].t1, w[i].s1 - borrow, w[i].word, wt);
-                last_song = w[i].s1 - borrow; last_take = w[i].t1; emitted++;
+                if (w[i].s1 - borrow <= last_song || w[i].t1 <= last_take) {
+                    dropped++; /* would run time backwards; next onset still forced */
+                } else {
+                    fprintf(o, "%.3f,%.3f,%s-end,%s\n", w[i].t1, w[i].s1 - borrow, w[i].word, wt);
+                    last_song = w[i].s1 - borrow; last_take = w[i].t1; emitted++;
+                }
                 force_next = 1; /* next onset closes the gap: never drop */
             }
         }
@@ -484,11 +526,13 @@ static double gap_edge(double secant) {
  * fast-forward through the dead time, still C1 speed. */
 #define GAP_RAMP_W 0.3
 static double smootherstep(double t) {
-    if (t <= 0) return 0; if (t >= 1) return 1;
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
     return t * t * t * (t * (t * 6 - 15) + 10);
 }
 static double smootherstep_int(double t) { /* integral 0..t */
-    if (t <= 0) return 0; if (t >= 1) return 0.5;
+    if (t <= 0) return 0;
+    if (t >= 1) return 0.5;
     double t2 = t * t;
     return t2 * t2 * t2 - 3 * t2 * t2 * t + 2.5 * t2 * t2;
 }
@@ -510,8 +554,9 @@ static double gap_peak(double secant) {
     return edge + (secant - edge) / (1 - GAP_RAMP_W);
 }
 static int seg_at(const Anchor *a, int n, double t) {
-    int i = 0;
-    while (i < n - 2 && a[i + 1].x <= t) i++;
+    int lo = 0, hi = n - 1;
+    while (hi - lo > 1) { int mid = (lo + hi) / 2; if (a[mid].x <= t) lo = mid; else hi = mid; }
+    int i = lo < n - 2 ? lo : n - 2;
     while (i < n - 2 && a[i + 1].x - a[i].x <= 0) i++; /* skip cuts */
     return i;
 }
@@ -583,6 +628,12 @@ static void run_slopes(const double *xs, const double *ys, int m,
     free(p.x); free(p.y); free(p.d);
 }
 
+static int parse_num(const char *val, double *dst) {
+    char *end = NULL;
+    double v = strtod(val, &end);
+    if (end == val || *end != '\0') return -1;
+    *dst = v; return 0;
+}
 int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0, lyric_tail = 0.4;
     double gap_min = 0.25, gap_max = 2.0, hold_max = 0.5;
@@ -631,18 +682,17 @@ int main(int argc, char **argv) {
                  || !strcmp(arg, "--ffmpeg")) {
             if (i + 1 >= argc) { fprintf(stderr, "%s needs a value\n", arg); return 2; }
             const char *val = argv[++i];
-            if (!strcmp(arg, "--fps")) fps = atof(val);
-            else if (!strcmp(arg, "--min")) vmin = atof(val);
-            else if (!strcmp(arg, "--max")) vmax = atof(val);
-            else if (!strcmp(arg, "--warn-lo")) wlo = atof(val);
-            else if (!strcmp(arg, "--warn-hi")) whi = atof(val);
-            else if (!strcmp(arg, "--band")) band = atof(val);
-            else if (!strcmp(arg, "--spacing")) g_spacing = atof(val);
+            double *dst = !strcmp(arg, "--fps") ? &fps :
+                !strcmp(arg, "--min") ? &vmin : !strcmp(arg, "--max") ? &vmax :
+                !strcmp(arg, "--warn-lo") ? &wlo : !strcmp(arg, "--warn-hi") ? &whi :
+                !strcmp(arg, "--band") ? &band : !strcmp(arg, "--spacing") ? &g_spacing :
+                !strcmp(arg, "--lyric-tail") ? &lyric_tail :
+                !strcmp(arg, "--gap-min") ? &gap_min : !strcmp(arg, "--gap-max") ? &gap_max :
+                !strcmp(arg, "--hold-max") ? &hold_max : NULL;
+            if (dst) {
+                if (parse_num(val, dst)) { fprintf(stderr, "%s: not a number: %s\n", arg, val); return 2; }
+            }
             else if (!strcmp(arg, "--out")) out = val;
-            else if (!strcmp(arg, "--lyric-tail")) lyric_tail = atof(val);
-            else if (!strcmp(arg, "--gap-min")) gap_min = atof(val);
-            else if (!strcmp(arg, "--gap-max")) gap_max = atof(val);
-            else if (!strcmp(arg, "--hold-max")) hold_max = atof(val);
             else ff = val;
         }
         else if (arg[0] == '-' && arg[1]) { fprintf(stderr, "unknown option: %s\n", arg); return 2; }
@@ -661,6 +711,10 @@ int main(int argc, char **argv) {
         || !isfinite(gap_min) || !isfinite(gap_max) || !(gap_min > 0 && gap_min < 1 && gap_max > 1 && gap_max <= 4)
         || !isfinite(hold_max) || !(hold_max >= 0 && hold_max <= 5))
         { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn/spacing)\n"); return 2; }
+    if ((lyrics || dtw) && (json || strict || ff)) {
+        fprintf(stderr, "--json/--strict/--ffmpeg only apply to anchors mode\n"); return 2;
+    }
+    if (lyrics && dtw) { fprintf(stderr, "--lyrics and --dtw are mutually exclusive\n"); return 2; }
     if (lyrics) {
         if (!in || dtw_b) { fprintf(stderr, "usage: syl_warp --lyrics lyrics.csv [--out anchors.csv]\n"); return 2; }
         return lyrics_mode(in, out, lyric_tail);
@@ -671,8 +725,9 @@ int main(int argc, char **argv) {
     }
     if (!in) { fprintf(stderr, "usage: syl_warp anchors.csv [--fps 24] [--out framemap.csv]\n"); return 2; }
     Anchor *a = malloc(sizeof(Anchor) * MAXA);
+    if (!a) { fprintf(stderr, "out of memory\n"); return 2; }
     int n = read_anchors(in, a);
-    if (n < 2) { fprintf(stderr, "need >=2 anchors in %s\n", in); return 2; }
+    if (n < 2) { fprintf(stderr, "need >=2 anchors in %s\n", in); free(a); return 2; }
     for (int i = 1; i < n; i++) {
         double dx = a[i].x - a[i-1].x, dy = a[i].y - a[i-1].y;
         int t = a[i-1].type;
@@ -681,11 +736,12 @@ int main(int argc, char **argv) {
             fprintf(stderr, "anchors not increasing at row %d (%s,%s): "
                             "time must not run backwards; dx=0 needs cut, "
                             "dy=0 needs hold\n", i+1, a[i].label, seg_name(t));
-            return 3;
+            free(a); return 3;
         }
     }
-    double *xs = malloc(sizeof(double)*n), *ys = malloc(sizeof(double)*n);
-    double *d = malloc(sizeof(double)*n);
+    double *xs = malloc(sizeof(double)*(size_t)n), *ys = malloc(sizeof(double)*(size_t)n);
+    double *d = malloc(sizeof(double)*(size_t)n);
+    if (!xs || !ys || !d) { fprintf(stderr, "out of memory\n"); free(a); free(xs); free(ys); free(d); return 2; }
     for (int i = 0; i < n; i++) { xs[i] = a[i].x; ys[i] = a[i].y; d[i] = 1.0; }
     /* slopes per syllable run; gap/hold/cut break runs so easing
      * never smears across dead time */
@@ -758,22 +814,29 @@ int main(int argc, char **argv) {
     }
 
     if (json) printf("{\"anchors\":%d,\"speed_min_pct\":%.2f,\"speed_max_pct\":%.2f,\"warn\":%d,\"bad\":%d,\"bad_gap\":%d,\"gaps\":%d,\"holds\":%d,\"cuts\":%d}\n", n, gmin*100, gmax*100, warn, bad, bad_gap, gaps, holds, cuts);
+    if (ff && (holds || cuts)) {
+        fprintf(stderr, "--ffmpeg setpts cannot express hold/cut segments; use the framemap\n");
+        free(a); free(xs); free(ys); free(d); return 2;
+    }
     if (out) {
-        FILE *o = fopen(out, "w"); if (!o) return 2;
+        double want = (xs[n-1] - xs[0]) * fps + 1;
+        if (!isfinite(want) || want > 10000000.0) {
+            fprintf(stderr, "framemap would be %.0f frames; split the take\n", want);
+            free(a); free(xs); free(ys); free(d); return 2;
+        }
+        FILE *o = fopen(out, "w");
+        if (!o) { free(a); free(xs); free(ys); free(d); return 2; }
         fprintf(o, "song_s,take_s,speed_pct\n");
-        int frames = (int)((xs[n-1] - xs[0]) * fps) + 1;
-        for (int f = 0; f < frames; f++) {
+        long frames = (long)want;
+        for (long f = 0; f < frames; f++) {
             double t = xs[0] + f / fps;
             fprintf(o, "%.4f,%.4f,%.2f\n", t, seg_eval(a, d, n, t), seg_deriv(a, d, n, t)*100);
         }
         fclose(o);
-        if (!json) printf("framemap: %d frames at %.0f fps -> %s\n", frames, fps, out);
+        if (!json) printf("framemap: %ld frames at %.0f fps -> %s\n", frames, fps, out);
     }
-    if (ff && (holds || cuts)) {
-        fprintf(stderr, "--ffmpeg setpts cannot express hold/cut segments; use the framemap\n");
-        return 2;
-    }
-    if (ff) { FILE *o = fopen(ff, "w"); if (!o) return 2;
+    if (ff) { FILE *o = fopen(ff, "w"); if (!o) { free(a); free(xs); free(ys); free(d); return 2; }
+        if (gaps) fprintf(stderr, "warning: setpts linearizes %d time-morph gap(s); use the framemap for the ramp\n", gaps);
         /* setpts maps input T (take_s) to output pts (song_s), which is
          * the inverse of the anchor spline. Emit the inverted piecewise
          * anchors only: ffmpeg has no comment syntax for expression files. */

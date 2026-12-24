@@ -72,6 +72,24 @@ static void lower_copy(char *dst, const char *src, size_t cap) {
     dst[i] = '\0';
 }
 
+static int eq_ci(const char *a, const char *b) {
+    while (*a && *b) {
+        if (tolower((unsigned char)*a) != tolower((unsigned char)*b)) return 0;
+        a++; b++;
+    }
+    return *a == *b;
+}
+/* case-insensitive prefix after optional indent; returns ptr past
+   prefix or NULL */
+static const char *prefix_ci(const char *line, const char *prefix) {
+    while (*line == ' ' || *line == '\t') line++;
+    size_t n = strlen(prefix);
+    for (size_t i = 0; i < n; i++)
+        if (tolower((unsigned char)line[i]) != tolower((unsigned char)prefix[i]))
+            return NULL;
+    return line + n;
+}
+
 /* word-boundary substring search on already-lowercased text;
    needle must be lowercase. Returns offset or -1. */
 static long find_word(const char *hay, const char *needle) {
@@ -141,8 +159,13 @@ int main(int argc, char **argv) {
         fprintf(stderr, "usage: lint_cast PLAN.md\n");
         return 2;
     }
-    char *text = read_all(argv[1], NULL);
+    long file_len = 0;
+    char *text = read_all(argv[1], &file_len);
     if (!text) { fprintf(stderr, "cannot read %s\n", argv[1]); return 2; }
+    if ((long)strlen(text) != file_len) {
+        fprintf(stderr, "%s contains NUL bytes; not a text plan\n", argv[1]);
+        free(text); return 2;
+    }
 
     long tlen = (long)strlen(text);
     char *lower = malloc((size_t)tlen + 1);
@@ -157,11 +180,16 @@ int main(int argc, char **argv) {
     int in_cast = 0;
     char *save = NULL;
     for (char *line = strtok_r(cast_view, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
-        if (strncmp(line, "## ", 3) == 0) {
-            in_cast = (strncmp(line, "## CAST", 7) == 0);
+        const char *h = line;
+        while (*h == ' ' || *h == '\t') h++;
+        if (strncmp(h, "## ", 3) == 0) {
+            /* "## CAST" heading, not "## CASTLE" / "## CAST LIMIT" prose */
+            in_cast = (strncmp(h, "## CAST", 7) == 0 && !isalnum((unsigned char)h[7])
+                       && strncmp(h, "## CAST LIMIT", 13) != 0);
             continue;
         }
-        if (in_cast && (line[0] == '-' || line[0] == '*')) {
+        if (in_cast && (*h == '-' || *h == '*')) {
+            line = (char *)h;
             char name[MAX_NAME];
             size_t i = 0;
             const char *p = line + 1;
@@ -173,9 +201,10 @@ int main(int argc, char **argv) {
             }
             name[i] = '\0';
             trim(name);
-            if (i > 1 && ncast < MAX_CAST) {
-                strcpy(cast[ncast], name);
-                ncast++;
+            if (name[0] && ncast < MAX_CAST) {
+                int dup = 0;
+                for (int j = 0; j < ncast; j++) if (eq_ci(cast[j], name)) dup = 1;
+                if (!dup) { strcpy(cast[ncast], name); ncast++; }
             }
         }
     }
@@ -185,9 +214,17 @@ int main(int argc, char **argv) {
     /* ---- scenes: text and its lowercased twin are still intact ---- */
     const char *cursor = text;
     const char *lcursor = lower;
+    int nscenes = 0;
     while (1) {
-        const char *sh = strstr(cursor, "## SCENE ");
+        const char *sh = NULL;
+        for (const char *p = cursor; (p = strstr(p, "## SCENE ")) != NULL; p++) {
+            if (p == text || p[-1] == '\n') { sh = p; break; }
+        }
         if (!sh) break;
+        if (++nscenes > MAX_SCENES) {
+            report("plan", 0, "too many scenes; lint truncated");
+            break;
+        }
         int snum = atoi(sh + 9);
         const char *body = strchr(sh, '\n');
         if (!body) break;
@@ -196,8 +233,9 @@ int main(int argc, char **argv) {
         size_t blen = next ? (size_t)(next - body) : strlen(body);
         const char *lbody = lower + (body - text);
         char *bcopy = malloc(blen + 1);
-        memcpy(bcopy, body, blen); bcopy[blen] = '\0';
         char *lbcopy = malloc(blen + 1);
+        if (!bcopy || !lbcopy) { free(bcopy); free(lbcopy); free(lower); free(text); return 2; }
+        memcpy(bcopy, body, blen); bcopy[blen] = '\0';
         memcpy(lbcopy, lbody, blen); lbcopy[blen] = '\0';
 
         /* SINGER: and CAST LIMIT: lines */
@@ -206,12 +244,14 @@ int main(int argc, char **argv) {
         int nlimit = 0, has_limit = 0;
         char *lsave = NULL;
         for (char *ln = strtok_r(bcopy, "\n", &lsave); ln; ln = strtok_r(NULL, "\n", &lsave)) {
-            if (strncmp(ln, "SINGER:", 7) == 0) {
-                strncpy(singer, ln + 7, sizeof singer - 1);
+            const char *rest;
+            if ((rest = prefix_ci(ln, "SINGER:")) != NULL) {
+                strncpy(singer, rest, sizeof singer - 1);
+                singer[sizeof singer - 1] = '\0';
                 trim(singer);
-            } else if (strncmp(ln, "CAST LIMIT:", 11) == 0) {
+            } else if ((rest = prefix_ci(ln, "CAST LIMIT:")) != NULL) {
                 has_limit = 1;
-                char *tok = strtok(ln + 11, ",");
+                char *tok = strtok((char *)rest, ",");
                 while (tok && nlimit < MAX_CAST) {
                     strncpy(limit[nlimit], tok, MAX_NAME - 1);
                     limit[nlimit][MAX_NAME - 1] = '\0';
@@ -224,17 +264,17 @@ int main(int argc, char **argv) {
         if (!has_limit) report("cast-limit", snum, "scene has no CAST LIMIT line");
         for (int i = 0; i < nlimit; i++) {
             int known = 0;
-            for (int j = 0; j < ncast; j++) if (strcmp(limit[i], cast[j]) == 0) known = 1;
+            for (int j = 0; j < ncast; j++) if (eq_ci(limit[i], cast[j])) known = 1;
             if (ncast && !known) {
                 char msg[160];
                 snprintf(msg, sizeof msg, "CAST LIMIT names %.100s, not in the cast list", limit[i]);
                 report("cast-limit", snum, msg);
             }
         }
-        int singer_none = (singer[0] == '\0' || strcmp(singer, "NONE") == 0);
+        int singer_none = (singer[0] == '\0' || eq_ci(singer, "NONE"));
         if (!singer_none && has_limit) {
             int in = 0;
-            for (int i = 0; i < nlimit; i++) if (strcmp(limit[i], singer) == 0) in = 1;
+            for (int i = 0; i < nlimit; i++) if (eq_ci(limit[i], singer)) in = 1;
             if (!in) {
                 char msg[160];
                 snprintf(msg, sizeof msg, "SINGER %s is not in the CAST LIMIT", singer);
@@ -244,11 +284,12 @@ int main(int argc, char **argv) {
 
         /* prose = body with the SINGER:/CAST LIMIT: header lines blanked */
         char *prose = malloc(blen + 1);
+        if (!prose) { free(bcopy); free(lbcopy); free(lower); free(text); return 2; }
         strcpy(prose, lbcopy);
         for (char *p = prose; *p;) {
             char *eol = strchr(p, '\n');
             size_t ll = eol ? (size_t)(eol - p) : strlen(p);
-            if (strncmp(p, "singer:", 7) == 0 || strncmp(p, "cast limit:", 11) == 0)
+            if (prefix_ci(p, "singer:") || prefix_ci(p, "cast limit:"))
                 memset(p, ' ', ll);
             if (!eol) break;
             p = eol + 1;
@@ -257,8 +298,8 @@ int main(int argc, char **argv) {
         /* check 2: cast leak */
         for (int j = 0; j < ncast; j++) {
             int allowed = 0;
-            for (int i = 0; i < nlimit; i++) if (strcmp(limit[i], cast[j]) == 0) allowed = 1;
-            if (!singer_none && strcmp(singer, cast[j]) == 0) allowed = 1;
+            for (int i = 0; i < nlimit; i++) if (eq_ci(limit[i], cast[j])) allowed = 1;
+            if (!singer_none && eq_ci(singer, cast[j])) allowed = 1;
             if (allowed) continue;
             char nlow[MAX_NAME];
             lower_copy(nlow, cast[j], sizeof nlow);
@@ -290,11 +331,19 @@ int main(int argc, char **argv) {
                         lower_copy(nlow, limit[i], sizeof nlow);
                         long at = find_word(sent, nlow);
                         if (at < 0 || at >= verb) continue;
+                        /* "BOB never sings" is a silent form, not a vocal */
+                        int negated = 0;
+                        const char *negs[] = {"never", "not", "no longer", NULL};
+                        for (int q = 0; negs[q]; q++) {
+                            long na = find_word(sent, negs[q]);
+                            if (na > at && na < verb) negated = 1;
+                        }
+                        if (negated) continue;
                         if (singer_none) {
                             char msg[256];
                             snprintf(msg, sizeof msg, "%.100s gets a vocal verb but SINGER is NONE", limit[i]);
                             report("vocal-verb", snum, msg);
-                        } else if (strcmp(limit[i], singer) != 0) {
+                        } else if (!eq_ci(limit[i], singer)) {
                             char msg[256];
                             snprintf(msg, sizeof msg, "%.100s gets a vocal verb but is not the SINGER", limit[i]);
                             report("vocal-verb", snum, msg);

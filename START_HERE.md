@@ -24,8 +24,15 @@ Give your agent this, with the song attached:
 > Concept: [one sentence, or "propose three, pick the strongest, tell me
 > why"]. Rules that never bend: bland is the failure (run the bland check
 > on the scene plan before generating anything); never cut or re-time the
-> song; a face is on screen no more than half the runtime; every scene
-> has a named event; frame 0 is the strongest image. Decide production
+> song; the lyrics are the script — show what the line says when it
+> plays; a real person's likeness comes from reference images only,
+> never a text description or a name in a prompt; the lead's face is
+> on screen no more than half the runtime (face size in frame is a
+> separate rule: large in singing close-ups, under 40% in action);
+> every scene has a named event; frame 0 is the strongest image.
+> Singing sync is per syllable (SAUCE/25); gaps are time-morphed,
+> never jump-cut or faded. Check held pieces and TikTok bans
+> (SAUCE/07) before posting anything. Decide production
 > choices yourself and report them. Ask me only about identity,
 > irreversible moves, and rights/money. Deliver one 16:9 master and a
 > written record of how it was made.
@@ -60,11 +67,20 @@ Give your agent this, with the song attached:
    it feeds a video. Fix the source image, not the frame.
    (Prompt-craft §1–§3.)
 8. **Hook scene first.** Generate scene 1 alone. Check identity, motion,
-   and mouth timing. Then generate the rest.
-9. **Sync.** Quote the sung words when the model can't hear the song.
-   Place takes by the visible lips. Check b/m/p mouth closures. Warp
-   drift onto the song window (DTW). Cut on downbeats. Keep faces under
-   half the runtime. (Prompt-craft §5, playbook §9.)
+   and mouth timing. Then generate the rest. This is your own quality
+   check, not a stop for approval — when the whole video was ordered,
+   make the whole video in one run.
+9. **Sync, per syllable.** Quote the sung words when the model can't hear
+   the song. Place takes by the visible lips; check b/m/p mouth
+   closures. Then run `tools/c11/syllable_sync.py` (SAUCE/25): word
+   timings on both sides, one anchor per syllable, speed band
+   25–300% per syllable or the take is refused. Gaps and breaths are
+   time-morphed only — never jump-cut, faded, ghosted, or frozen
+   (SAUCE/25 §4b, SAUCE/26). A global lag/drift or envelope number
+   alone is not lip-sync and must never be reported as one. Before
+   delivery run the singing gate (SAUCE/24): only real singing slots,
+   contact sheet viewed. Cut on downbeats. Keep the lead's face under
+   half the runtime. (SAUCE/20, 24, 25, 26; prompt-craft §5.)
 10. **Type in code.** Lyrics, counters, and titles are rendered in code
     from the alignment. Never generate text in an image.
 11. **Master and record.** One 16:9 master. List its flaws honestly in
@@ -79,7 +95,8 @@ Give your agent this, with the song attached:
   `research/prompt-craft/DIRECTORS_WIKI_MAP.md`
 - The full method: `THE_WUBU_MV_PLAYBOOK.md`
   (§4 scene plan and §12 visual forms are how you avoid bland)
-- Singing: `THE_SINGING_TAKE_GUIDE.md`
+- Singing: `THE_SINGING_TAKE_GUIDE.md`, then `SAUCE/24` (singing gate),
+  `SAUCE/25` (per-syllable sync + time-morph), `SAUCE/26` (run log)
 - Characters: `SLOPVAULT/` · Stories: `WUBU3D_BRAINROT_SLATE.md`
 - Evidence: `research/AGGREGATE_LEARNING_SYNTHESIS.md`
   (664 studied sources), `projects/` (past productions, with assets

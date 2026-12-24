@@ -19,6 +19,8 @@ test: all
 	python3 test_take_sync.py
 	python3 test_syl_warp.py
 	python3 test_syllable_sync.py
+	python3 test_singing_gate.py
+	python3 test_code_quality.py
 	@if command -v ffmpeg >/dev/null; then python3 test_render_retime.py; else echo 'render_retime: skipped (no ffmpeg)'; fi
 	@echo TESTS-OK
 clean:
@@ -38,6 +40,10 @@ sanitize: all
 	/tmp/syl_warp_san --dtw /tmp/dtw_a.csv /tmp/dtw_b.csv --out /tmp/dtw_out.csv >/dev/null
 	rm -f /tmp/dtw_a.csv /tmp/dtw_b.csv /tmp/dtw_out.csv
 	/tmp/take_sync_san /tmp/ts2_take.wav /tmp/ts2_song.wav --song-start 10 --envelope --json --anchors-out /tmp/ts2_anchors.csv >/dev/null
+	printf '0,0,a,gapp\n1,1,b\n' | /tmp/syl_warp_san - 2>/dev/null; test $$? -eq 2
+	printf '0,0,a\n100000000,100000000,b\n' | /tmp/syl_warp_san - --fps 240 --out /tmp/huge.map 2>/dev/null; test $$? -eq 2
+	/tmp/take_sync_san /tmp/ts_take.wav /tmp/ts_song.wav --song-start inf 2>/dev/null; test $$? -eq 2
+	printf '## CAST\n- X -- d\n- ALICE -- d\n## SCENE 1 -- t\nSINGER: ALICE\nCAST LIMIT: ALICE\nX sings.\n' | /tmp/lint_cast_san /dev/stdin >/dev/null; test $$? -eq 1
 	@echo SANITIZE-OK
 bench: syl_warp
 	python3 -c "print('\\n'.join(f'{i*0.1:.2f},{i*0.1:.2f},s{i}' for i in range(2000)))" > /tmp/big.csv

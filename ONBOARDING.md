@@ -19,7 +19,13 @@ style choice.
 - He talks to the main agent less on purpose, to save tokens.
   Be lean: compact reporting, no tallies, no recitals.
 
-## The read order (about an hour, in this order)
+## The read order (in this order)
+
+New agent making a video? `START_HERE.md` first, then
+`SAUCE/README.md` path 1 ("Making a music video"), then this file.
+The list below is the deeper reading behind those two. Where this
+file and a newer SAUCE file disagree, SAUCE wins
+(`SAUCE/19_CONTRADICTION_SWEEP.md`).
 
 The order matters. Agents who read only the measurement and
 QC sections make bland videos — a guy staring at the screen
@@ -69,9 +75,11 @@ purpose.
   peak image and the first cut lands by 2.5 seconds; the
   lead's face is on screen no more than about half the
   runtime; every non-singing slot gets a visual form
-  (playbook §12), never a default singing shot; singers are
-  three-quarter with an off-camera gaze target, nobody looks
-  into the lens unless the shot asks for it. Deliberate
+  (playbook §12), never a default singing shot. Singing slots
+  face the camera in medium close-up, mouth unobstructed, so the
+  sync can be seen (SAUCE/15 §6 — this beats the older
+  three-quarter/off-camera-gaze default, which now applies only
+  where the plan names it for a non-singing shot). Deliberate
   exceptions are named in the plan with their reason.
 - **Taste is given to the harness in advance.** Every
   production writes its spirit paragraph and anti-list
@@ -79,10 +87,12 @@ purpose.
   language, identity locks, who sings what, forbidden drift,
   beginning, climax, final image — before anything generates.
   The hook scene is proven alone before the volley fires.
-- **Represent lyrics, don't illustrate them.** Per line:
-  literal, metaphor, counterpoint, or insert. Think like a
-  regular music video — inserts without the characters,
-  characters doing something else entirely.
+- **The lyrics are the script.** Show what the line says at the
+  second it plays (SAUCE/15 §2, SAUCE/19) — literal first, dirty
+  double meanings stay in the words, not the picture. Only slots
+  with no lyric to show (montage, graphics, inserts) may suggest
+  the idea instead of illustrating it. (This replaces the older
+  "represent, don't illustrate" wording.)
 
 - **Text and code only in this repo.** Media lives in the
   Hugging Face dataset `WaefreBeorn/wubutv-network-media`
@@ -98,8 +108,9 @@ purpose.
   included. A wrong wordmark is a hard QC fail.
 - **Held work stays held.** MV-8 v1 never posts; ONE SHORT E3 is
   held; coal-mine songs with the n-word or blow-your-head-off
-  lines never go on TikTok (MV-30 + alternates, MV-33; MV-34 is
-  clear). Rejected pieces may post only if different enough and
+  lines never go on TikTok (MV-30 + alternates, MV-33, MV-37
+  "Jingle Balls", MV-38; MV-34 is clear). Full list: SAUCE/07 —
+  check it before posting, this line is not the whole list. Rejected pieces may post only if different enough and
   honestly labelled ("Alternate Take").
 - **Child figures in any form of innuendo are always banned.**
   Acceptable lanes only: choirs, actors in a play, horror.
@@ -134,8 +145,8 @@ purpose.
    naming that exception and its reason?
 4. Do two adjacent scenes share an event type, motion motif,
    location, or composition? Change one variable per cut.
-5. Is frame 0 the strongest frame of the video? Does the
-   first cut land by 2.5 seconds?
+5. Is frame 0 the strongest frame of the video? Are the first
+   3 seconds packed (hook + gag + face), first cut by ~2.5 seconds?
 6. Does every non-singing slot have a chosen visual form,
    or did it default to a singing shot?
 7. Cut density vs song energy: intro ~12–20 cuts/min, verse

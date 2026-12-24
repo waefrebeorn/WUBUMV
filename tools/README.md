@@ -14,6 +14,14 @@ answers before it is trusted.
   `take_sync.c` (windowed cross-correlation sync measurer with
   IN SYNC / FIXED OFFSET / GROWING DRIFT verdicts). See
   `c11/README.md` for builds and fixture results.
+- `c11/syllable_sync.py` + `c11/syl_warp.c` + `c11/render_retime.py`
+  — per-syllable lip-sync: one anchor per syllable, gaps
+  time-morphed only (no jump cuts, fades, or freezes), refused
+  takes rendered as `.REFUSED.mp4`. Method: `SAUCE/25`, run log
+  `SAUCE/26`.
+- `c11/singing_gate.py` — proves a slot is really singing (vocal
+  fraction, mouth motion, contact sheet) before delivery.
+  Method: `SAUCE/24`.
 
 ## The C11 audio core (SLERM rebuilds)
 
