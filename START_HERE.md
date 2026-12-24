@@ -126,7 +126,9 @@ Give your agent this, with the song attached:
   (run logs; newest method wins), `SAUCE/31` (smooth interpolation +
   full-MV assembly - deliver the whole MV, not tiny clips; rendering
   motion-interpolates between adjacent real frames so slow speeds do
-  not stutter, smoothness only, never jump-cut repair)
+  not stutter, smoothness only, never jump-cut repair), `SAUCE/32`
+  (SLERM slow frames), `SAUCE/33` (jump cuts + blandness: lint every
+  plan with `tools/c11/lint_prompt.py --strict` before generating)
 - Characters: `SLOPVAULT/` · Stories: `WUBU3D_BRAINROT_SLATE.md`
 - Evidence: `research/AGGREGATE_LEARNING_SYNTHESIS.md`
   (664 studied sources), `projects/` (past productions, with assets

@@ -116,3 +116,5 @@ venv/bin/python syllable_sync.py --take take.mp4 --master master.mp4 \
     --song-start 82.54 --song-end 88.72 --mouth-roi 0.12,0.08,0.30,0.28 \
     --out-dir work/s11 --render out.mp4
 ```
+
+- `lint_prompt.py` — jump-cut/blandness lint for scene plans (SAUCE/33): `python3 lint_prompt.py --strict PLAN.md`

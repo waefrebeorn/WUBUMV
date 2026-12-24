@@ -298,3 +298,22 @@ When a prompt is refused anyway:
 
 Full before/after of a refusal rewrite: 11, last pair. Decision
 tree: 12.
+
+## 9. Jump cuts and blandness (full teach: 33)
+
+Never plan two same-framing takes adjacent — sing, coverage
+(reaction/insert/wide), sing. Change shot size or angle by a real
+amount (~30° or a full size step); a 10% reframe is the jump-cut
+setup. Cut on action: outgoing ends mid-motion, incoming starts
+mid-motion same direction. State eyeline, screen direction, and
+identical light side in both prompts. Timing problems are
+time-morph problems (25), never a cut, fade, or freeze.
+
+Bland = no specific event. One visible event per scene, named in
+one sentence, and the event is the lyric playing that second.
+Dense first 3s, event every ~3s, camera move with a stated reason
+or locked off, repeats escalate. Devil's-advocate check per scene:
+what could only happen in this song, what changes first-to-last
+frame, could a muted viewer retell it, would it survive as the
+thumbnail. Lint every plan before generating:
+`python3 tools/c11/lint_prompt.py --strict PLAN.md`.

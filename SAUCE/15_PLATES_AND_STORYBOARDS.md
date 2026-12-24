@@ -440,3 +440,13 @@ stated after the window and again near the end.
 > visible action | gag reaction | button | plate | binds (one job
 > each) | mouth timeline (every person, every second) | events
 > count
+
+## Jump-cut and blandness check (full teach: 33)
+
+Storyboard rows carry four extra fields: framing (size + angle),
+eyeline/screen direction, event (one sentence, lyric-literal),
+camera reason. Adjacent rows may not share framing; every singing
+row names its coverage row (reaction/insert/wide) — that list is
+also the refusal-cover list. Repeats escalate one element per
+return. Run `tools/c11/lint_prompt.py --strict` on the storyboard
+before plates; fix warnings by restaging, not rewording.

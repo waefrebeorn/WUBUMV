@@ -211,3 +211,13 @@ One axis per re-fire (playbook §6), in this order:
 ---
 
 *Sources: the Slopcannon production skill (vehicle construction, mouth-state doctrine, BP folds), the video-api lab audit (quoted-speech and conditioning measurements), the MV-2 mouth census and MV-33/MV-34 production records, the 2026-12-04 outside research in `research/handoffs-and-batch-notes/PART3_RESEARCH_NOTES.md`, and the 2026-12-24 singing-gate / per-syllable time-morph record in SAUCE/24/25/26/27 (section 7A).* Where this guide and a production folder disagree, the folder is the record; this guide is the method that came out of it.*
+
+## Jump cuts and blandness around singing takes (SAUCE/33)
+
+Two singing close-ups never sit adjacent: coverage (reaction,
+insert, wide) goes between, which is also the sing-act-sing repair
+pattern. End state stays mouth-closed and stable, so the next shot
+must differ in size or angle (~30° / one size step), match eyeline
+and light side, and start mid-motion. The scene still needs one
+specific lyric-literal event — singing is not the event. Lint the
+plan: `python3 tools/c11/lint_prompt.py --strict PLAN.md`.
