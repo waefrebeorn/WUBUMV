@@ -191,7 +191,7 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
 
 int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0;
-    const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0;
+    const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--help")) { printf("syl_warp anchors.csv [--fps N] [--min F] [--max F] [--out map.csv]\n       syl_warp --dtw take_open.csv song_env.csv [--band S] [--out anchors.csv]\n"); return 0; }
         else if (!strcmp(argv[i], "--version")) { printf("syl_warp 1.1\n"); return 0; }
@@ -204,6 +204,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--out") && i+1 < argc) out = argv[++i];
         else if (!strcmp(argv[i], "--dtw")) dtw = 1;
         else if (!strcmp(argv[i], "--strict")) strict = 1;
+        else if (!strcmp(argv[i], "--json")) json = 1;
         else if (!in) in = argv[i];
         else if (!dtw_b) dtw_b = argv[i];
         else { fprintf(stderr, "unexpected: %s\n", argv[i]); return 2; }
@@ -276,6 +277,7 @@ int main(int argc, char **argv) {
                     bad, vmin*100, vmax*100);
     else printf("verdict: warp usable across %.0f%%-%.0f%% band with per-syllable easing\n", vmin*100, vmax*100);
 
+    if (json) printf("{\"anchors\":%d,\"speed_min_pct\":%.2f,\"speed_max_pct\":%.2f,\"warn\":%d,\"bad\":%d}\n", n, gmin*100, gmax*100, warn, bad);
     if (out) {
         FILE *o = fopen(out, "w"); if (!o) return 2;
         fprintf(o, "song_s,take_s,speed_pct\n");

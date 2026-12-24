@@ -8,3 +8,4 @@
 6. CRLF-safe labels, # comment rows
 7. --strict exits 4 on BAD-SYLLABLE for pipelines
 8. anchors from stdin with -
+9. --json machine-readable summary
