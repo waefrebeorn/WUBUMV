@@ -91,7 +91,7 @@ static double pchip_deriv(const Pchip *p, double t) { /* dy/dx = speed */
 
 /* ---- CSV ---- */
 static int read_anchors(const char *path, Anchor *a) {
-    FILE *f = fopen(path, "r"); if (!f) return -1;
+    FILE *f = !strcmp(path, "-") ? stdin : fopen(path, "r"); if (!f) return -1;
     char line[256]; int n = 0;
     while (fgets(line, sizeof line, f) && n < MAXA) {
         if (line[0] == '#') continue;
@@ -102,7 +102,8 @@ static int read_anchors(const char *path, Anchor *a) {
         size_t ll = strlen(lab); while (ll && (lab[ll-1] == '\r' || lab[ll-1] == '\n' || lab[ll-1] == ' ')) lab[--ll] = 0;
         snprintf(a[n].label, 64, "%s", lab[0] ? lab : "-"); n++;
     }
-    fclose(f); return n;
+    if (f != stdin) fclose(f);
+    return n;
 }
 static int read_series(const char *path, double **t, double **v) {
     FILE *f = fopen(path, "r"); if (!f) return -1;

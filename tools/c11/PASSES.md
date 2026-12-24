@@ -7,3 +7,4 @@
 5. reject NaN/inf/negative anchors
 6. CRLF-safe labels, # comment rows
 7. --strict exits 4 on BAD-SYLLABLE for pipelines
+8. anchors from stdin with -
