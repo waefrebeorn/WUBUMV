@@ -50,3 +50,29 @@ cc -O2 -std=c11 -Wall -Wextra -o syl_warp syl_warp.c -lm
 ./syl_warp anchors.csv --fps 24 --out framemap.csv
 ./syl_warp --dtw take_open.csv song_env.csv --out anchors.csv
 ```
+
+## render_retime
+
+Renders a retimed mp4 from a `syl_warp` framemap (SAUCE/20 step 8):
+take frames are extracted to jpg, each output frame picks the take frame
+at its mapped `take_s`, and the sequence is encoded with the master's
+audio. Scratch goes in `.scratch/render_retime-<pid>` inside the
+workspace (never `/tmp`) and is deleted on exit.
+
+```sh
+./syl_warp anchors.csv --fps 24 --out framemap.csv
+python3 render_retime.py --framemap framemap.csv --take take.mp4 \
+    --master master.mp4 --out retimed.mp4
+```
+
+Output fps is inferred from the framemap row spacing (`--fps` to
+override); output size follows the master (scale + pad, `--keep-size`
+to keep the take size). If the framemap's first `song_s` is not zero,
+the master audio is seeked to it. Options: `--crf`, `--audio-bitrate`,
+`--scratch DIR`, `--keep-scratch`.
+
+Verified on synthetic fixtures (test_render_retime.py): a reversed
+framemap reproduces the source colors in reversed order with master
+audio present, scratch is cleaned up, `/tmp` scratch is refused, a
+non-increasing framemap is refused, and a non-zero song start seeks the
+audio. Needs `ffmpeg`/`ffprobe`.

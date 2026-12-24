@@ -413,3 +413,301 @@ lamination. https://breakfastquay.com/rubberband/technical.html
 [23] End to End Lip Synchronization with a Temporal AutoEncoder (2022) —
 LSTM autoencoder predicts alignment on ~1 s windows; alternative to DTW
 for future comparison. https://arxiv.org/html/2203.16224v1
+
+---
+
+## 5. Addendum — CPU mouth-openness extraction (2026-12-24)
+
+Second Keenable pass, focused on what actually runs on CPU. Research
+only; no code changed. Sources [24]–[43].
+
+### 5.1 Verdict
+
+CPU-only mouth openness is solved without a GPU. **MediaPipe Face
+Landmarker** is the right primary extractor: Python defaults to the CPU
+delegate, it runs on Linux/macOS/Windows/Raspberry Pi, and one call
+returns 478 landmarks, 52 blendshapes (including `jawOpen`), and the
+4x4 pose matrix [24][25]. Offline throughput is practical: one headless
+benchmark measured 16.7 ms p50 (p95 18.7 ms) per 1280x720 frame for one
+face with blendshapes on CPU, versus 34.5 ms p50 for up to four faces
+[26]. A local pipeline using MediaPipe Face Mesh reports roughly
+real-time landmark extraction on a recent laptop CPU: a 10-minute video
+takes about 10 minutes, with no GPU [27]. At 30 fps, budget ~16–50 ms
+per frame depending on resolution and core count.
+
+Action-unit tooling exists if FACS-style intensity is needed, but both
+major options have restrictive licenses:
+
+- **OpenFace 2.0**: emits AU25 (lips part) and AU26 (jaw drop) intensity
+  and presence; CPU-only C++ pipeline, landmark stage at 30–40 Hz on a
+  quad-core i7-2700K and 20 Hz on a dual-core i7-4650U at 640x480 [28].
+  License is academic/non-profit noncommercial research use only [29].
+- **LibreFace**: CPU-only by default, claims 2x faster AU inference than
+  OpenFace 2.0 and PCC 0.63 on DISFA (7% higher) [30]. Also limited to
+  noncommercial research by the USC license [31].
+- **pyfaceau**: Python reimplementation of OpenFace 2.2 AUs, no
+  compilation, r=0.92 with the C++ implementation, parallel CPU workers,
+  including AU25/AU26 [32]. Still inherits the OpenFace model license
+  [29].
+
+### 5.2 Recommended CPU extractor
+
+1. **Primary pass:** `mediapipe.tasks.python.vision.FaceLandmarker`,
+   `BaseOptions(delegate=BaseOptions.Delegate.CPU)`,
+   `running_mode=VIDEO`, `num_faces=1`,
+   `output_face_blendshapes=True`,
+   `output_facial_transformation_matrixes=True` [24][25]. The default
+   Python delegate is already CPU; do not assume a GPU is available, and
+   wrap explicit GPU delegates in a CPU fallback because MediaPipe does
+   not silently fall back [25].
+2. **Channels:** record `jawOpen` and `mouthClose` from the 52 blendshape
+   scores [24], plus landmark geometry for an independent fallback:
+   inner-lip vertical gap (13/14) divided by inter-ocular distance, or
+   inner-lip contour area divided by squared inter-pupil distance
+   (the facekit normalization) [27]. Log which channel was used.
+3. **Resolution:** 720p is enough; no reason to run 4K. Downscale before
+   inference, keep `num_faces=1` (which also enables MediaPipe temporal
+   smoothing), and do not stack an aggressive causal low-pass on top
+   without measuring the extra lag [24][26].
+4. **Only add OpenFace/LibreFace** if AU25/AU26 intensity is required for
+   an audit. For lipsync openness, the blendshape plus MAR pair is
+   sufficient and avoids the license constraint. If used internally for
+   research, OpenFace/LibreFace both run CPU-only [28][30].
+5. **CPU budget check:** a 3-minute take at 30 fps is 5,400 frames; at
+   16–50 ms/frame that is ~1.5–4.5 minutes of single-face inference
+   before decode overhead [26][27]. Parallelize across takes, not
+   within a frame.
+
+### 5.3 Practical caveats
+
+- `*Left`/`*Right` blendshapes are subject-relative; mirroring the input
+  inverts them [24].
+- `jawOpen` can saturate on wide-open vowels and is model-predicted;
+  MAR collapses in profile and is sensitive to mouth shape (width
+  normalization penalizes spread "ee" vowels) [27]. Keep both channels
+  and gate on pose and speech activity as in section 2.
+- The legacy `mediapipe.solutions.face_mesh` API is deprecated and
+  absent from some 0.10.x builds; the `tasks` FaceLandmarker path is
+  current [27].
+- OpenFace/LibreFace models cannot be redistributed or used
+  commercially without separate licenses [29][31]. Do not bake them
+  into a shipped pipeline.
+
+## 6. Addendum — forced alignment for singing (2026-12-24)
+
+### 6.1 Verdict
+
+Do **not** make speech-trained MFA the primary singing aligner. On
+NUS-48E (47 sung recordings), MFA produced a usable alignment for only
+8 tracks; on the other 39 the median error was 29–34 seconds, with the
+whole track landing in the wrong place [37]. When MFA did work, it was
+precise (11.5 ms median, 63.0% within 20 ms) [37], and on read speech
+from the same singers it stayed at 20.0 ms median [37]. So MFA is a
+strong speech/read-lyrics baseline, not a default for sung audio.
+
+The practical choices are:
+
+- **SOFA (Singing-Oriented Forced Aligner)**: purpose-built for singing,
+  MIT, Python 3.8 + PyTorch, ONNX export/inference scripts, dictionary
+  or G2P input, pretrained checkpoints shared in GitHub discussions,
+  and an English checkpoint (`tgm_en_v100`) used by the ATLAS benchmark
+  [33][35]. Architecture is a U-Net over mel-spectrograms with phoneme
+  frame, phoneme edge, and CTC heads decoded by a Numba DP aligner [34].
+  The README's ONNX example installs `onnxruntime-gpu`, so a CPU ONNX
+  path is not documented, but a CPU PyTorch run is straightforward.
+- **Weighted benchmark reality:** on the English GTSinger subset, SOFA
+  and MFA were close: boundary MAE 48.26 ms (SOFA) vs 49.29 ms (MFA);
+  but MFA beat SOFA on IoU (0.683 vs 0.636) and boundary error at 20/50
+  ms (40.0%/17.6% vs 49.7%/25.2%) [35]. The winner reversed by singer
+  [35]. SOFA is a good candidate, not a guaranteed drop-in winner.
+- **STARS**: unified singing transcription, alignment, and style
+  annotation, with PyTorch code and pretrained checkpoints [41][42].
+  It builds on ROSVOT/SOFA and ships Chinese and Chinese-English
+  configurations, so it is useful for zh, not an English-only aligner;
+  the README is tested with CUDA 12.8, so it is not a CPU-first choice
+  [41].
+- **CTC alignment with known lyrics** is the strongest general
+  fallback:
+  - `torchaudio.pipelines.MMS_FA` gives a Wav2Vec2 CTC model plus
+    `torchaudio.functional.forced_align`; both CPU and CUDA paths are
+    documented, with 20 ms frames and a `<star>` token for missing
+    text [40].
+  - The ISMIR 2026 `phoneme-conditional-singing-analysis` recipe
+    reports 29.5 ms median onset error for one MMS_FA CTC pass over the
+    whole track; adding an IPA-native Wav2Vec2 model plus gated
+    spectral-flux snapping reaches 22.1 ms median and 47.7% within
+    20 ms / 72.3% within 50 ms; blending MMS and IPA reaches 22.8 ms
+    median, 74.6% within 50 ms, 90.5% within 100 ms [37]. On GTSinger
+    in five languages it reaches 37.2 ms word-onset median, 60.2%
+    within 50 ms, and boundary F1@50 of 69.1 [37]. Fine-tuning the IPA
+    model on singing gave only modest gains (21.4 vs 22.1 ms) [37].
+  - **turbo-lyrics**: CPU-only, MIT, known-lyrics reference path
+    (Wav2Vec2 emissions + NumPy Viterbi), 13.8 s for a 4:12 song on an
+    Apple M5 Pro CPU (RTF 0.055), WhisperX-compatible JSON, permissive
+    Apache-2.0 CTC checkpoints [38].
+  - **WhisperX**: its forced-alignment stage uses a Wav2Vec2 phoneme
+    model over a transcript [39]. It is not singing-specific and its
+    ASR is unreliable on singing (Whisper large-v3 18.1% WER;
+    Wav2Vec2 ASR 123.5% WER with 38.2% hallucination in ATLAS [35]);
+    use the forced aligner with known lyrics, not the ASR output.
+
+### 6.2 Recommended singing-alignment pipeline
+
+1. **Separate vocals first.** Use an isolated 16 kHz mono vocal stem
+   (Mel-Band RoFormer or Demucs in this repo) before alignment;
+   accompaniment masking is a known cause of boundary degradation [37].
+2. **Use known lyrics only; never ASR as timing truth.** Normalize text
+   and convert to phones with dictionary/G2P. SOFA supports both [33];
+   CTC pipelines can use espeak-ng IPA [37].
+3. **Benchmark candidates on a small manual subset.** Score word/syllable
+   onset: median error, ≤20/50/100 ms, boundary F1@50, and catastrophic
+   rate (>500 ms) [35][37]. Compare MFA (speech baseline), SOFA (English
+   checkpoint / language-specific model), and MMS_FA+flux. Choose on our
+   singers and languages, because rankings reverse by singer and
+   technique [35].
+4. **If building CTC alignment, copy the measured fixes from [37]:**
+   - one CTC pass over the whole track, in ~30 s windows with 2 s overlap
+     trimmed at seams;
+   - after Viterbi, redistribute blank frames: 60% to the following
+     phone for gaps up to 300 ms; leave longer gaps unassigned
+     (median improved 57.7 → 30.0 ms, duration ratio 0.20 → 0.89);
+   - gated spectral-flux snapping: move each boundary to the strongest
+     flux peak within ±30 ms only when the peak is ≥1.5x the local
+     median (median 28.7 → 22.1 ms);
+   - blend MMS and IPA alignments 0.6 toward the IPA model; errors are
+     nearly independent (r=0.087) [37].
+5. **Quality gate:** use the two-model median boundary disagreement per
+   track. Per-phone CTC confidence alone is weak (track correlation
+   with error −0.03) [37]. Reject tracks or phrases whose boundaries
+   disagree across models.
+6. **Time base:** CTC gives 20 ms frames; MFA uses 10 ms HMM frames
+   [37][40]. That explains why MFA wins the ≤20 ms bucket where it
+   works; do not overinterpret sub-20 ms boundaries from CTC. Spectral
+   flux snapping is how the CTC recipe recovers onset precision [37].
+
+### 6.3 What did not work in the singing benchmark
+
+Interleaving a half-frame-shifted second CTC pass (it violated frame
+independence and made median error worse), posterior-crossing
+boundaries for sub-frame precision, phone-class-dependent gap ratios,
+and per-phone confidence as a selection filter all lost to the simpler
+recipe [37]. Domain-specific fine-tuning helps stylized singing (e.g.
+Kunqu, where SOFA is fine-tuned with an acoustic anchor decoder [43]),
+but on NUS-48E fine-tuning bought under ~1 ms [37].
+
+## 7. Addendum — next steps
+
+1. **Mouth openness CPU prototype:** run Face Landmarker CPU on 10 s of
+   a known take; log `jawOpen` and inner-lip MAR, their correlation and
+   lag, and ms/frame. Reject the run if either channel drops out for
+   more than a frame around closures. Keep at least five representative
+   samples per rise when deriving slope [27].
+2. **Singing alignment benchmark:** hand-mark word/syllable onsets for
+   10–20 lines across 2–3 singers; compare MFA, SOFA, and MMS_FA+flux
+   on the same separated vocal stems. Record unexpected failures
+   (>500 ms) before choosing an aligner [37].
+3. **Integration:** prefer the aligner that wins on our languages and
+   singers; keep the aligner config out of `syl_warp` so the timing
+   source is swappable. Do not replace `jawOpen`/MAR with an alternate
+   channel mid-project as in section 2.
+
+## Addendum sources
+
+[24] Google MediaPipe Face Landmarker — 478 3D landmarks, 52 blendshape
+scores, 4x4 transformation matrix; `num_faces=1` temporal smoothing;
+mirrored left/right swaps; Python options (output blendshapes, video
+mode). https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+
+[25] Google MediaPipe Tasks for AI agents and Python setup — CPU on
+Linux/macOS/Windows/Raspberry Pi, `BaseOptions.Delegate.CPU` default,
+GPU opt-in and no silent fallback, Apache-2.0 source/models.
+https://developers.google.com/edge/mediapipe/solutions/agents and
+https://developers.google.com/mediapipe/solutions/setup_python
+
+[26] Yousof Selim, "Sixteen Milliseconds" (face-landmark frame budget) —
+headless 1280x720 benchmark: CPU 1 face + blendshapes p50 16.7 ms,
+p95 18.7 ms; CPU 4 faces p50 34.5 ms; video effect loop 24–30 fps.
+https://yousofselim.com/research/frame-budget/frame-budget.pdf
+
+[27] Pivaz-01/facekit — MediaPipe Face Mesh + inner-lip shoelace area
+normalized by squared inter-pupil distance; CPU-only, roughly real time
+(10-min video ~10 min); legacy `solutions` vs current `tasks` API; at
+least five representative samples per rise for slope.
+https://github.com/Pivaz-01/facekit
+
+[28] Baltrusaitis, Zadeh, Lim, Morency, OpenFace 2.0 — AU25 Lips Part,
+AU26 Jaw Drop; CPU-only C++ pipeline, CE-CLM landmark stage at 30–40 Hz
+at 640x480 on quad-core i7-2700K and 20 Hz on dual-core i7-4650U;
+OpenBLAS CPU optimization.
+https://multicomp.cs.cmu.edu/wp-content/uploads/2018/11/OpenFace.pdf
+
+[29] OpenFace license — academic/non-profit noncommercial research only;
+commercial license via CMU.
+https://github.com/TadasBaltrusaitis/OpenFace/blob/master/OpenFace-license.txt
+
+[30] Chang et al., LibreFace (WACV 2024) — AU intensity PCC 0.63 on
+DISFA, 7% higher than OpenFace 2.0, 2x faster CPU-only; AU25/AU26 list.
+https://arxiv.org/html/2308.10713v2
+
+[31] ihp-lab/LibreFace license — USC Research License, noncommercial
+research/education only. https://github.com/ihp-lab/LibreFace/blob/main/LICENSE.rst
+
+[32] pyfaceau PyPI — Python reimplementation of OpenFace 2.2 AU
+pipeline; r=0.92 correlation with C++, zero compilation, 17 AUs
+including AU25/AU26, parallel CPU; model licenses restricted.
+https://pypi.org/project/pyfaceau
+
+[33] qiuqiao/SOFA — Singing-Oriented Forced Aligner; MIT; Python 3.8,
+PyTorch, ONNX export/inference, dictionary/G2P, discussions for
+pretrained checkpoints, matching mode, evaluation metrics.
+https://github.com/qiuqiao/SOFA
+
+[34] DeepWiki qiuqiao/SOFA — U-Net backbone, phoneme-frame/phoneme-edge/
+CTC heads, Numba dynamic-programming decoder.
+https://deepwiki.com/qiuqiao/SOFA/4-core-models-and-components
+
+[35] ATLAS benchmark (GTSinger English) — Whisper large-v3 18.1% WER,
+Wav2Vec2 ASR 123.5% WER / 38.2% hallucination; SOFA vs MFA boundary MAE
+48.26 vs 49.29 ms, IoU 0.636 vs 0.683, TBE@20 49.7% vs 40.0%, TBE@50
+25.2% vs 17.6%; singer-dependent reversal; SOFA English checkpoint
+`tgm_en_v100`. https://github.com/agiorgio99/atlas/blob/main/README.md
+
+[36] gillosae/phoneme-conditional-singing-analysis — ISMIR 2026 code
+and materials; alignment validation: 23 ms median onset error, 74.6%
+within 50 ms; MFA comparison.
+https://github.com/gillosae/phoneme-conditional-singing-analysis
+
+[37] Phoneme alignment benchmark README (NUS-48E and GTSinger) — MFA
+usable on 8/47 sung tracks, 29–34 s median error on the other 39;
+MMS_FA one-pass 29.5 ms, IPA + gated flux 22.1 ms, blend 22.8 ms,
+74.6% ≤50 ms, 90.5% ≤100 ms; gap-fill 0.6/300 ms; flux snapping; blend
+r=0.087; fine-tune gains; rejected methods.
+https://github.com/gillosae/phoneme-conditional-singing-analysis/blob/main/benchmark/README.md
+
+[38] LoggeL/turbo-lyrics — CPU-only word-timed lyrics from a vocal stem;
+known-lyrics Wav2Vec2 + Viterbi path (4:12 song in 13.8 s on M5 Pro
+CPU, RTF 0.055); WhisperX-compatible JSON; permissive Apache-2.0 CTC
+checkpoints. https://github.com/LoggeL/turbo-lyrics
+
+[39] Bain et al., WhisperX (INTERSPEECH 2023) — VAD cut/merge, batched
+Whisper, Wav2Vec2 forced phoneme alignment for word timestamps; paper
+and code. https://arxiv.org/abs/2303.00747 and
+https://github.com/m-bain/whisperX
+
+[40] TorchAudio MMS_FA tutorials — Wav2Vec2 CTC model + tokenizer +
+forced alignment bundle; CPU and CUDA `forced_align` implementations;
+`<star>` token; 20 ms encoder frames.
+https://docs.pytorch.org/audio/main/tutorials/forced_alignment_for_multilingual_data_tutorial.html
+and https://docs.pytorch.org/audio/2.11.0/generated/torchaudio.functional.forced_align.html
+
+[41] gwx314/STARS — official PyTorch implementation with pretrained
+checkpoints; singing transcription, alignment, style annotation;
+built on ROSVOT and SOFA. https://github.com/gwx314/STARS
+
+[42] Guo et al., STARS (2025) — unified singing transcription,
+alignment, and refined style annotation; Viterbi lyric alignment,
+MFA/SOFA comparison, Chinese/English GTSinger. https://arxiv.org/pdf/2507.06670
+
+[43] KunSet (2026) — Kunqu corpus and benchmark; fine-tuned SOFA with
+acoustic anchor decoder for stylized singing, showing domain adaptation
+beyond pretrained modern-singing aligners. https://arxiv.org/html/2610.29031

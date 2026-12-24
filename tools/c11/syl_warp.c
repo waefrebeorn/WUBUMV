@@ -439,7 +439,7 @@ int main(int argc, char **argv) {
                  "  --out FILE     framemap.csv in anchors mode; anchors.csv with --dtw/--lyrics\n"
                  "  --strict       exit 4 if any BAD-SYLLABLE span is found\n"
                  "  --json         print one JSON summary object and nothing else\n"
-                 "  --ffmpeg FILE  write an ffmpeg setpts expression\n"
+                 "  --ffmpeg FILE  write setpts expression, take_s -> song_s (ffmpeg-ready)\n"
                  "  --dtw          propose anchors from openness + envelope series\n"
                  "  --band S       DTW Sakoe-Chiba band in seconds, default 2.0\n"
                  "  --spacing S    DTW anchor spacing in seconds, default 0.25\n"
@@ -576,10 +576,17 @@ int main(int argc, char **argv) {
         if (!json) printf("framemap: %d frames at %.0f fps -> %s\n", frames, fps, out);
     }
     if (ff) { FILE *o = fopen(ff, "w"); if (!o) return 2;
-        fprintf(o, "# setpts expression: take_time(song_time) piecewise over anchors\n");
-        for (int i = 0; i < n - 1; i++) fprintf(o, "if(between(T,%.4f,%.4f),%.4f+(T-%.4f)*%.6f,", xs[i], xs[i+1], ys[i], xs[i], (ys[i+1]-ys[i])/(xs[i+1]-xs[i]));
-        fprintf(o, "%.4f", ys[n-1]); for (int i = 0; i < n - 1; i++) fprintf(o, ")"); fprintf(o, "\n"); fclose(o);
-        if (!json) printf("ffmpeg setpts expression -> %s\n", ff); }
+        /* setpts maps input T (take_s) to output pts (song_s), which is
+         * the inverse of the anchor spline. Emit the inverted piecewise
+         * anchors only: ffmpeg has no comment syntax for expression files. */
+        fprintf(o, "(if(lt(T,%.4f),%.4f,", ys[0], xs[0]);
+        for (int i = 0; i < n - 1; i++)
+            fprintf(o, "if(lt(T,%.4f),%.4f+(T-%.4f)*%.6f,",
+                    ys[i+1], xs[i], ys[i], (xs[i+1]-xs[i])/(ys[i+1]-ys[i]));
+        fprintf(o, "%.4f", xs[n-1]);
+        for (int i = 0; i < n; i++) fprintf(o, ")");
+        fprintf(o, ")/TB\n"); fclose(o);
+        if (!json) printf("ffmpeg setpts expression (take_s -> song_s) -> %s\n", ff); }
     free(a); free(xs); free(ys); free(p.x); free(p.y); free(p.d);
     return (strict && bad) ? 4 : 0;
 }

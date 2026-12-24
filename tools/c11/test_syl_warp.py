@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lyric-anchor mode tests for syl_warp (--lyrics)."""
-import json, subprocess
+import json, os, re, shutil, subprocess, tempfile
 
 def run(inp, *args):
     r = subprocess.run(['./syl_warp', '--lyrics', '-', *args],
@@ -74,4 +74,30 @@ for args in (['-', '--bogus'], ['-', '--fps']):
     r = subprocess.run(['./syl_warp', *args],
                        input='0,0,a\n0.5,0.5,b\n1,1,c\n', capture_output=True, text=True)
     assert r.returncode == 2, (args, r.returncode, r.stdout, r.stderr)
+# regression: --ffmpeg expression is raw, inverted (take->song), setpts-ready
+with tempfile.TemporaryDirectory() as td:
+    anc = os.path.join(td, 'anchors.csv')
+    expr = os.path.join(td, 'setpts.txt')
+    with open(anc, 'w') as f:
+        f.write('0,0,a\n1,2,b\n')  # 1 s take must stretch over 2 s song
+    r = subprocess.run(['./syl_warp', anc, '--ffmpeg', expr],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    text = open(expr).read().strip()
+    assert text and '#' not in text and '\n' not in text, repr(text)
+    if shutil.which('ffmpeg'):
+        # render a synthetic 1 s @ 10 fps take through the expression; the
+        # output timeline must run 0..1.8 s (take->song), not 0..0.45 s.
+        p = subprocess.run(
+            ['ffmpeg', '-hide_banner', '-v', 'info',
+             '-f', 'lavfi', '-i', 'testsrc=d=1:r=10',
+             '-vf', "setpts='%s',showinfo" % text,
+             '-f', 'null', '-'],
+            capture_output=True, text=True)
+        assert p.returncode == 0, p.stderr
+        times = [float(x) for x in re.findall(r'pts_time:([0-9.]+)', p.stderr)]
+        assert len(times) == 10, times
+        assert abs(times[0]) < 1e-6 and abs(times[-1] - 1.8) < 0.11, times
+        assert any(abs(t - 1.0) < 0.11 for t in times), times
+
 print('SYL_WARP-LYRICS-OK')
