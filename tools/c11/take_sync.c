@@ -104,9 +104,10 @@ int main(int argc, char **argv) {
         fprintf(stderr, "usage: take_sync TAKE.wav SONG.wav [--song-start SECONDS]\n");
         return 2;
     }
-    double song_start_s = 0.0;
+    double song_start_s = 0.0; int json = 0;
     for (int i = 3; i < argc; i++) {
         if (strcmp(argv[i], "--song-start") == 0 && i + 1 < argc) song_start_s = atof(argv[++i]);
+        else if (strcmp(argv[i], "--json") == 0) json = 1;
         else { fprintf(stderr, "unknown option: %s\n", argv[i]); return 2; }
     }
     if (!(song_start_s >= 0)) { fprintf(stderr, "invalid --song-start\n"); return 2; }
@@ -161,6 +162,7 @@ int main(int argc, char **argv) {
     memcpy(tail, lags + 2 * third, sizeof(double) * (size_t)(nw - 2 * third));
     double last_med = median(tail, nw - 2 * third);
     double drift = last_med - first_med;
+    if (json) printf("{\"windows\":%d,\"median_lag_ms\":%.2f,\"drift_ms\":%.2f}\n", nw, med, drift);
     printf("windows trusted: %d of %d\n", nw, (int)(take.n / HOP));
     printf("median lag: %+.1f ms | first-third %+.1f ms | last-third %+.1f ms | drift %+.1f ms\n",
            med, first_med, last_med, drift);
