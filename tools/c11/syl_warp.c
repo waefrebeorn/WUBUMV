@@ -191,7 +191,7 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
 
 int main(int argc, char **argv) {
     double fps = 24, vmin = 0.25, vmax = 3.0, wlo = 0.5, whi = 2.0, band = 2.0;
-    const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0;
+    const char *out = NULL, *in = NULL, *dtw_b = NULL; int dtw = 0, strict = 0, json = 0; const char *ff = NULL;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--help")) { printf("syl_warp anchors.csv [--fps N] [--min F] [--max F] [--out map.csv]\n       syl_warp --dtw take_open.csv song_env.csv [--band S] [--out anchors.csv]\n"); return 0; }
         else if (!strcmp(argv[i], "--version")) { printf("syl_warp 1.1\n"); return 0; }
@@ -205,6 +205,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--dtw")) dtw = 1;
         else if (!strcmp(argv[i], "--strict")) strict = 1;
         else if (!strcmp(argv[i], "--json")) json = 1;
+        else if (!strcmp(argv[i], "--ffmpeg") && i+1 < argc) ff = argv[++i];
         else if (!in) in = argv[i];
         else if (!dtw_b) dtw_b = argv[i];
         else { fprintf(stderr, "unexpected: %s\n", argv[i]); return 2; }
@@ -289,5 +290,10 @@ int main(int argc, char **argv) {
         fclose(o);
         printf("framemap: %d frames at %.0f fps -> %s\n", frames, fps, out);
     }
+    if (ff) { FILE *o = fopen(ff, "w"); if (!o) return 2;
+        fprintf(o, "# setpts expression: take_time(song_time) piecewise over anchors\n");
+        for (int i = 0; i < n - 1; i++) fprintf(o, "if(between(T,%.4f,%.4f),%.4f+(T-%.4f)*%.6f,", xs[i], xs[i+1], ys[i], xs[i], (ys[i+1]-ys[i])/(xs[i+1]-xs[i]));
+        fprintf(o, "%.4f", ys[n-1]); for (int i = 0; i < n - 1; i++) fprintf(o, ")"); fprintf(o, "\n"); fclose(o);
+        printf("ffmpeg setpts expression -> %s\n", ff); }
     return (strict && bad) ? 4 : 0;
 }

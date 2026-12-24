@@ -9,3 +9,4 @@
 7. --strict exits 4 on BAD-SYLLABLE for pipelines
 8. anchors from stdin with -
 9. --json machine-readable summary
+10. --ffmpeg setpts expression output
