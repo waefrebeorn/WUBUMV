@@ -158,8 +158,8 @@ static int dtw_mode(const char *pa, const char *pb, double band_s, const char *o
             if (i == 0 && j == 0) { cost[0] = (float)c; step[0] = 0; continue; }
             float best = 1e30f; signed char bs = 0;
             if (i > 0 && j > 0 && cost[(long)(i-1)*ma+j-1] < best) { best = cost[(long)(i-1)*ma+j-1]; bs = 0; }
-            if (i > 0 && cost[(long)(i-1)*ma+j] < best) { best = cost[(long)(i-1)*ma+j]; bs = 1; }
-            if (j > 0 && cost[(long)i*ma+j-1] < best) { best = cost[(long)i*ma+j-1]; bs = 2; }
+            if (i > 0 && cost[(long)(i-1)*ma+j] + 0.01f < best) { best = cost[(long)(i-1)*ma+j] + 0.01f; bs = 1; }
+            if (j > 0 && cost[(long)i*ma+j-1] + 0.01f < best) { best = cost[(long)i*ma+j-1] + 0.01f; bs = 2; }
             cost[(long)i*ma+j] = best + (float)c; step[(long)i*ma+j] = bs;
         }
     }
