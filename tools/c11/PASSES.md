@@ -3,3 +3,4 @@
 1. Makefile + make test fixture harness, zero warnings.
 2. lint_cast zero-warning fix (bounded name printing).
 3. syl_warp --help/--version
+4. validate fps/band/speed options, reject nonsense

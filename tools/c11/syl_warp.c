@@ -203,6 +203,7 @@ int main(int argc, char **argv) {
         else if (!dtw_b) dtw_b = argv[i];
         else { fprintf(stderr, "unexpected: %s\n", argv[i]); return 2; }
     }
+    if (!(fps > 0 && fps <= 240) || !(vmin > 0 && vmin < vmax) || !(wlo >= vmin && whi <= vmax && wlo < whi) || !(band > 0)) { fprintf(stderr, "invalid numeric option (fps/band/min/max/warn)\n"); return 2; }
     if (dtw) {
         if (!in || !dtw_b) { fprintf(stderr, "usage: syl_warp --dtw take_open.csv song_env.csv [--out anchors.csv]\n"); return 2; }
         return dtw_mode(in, dtw_b, band, out);
