@@ -27,3 +27,12 @@ lyrics word times -> syllable anchors CSV (take,song,label) ->
 syl_warp -> framemap.csv (song,take,speed% per frame) -> ffmpeg
 setpts/frame select; BAD spans replaced by action cutaway.
 DTW anchors are proposals: verify against vis_first before warp.
+
+## Tool upgrades (25 passes, 2026-12-24)
+syl_warp: --help/--version, validated options, NaN/negative rejection,
+CRLF/comments, --strict exit 4, stdin anchors, --json, --ffmpeg setpts,
+exact analytic speed extrema, DTW memory guard + diagonal preference +
+--spacing, deduped series input. take_sync: arg checks, --json, parabolic
+sub-step lag, WAV bounds clamp, 16/24/32-bit + float WAV. lint_cast:
+zero warnings, --help. Makefile: test edge cases, sanitize (ASAN/UBSAN),
+bench. Full log: tools/c11/PASSES.md.
