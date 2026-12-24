@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): STORYBOARD4 governs per LOCKED.md; prompt construction is SAUCE/02. Historical text below is unchanged; do not build prompts from it.
+
 # MV-38 storyboard — lyrics are the action, nothing else
 Intro: mine bell rings. He says no. He glues tube to forehead.
 V1: men tell him it's finished, pack bags. He glues tube to forehead.

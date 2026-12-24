@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): Outro 'WigPig whisper' contradicts SAUCE/02 (never whisper/mumble/hushed/softly; mouth states per LOCKED.md). Lyric-to-screen mapping otherwise stands as reference. Historical text below is unchanged; do not build prompts from it.
+
 # MV-38 lyric-to-screen map (every line readable on screen)
 Intro "coal mines calling / not over / glue smooth on" -> mine bell tolls in
 palace, he shakes head no, applies. Three lines, three visible beats.

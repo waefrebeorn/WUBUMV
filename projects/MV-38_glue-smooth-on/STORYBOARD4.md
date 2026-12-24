@@ -15,3 +15,8 @@ off into coal cart, he fishes it out black with soot, glues it on anyway.
 Outro: WigPig calm at last, applying. Loop to first frame.
 
 Per-scene events: (1) lyric action (2) gag reaction (3) button to camera.
+
+Prompt construction: SAUCE/02 via LOCKED.md + WORKFLOW.md — singing and
+action takes never mixed, lyric quoted twice with articulation clause,
+non-singers' mouths closed, stick plates for action, action ends facing
+camera, real-camera 7, ban list last. Plain verbs only.

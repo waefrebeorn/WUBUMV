@@ -4,7 +4,9 @@ The single hardest thing in this work, and the thing a new agent gets wrong: mak
 
 A video where the character does not sing is not a music video. It is a screensaver with a soundtrack. This guide is the complete craft of the singing take: why the standing-around failure happens, the exact prompt construction that prevents it, the mouth-state system, the performance-direction language, and how WuBu verified singing actually happened. Everything here is measured on WuBu's own generator or paid for in WuBu's productions (MV-1…MV-34); where a rule comes from outside research, it is marked.
 
-Companion documents: `THE_WUBU_MV_PLAYBOOK.md` (the whole method), `HANDOFF_MESSAGE_FOR_MV_AGENT.md` (Part 1), `HANDOFF_MESSAGE_PART2_FOR_MV_AGENT.md` (Part 2), `PART3_RESEARCH_NOTES.md` (sources for this guide).
+Companion documents: `THE_WUBU_MV_PLAYBOOK.md` (the whole method), `HANDOFF_MESSAGE_FOR_MV_AGENT.md` (Part 1), `HANDOFF_MESSAGE_PART2_FOR_MV_AGENT.md` (Part 2), `PART3_RESEARCH_NOTES.md` (sources for this guide). Prompt law: `SAUCE/02_PROMPTS.md`, `SAUCE/11_BEFORE_AFTER.md`, `SAUCE/15_PLATES_AND_STORYBOARDS.md`; fill-in shapes: `templates/scene-plan.md`.
+
+**Identity law, before anything below.** A real person is never described in prompt text and never named in a prompt: identity is likeness-in-image, each reference given one named job ("[Image1] only for face. [Image2] only for pose. [Image3] only for costume and light. [Image4] only for composition, ignore its text. Preserve identity throughout."), opened with "Use the likeness in image exactly: same man, same face, same costume as the reference images, likeness 101, do not redesign, do not beautify, do not change age." Attach identity sheets + one composition + max 2 guests; use the real sheets, never generated substitutes; the credit travels. An invented character is the opposite lane: a frozen canon paragraph pasted verbatim, marked `INVENTED CHARACTER — canon text:` wherever it appears, so canon text is never mistaken for a description of a real person. Every "[Identity lock, verbatim]" below means one of those two openings, chosen by track — never a fresh description written per take.
 
 ---
 
@@ -22,7 +24,7 @@ A take comes back with the character present, the scene right, and **no singing*
 
 Every WuBu singing prompt is fully self-contained — identity, framing, and vocal ownership restated in every single prompt; consistency degrades faster than length hurts. The order is fixed:
 
-1. **Framing + identity lock in the FIRST sentence — face and mouth constraint before anything else.** Medium close-up or tighter for singing; mouth unobstructed; facing camera; head movement restrained. Restate the full identity lock (face shape, hair, wardrobe, signature prop). Lip sync is only visible in medium shots and close-ups — in a wide shot the voice reads as off-screen, so wide shots are planned as cutaways, never as singing takes.
+1. **Framing + identity lock in the FIRST sentence — face and mouth constraint before anything else.** Medium close-up or tighter for singing; mouth unobstructed; facing camera; head movement restrained. Restate the full identity lock in its track's form: Track A (real person) the likeness opening plus one-job binds, with no description of the person; Track B (invented) the marked canon paragraph verbatim (face shape, hair, wardrobe, signature prop). Lip sync is only visible in medium shots and close-ups — in a wide shot the voice reads as off-screen, so wide shots are planned as cutaways, never as singing takes.
 2. **The performance window, with the exact line quoted AT LEAST TWICE** — once early, once near the end:
    > "From 0.0 to 3.2 seconds, [NAME] sings clearly and articulately, mouth opening and closing on the words 'exact lyric line'."
    For completeness-critical lines, name every required word and every repeat explicitly ("including the word 'baby' in the middle, and the second time saying…"). The model drops what the prompt mentions once; the payload is repeated.
@@ -67,9 +69,45 @@ The failure the user keeps seeing, in prompt form:
 
 Why it fails, clause by clause: no line is given, so nothing can be sung (cause 1). The prose spends its weight on pointing, kicking, walking — the model performs the business and drops the rest (cause 2). "Dramatic mood" is a label with no tells (section 4). No mouth is ever mentioned (cause 5). The camera and framing never put a face where singing could be seen.
 
-> **THE SAME SLOT, HOUSE FORM:** "[Identity lock, verbatim.] Medium close-up, face large in frame, mouth unobstructed, a vintage chrome microphone on a stand in front of him, rooftop at night, city lights soft behind. From 0.0 to 4.5 seconds he sings clearly and articulately, mouth opening and closing on the words 'the city don't sleep and neither do I', clear open mouth shapes on every syllable, visible jaw drop, lips forming distinct shapes, no still mouth. He leans into the microphone as he sings, eyes on camera, jaw tight before the line, a breath held, then the words. His lips close the moment the line ends. From 4.5 to 10 seconds he stays at the microphone, mouth remains closed, swaying slightly to the beat, one hand raised, palm open, making a point to the camera. Steady camera. He sings the words 'the city don't sleep and neither do I' — nobody else sings. Exactly 10 seconds, 16:9 landscape. No text, no logos, no extra limbs, no morphing." + the house footer.
+> **THE SAME SLOT, HOUSE FORM:** "[Identity lock, verbatim — Track A likeness opening + binds, or Track B marked canon paragraph.] Medium close-up, face large in frame, mouth unobstructed, a vintage chrome microphone on a stand in front of him, rooftop at night, city lights soft behind. From 0.0 to 4.5 seconds he sings clearly and articulately, mouth opening and closing on the words 'the city don't sleep and neither do I', clear open mouth shapes on every syllable, visible jaw drop, lips forming distinct shapes, no still mouth. He leans into the microphone as he sings, eyes on camera, jaw tight before the line, a breath held, then the words. His lips close the moment the line ends. From 4.5 to 10 seconds he stays at the microphone, mouth remains closed, swaying slightly to the beat, one hand raised, palm open, making a point to the camera. Steady camera. He sings the words 'the city don't sleep and neither do I' — nobody else sings. Exactly 10 seconds, 16:9 landscape. No text, no logos, no extra limbs, no morphing." + the house footer.
 
 Note where the pointing went: AFTER the last word, in the mouth-closed span, where it can no longer tax the singing. Business is not banned — business is scheduled around the vocal window.
+
+## 5A. THE CAMERA FACTS AND THE BAN LISTS (every singing prompt)
+
+A singing prompt that directs the mouth and then writes "cinematic" has directed half the shot. State the real-camera 7 as facts, locked in the production bible and restated per shot where they change:
+
+1. **Light source** — position, direction, where shadows fall. Never just "cinematic lighting".
+2. **Focal length** — 24 environment, 35 natural, 50 eye, 85 portrait, 135 compressed. Singing close-ups usually 85mm.
+3. **Camera position** — height, distance, side.
+4. **Real human detail** — pores, stray hair, blinking, clothing creases. No plastic skin.
+5. **Physical movement** — gaze moves before the head, fingers wrap before they lift, cloth lags behind the body.
+6. **Camera move with a reason** — slight handheld is fine; no mechanical orbit. On the vocal window the reason is usually "steady camera" (section 2, step 5).
+7. **One grade** across all shots. Never write "8K".
+
+**Ban lists, consolidated.** (a) Mouth-stilling words: "whisper", "mumble", "hushed", "softly", "under breath" — use "clear", "open", "articulated", "visible jaw movement". (b) Hype and intensifiers: "8K", "masterpiece", bare "cinematic", "chaotic energy", "erupts", "burst open", "TWICE… louder… BIGGER", stacked superlatives, maximal crowd staging — measured refusal bait (section 6). (c) Emotion labels as direction: "furious", "devastated", "joyful", "dramatic mood" — write the muscle recipe and tells instead (section 4). (d) Freeze/horror trigger words and un-timed speech words ("stop cold", "freeze", "he does not sing") — write the concrete hold ("mouth remains closed", "lips pressed together"). (e) The footer stack, every prompt: "no text, no watermark, no logos, no extra limbs, no morphing, face unchanged from reference." Text is added in post or code, never asked of the generator.
+
+**Plain refusal-safe verbs.** Energy is behaviour, not volume words. Write: sings, opens, closes, leans in, catches, presses, puts back, sits, stands, turns, hands, shakes his head, grins. Do not write: erupts, explodes, unleashes, dominates, destroys, goes crazy. Solo staging with plain verbs landed where intensifier language and maximal crowd staging refused (MV-34, section 6); when a scene refuses, bisect — characters separately, staging without the action, action without the hype words — before rewriting anything else.
+
+**Before / after — camera clause.** BEFORE: "cinematic close-up, 8K, ultra detailed, dramatic mood." AFTER: "85mm, medium close-up, shallow depth of field, camera at chest height 1.5m to his right, slight natural handheld shake, afternoon window light from left, warm grade, low saturation, soft contrast, same grade as every other shot. Visible pores, stray hairs, clothing creases move with him. No plastic skin." Why: the after clause states facts a camera could have; "8K ultra detailed" gives a plastic face at higher resolution.
+
+## 5B. PASTE-READY SHAPES — SINGING, ACTION, STICK PLATE
+
+Construction order, fixed (section 2): likeness/canon + framing → binds, one job each → performance window, line quoted twice (or plate action) → silent mouths → articulation clause → business off the vocal window → real-camera facts → end state → duration/aspect → ban stack. Do not reorder; prose order outranks timestamps.
+
+**Singing take (Track A shown; Track B swaps the opening for the marked canon paragraph):**
+
+> Use the likeness in image exactly, likeness 101, do not redesign, do not beautify. [Image1] only for face. [Image2] only for costume and light. Medium close-up, face large in frame, mouth unobstructed, facing camera, [set], [light source and direction], 85mm, camera at [height, distance, side]. From 0.0 to [X] seconds he sings clearly and articulately, mouth opening and closing on the words '[exact line]', clear open mouth shapes on every syllable, visible jaw drop, lips forming distinct shapes, no still mouth. [Other character] mouth remains closed. His lips close the moment the line ends. [Business after the last word]. He sings the words '[exact line]' — nobody else sings. Steady camera, [one grade]. Exactly [N] seconds, 16:9 landscape. No text, no logos, no extra limbs, no morphing.
+
+**Action take — the singing take's partner, never mixed into it.** Action is staged on a stick plate (photoreal set + black stick figure(s) showing the pose, no face, no costume, no likeness in the plate), then submitted with the likeness references. One visible event, plain verbs, mouth remains closed, ends facing camera — likeness drifts mid-turn and returns on the final camera-facing frame. Cut singing → action → singing to repair weak takes; each covers the other's weak part.
+
+> Use the likeness in image exactly: same man, same face, same costume as the reference images, likeness 101, do not redesign. [Image1] only for face. [Image2] only for costume and light. Follow the stick-figure direction plate for staging and action only — no stick figure in the take. [One visible event]. [Guest reacts — one job]. Mouth remains closed. Ends facing camera, [button]. [Focal length], [light source], [camera position and move with its reason], [one grade]. Photorealistic, calm, no crash out. Exactly [N] seconds, 16:9 landscape. No text, no watermark, no extra limbs, no morphing.
+
+**Stick plate (generate and check before any video):**
+
+> 16:9 storyboard direction plate: [location, photorealistic set, light source and direction, visible lamps/windows placed]. [Stick figure position and pose, one action, reads at thumbnail size]. [Second stick figure + its one job, if any — max 2 guests]. Stick figures are drawn direction lines only, no face detail, no costume. Camera: [shot size, focal length, height, side, movement]. No text.
+
+**Before / after — action.** BEFORE: "He does funny stuff with a wig in a palace, chaotic energy!!!" AFTER: the action shape above — plate staging, "wig blows off, he catches it mid-air, presses tube to forehead, puts wig back on, ends facing camera grinning. Mouth remains closed. Calm, no crash out. One visible event." Why: "funny stuff" is not an action a model can do, and hype words refuse or get ignored; the plate shows the deed and plain verbs carry it.
 
 ## 6. THE EVIDENCE — WHAT WUBU MEASURED
 

@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): 15 scenes, generated guest sheets, and lip-sync-auto contradict the locked 20-scene one-volley plan (LOCKED.md + SAUCE/02: real sheets only, lyric twice, mouth states). Historical text below is unchanged; do not build prompts from it.
+
 # MV-37 Jingle Balls — Cannon plan v2 (kill the bland fest)
 2026-12-15. User direction: best prompts, more characters,
 reference sheets, use all sent materials. Theo Santa likeness

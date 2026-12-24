@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): Never-crash-out / wig-never-leaves gag law and costume described in text contradict STORYBOARD4 + SAUCE/02 likeness-in-image. Counter-plot draft, rejected per LOCKED.md. Historical text below is unchanged; do not build prompts from it.
+
 # MV-38 "Glue Your Shit Smooth On (It Is Not Over)" — prompt plan
 Song 187.2s. Coal-mine family: TikTok ban applies (n-word lines), IG/Threads only.
 Star: Theo Von as 18th-century aristocrat (red velvet frock coat, gold embroidery,

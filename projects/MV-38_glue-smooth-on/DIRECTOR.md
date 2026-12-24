@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): Likeness-in-plate and written-backstory method contradict SAUCE/02 (stick plate carries no likeness; identity in images, no backstory paragraph). Historical text below is unchanged; do not build prompts from it.
+
 # MV-38 full plan — creative director pass
 Count: 187s / 8s scenes = 24 scenes (20 core + 4 gag inserts).
 Events: ~62 (one per 3s). Binds per scene: identity, pose, costume/light,

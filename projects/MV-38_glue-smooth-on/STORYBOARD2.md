@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): STORYBOARD4 governs per LOCKED.md; prompt construction is SAUCE/02. Historical text below is unchanged; do not build prompts from it.
+
 # MV-38 storyboard v2 — 20 scenes, 187s, 117 BPM, bar 2.05s
 Binds every scene: [1] Boroque Theo identity [2] pose [3] costume/light
 [4] composition plate where noted. Guests max 2. Likeness in image only.

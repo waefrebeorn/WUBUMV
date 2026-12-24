@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): 'Cinematic palace light', lyric quoted once, mixed singing/action scenes, and no-crash-out anti-list contradict SAUCE/02 + STORYBOARD4 (named light source, lyric twice, mouth states, WigPig may crash out). Build from LOCKED.md/WORKFLOW.md. Historical text below is unchanged; do not build prompts from it.
+
 # MV-38 prompts — likeness in image, never described
 Rule: the person is NEVER described in text. Identity comes from the bound
 reference images only. Prompt text carries action, camera, set, light — nothing

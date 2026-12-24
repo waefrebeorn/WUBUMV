@@ -11,6 +11,20 @@ panels, the motion, and the sync, on local tools.
 Companion docs: `research/home-slopcannon/CHARACTER_SHEETS_AND_PLATES.md`,
 `THE_SINGING_TAKE_GUIDE.md`, the video-api-mastery skill
 (measured behavior of the hosted tools), SLOPVAULT (who to cast).
+Prompt law: `SAUCE/02_PROMPTS.md`, `SAUCE/11_BEFORE_AFTER.md`,
+`SAUCE/15_PLATES_AND_STORYBOARDS.md`; fill-in shapes in `templates/`.
+
+**Identity law that governs §1 below.** Two tracks. A real person is
+never described in prompt text and never named in a prompt:
+likeness-in-image only, opened with "Use the likeness in image exactly:
+same man, same face, same costume as the reference images, likeness 101,
+do not redesign, do not beautify, do not change age.", every reference
+given one named job, right three attached (identity sheets + one
+composition + max 2 guests), real sheets only, credit travels. Canon
+text — §1's whole method — is for invented characters, and is marked
+`INVENTED CHARACTER — canon text:` wherever it is pasted. Claudia (§1)
+is an invented character; her paragraph is the model for Track B, not a
+licence to describe a real person in words.
 
 ## 0. The stack in one page
 
@@ -18,7 +32,9 @@ Companion docs: `research/home-slopcannon/CHARACTER_SHEETS_AND_PLATES.md`,
    timings (forced alignment on the vocal stem). Every later
    decision hangs off this grid. The audio is the authority;
    nothing time-stretches the song.
-2. **Lock identity in text.** One canon paragraph, pasted
+2. **Lock identity by track.** Real person: likeness-in-image,
+   one job per reference, never described, never named.
+   Invented character: one marked canon paragraph, pasted
    verbatim into every image prompt. Two lengths (close /
    wide). Constants vs variables written down.
 3. **Make plates, not frames.** Batch stills per look/world;
@@ -38,7 +54,7 @@ Companion docs: `research/home-slopcannon/CHARACTER_SHEETS_AND_PLATES.md`,
    weights — locked stack, one variable per run, manifest
    with every asset. Discard drifters without sentiment.
 
-## 1. Identity lock — coherence starts as text
+## 1. Identity lock — invented characters: coherence starts as text
 
 The strongest published proof is Claudia: three films, three
 worlds, a dozen outfits, one person — no character
@@ -46,7 +62,7 @@ reference, no trained model, no face swap. Her identity is a
 paragraph of text written into every prompt, plus checking
 habits. The rules that made it work, generalized:
 
-- **Canon paragraph, verbatim, every prompt.** Never
+- **Canon paragraph, verbatim, every prompt** (invented characters only, marked `INVENTED CHARACTER — canon text:`; a real person gets likeness-in-image and one-job binds instead — see the identity law above). Never
   paraphrase. The paragraph carries: age as a number, bone
   structure, skin, hair architecture, the one accent (color +
   placement), the signature prop. Example shape: "a
@@ -83,8 +99,11 @@ habits. The rules that made it work, generalized:
   face over-conditioned (close-up head on a distant figure).
   Image reference was right exactly once: a colossal
   sculpture of her face, weighted 0.75 close / 0.4 wide.
-  Lesson: text carries identity; image refs are for objects
-  that must match exactly, weighted by distance.
+  Lesson, scoped: for an invented character, text carries
+  identity and image refs are for objects that must match
+  exactly, weighted by distance. For a real person the lesson
+  inverts — images carry identity, text carries action,
+  camera, set, and light only.
 - **Plate checklist before anything is built on it:** accent
   count/placement, signature prop, adult face, natural
   anatomy at 100%, no text/letters/logos (type is drawn in
@@ -264,16 +283,94 @@ hybrid face morphing toward a stock figure.
   wrong color, wardrobe quietly changed mid-clip. Identity
   anchor weakens over clip length: short takes, more of them.
 
+- **Construction order is fixed; do not reorder.** (1) Identity
+  opening + framing (Track A likeness opening and one-job binds;
+  Track B marked canon paragraph; medium close-up or tighter for
+  singing, mouth unobstructed — wide shots are cutaways, never
+  singing takes). (2) Performance window with the exact line quoted
+  twice, or the plate action: one visible event, mouth remains
+  closed, ends facing camera. (3) Silent mouths for everyone else,
+  closed-set forms only ("mouth remains closed", "mouths stay
+  closed", "closed-mouth", "remains silent", "stays vocally
+  silent"; "with mouth closed" does not bind), plus "His lips close
+  the moment the line ends." (4) Articulation clause: "Clear open
+  mouth shapes on every syllable, visible jaw drop, lips forming
+  distinct shapes, no still mouth." (5) Business before the first
+  word or after the last, never on the vocal window. (6)
+  Real-camera facts (next bullet). (7) End state. (8) Duration +
+  aspect in words. (9) Ban stack. Prose order outranks timestamps;
+  frame 0 is already mid-performance.
+- **Real-camera 7, stated as facts.** (1) Light source: position,
+  direction, shadow — never just "cinematic lighting". (2) Focal
+  length: 24 environment, 35 natural, 50 eye, 85 portrait, 135
+  compressed. (3) Camera position: height, distance, side. (4)
+  Real human detail: pores, stray hair, blinking, clothing creases;
+  no plastic skin. (5) Physical movement: gaze before head, fingers
+  wrap before they lift, cloth lags behind the body. (6) Every
+  camera move has a reason; slight handheld is fine; no mechanical
+  orbit. (7) One grade across all shots; never write "8K".
+- **Stick plates stage action.** Photoreal set + black stick
+  figure(s) showing the pose; no face, no costume, no likeness, no
+  text in the plate; one visible event; camera stated. Submit the
+  plate for staging and action only (no stick figure in the take)
+  plus the likeness references. Guests are stick figures too, max
+  2, one stated job each; guests react, the star acts; a crash-out
+  belongs to a guest, never the star. Action takes end facing
+  camera, where likeness returns. Plate shape: "16:9 storyboard
+  direction plate: [location, photorealistic set, light source and
+  direction]. [Stick figure position and pose, one action]. [Second
+  stick figure + its one job, if any]. Stick figures are drawn
+  direction lines only, no face detail. Camera: [shot size, focal
+  length, height, movement]. No text." (Method and plate types
+  P1–P8: SAUCE/15 §§4–5.)
+- **Ban lists and plain verbs.** Mouth-stilling words never appear
+  in singing prompts: whisper, mumble, hushed, softly, under
+  breath. Hype refuses or is ignored: "8K", "masterpiece", bare
+  "cinematic", "chaotic energy", intensifiers ("erupts", "burst
+  open", "TWICE… louder… BIGGER"), stacked superlatives, maximal
+  crowd staging. Emotion labels ("furious", "dramatic mood") direct
+  nothing — write tells: brows, jaw, eyes, 1–3 physical signs timed
+  to musical events. Footer stack on every prompt: no text, no
+  watermark, no logos, no extra limbs, no morphing, face unchanged
+  from reference. Plain verbs land: catches, presses, puts back,
+  sits, turns, hands, grins.
+- **Before / after (motion prompt).** BEFORE: "He does funny stuff
+  with a wig in a palace, chaotic energy!!! cinematic 8K." AFTER:
+  stick plate + likeness refs — "Use the likeness in image exactly,
+  likeness 101, do not redesign. [Image1] only for face. [Image2]
+  only for costume and light. Follow the stick-figure direction
+  plate for staging and action only. Wig blows off, he catches it
+  mid-air, presses tube to forehead, puts wig back on, ends facing
+  camera grinning. Mouth remains closed. 35mm, window light from
+  camera-left, camera at chest height, slight handheld, one warm
+  grade. Calm, no crash out. No text, no morphing." Why: "funny
+  stuff" is not an action a model can do; the plate shows the deed,
+  plain verbs carry it, and the camera clause states facts instead
+  of hype. More pairs: SAUCE/11.
+
 ## 5. Timing, warping, sync — when the model can't hear
 
 Our standing condition: hosted generator takes no audio
 input; local models vary. The linkage that works regardless:
 
-- **Quote the sung words.** A model that never hears the
-  song still shapes mouths to quoted text: write the exact
-  line in quotes in the prompt, then place the take on the
-  song by her visible lips. Favor moving medium shots,
-  profiles and cutaways; few short singing close-ups.
+- **Quote the sung words — twice.** A model that never hears
+  the song still shapes mouths to quoted text: write the exact
+  line in quotes in the prompt, once early inside a timed
+  performance window ("From 0.0 to [X] seconds he sings clearly
+  and articulately, mouth opening and closing on the words
+  '[exact line]'") and once near the end ("He sings the words
+  '[exact line]' — nobody else sings"), then place the take on
+  the song by her visible lips. No line in the prompt, no
+  singing. Always add the articulation clause — "clear open
+  mouth shapes on every syllable, visible jaw drop, lips forming
+  distinct shapes, no still mouth" — and the closure, "His lips
+  close the moment the line ends." Everyone else: "mouth remains
+  closed" (closed-set forms only; §4). One singer per prompt;
+  call-and-response is two takes. Budget 2.5 words/sec; business
+  goes before the first word or after the last, never on the
+  vocal window. Never whisper, mumble, hushed, softly, under
+  breath. Favor moving medium shots, profiles and cutaways; few
+  short singing close-ups. Full craft: `THE_SINGING_TAKE_GUIDE.md`.
 - **Take length ≤ ~8 seconds** for singing; isolate the
   clean vocal, cut the song into phrase takes, start each
   from a close-up plate. Check closures frame by frame:
@@ -409,8 +506,13 @@ official Slopcannon skill and Director's Wiki):
   explicit mouth-closed assignments for everyone else.
 - **Lyric-to-image representation is the core taste act.**
   For each line: literal, metaphor, counterpoint, or insert?
-  The best videos represent lyrics, they don't illustrate
-  them. Research banks feed this (BLISS: six research agents
+  SAUCE law sets the floor: the lyrics are the script, and if a
+  line plays, its meaning is visible that second — literal
+  first, the joke staged in its harmless version, innuendo kept
+  in the words not the picture. Metaphor, counterpoint, or
+  insert earns its place only when its visible meaning still
+  lands on that lyric, that second; it is never a licence to
+  skip the line or invent plot on top of it. Research banks feed this (BLISS: six research agents
   built meme banks graded by how fast they land, a pun map,
   sound banks) — taste at scale is a graded bank of options
   plus a director picking. Grade references by landing speed.

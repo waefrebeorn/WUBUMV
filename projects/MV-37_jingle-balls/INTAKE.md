@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): Volley-cap / ~17-scene build plan superseded by LOCKED.md (20 scenes, one volley, operator fires). Intake facts stand as history. Historical text below is unchanged; do not build prompts from it.
+
 # MV-37 "Jingle Balls" — intake
 2026-12-14 22:58 EST. User sent Suno track (163.6s, md5
 7f2e693aab5e1201cdc96cd2c612f3a5), lyric sheet in chat,

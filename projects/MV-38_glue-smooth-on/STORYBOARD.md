@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): STORYBOARD4 governs per LOCKED.md; prompt construction is SAUCE/02. Historical text below is unchanged; do not build prompts from it.
+
 # MV-38 storyboard + cut sheet (measured: 187.2s, ~117 BPM, energy peak 140-160s)
 Beat = 0.513s, bar = 2.05s. Cuts on bar lines, gag hits on downbeats.
 Section timings estimated from lyric structure + RMS windows; verify with

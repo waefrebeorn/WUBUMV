@@ -1,3 +1,5 @@
+> NOTE (2026-12-23, superseded-by-SAUCE-02): 15 all-singing scenes contradict LOCKED.md (20 scenes, singing/action split, SAUCE/02). Historical text below is unchanged; do not build prompts from it.
+
 # MV-37 scene plan (from user's boards, lyric-timed)
 S01 intro+dash (0-10) panel1 frigid march SINGING
 S02 cold wind/fries/hand/sack (10-20) panel1->2 SINGING
