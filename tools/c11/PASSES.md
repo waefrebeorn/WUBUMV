@@ -10,3 +10,4 @@
 8. anchors from stdin with -
 9. --json machine-readable summary
 10. --ffmpeg setpts expression output
+11. exact analytic speed extrema (no sampling miss)

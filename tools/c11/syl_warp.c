@@ -260,11 +260,15 @@ int main(int argc, char **argv) {
     printf("syllable  song_span        take_span        speed%%   verdict\n");
     for (int i = 0; i < n - 1; i++) {
         double secant = (ys[i+1]-ys[i]) / (xs[i+1]-xs[i]);
-        double lo = 1e9, hi = 0; /* instantaneous speed inside segment */
-        for (int k = 0; k <= 32; k++) {
-            double d = pchip_deriv(&p, xs[i] + (xs[i+1]-xs[i]) * k / 32.0);
-            lo = d < lo ? d : lo; hi = d > hi ? d : hi;
-        }
+        /* exact extrema: derivative is quadratic in u; check ends + vertex */
+        double lo = 1e9, hi = 0;
+        double cand[3] = {0.0, 1.0, -1.0};
+        { double h = xs[i+1]-xs[i], sec = (ys[i+1]-ys[i])/h;
+          double A = 6*sec - 3*(p.d[i]+p.d[i+1]), B = -6*sec + 4*p.d[i] + 2*p.d[i+1];
+          if (fabs(A) > 1e-12) { double u = -B/(2*A); if (u > 0 && u < 1) cand[2] = u; } }
+        for (int k = 0; k < 3; k++) { if (cand[k] < 0) continue;
+            double d = pchip_deriv(&p, xs[i] + (xs[i+1]-xs[i]) * cand[k]);
+            lo = d < lo ? d : lo; hi = d > hi ? d : hi; }
         gmin = lo < gmin ? lo : gmin; gmax = hi > gmax ? hi : gmax;
         const char *v = "ok";
         if (secant < vmin || secant > vmax || lo < vmin*0.67 || hi > vmax*1.5) { v = "BAD-SYLLABLE cut away"; bad++; }
