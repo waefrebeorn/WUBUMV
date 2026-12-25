@@ -351,8 +351,16 @@ def main():
                           / take_info["fps"])
             take_hi = max(take_vals) + 1.0 / take_info["fps"]
             src_fps = take_info["fps"] * factor
-            extract = ["ffmpeg", "-v", "error", "-i", str(take),
-                       "-ss", f"{take_lo:.6f}", "-t", f"{take_hi - take_lo:.6f}"]
+            # Input seek, NOT output seek: output -ss/-t would run
+            # minterpolate from t=0 and discard everything before
+            # take_lo (a SLERM span at take 9.3s interpolated ~9.8s
+            # at 192fps to keep 0.46s). take_lo is frame-grid
+            # aligned, so input seek lands frame-exact; +1 frame of
+            # input gives minterpolate the closing real frame.
+            extract = ["ffmpeg", "-v", "error",
+                       "-ss", f"{take_lo:.6f}",
+                       "-t", f"{take_hi - take_lo + 1.0 / take_info['fps']:.6f}",
+                       "-i", str(take)]
             if factor > 1:
                 extract += ["-vf", f"minterpolate=fps={src_fps:.6f}:mi_mode=mci:"
                                    "mc_mode=aobmc:vsbmc=1:scd=fdiff:scd_threshold=10"]
