@@ -105,7 +105,9 @@ Slopcannon project. Never fire it yourself.
    SLERM slow frames: [SAUCE/32](SAUCE/32_SLERM_SLOW_FRAMES.md),
    jump cuts + blandness: [SAUCE/33](SAUCE/33_JUMP_CUT_AND_BLANDNESS.md),
    full-MV batch: [SAUCE/34](SAUCE/34_FULL_MV_BATCH.md),
-   desync diagnosis + fixes: [SAUCE/35](SAUCE/35_DESYNC_DIAGNOSIS.md).
+   desync diagnosis + fixes: [SAUCE/35](SAUCE/35_DESYNC_DIAGNOSIS.md),
+   true forced-alignment anchors (MMS_FA, default):
+   [SAUCE/36](SAUCE/36_FORCED_ALIGNMENT.md).
    Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.

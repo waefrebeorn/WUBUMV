@@ -19,6 +19,7 @@ test: all
 	python3 test_take_sync.py
 	python3 test_syl_warp.py
 	python3 test_syllable_sync.py
+	python3 test_forced_align.py
 	python3 test_singing_gate.py
 	python3 test_assemble_mv.py
 	python3 test_code_quality.py

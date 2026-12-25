@@ -5,11 +5,18 @@ Why this exists (user verdict 2026-12-24): envelope-correlation retimes
 were delivered as "lip-synced" and were not. A global lag/drift number
 cannot sync syllables. This pipeline anchors EVERY syllable:
 
-  1. Word timings on BOTH sides: song segment (from the master, or a
-     supplied SONG_WORDS.json) and the take's own sung audio, via
-     faster-whisper ASR with word timestamps. Whisper word times are
-     approximate (~100-150ms class); that is why step 3 exists and why
-     verification (step 6) is independent of the anchors.
+  1. Anchor times on BOTH sides by TRUE CTC FORCED ALIGNMENT
+     (default --aligner fa, forced_align.py): the known transcript
+     (SONG_WORDS text, or Whisper song ASR text only) is force-
+     aligned with MMS_FA (wav2vec2 CTC, ONNX int8, CPU) to the song
+     segment AND to the take's own sung audio. Every character gets
+     an aligned frame span (20ms frames); word spans and syllable
+     onsets are read off those spans. Whisper supplies transcript
+     text and locates the take rendition -- its word TIMES are no
+     longer anchors (user verdict 2026-12-25: Whisper times +
+     envelope-guessed syllables was not per-syllable sync).
+     Legacy --aligner whisper keeps the old path for comparison;
+     do not ship from it.
   2. Words aligned take<->song by sequence (normalized text DP).
      Mismatched words are reported, never silently paired. The
      alignment is semi-global (sub-span selection): a take that
@@ -21,10 +28,10 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      Lead/tail dead footage never reaches into a discarded
      rendition (take floor/ceiling at its boundary).
   3. Each word split into syllables (vowel-group splitter, silent-e
-     and consonant+le rules). Intra-word syllable onsets are refined
-     against the audio envelope: the onset is moved to the strongest
-     envelope rise near the proportional position. Every syllable
-     becomes one anchor (take_s, song_s).
+     and consonant+le rules). In FA mode a syllable onset is the
+     start frame of its first aligned character -- measured, not
+     guessed. (Legacy whisper mode: envelope-refined proportional
+     guess, +-60ms.) Every syllable becomes one anchor.
   4. Segments are classified syllable vs gap (breath/dead time
      between words, lead-in, tail). Gaps are solved by TIME MORPHING
      ONLY (user verdicts 2026-12-24: jump cut "noooo", crossfade
@@ -905,6 +912,13 @@ def main():
     ap.add_argument("--song-words", help="JSON word list, absolute song times")
     ap.add_argument("--take-words", help="JSON word list, take-relative times")
     ap.add_argument("--model", default="small", help="faster-whisper model")
+    ap.add_argument("--aligner", choices=["fa", "whisper"], default="fa",
+                    help="anchor source: fa = MMS_FA CTC forced alignment "
+                         "of the known transcript (per-character spans, "
+                         "syllable onset = first aligned char; default). "
+                         "whisper = legacy Whisper word times + envelope-"
+                         "guessed syllables (NOT per-syllable sync)")
+    ap.add_argument("--fa-model", help="MMS_FA model dir (see forced_align.py)")
     ap.add_argument("--mouth-roi-end", help="ROI at take end if camera moves")
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--no-sub-span", action="store_true",
@@ -952,16 +966,84 @@ def main():
                       if args.song_start - 0.05 <= w["start"] < args.song_end]
     else:
         song_words = asr_words(out / "song_seg.wav", args.model)
+    fa_syl = {}  # mi -> (take [(txt,onset)], song [(txt,onset)])
+    if args.aligner == "fa":
+        # TRUE forced alignment anchors (2026-12-25). Whisper only
+        # supplies transcript text (song side, if no --song-words)
+        # and locates the take rendition; every anchor time below
+        # comes from MMS_FA character spans on both audios.
+        sys.path.insert(0, str(HERE))
+        import forced_align
+        transcript = [w["word"] for w in song_words]
+        if not transcript:
+            raise SystemExit("forced alignment needs a transcript: "
+                             "supply --song-words or song ASR found none")
+        song_fa = forced_align.align_transcript(
+            song_x, sr, transcript, split_syllables, args.fa_model)
+        # locate rendition in take via whisper text match (span only)
+        _pairs, tspan = select_take_span(take_words, song_words) \
+            if not args.no_sub_span else (None, (0, len(take_words)))
+        if take_words and tspan[1] > tspan[0]:
+            crop0 = max(0.0, take_words[tspan[0]]["start"] - 0.30)
+            crop1 = min(len(take_x) / sr,
+                        take_words[tspan[1] - 1]["end"] + 0.30)
+        else:
+            crop0, crop1 = 0.0, len(take_x) / sr
+        take_fa = forced_align.align_transcript(
+            take_x[int(crop0 * sr):int(crop1 * sr)], sr, transcript,
+            split_syllables, args.fa_model)
+        for w in take_fa:
+            w["start"] = round(w["start"] + crop0, 3)
+            w["end"] = round(w["end"] + crop0, 3)
+            w["syllables"] = [(t, round(float(o) + crop0, 3), round(float(e) + crop0, 3), sc)
+                              for t, o, e, sc in w["syllables"]]
+        print(f"forced-align: {len(transcript)} words, take crop "
+              f"{crop0:.2f}-{crop1:.2f}s, song word scores "
+              f"median {np.median([w['score'] for w in song_fa]):.3f}, "
+              f"take median {np.median([w['score'] for w in take_fa]):.3f}")
+        for tw_, sw_ in zip(take_fa, song_fa):
+            print(f"  FA {sw_['word']}: song {sw_['start']:.2f}-{sw_['end']:.2f} "
+                  f"(p={sw_['score']:.2f}) take {tw_['start']:.2f}-{tw_['end']:.2f} "
+                  f"(p={tw_['score']:.2f}) syl song="
+                  f"{[round(o,2) for _t,o,_e,_s in sw_['syllables']]} take="
+                  f"{[round(o,2) for _t,o,_e,_s in tw_['syllables']]}")
+        # CTC char spans are peaky: word end = last char frame, the
+        # sung vowel sustain after it is not included. Planning a
+        # syllable segment to that end compresses it (MV-22 S03
+        # final "it": song 40ms vs take 180ms = 450% BAD). Extend
+        # word ends into short inter-word gaps (<0.30s: sustain/
+        # transition, not breath) and the final word toward the
+        # span end; real breath gaps keep the FA end.
+        for lst, span_end in ((song_fa, args.song_end - args.song_start),
+                              (take_fa, crop1)):
+            for cur, nxt in zip(lst, lst[1:]):
+                if 0 < nxt["start"] - cur["end"] < 0.30:
+                    cur["end"] = nxt["start"]
+            if lst and 0 < span_end - lst[-1]["end"] < 0.50:
+                lst[-1]["end"] = round(span_end, 3)
+        take_words = [{"word": w["word"], "start": w["start"], "end": w["end"]}
+                      for w in take_fa]
+        song_words = [{"word": w["word"], "start": w["start"], "end": w["end"]}
+                      for w in song_fa]
+        for mi, (tw_, sw_) in enumerate(zip(take_fa, song_fa)):
+            fa_syl[mi] = ([(t, o) for t, o, _e, _s in tw_["syllables"]],
+                          [(t, o) for t, o, _e, _s in sw_["syllables"]])
+        # alignment quality = words the aligner actually heard on
+        # BOTH sides (mean char prob); a word sung wrong/absent
+        # scores near zero and must not anchor silently
+        heard = sum(1 for tw_, sw_ in zip(take_fa, song_fa)
+                    if min(tw_["score"], sw_["score"]) >= 0.02)
+        fa_align_frac = heard / max(1, len(transcript))
     # Whisper silence-bleed refinement (see refine_word_onsets):
     # take side is clean generated audio and refines; song side
     # only refines where the mix actually goes quiet.
-    take_words, tmoves = refine_word_onsets(take_words, take_x, sr)
-    song_words, smoves = refine_word_onsets(song_words, song_x, sr)
+    take_words, tmoves = (take_words, []) if args.aligner == 'fa' else refine_word_onsets(take_words, take_x, sr)
+    song_words, smoves = (song_words, []) if args.aligner == 'fa' else refine_word_onsets(song_words, song_x, sr)
     for mv in tmoves:
         print(f"  onset-refine take {mv}")
     for mv in smoves:
         print(f"  onset-refine song {mv}")
-    if args.song_words:
+    if args.song_words and args.aligner != "fa":
         # Canonical full-song ASR bleeds phrase starts into gaps far
         # worse than segment ASR (MV-19 S23 "i": canonical 86.80,
         # segment 87.22). Cross-check: segment-ASR the span and take
@@ -995,7 +1077,10 @@ def main():
     (out / "take_words.json").write_text(json.dumps(take_words, indent=1))
     (out / "song_words.json").write_text(json.dumps(song_words, indent=1))
 
-    if args.no_sub_span:
+    if args.aligner == "fa":
+        pairs = [(i, i) for i in range(len(song_words))]
+        span = (0, len(take_words))
+    elif args.no_sub_span:
         pairs = align_words(take_words, song_words)
         span = (0, len(take_words))
     else:
@@ -1006,7 +1091,7 @@ def main():
     # hallucinated text must not hide behind song-only coverage.
     # Words outside the span are a discarded rendition/chatter,
     # reported below, not counted against alignment.
-    align_frac = len(matched) / max(1, len(song_words), span[1] - span[0])
+    align_frac = fa_align_frac if args.aligner == 'fa' else len(matched) / max(1, len(song_words), span[1] - span[0])
     print(f"words: take {len(take_words)} song {len(song_words)} "
           f"exact-matched {len(matched)} ({align_frac:.0%})")
     span_note = ""
@@ -1033,8 +1118,8 @@ def main():
     rows = []
     for mi, (t, s) in enumerate(matched):
         tw, sw = take_words[t], song_words[s]
-        t_syl = syllable_onsets(tw, take_env, hop)
-        s_syl = syllable_onsets(sw, song_env, hop)
+        t_syl, s_syl = fa_syl.get(mi) or (syllable_onsets(tw, take_env, hop),
+                                          syllable_onsets(sw, song_env, hop))
         if len(t_syl) != len(s_syl):  # same text => same split; guard anyway
             n = min(len(t_syl), len(s_syl))
             t_syl, s_syl = t_syl[:n], s_syl[:n]
@@ -1061,8 +1146,8 @@ def main():
     words_plan = []
     for mi, (t, s_) in enumerate(matched):
         tw, sw = take_words[t], song_words[s_]
-        t_syl = syllable_onsets(tw, take_env, hop)
-        s_syl = syllable_onsets(sw, song_env, hop)
+        t_syl, s_syl = fa_syl.get(mi) or (syllable_onsets(tw, take_env, hop),
+                                          syllable_onsets(sw, song_env, hop))
         n = min(len(t_syl), len(s_syl))
         syl = [(txt, t_on, args.song_start + s_on)
                for si, ((txt, t_on), (_x, s_on))
@@ -1240,7 +1325,8 @@ def main():
                f"AFTER: {ca[0]:.2f} at lag {ca[1]*1000:+.0f}ms\n"
                + scan_line("BEFORE", scan_b) + scan_line("AFTER", scan_a)
                + ("VERDICT: INCONCLUSIVE mouth verification (corr<0.3: face too "
-                  "small/dark/bearded for ROI motion). Anchors are ASR-syllable "
+                  "small/dark/bearded for ROI motion). Anchors are forced-"
+                  "alignment syllable "
                   "exact by construction; do NOT claim measured lip-sync. "
                   "Eye/ear on render decides.\n" if inconclusive else
                   ("VERDICT: mouth signal usable AND after-lag near 0"
@@ -1256,7 +1342,7 @@ def main():
                f"Mouth-peak error AFTER warp:  {stats(errs_a)}\n"
                f"Note: nearest-peak within ±350ms; ROI frame-diff is mouth "
                f"motion, not openness; head/camera motion leaks in. "
-               f"Anchors came from ASR syllable onsets, mouth peaks did "
+               f"Anchors came from forced-alignment syllable onsets, mouth peaks did "
                f"not, so this check is independent but coarse.")
     print(summary)
     (out / "error_table.md").write_text(

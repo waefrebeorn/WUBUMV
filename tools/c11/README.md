@@ -99,10 +99,14 @@ audio. Needs `ffmpeg`/`ffprobe`.
 
 ## syllable_sync
 
-Per-syllable lip-sync pipeline (SAUCE/25): ASR word timings both sides,
-sub-span word alignment (best contiguous rendition when the take sings
-the line twice; discarded prefix/suffix reported, --no-sub-span for
-whole-take), syllable split + envelope-refined onsets, one anchor per
+Per-syllable lip-sync pipeline (SAUCE/25, anchors SAUCE/36): TRUE CTC
+forced alignment by default (--aligner fa): known transcript aligned
+with MMS_FA (forced_align.py, ONNX int8 CPU, model link-depot local
+only -- download commands in its docstring) to song AND take audio;
+syllable onset = first aligned character frame. Whisper only supplies
+transcript text / locates the take rendition; --aligner whisper is the
+legacy Whisper-times + envelope-guess path, do not ship from it.
+Sub-span rendition selection, syllable split, one anchor per
 syllable into syl_warp, gap/breath segments time-morphed (borrow from
 previous tail, then next head capped 120ms; BAD-GAP refuse), render,
 independent mouth-motion verification with per-syllable error table,
@@ -110,7 +114,7 @@ SyncNet-style windowed offset scan (protocol mirror with hand
 features, NOT LSE-C/D -- real SyncNet needs torch/weights/face crops),
 per-segment speed table (segment_table.md) and INCONCLUSIVE gate.
 --refuse-peak refuses easing peaks past 300%. Needs
-faster-whisper + pillow in a venv (or supplied word JSONs).
+faster-whisper + onnxruntime + pillow in a venv (or supplied word JSONs).
 ```sh
 venv/bin/python syllable_sync.py --take take.mp4 --master master.mp4 \
     --song-start 82.54 --song-end 88.72 --mouth-roi 0.12,0.08,0.30,0.28 \
