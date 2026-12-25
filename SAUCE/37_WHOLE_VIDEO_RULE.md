@@ -70,3 +70,28 @@ full contact at `--out`.
 - [ ] All contact sheets viewed, including final scenes
 - [ ] Full MV duration == master, audio unbroken, 48fps
 - [ ] INCONCLUSIVE mouth scenes not claimed as measured sync
+
+## First whole-video run: MV-22 (2026-12-25)
+
+All 25 scenes checked: 22 singing forced-aligned, 3 instrumental.
+PASS 7 (S01, S03, S06, S09, S10 via alternate take t1, S13, S16),
+REFUSED 15 named in the all-scene table (BAD-SYLLABLE/BAD-GAP:
+take pauses far longer than song gaps, chorus FA scores low on
+full mix, final-syllable truncation). Refused scenes keep master
+timing in the assembly and are NOT fixed. Full MV assembled
+174.46s, 48fps, 7 fixed scenes substituted, contact sheets viewed
+including final scenes. Mouth verification INCONCLUSIVE on every
+PASS scene; measured lip-sync not claimed.
+
+Bugs found by running the whole thing: assembly CSV must tile the
+whole timeline (blank clip = master span); CTC crop-too-small
+crashed instead of refusing (now whole-take retry, then clean
+REFUSE); HF tree API intermittently returns HTML (cache + retry);
+alternate takes on HF must be retried before a scene is left at
+master timing (S10 passed on t1 after t2 refused).
+
+Next fixes named honestly: vocal-stem separation before song-side
+FA (chorus scores), planner handling for take pauses >> song gaps,
+final-syllable scene-window truncation. Batch other MVs with
+`--all projects`; parser covers MV-22/MV-24/MV-19 cutlist formats,
+others fail loudly for --scenes-csv.
