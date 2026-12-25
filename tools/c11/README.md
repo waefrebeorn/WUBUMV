@@ -121,4 +121,5 @@ venv/bin/python syllable_sync.py --take take.mp4 --master master.mp4 \
     --out-dir work/s11 --render out.mp4
 ```
 
+- `fix_whole_mv.py` — WHOLE-video fix (SAUCE/37): parse cutlist, download master+takes from HF, forced-align EVERY singing scene, all-scene verdict table (PASS/REFUSED/INSTRUMENTAL/NO-MEDIA), assemble full MV with PASS clips only. `--all projects` batches every MV. No partial-scene shipping.
 - `lint_prompt.py` — jump-cut/blandness lint for scene plans (SAUCE/33): `python3 lint_prompt.py --strict PLAN.md`

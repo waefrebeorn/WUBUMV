@@ -15,7 +15,9 @@ Repo map: [README.md](README.md).
 **Minimum reading** (small job, paper lane, or first pass — the floor,
 not the ceiling): this file + SAUCE/README path for your task +
 SAUCE/01 + SAUCE/15 + ONBOARDING taste sections. Singing work adds
-SAUCE/24 + SAUCE/25 before any sync claim. Anything past planning
+SAUCE/24 + SAUCE/25 + SAUCE/36 + SAUCE/37 before any sync claim:
+forced-align EVERY singing scene (tools/c11/fix_whole_mv.py),
+all-scene verdict table, no partial-scene shipping. Anything past planning
 reads the full canonical order above.
 
 **Paper lane — no song, or no generation ordered:** paper-make it.

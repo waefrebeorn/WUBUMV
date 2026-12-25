@@ -989,9 +989,24 @@ def main():
                         take_words[tspan[1] - 1]["end"] + 0.30)
         else:
             crop0, crop1 = 0.0, len(take_x) / sr
-        take_fa = forced_align.align_transcript(
-            take_x[int(crop0 * sr):int(crop1 * sr)], sr, transcript,
-            split_syllables, args.fa_model)
+        try:
+            take_fa = forced_align.align_transcript(
+                take_x[int(crop0 * sr):int(crop1 * sr)], sr, transcript,
+                split_syllables, args.fa_model)
+        except ValueError as e:
+            # Whisper span-locate can crop to a fragment (MV-22 S17
+            # chant: 15 frames < 81 tokens). Retry the WHOLE take;
+            # still impossible = clean REFUSE (exit 4), never a crash
+            # that a batch tool reads as a mystery exit 1.
+            print(f"FA crop too small ({e}); retrying whole take")
+            crop0, crop1 = 0.0, len(take_x) / sr
+            try:
+                take_fa = forced_align.align_transcript(
+                    take_x, sr, transcript, split_syllables, args.fa_model)
+            except ValueError as e2:
+                print(f"REFUSE: forced alignment impossible: {e2}",
+                      file=sys.stderr)
+                return 4
         for w in take_fa:
             w["start"] = round(w["start"] + crop0, 3)
             w["end"] = round(w["end"] + crop0, 3)

@@ -24,6 +24,7 @@ test: all
 	python3 test_assemble_mv.py
 	python3 test_code_quality.py
 	python3 test_lint_prompt.py
+	python3 test_fix_whole_mv.py
 	@if command -v ffmpeg >/dev/null; then python3 test_render_retime.py; else echo 'render_retime: skipped (no ffmpeg)'; fi
 	@echo TESTS-OK
 clean:

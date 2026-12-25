@@ -107,7 +107,10 @@ Slopcannon project. Never fire it yourself.
    full-MV batch: [SAUCE/34](SAUCE/34_FULL_MV_BATCH.md),
    desync diagnosis + fixes: [SAUCE/35](SAUCE/35_DESYNC_DIAGNOSIS.md),
    true forced-alignment anchors (MMS_FA, default):
-   [SAUCE/36](SAUCE/36_FORCED_ALIGNMENT.md).
+   [SAUCE/36](SAUCE/36_FORCED_ALIGNMENT.md). Whole-video rule — every
+   singing scene FA-checked, all-scene verdict table, no partial
+   shipping: [SAUCE/37](SAUCE/37_WHOLE_VIDEO_RULE.md), tool
+   `tools/c11/fix_whole_mv.py` (`--all projects` batches every MV).
    Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.

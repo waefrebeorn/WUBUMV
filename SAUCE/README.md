@@ -71,7 +71,7 @@ The lyrics are the script: show what the line says when it plays.
 Likeness comes from the reference images, never from describing the
 person in text. Singing and action are separate takes; cutting between
 them fixes weak parts of each. Something happens every 3 seconds.
-Singing sync is per syllable (25); dead time is time-morphed, never
+Singing sync is per syllable with forced-alignment anchors (25/36), applied to EVERY singing scene in the video with an all-scene verdict table — no partial-scene shipping, no checking only the first scenes (37, tool tools/c11/fix_whole_mv.py); dead time is time-morphed, never
 jump-cut, faded, ghosted, or frozen (25/26/27/28/29/30), and no take is called
 lip-synced on an envelope number alone (24/25). Rendering motion-
 interpolates between adjacent real frames for smoothness and a full
