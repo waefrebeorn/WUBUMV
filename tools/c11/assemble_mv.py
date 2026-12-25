@@ -46,7 +46,13 @@ def probe(path):
              "-show_streams", "-show_format", str(path)], f"ffprobe {path}")
     info = json.loads(r.stdout)
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
-    return {"width": int(v["width"]), "height": int(v["height"]),
+    fps = 0.0
+    for key in ("avg_frame_rate", "r_frame_rate"):
+        rate = v.get(key) or ""
+        if "/" in rate and float(rate.split("/")[1]):
+            fps = float(rate.split("/")[0]) / float(rate.split("/")[1])
+            break
+    return {"width": int(v["width"]), "height": int(v["height"]), "fps": fps,
             "duration": float(info["format"]["duration"]),
             "has_audio": any(s["codec_type"] == "audio"
                              for s in info["streams"])}
@@ -99,9 +105,19 @@ def main():
                 raise SystemExit(f"{s['scene']}: missing clip {s['clip']}")
             cdur = probe(s["clip"])["duration"]
             span = s["end"] - s["start"]
-            if abs(cdur - span) > 0.25:
-                raise SystemExit(f"{s['scene']}: clip duration {cdur:.2f}s vs span {span:.2f}s mismatch >0.25s")
-        s["frames"] = round((s["end"] - s["start"]) * args.fps_out)
+            if abs(cdur - span) > 0.12:
+                raise SystemExit(f"{s['scene']}: clip duration {cdur:.2f}s vs span {span:.2f}s mismatch >0.12s (clip must start at scene start; "
+                             "lead-in desync hides in this guard)")
+    # Frame counts from cumulative timeline POSITION, not per-scene
+    # span rounding: round(span*fps) per scene accumulates rounding
+    # drift against the unbroken audio (up to ~250ms over a video,
+    # measured 2026-12-25). Position-based counts keep every scene
+    # start within half an output frame of its song time; a tiling
+    # gap is absorbed by the previous segment's tail pad.
+    t0 = scenes[0]["start"]
+    for i, s in enumerate(scenes):
+        nxt = scenes[i + 1]["start"] if i + 1 < len(scenes) else s["end"]
+        s["frames"] = round((nxt - t0) * args.fps_out) - round((s["start"] - t0) * args.fps_out)
 
     scratch = Path(args.scratch) if args.scratch else \
         ROOT / ".scratch" / f"assemble_mv-{os.getpid()}"
@@ -119,11 +135,22 @@ def main():
             src = s["clip"] or master
             vf = (f"scale={minfo['width']}:{minfo['height']}:force_original_aspect_ratio=decrease,"
                   f"pad={minfo['width']}:{minfo['height']}:(ow-iw)/2:(oh-ih)/2,"
-                  f"minterpolate=fps={args.fps_out:g}:{INTERP},"
-                  f"tpad=stop_mode=clone:stop_duration=2")
+                  f"minterpolate=fps={args.fps_out:g}:{INTERP},")
             cmd = ["ffmpeg", "-v", "error", "-y"]
             if not s["clip"]:
-                cmd += ["-ss", f"{s['start']:.6f}"]
+                # Input-seek to the master frame BOUNDARY at/before
+                # scene start, interpolate, then trim the offset
+                # frames. Seeking straight to a non-grid start
+                # discards the covering frame and concat-copy eats
+                # the offset: every such scene played 0-41.7ms early
+                # against the audio (measured 2026-12-25).
+                mfps = minfo["fps"] or 24.0
+                seek = int(s["start"] * mfps) / mfps
+                off = round((s["start"] - seek) * args.fps_out)
+                cmd += ["-ss", f"{seek:.6f}"]
+                if off:
+                    vf += f"trim=start_frame={off},setpts=PTS-STARTPTS,"
+            vf += "tpad=stop_mode=clone:stop_duration=2"
             cmd += ["-i", str(src), "-vf", vf, "-frames:v", str(s["frames"]),
                     "-an", "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", str(args.crf), "-pix_fmt", "yuv420p", str(seg)]

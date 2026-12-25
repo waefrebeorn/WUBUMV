@@ -20,6 +20,7 @@ test: all
 	python3 test_syl_warp.py
 	python3 test_syllable_sync.py
 	python3 test_singing_gate.py
+	python3 test_assemble_mv.py
 	python3 test_code_quality.py
 	python3 test_lint_prompt.py
 	@if command -v ffmpeg >/dev/null; then python3 test_render_retime.py; else echo 'render_retime: skipped (no ffmpeg)'; fi

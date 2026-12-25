@@ -127,6 +127,9 @@ def read_wav(path):
     return x.astype(np.float64) / 32768.0, sr
 
 
+_MODEL_CACHE = {}
+
+
 def asr_words(wav, model_name):
     try:
         from faster_whisper import WhisperModel
@@ -136,8 +139,11 @@ def asr_words(wav, model_name):
             "  python3 -m venv venv && venv/bin/pip install faster-whisper\n"
             "or supply --take-words/--song-words JSON instead.")
     x, _ = read_wav(wav)
-    m = WhisperModel(model_name, device="cpu", compute_type="int8",
-                     cpu_threads=2)
+    m = _MODEL_CACHE.get(model_name)
+    if m is None:
+        m = WhisperModel(model_name, device="cpu", compute_type="int8",
+                         cpu_threads=2)
+        _MODEL_CACHE[model_name] = m
     segs, _info = m.transcribe(x.astype(np.float32), language="en",
                                word_timestamps=True, beam_size=1,
                                condition_on_previous_text=False,
@@ -306,6 +312,53 @@ def refine_onset(env, hop_s, t_guess, lo, hi):
     return float(ts[j])
 
 
+
+def refine_word_onsets(words, x, sr):
+    """Move word starts/ends off Whisper silence-bleed to the
+    acoustic onset/offset. Whisper DTW word starts bleed into
+    preceding silence, worst phrase-initially (measured MV-19 S23:
+    take "I" 0.00-1.16 over silence, voice at ~1.06; canonical song
+    "i" 86.80 vs segment-ASR 87.22). Unequal bleed on the two sides
+    is unequal anchor error -- the desync users see. Only moves a
+    boundary when the audio next to it is actually near-silent
+    (envelope < 35% of the word's threshold), so full-mix song
+    words, where music fills the gap, are left untouched.
+    Returns (words, moves) with moves logged for the report."""
+    env, hop = envelope(x, sr)
+    if len(env) == 0:
+        return words, []
+    floor = float(np.median(env))
+    out, moves = [], []
+    for w in words:
+        w = dict(w)
+        i0, i1 = int(w["start"] / hop), max(int(w["end"] / hop), int(w["start"] / hop) + 1)
+        seg = env[i0:i1]
+        if len(seg):
+            thr = max(0.30 * float(seg.max()), 1.5 * floor)
+            above = np.flatnonzero(seg > thr)
+            if len(above):
+                # onset: first sustained above-threshold, only if the
+                # span before it inside the word is near-silent
+                j = int(above[0])
+                # envelope smoothing ramps ~2 hops before the onset:
+                # test silence before that ramp, not inside it
+                if j * hop > 0.06 and float(seg[:max(j - 2, 0)].max(initial=0)) < 0.35 * thr:
+                    new = round(w["start"] + j * hop, 3)
+                    if new < w["end"] - 0.03:
+                        moves.append(f"{w['word']} start {w['start']:.2f}->{new:.2f}")
+                        w["start"] = new
+                # offset: last above-threshold, same silence test
+                k = int(above[-1])
+                tail = seg[k + 1:]
+                if len(tail) * hop > 0.06 and float(tail[2:].max(initial=0)) < 0.35 * thr:
+                    new = round(w["start"] + (k + 1) * hop, 3)
+                    if w["start"] + 0.03 < new < w["end"]:
+                        moves.append(f"{w['word']} end {w['end']:.2f}->{new:.2f}")
+                        w["end"] = new
+        out.append(w)
+    return out, moves
+
+
 def syllable_onsets(word, env, hop_s):
     """[(syllable_text, onset_s)] for one ASR word, envelope-refined."""
     syls = split_syllables(word["word"])
@@ -341,12 +394,13 @@ def _borrow_cap(prev_syl):
     return max(0.0, min(syl_song - syl_take / 3.0, syl_song - 0.08))
 
 
-NEXT_BORROW_MAX = 0.12  # borrowing from next delays its onset: hard ceiling
+NEXT_BORROW_MAX = 0.06  # borrowing from next delays its onset: hard ceiling
+# (was 0.12; ITU audio-early detectability ~45ms, 120ms read as late)
 
 
 def _borrow_cap_next(next_syl):
     """Song seconds borrowable from the next syllable's head: same
-    300%/80ms caps as the tail, plus NEXT_BORROW_MAX -- past ~120ms
+    300%/80ms caps as the tail, plus NEXT_BORROW_MAX -- past ~60ms
     the delayed onset reads as late singing, worse than BAD-GAP."""
     if not next_syl:
         return 0.0
@@ -549,7 +603,13 @@ def plan_segments(words, song_start, song_end, take_dur=None,
     sg_lead = first["song_start"] - song_start
     lead_take0 = max(take_floor or 0.0, first["take_start"] - sg_lead)
     shift = 0.0  # borrow-next delay owed to the next syllable onset
-    if sg_lead >= GAP_MIN_DUR or first["take_start"] - lead_take0 >= GAP_MIN_DUR:
+    # ALWAYS anchor at song_start when the first word starts after
+    # it: a lead < GAP_MIN_DUR used to emit no anchor, so the clip
+    # started at first-word time and assembly placed it that much
+    # EARLY against the master audio (0-119ms silent desync,
+    # measured 2026-12-25). Proof clips hid it: render seeks audio
+    # to framemap row 0.
+    if sg_lead > 0.001 or first["take_start"] - lead_take0 >= GAP_MIN_DUR:
         shift = _plan_gap(out, lead_take0, song_start,
                           first["take_start"], first["song_start"], "lead",
                           next_syl=_first_syl(first))
@@ -684,7 +744,10 @@ def mouth_series(take, roi, out_dir, fps=24, roi_end=None):
         else:
             motion = 0.0
         prev = crop
-        series.append((i / fps, motion, float(crop.mean())))
+        # diff of frame i vs i-1 is motion over [(i-1)/fps, i/fps]:
+        # label its midpoint, not the interval end (was +1 frame bias
+        # in every lag scan)
+        series.append(((i - 0.5) / fps if i else 0.0, motion, float(crop.mean())))
     return series
 
 
@@ -889,6 +952,46 @@ def main():
                       if args.song_start - 0.05 <= w["start"] < args.song_end]
     else:
         song_words = asr_words(out / "song_seg.wav", args.model)
+    # Whisper silence-bleed refinement (see refine_word_onsets):
+    # take side is clean generated audio and refines; song side
+    # only refines where the mix actually goes quiet.
+    take_words, tmoves = refine_word_onsets(take_words, take_x, sr)
+    song_words, smoves = refine_word_onsets(song_words, song_x, sr)
+    for mv in tmoves:
+        print(f"  onset-refine take {mv}")
+    for mv in smoves:
+        print(f"  onset-refine song {mv}")
+    if args.song_words:
+        # Canonical full-song ASR bleeds phrase starts into gaps far
+        # worse than segment ASR (MV-19 S23 "i": canonical 86.80,
+        # segment 87.22). Cross-check: segment-ASR the span and take
+        # its start/end for exact-text aligned words differing >80ms.
+        seg_words = asr_words(out / "song_seg.wav", args.model)
+        fixed = 0
+        for ci, si in align_words(song_words, seg_words):
+            # only phrase-initial words bleed badly; intra-phrase
+            # segment-ASR jitter (80-120ms) compressed a syllable to
+            # 405% and refused MV-22 S06 -- leave those canonical
+            prev_end = song_words[ci - 1]["end"] if ci else -9.9
+            if ci is None or si is None:
+                continue
+            cw, sw2 = song_words[ci], seg_words[si]
+            if norm(cw["word"]) != norm(sw2["word"]) or not norm(cw["word"]):
+                continue
+            # bleed correction only moves starts LATER (canonical too
+            # early); an earlier segment start is jitter and
+            # compresses the previous syllable (MV-22 S06: 405% peak)
+            if sw2["start"] - cw["start"] > 0.08 and sw2["start"] < cw["end"] and \
+                    (cw["start"] - prev_end >= 0.2
+                     or sw2["start"] - cw["start"] > 0.2):
+                print(f"  song-words crosscheck {cw['word']} start "
+                      f"{cw['start'] + args.song_start:.2f}->"
+                      f"{sw2['start'] + args.song_start:.2f} (segment ASR)")
+                cw["start"] = round(sw2["start"], 3); fixed += 1
+            if abs(sw2["end"] - cw["end"]) > 0.08 and sw2["end"] > cw["start"]:
+                cw["end"] = round(sw2["end"], 3)
+        if fixed:
+            print(f"  song-words crosscheck moved {fixed} word start(s)")
     (out / "take_words.json").write_text(json.dumps(take_words, indent=1))
     (out / "song_words.json").write_text(json.dumps(song_words, indent=1))
 

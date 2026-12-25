@@ -176,26 +176,28 @@ assert ss.select_take_span([], song_line) == ([], (0, 0))
 
 # --- borrow from next syllable when the previous tail is not enough ---
 # prev 'a' song 0.2/take 0.42: tail cap 0.06. Gap take 0.36 song 0:
-# need 0.18 for 200% secant -> 0.06 prev + 0.12 next (ceiling).
-# Next onset delayed 0.12 (disclosed), its segment 0.5/0.38 = 132%.
+# need 0.18 for 200% secant -> 0.06 prev + 0.06 next (ceiling,
+# lowered 0.12->0.06 2026-12-25: 120ms delayed onset read as late
+# singing). Secant 300% now refuses BAD-GAP instead of displacing
+# the onset; next onset delayed only 0.06.
 a, g = segs([W('a', 0, 0.42, 10, 10.2), W('b', 0.78, 1.28, 10.2, 10.7)],
             10, 10.7)
 gs = gap_segs(g)
 assert len(gs) == 1 and gs[0]['policy'] == 'morph-borrow-both', gs
-assert gs[0]['speed_pct'] == 200.0 and gs[0]['song0'] == 10.14, gs
+assert gs[0]['speed_pct'] == 300.0 and gs[0]['song0'] == 10.14, gs
+assert 'BAD-GAP' in gs[0]['verdict'], gs
 b_seg = [x for x in g if x['label'] == 'b'][0]
-assert b_seg['song0'] == 10.32 and abs(b_seg['speed_pct'] - 131.6) < 0.1, b_seg
-assert all(x['verdict'].startswith('ok') for x in g), g
+assert b_seg['song0'] == 10.26, b_seg
 # prev tail alone enough -> next onset NOT delayed (old behavior)
 a, g = segs([W('light', 0, 0.36, 10, 10.5), W('he', 0.86, 1.1, 10.5, 11.0)],
             10, 11.0)
 assert [x for x in g if x['label'] == 'he'][0]['song0'] == 10.5, g
-# borrow-next ceiling: huge dead span still BAD-GAP, never delays >120ms
+# borrow-next ceiling: huge dead span still BAD-GAP, never delays >60ms
 a, g = segs([W('a', 0, 0.42, 10, 10.2), W('b', 2.42, 2.92, 10.2, 10.7)],
             10, 10.7)
 gs = gap_segs(g)
 assert gs and 'BAD-GAP' in gs[0]['verdict'], gs
-assert [x for x in g if x['label'] == 'b'][0]['song0'] == 10.32, g
+assert [x for x in g if x['label'] == 'b'][0]['song0'] == 10.26, g
 
 # --- take floor/ceiling: dead footage stops at discarded rendition ---
 a, g = plan_segments([W('he', 5.0, 5.5, 10.5, 11.0)], 10.0, 11.6,
@@ -291,3 +293,26 @@ try:
 except ValueError:
     pass
 print('TESTS-OK slow-floor borrow/flag')
+
+# --- desync fixes 2026-12-25 ---
+# lead-in < GAP_MIN_DUR must still anchor at song_start, else the
+# clip starts at first-word time and assembly places it early
+a, g = segs([W('hi', 0.5, 0.9, 10.1, 10.5)], 10.0, 10.5, dur=2.0)
+assert a[0][1] == 10.0, a  # first anchor song time == scene start
+a, g = segs([W('hi', 0.05, 0.45, 10.1, 10.5)], 10.0, 10.5, dur=2.0)
+assert a[0][1] == 10.0, a  # no take dead footage: hold/transition anchor
+# borrow-next ceiling: onset delay never past 60ms
+assert ss.NEXT_BORROW_MAX <= 0.06
+# onset refinement: whisper start bleeding over silence moves to voice
+sr = 16000
+x = np.zeros(sr * 2); x[int(1.06 * sr):int(1.5 * sr)] = 0.5 * np.sin(
+    2 * np.pi * 220 * np.arange(int(0.44 * sr)) / sr)
+words, moves = ss.refine_word_onsets(
+    [{'word': 'I', 'start': 0.0, 'end': 1.16}], x, sr)
+assert 1.0 < words[0]['start'] < 1.12, words
+# full-mix word (no silence) untouched
+x2 = 0.3 * np.sin(2 * np.pi * 220 * np.arange(sr * 2) / sr)
+words, moves = ss.refine_word_onsets(
+    [{'word': 'I', 'start': 0.0, 'end': 1.16}], x2, sr)
+assert words[0]['start'] == 0.0, words
+print('desync-fix tests ok')

@@ -103,7 +103,9 @@ Slopcannon project. Never fire it yourself.
    [30](SAUCE/30_TIME_MORPH_WAVE4.md)). Smooth interpolation +
    full-MV assembly: [SAUCE/31](SAUCE/31_SMOOTH_INTERP_FULL_MV.md),
    SLERM slow frames: [SAUCE/32](SAUCE/32_SLERM_SLOW_FRAMES.md),
-   jump cuts + blandness: [SAUCE/33](SAUCE/33_JUMP_CUT_AND_BLANDNESS.md).
+   jump cuts + blandness: [SAUCE/33](SAUCE/33_JUMP_CUT_AND_BLANDNESS.md),
+   full-MV batch: [SAUCE/34](SAUCE/34_FULL_MV_BATCH.md),
+   desync diagnosis + fixes: [SAUCE/35](SAUCE/35_DESYNC_DIAGNOSIS.md).
    Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.
