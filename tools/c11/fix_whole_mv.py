@@ -185,9 +185,16 @@ def download(path, dst):
     if dst.exists() and dst.stat().st_size > 100_000:
         return dst
     print(f"  download {path}", flush=True)
-    subprocess.run(["curl", "-fsSL", "-A", "Mozilla/5.0", "--retry", "3", "--max-time", "600", "-o",
-                    str(dst) + ".part", CDN + path], check=True,
+    r = subprocess.run(["curl", "-fsSL", "-A", "Mozilla/5.0", "--retry", "3", "--max-time", "600", "-o",
+                    str(dst) + ".part", CDN + path],
                    stdin=subprocess.DEVNULL)
+    if r.returncode != 0 or not Path(str(dst) + ".part").exists() \
+            or Path(str(dst) + ".part").stat().st_size <= 100_000:
+        # a listed-but-absent alternate take is NO-MEDIA for that
+        # take, not a whole-video crash (MV-22 splice run 2026-12-26)
+        print(f"  download FAILED rc={r.returncode} {path}", flush=True)
+        Path(str(dst) + ".part").unlink(missing_ok=True)
+        return dst  # caller checks exists()/size
     Path(str(dst) + ".part").rename(dst)
     return dst
 

@@ -1229,9 +1229,43 @@ def main():
             lo_s = prev_s if prev_s is not None else s0
             if t_ph - lo_t > 0.04 and s_ph - lo_s > 0.04 \
                     and t_next - t_ph > 0.04 and s_next - s_ph > 0.04:
-                extra.append((f"{txt0}~{tp['phoneme']}", t_ph, s_ph))
+                extra.append((f"{txt0}~{tp['phoneme']}", t_ph, s_ph,
+                              bool(tp["nucleus"])))
                 prev_t, prev_s = t_ph, s_ph
-        syl = sorted(syl + extra, key=lambda x: x[2])
+        # Drop non-nucleus phoneme anchors whose segment speed is
+        # out of a safe band: a coda onset 400ms before the next
+        # syllable in the take but 80ms in the song (MV-22 S03
+        # hell~L, 500%) cannot carry its own segment; merging it
+        # into the nucleus segment keeps the splice honest and
+        # its phoneme error is still gate-measured. Nucleus and
+        # syllable onsets are never dropped -- if those are BAD,
+        # the scene REJECTS.
+        pts = [(txt, t, ss, True) for txt, t, ss in syl] + extra
+        pts.sort(key=lambda x: x[2])
+        pts.append(("__end__", tw["end"],
+                    args.song_start + sw["end"], True))
+        changed = True
+        while changed:
+            changed = False
+            for i in range(len(pts) - 1):
+                dt = pts[i + 1][1] - pts[i][1]
+                ds = pts[i + 1][2] - pts[i][2]
+                if ds <= 0.001:
+                    continue
+                speed = dt / ds
+                if 0.30 <= speed <= 2.6:
+                    continue
+                # drop the non-mandatory end of the bad segment
+                drop = None
+                if not pts[i][3]:
+                    drop = i
+                elif i + 1 < len(pts) - 1 and not pts[i + 1][3]:
+                    drop = i + 1
+                if drop is not None:
+                    print(f"  phoneme anchor dropped (segment "
+                          f"{speed*100:.0f}%): {pts[drop][0]}")
+                    pts.pop(drop); changed = True; break
+        syl = [(txt, t, ss) for txt, t, ss, _m in pts[:-1]]
         words_plan.append({
             "word": tw["word"], "take_start": tw["start"],
             "take_end": tw["end"],
