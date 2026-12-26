@@ -305,6 +305,111 @@ def select_take_span(take, song):
     return pairs, (min(idx), max(idx) + 1) if idx else (0, 0)
 
 
+
+def sheet_song_words(lyrics_path, lines_spec, scene_start, scene_end,
+                     asr_words):
+    """Lyric sheet = transcript authority, ASR = timing prior only.
+
+    CUTLIST law: sheet text governs, ASR is timing.  Forcing ASR
+    text (panning/and/mouse) onto both audios anchored phonemes
+    of words nobody sang in 14/22 MV-22 scenes.  Parse
+    LYRIC_TIMELINE.md rows for the scene's lines, transcript =
+    sheet words exact; prior windows from ASR words sequence-
+    aligned to sheet words (unmatched ASR dropped, unmatched
+    sheet interpolated in its line span); windows clamped to
+    line span, >1.2s ASR blobs replaced by syllable-proportional
+    split.  Returns song_words relative to scene_start.
+    """
+    rows = {}
+    order = []
+    for line in Path(lyrics_path).read_text().splitlines():
+        m = re.match(r"\|\s*(L\d+)\s*\|[^|]*\|\s*([\d.]+|—|-)\s*\|"
+                     r"\s*([\d.]+|—|-)\s*\|[^|]*\|\s*([^|]+)\|", line)
+        if m:
+            rows[m.group(1)] = {
+                "start": float(m.group(2)) if m.group(2)[0].isdigit() else None,
+                "end": float(m.group(3)) if m.group(3)[0].isdigit() else None,
+                "text": m.group(4).strip()}
+            order.append(m.group(1))
+    nums = [int(x) for x in re.findall(r"L(\d+)", lines_spec or "")]
+    if not nums:
+        return None
+    lo, hi = min(nums), max(nums)
+    sel = [f"L{n:02d}" for n in range(lo, hi + 1) if f"L{n:02d}" in rows]
+    if not sel:
+        return None
+    # line spans: fill missing/duplicate by splitting scene window
+    spans = []
+    for i, lid in enumerate(sel):
+        r = rows[lid]
+        a, b = r["start"], r["end"]
+        if a is None or b is None or b <= a:
+            a = scene_start + (scene_end - scene_start) * i / len(sel)
+            b = scene_start + (scene_end - scene_start) * (i + 1) / len(sel)
+        spans.append([a, b])
+    # duplicate identical spans (L52/L53): split the shared span
+    i = 0
+    while i < len(spans):
+        j = i
+        while j + 1 < len(spans) and spans[j + 1] == spans[i]:
+            j += 1
+        if j > i:
+            a, b = spans[i]
+            for k in range(i, j + 1):
+                spans[k] = [a + (b - a) * (k - i) / (j - i + 1),
+                            a + (b - a) * (k - i + 1) / (j - i + 1)]
+        i = j + 1
+    sheet = []  # word, line_idx
+    for li, lid in enumerate(sel):
+        for w in rows[lid]["text"].split():
+            if norm(w):
+                sheet.append({"word": w.strip(".,!?"), "line": li})
+    if not sheet:
+        return None
+    # syllable-proportional prior inside each line span
+    for li in range(len(sel)):
+        idx = [k for k, w in enumerate(sheet) if w["line"] == li]
+        weights = [max(1, len(split_syllables(sheet[k]["word"])))
+                   for k in idx]
+        total = sum(weights)
+        a, b = spans[li]
+        cur = a
+        for k, wt in zip(idx, weights):
+            nxt = cur + (b - a) * wt / total
+            sheet[k]["start"] = round(cur - scene_start, 3)
+            sheet[k]["end"] = round(nxt - scene_start, 3)
+            cur = nxt
+    # ASR timing prior: sequence-align, matched words inherit
+    # sanitized ASR span; unmatched ASR (phantom yeahs) dropped
+    asr_rel = [{"word": w["word"], "start": w["start"],
+                "end": w["end"]} for w in asr_words]
+    for ai, si in align_words(asr_rel, sheet):
+        if ai is None or si is None:
+            continue
+        aw, sw = asr_rel[ai], sheet[si]
+        if norm(aw["word"]) != norm(sw["word"]):
+            continue
+        a, b = spans[sw["line"]]
+        ws = max(a, min(aw["start"] + scene_start, b))
+        we = max(ws, min(aw["end"] + scene_start, b))
+        if we - ws > 1.2 or we <= ws:
+            continue  # untrusted blob: keep proportional prior
+        sw["start"] = round(ws - scene_start, 3)
+        sw["end"] = round(we - scene_start, 3)
+    # monotonic, inside scene
+    prev = 0.0
+    for w in sheet:
+        w["start"] = round(min(max(w["start"], prev, -0.15),
+                               scene_end - scene_start), 3)
+        w["end"] = round(min(max(w["end"], w["start"] + 0.02),
+                             scene_end - scene_start + 0.15), 3)
+        prev = w["start"]
+        del w["line"]
+    print(f"  sheet transcript ({','.join(sel)}): "
+          f"{' '.join(w['word'] for w in sheet)}")
+    return sheet
+
+
 VOWELS = "aeiouy"
 
 
@@ -1150,6 +1255,8 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--render", help="output mp4 (optional)")
     ap.add_argument("--song-words", help="JSON word list, absolute song times")
+    ap.add_argument("--lyrics", help="LYRIC_TIMELINE.md: sheet text = FA transcript authority")
+    ap.add_argument("--lyric-lines", help="scene lines, e.g. L24-L26")
     ap.add_argument("--take-words", help="JSON word list, take-relative times")
     ap.add_argument("--model", default="small", help="faster-whisper model")
     ap.add_argument("--aligner", choices=["fa", "whisper"], default="fa",
@@ -1218,6 +1325,20 @@ def main():
                       if args.song_start - 0.05 <= w["start"] < args.song_end]
     else:
         song_words = asr_words(out / "song_seg.wav", args.model)
+    if args.lyrics and args.lyric_lines:
+        # ASR words in wider context for prior matching
+        asr_ctx = song_words
+        if args.song_words:
+            raw = load_words(args.song_words)
+            asr_ctx = [{"word": w["word"].strip(),
+                        "start": round(w["start"] - args.song_start, 3),
+                        "end": round(w["end"] - args.song_start, 3)}
+                       for w in raw
+                       if args.song_start - 2 <= w["start"] < args.song_end + 2]
+        sheet = sheet_song_words(args.lyrics, args.lyric_lines,
+                                 args.song_start, args.song_end, asr_ctx)
+        if sheet:
+            song_words = sheet
     (out / "take_asr_words.json").write_text(json.dumps(take_words, indent=1))
     fa_syl = {}  # mi -> (take [(txt,onset)], song [(txt,onset)])
     fa_phon = {}  # mi -> (take phonemes, song phonemes) phoneme.py dicts
@@ -1279,7 +1400,10 @@ def main():
             try:
                 fa_try = forced_align.align_transcript(
                     cx, sr, transcript, split_syllables, args.fa_model,
-                    word_windows=windows)
+                    word_windows=windows,
+                    allowed_range=(pad_l - 0.15,
+                                   pad_l + (args.song_end
+                                            - args.song_start) + 0.15))
             except ValueError as e:
                 print(f"  song FA {label} failed: {e}")
                 continue

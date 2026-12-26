@@ -279,6 +279,12 @@ def main():
     fps = args.fps if args.fps else infer_fps(rows)
     if not math.isfinite(fps) or fps <= 0 or fps > 1000:
         raise SystemExit(f"bad fps: {fps}")
+    # splice_plan appends exact scene end: last interval may be a
+    # partial frame (S11 PASS died in render, 2026-12-26).  Drop a
+    # short final row; clip is <1 frame short, assembly pads.
+    if len(rows) > 2 and rows[-1][0] - rows[-2][0] < 0.9 / fps:
+        rows = rows[:-1]
+        fps = args.fps if args.fps else infer_fps(rows)
     deltas = [rows[i][0] - rows[i - 1][0] for i in range(1, len(rows))]
     nominal = 1.0 / fps
     if max(abs(d - nominal) for d in deltas) > 0.02 * nominal:

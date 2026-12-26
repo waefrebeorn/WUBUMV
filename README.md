@@ -119,7 +119,10 @@ Slopcannon project. Never fire it yourself.
    + [SAUCE/41 whole-video fall-apart](SAUCE/41_WHOLE_VIDEO_FALL_APART.md)
    (beginning/middle/end thirds counts; C11 core
    `tools/c11/splice_plan.c` -- plan/warp/gate in C, Python glue
-   for ASR/FA inference only, deterministic, tested).
+   for ASR/FA inference only, deterministic, tested)
+   + [SAUCE/42 constrained solver + sheet transcript](SAUCE/42_CONSTRAINED_SOLVER_SHEET.md)
+   (solver redistributes dead time whole-scene in-band; lyric
+   sheet = FA transcript authority, ASR = timing prior only).
    Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.

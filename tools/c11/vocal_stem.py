@@ -137,8 +137,17 @@ def stem_for(master):
     """Cached vocal stem wav for a master file. Returns Path."""
     master = Path(master)
     st = master.stat()
+    # content key, NOT path/mtime: copying media to a new work dir
+    # must hit the same stem cache, else every rerun re-separates
+    # (245s + OOM under parallel runs, MV-22/MV-24 2026-12-26)
+    h = hashlib.sha256()
+    with open(master, "rb") as fh:
+        h.update(fh.read(1 << 20))
+        if st.st_size > (1 << 20):
+            fh.seek(-(1 << 20), 2)
+            h.update(fh.read())
     key = hashlib.sha256(
-        f"{master.resolve()}|{st.st_size}|{int(st.st_mtime)}".encode()
+        f"{master.name}|{st.st_size}|{h.hexdigest()}".encode()
     ).hexdigest()[:16]
     cache = Path.home() / "workspace/stems" / key
     out = cache / "vocals.wav"

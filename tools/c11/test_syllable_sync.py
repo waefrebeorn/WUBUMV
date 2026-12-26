@@ -336,3 +336,20 @@ a, g = segs([W('a', 0, 0.64, 10, 10.2), W('b', 0.64, 1.14, 10.2, 10.7)],
             10, 10.7, dur=2.0)
 assert all('BAD' not in x['verdict'] for x in g), g
 print('whole-video phrase-borrow tests ok')
+
+# sheet transcript authority: ASR 'and for the old mouse' must
+# become sheet 'Penne for the older mouths', windows in scene
+import tempfile as _tf
+from pathlib import Path
+from syllable_sync import sheet_song_words
+_tl = Path(_tf.mkdtemp()) / "LYRIC_TIMELINE.md"
+_tl.write_text("| L24 | Verse | — | — | unmatched | Penne for the older mouths |\n"
+               "| L25 | Verse | 63.46 | 65.48 | confirmed | Easy to eat that way |\n")
+_asr = [{"word": w, "start": s, "end": e} for w, s, e in
+        [("and", 0, .7), ("for", .7, 1), ("the", 1, 1.2),
+         ("old", 1.2, 1.6), ("mouse", 1.6, 2.3), ("easy", 2.3, 2.9)]]
+_sheet = sheet_song_words(_tl, "L24-L25", 61.16, 65.48, _asr)
+assert [w["word"] for w in _sheet][:5] == \
+    ["Penne", "for", "the", "older", "mouths"], _sheet
+assert all(-0.15 <= w["start"] < w["end"] <= 4.47 for w in _sheet), _sheet
+print('sheet transcript tests ok')

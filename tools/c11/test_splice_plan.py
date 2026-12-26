@@ -67,3 +67,14 @@ assert r.returncode in (0, 4), r.stdout + r.stderr
 r, gate, segs, d = run([W(0,"a",10,10.5,0,0.5)], end=10.5, align=0.5)
 assert r.returncode == 4 and not gate["pass"], gate
 print("test_splice_plan OK")
+
+# constrained solver: tiny-phoneme endpoint spike (20ms take vs
+# 100ms song = 20% BAD exact) redistributes within error budget
+rows = [
+ "0,aa,AA,a,0,1,1,1,10.0,10.1,0.0,0.02,10.0,10.5,0.0,0.5",
+ "0,aa,B,b,0,0,0,0,10.1,10.5,0.02,0.5,10.0,10.5,0.0,0.5",
+ W(1,"e",10.5,11.0,0.5,1.0)]
+r, gate, segs, d = run(rows, end=11.0, dur=2.0)
+assert not any("BAD" in s["verdict"] for s in segs), segs
+assert gate["solver_max_shift_ms"] <= 60, gate
+print("test_splice_plan solver OK")

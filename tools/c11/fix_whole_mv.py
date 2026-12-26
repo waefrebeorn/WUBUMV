@@ -235,6 +235,10 @@ def run_scene(project, scene, master, take_path, work, song_words):
         cmd += ["--take-words", str(tw_cache)]
     if song_words:
         cmd += ["--song-words", str(song_words)]
+    lyrics = project / "LYRIC_TIMELINE.md"
+    if lyrics.exists() and re.search(r"L\d", scene.get("lines", "")):
+        cmd += ["--lyrics", str(lyrics),
+                "--lyric-lines", scene["lines"]]
     r = subprocess.run(cmd, capture_output=True, text=True,
                        stdin=subprocess.DEVNULL)
     (out_dir / "run.log").write_text(f"take={take_path.name}\n" + r.stdout + "\n" + r.stderr)

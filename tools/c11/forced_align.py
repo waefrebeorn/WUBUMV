@@ -113,7 +113,8 @@ def transcript_tokens(words, vocab):
 
 
 def ctc_viterbi(logp, token_ids, token_windows=None,
-                window_weight=0.08, blank_penalty=0.0):
+                window_weight=0.08, blank_penalty=0.0,
+                allowed_frames=None):
     """Forced-align token_ids to emissions. Returns per-token
     (start_frame, end_frame_exclusive, mean_prob). Standard CTC
     trellis: states = blank, tok0, blank, tok1, ..., blank.
@@ -145,6 +146,13 @@ def ctc_viterbi(logp, token_ids, token_windows=None,
     emit = logp[:, states].copy()               # T x S
     if blank_penalty:
         emit[:, 0::2] -= blank_penalty
+    if allowed_frames is not None:
+        # hard scene bounds: context pad is emission context only,
+        # stated words may not land in neighbouring scenes
+        lo_f, hi_f = allowed_frames
+        frames = np.arange(emit.shape[0])
+        outside = (frames < lo_f) | (frames > hi_f)
+        emit[outside, 1::2] -= 1e6
     if token_windows:
         frames = np.arange(T)[:, None]
         for k, win in enumerate(token_windows):
@@ -196,7 +204,8 @@ def ctc_viterbi(logp, token_ids, token_windows=None,
 
 def align_transcript(x, sr, words, split_syllables, model_dir=None,
                      logp=None, word_windows=None, window_pad=0.35,
-                     window_weight=0.08, blank_penalty=0.0):
+                     window_weight=0.08, blank_penalty=0.0,
+                     allowed_range=None):
     """Force-align known transcript words to audio.
 
     Returns [{word, start, end, score, syllables:[(text,onset,end,
@@ -226,10 +235,15 @@ def align_transcript(x, sr, words, split_syllables, model_dir=None,
                      (b + window_pad) / FRAME_S))
             else:
                 token_windows.append(None)
+    allowed = None
+    if allowed_range is not None:
+        allowed = (max(0.0, allowed_range[0] / FRAME_S),
+                   allowed_range[1] / FRAME_S)
     spans = ctc_viterbi(logp, [t[0] for t in toks],
                         token_windows=token_windows,
                         window_weight=window_weight,
-                        blank_penalty=blank_penalty)
+                        blank_penalty=blank_penalty,
+                        allowed_frames=allowed)
     # char spans per word
     chars = {i: {} for i in keep}
     for (tid, wi, ci), (f0, f1, score) in zip(toks, spans):
