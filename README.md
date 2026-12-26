@@ -113,7 +113,9 @@ Slopcannon project. Never fire it yourself.
    `tools/c11/fix_whole_mv.py` (`--all projects` batches every MV).
    HARD RULE — not synced proper = REJECTED, phoneme timing matched
    to the song, INCONCLUSIVE mouth = REJECTED, never substituted:
-   [SAUCE/38](SAUCE/38_HARD_RULE_REJECTED.md) + [SAUCE/39 splice map](SAUCE/39_SPLICE_MAP.md).
+   [SAUCE/38](SAUCE/38_HARD_RULE_REJECTED.md) + [SAUCE/39 splice map](SAUCE/39_SPLICE_MAP.md)
+   + [SAUCE/40 endpoint alignment](SAUCE/40_ENDPOINT_ALIGNMENT.md)
+   (anchor beginning AND end of every phoneme).
    Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.

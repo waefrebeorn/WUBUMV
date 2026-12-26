@@ -604,7 +604,10 @@ static int seg_at(const Anchor *a, int n, double t) {
     while (i < n - 2 && a[i + 1].x - a[i].x <= 0) i++; /* skip cuts */
     return i;
 }
-static int g_linear = 0; /* splice map: piecewise-linear syllable segments */
+static int g_linear = 0; /* splice map: piecewise-linear segments between
+                            phoneme ENDPOINT anchors (start+end, SAUCE/40);
+                            linear so each phoneme duration maps exactly,
+                            no cubic speed spike inside a phoneme */
 static double seg_eval(const Anchor *a, const double *d, int n, double t) {
     int i = seg_at(a, n, t);
     double h = a[i+1].x - a[i].x;

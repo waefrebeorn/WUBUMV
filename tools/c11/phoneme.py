@@ -11,9 +11,10 @@ Two pieces, both pure/testable:
    into phoneme units (digraphs ch/sh/th/ph/ng/ck/qu/wh, vowel
    teams, r-controlled vowels, silent final e) so each phoneme
    inherits the aligned span of its letters on BOTH the song side
-   and the take side. Anchors go at syllable onsets AND at the
-   syllable nucleus (first vowel phoneme -- where the mouth opens);
-   every phoneme onset is then checked after the warp.
+   and the take side. ENDPOINT ALIGNMENT (user, 2026-12-26):
+   anchors go at BOTH the beginning AND the end of every phoneme
+   (take start->song start, take end->song end); both endpoint
+   errors are then checked after the warp.
 
    This is an English grapheme heuristic, not a pronouncing
    dictionary: it groups letters the way English usually sounds
@@ -35,9 +36,10 @@ Two pieces, both pure/testable:
      - mouth-peak error after warp gates only when the mouth
        signal is conclusive: >= 70% coverage, median <= 80ms,
        <= 25% > 120ms
-     - phoneme error after warp (take phoneme onset mapped through
-       the framemap vs song phoneme onset): median |err| <= 60ms,
-       p90 <= 120ms, no nucleus (vowel) phoneme > 150ms
+     - phoneme error after warp (BOTH take phoneme endpoints --
+       start and end -- mapped through the framemap vs song
+       phoneme start/end): median |err| <= 60ms, p90 <= 120ms,
+       no nucleus (vowel) endpoint > 150ms
    Anything else = REJECTED: named, kept at master timing, never
    substituted, render written as .REJECTED.mp4 for inspection.
 """

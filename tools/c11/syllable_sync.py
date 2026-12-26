@@ -68,10 +68,11 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      TAKE AUDIO forced alignment, matched to SONG audio forced
      alignment, is the time splice -- every syllable anchor, not
      sentence edges. FA character spans group into phoneme units
-     (phoneme.py) on BOTH sides; anchors go at every syllable
-     onset AND every interior phoneme onset (>40ms spacing), so
-     the warp follows the take's own phoneme timing onto the
-     song's. Every phoneme onset is measured after the warp
+     (phoneme.py) on BOTH sides; ENDPOINT ALIGNMENT: anchors go
+     at BOTH the beginning AND the end of every phoneme
+     (>40ms spacing; contiguous end==next onset dedups), so
+     phoneme durations are matched, not just onsets. Both
+     endpoint errors are measured after the warp
      (phonemes.csv) and the hard gate judges that splice; the
      generic mouth-ROI check is advisory unless it conclusively
      falsifies the take A/V premise (SAUCE/39).
@@ -1215,24 +1216,27 @@ def main():
                      for si, txt, t_on, s_on in syl_tagged}
         if not syl:
             continue
-        # SPLICE MAP (user correction 2026-12-26): take audio is
-        # lip-synced to its video, so take-audio FA per-phoneme
-        # timing IS the video timing. Anchor EVERY phoneme onset
-        # (not just syllable onset + nucleus, never sentence/word
-        # edges alone): take phoneme onset -> song phoneme onset.
-        # Guard only against degenerate spacing (<=40ms from the
-        # previous anchor or the next syllable onset, either side):
-        # a 1-frame CTC phoneme cannot carry its own segment, and
-        # its error is still measured by the gate below.
+        # SPLICE MAP + ENDPOINT ALIGNMENT (user, 2026-12-26):
+        # take audio is lip-synced to its video, so take-audio FA
+        # per-phoneme timing IS the video timing. Anchor BOTH
+        # ENDPOINTS of EVERY phoneme: take phoneme start -> song
+        # phoneme start AND take phoneme end -> song phoneme end.
+        # Onset-only anchoring let phoneme durations ride one
+        # squish ratio (a held vowel ending late, a coda clipped
+        # early -- invisible until the next onset). Where a
+        # phoneme end is contiguous with the next phoneme onset,
+        # that onset anchor already IS the end anchor (spacing
+        # guard dedups); where CTC blanks / sustain / word-final
+        # release separate them, the end gets its own anchor.
+        # Nucleus ends and word-final ends are mandatory (never
+        # dropped: BAD there REJECTS); other endpoints drop only
+        # if their segment speed is out of band, and both endpoint
+        # errors are gate-measured below regardless.
         t_phon, s_phon = fa_phon.get(mi, ([], []))
         extra = []
         prev_t = prev_s = None
-        for tp, sp in zip(t_phon, s_phon):
-            if tp["syllable_onset"]:
-                si0 = tp["syllable"]
-                if si0 in syl_by_si:
-                    prev_t, prev_s = syl_by_si[si0][1], syl_by_si[si0][2]
-                continue
+        n_ph = min(len(t_phon), len(s_phon))
+        for pi, (tp, sp) in enumerate(zip(t_phon, s_phon)):
             si = tp["syllable"]
             if (mi, si) not in kept or si not in syl_by_si:
                 continue
@@ -1241,14 +1245,26 @@ def main():
                      if _si2 > si]
             t_next = later[0][0] if later else tw["end"]
             s_next = later[0][1] if later else args.song_start + sw["end"]
-            t_ph, s_ph = tp["start"], args.song_start + sp["start"]
-            lo_t = prev_t if prev_t is not None else t0
-            lo_s = prev_s if prev_s is not None else s0
-            if t_ph - lo_t > 0.04 and s_ph - lo_s > 0.04 \
-                    and t_next - t_ph > 0.04 and s_next - s_ph > 0.04:
-                extra.append((f"{txt0}~{tp['phoneme']}", t_ph, s_ph,
-                              bool(tp["nucleus"])))
-                prev_t, prev_s = t_ph, s_ph
+            # (label, take_t, song_t, mandatory) for both endpoints;
+            # syllable-onset start is already a mandatory anchor
+            events = []
+            if tp["syllable_onset"]:
+                prev_t, prev_s = t0, s0
+            else:
+                events.append((f"{txt0}~{tp['phoneme']}",
+                               tp["start"], args.song_start + sp["start"],
+                               bool(tp["nucleus"])))
+            events.append((f"{txt0}~{tp['phoneme']}~end",
+                           tp["end"], args.song_start + sp["end"],
+                           bool(tp["nucleus"]) or pi == n_ph - 1))
+            for lab, t_ph, s_ph, mandatory in events:
+                lo_t = prev_t if prev_t is not None else t0
+                lo_s = prev_s if prev_s is not None else s0
+                if t_ph - lo_t > 0.04 and s_ph - lo_s > 0.04 \
+                        and t_next - t_ph > 0.04 \
+                        and s_next - s_ph > 0.04:
+                    extra.append((lab, t_ph, s_ph, mandatory))
+                    prev_t, prev_s = t_ph, s_ph
         # Drop non-nucleus phoneme anchors whose segment speed is
         # out of a safe band: a coda onset 400ms before the next
         # syllable in the take but 80ms in the song (MV-22 S03
@@ -1478,42 +1494,60 @@ def main():
                f"motion, not openness; head/camera motion leaks in. "
                f"Anchors came from forced-alignment syllable onsets, mouth peaks did "
                f"not, so this check is independent but coarse.")
-    # --- PHONEME timing after warp (hard rule): every phoneme onset
-    # on the take, pushed through the framemap, vs the same
-    # phoneme's onset in the song. Anchored nuclei land ~0 by
-    # construction; unanchored coda/onset phonemes show the real
-    # phoneme-timing error the squish used to hide.
+    # --- PHONEME timing after warp (hard rule, ENDPOINT
+    # ALIGNMENT): BOTH endpoints of every phoneme on the take,
+    # pushed through the framemap, vs the same phoneme's start
+    # AND end in the song. Anchored endpoints land ~0 by
+    # construction; dropped/unanchored endpoints show the real
+    # duration error onset-only anchoring used to hide. Both
+    # endpoint errors feed the hard gate (thresholds unchanged).
     phon_rows, phon_errs, nucleus_errs = [], [], []
+    end_errs = []
     for mi, (t, s_) in enumerate(matched):
         t_phon, s_phon = fa_phon.get(mi, ([], []))
         for tp, sp in zip(t_phon, s_phon):
             err_ms = (after_time(tp["start"])
                       - (args.song_start + sp["start"])) * 1000
+            end_ms = (after_time(tp["end"])
+                      - (args.song_start + sp["end"])) * 1000
             phon_errs.append(abs(err_ms))
+            phon_errs.append(abs(end_ms))
+            end_errs.append(abs(end_ms))
             if tp["nucleus"]:
                 nucleus_errs.append(abs(err_ms))
+                nucleus_errs.append(abs(end_ms))
             phon_rows.append(
                 f"| {norm(take_words[t]['word'])} | {tp['grapheme']} "
                 f"| {tp['phoneme']} | {tp['syllable']} "
                 f"| {'nucleus' if tp['nucleus'] else ''} "
-                f"| {sp['start']:.3f} | {tp['start']:.3f} "
-                f"| {err_ms:+.0f} |")
+                f"| {sp['start']:.3f}-{sp['end']:.3f} "
+                f"| {tp['start']:.3f}-{tp['end']:.3f} "
+                f"| {err_ms:+.0f} | {end_ms:+.0f} |")
     with open(out / "phonemes.csv", "w") as f:
         f.write("word,grapheme,phoneme,syllable,nucleus,"
-                "song_rel_s,take_s,err_after_ms\n")
+                "song_rel_s,take_s,err_after_ms,"
+                "song_end_rel_s,take_end_s,end_err_after_ms\n")
         for mi, (t, s_) in enumerate(matched):
             t_phon, s_phon = fa_phon.get(mi, ([], []))
             for tp, sp in zip(t_phon, s_phon):
                 err_ms = (after_time(tp["start"])
                           - (args.song_start + sp["start"])) * 1000
+                end_ms = (after_time(tp["end"])
+                          - (args.song_start + sp["end"])) * 1000
                 f.write(f"{norm(take_words[t]['word'])},{tp['grapheme']},"
                         f"{tp['phoneme']},{tp['syllable']},"
                         f"{int(tp['nucleus'])},{sp['start']:.3f},"
-                        f"{tp['start']:.3f},{err_ms:+.0f}\n")
+                        f"{tp['start']:.3f},{err_ms:+.0f},"
+                        f"{sp['end']:.3f},{tp['end']:.3f},{end_ms:+.0f}\n")
     phon_table = ("| word | grapheme | phoneme | syllable | | "
-                  "song onset (rel) | take onset | err AFTER (ms) |\n"
-                  "|---|---|---|---|---|---|---|---|\n"
+                  "song start-end (rel) | take start-end | "
+                  "start err AFTER (ms) | end err AFTER (ms) |\n"
+                  "|---|---|---|---|---|---|---|---|---|\n"
                   + "\n".join(phon_rows))
+    if end_errs:
+        print(f"ENDPOINT phoneme-end err after warp: n={len(end_errs)} "
+              f"median |err| {np.median(end_errs):.0f}ms "
+              f"max {np.max(end_errs):.0f}ms")
     # --- HARD GATE: not synced proper = REJECTED (default)
     sys.path.insert(0, str(HERE))
     import phoneme as _phoneme

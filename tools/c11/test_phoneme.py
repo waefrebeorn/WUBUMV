@@ -62,3 +62,12 @@ ok, reasons, _ = hard_gate(**{**GOOD, "phon_errs_ms": [],
 assert not ok, reasons
 
 print("test_phoneme OK")
+
+# ENDPOINT ALIGNMENT: every phoneme carries start AND end spans;
+# a bad END error alone (onsets perfect) must REJECT via the gate
+assert all(p["end"] > p["start"] for p in ph), ph
+ok, reasons, _ = hard_gate(**{**GOOD,
+                              "phon_errs_ms": [5, 5, 5, 5, 300, 300],
+                              "nucleus_errs_ms": [5, 300]})
+assert not ok, reasons
+print("test_phoneme endpoint OK")
