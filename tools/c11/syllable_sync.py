@@ -1159,6 +1159,10 @@ def main():
                          "whisper = legacy Whisper word times + envelope-"
                          "guessed syllables (NOT per-syllable sync)")
     ap.add_argument("--fa-model", help="MMS_FA model dir (see forced_align.py)")
+    ap.add_argument("--song-stem", default="auto",
+                    help="auto (MDX vocal stem, cached once per song) | "
+                         "off | path to stem wav; A/B vs mix/center "
+                         "by FA score (SAUCE/41)")
     ap.add_argument("--mouth-roi-end", help="ROI at take end if camera moves")
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--no-sub-span", action="store_true",
@@ -1248,9 +1252,29 @@ def main():
                            (args.song_end - args.song_start) + pad_l + pad)
         windows = [(w["start"] + pad_l, w["end"] + pad_l)
                    for w in song_words]
+        # MDX vocal stem candidate (SAUCE/41): center extraction
+        # measured useless on MV-22; neural stem or nothing.
+        # Separation once per song, cached; A/B by FA score.
+        stem_wav = None
+        if args.song_stem != "off":
+            try:
+                sys.path.insert(0, str(HERE))
+                import vocal_stem
+                stem_path = (vocal_stem.stem_for(args.master)
+                             if args.song_stem == "auto"
+                             else Path(args.song_stem))
+                extract_wav(stem_path, out / "song_stem.wav", ctx_start,
+                            (args.song_end - args.song_start)
+                            + pad_l + pad)
+                stem_wav = out / "song_stem.wav"
+            except Exception as e:
+                print(f"  song stem unavailable ({e}); mix/center only")
         candidates = []
-        for label, wav in (("mix", out / "song_ctx.wav"),
-                           ("center-stem", out / "song_center.wav")):
+        cand_wavs = [("mix", out / "song_ctx.wav"),
+                     ("center-stem", out / "song_center.wav")]
+        if stem_wav:
+            cand_wavs.append(("mdx-stem", stem_wav))
+        for label, wav in cand_wavs:
             cx, _ = read_wav(wav)
             try:
                 fa_try = forced_align.align_transcript(

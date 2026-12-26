@@ -98,3 +98,23 @@ fix is a real CPU vocal stem (MDX-Net ONNX, link-depot) or a
 stronger word-window/blank-penalty FA prior, measured A/B on
 S14/S17 before any whole run. Hard gate unchanged; REJECTED
 scenes keep master timing, never substituted.
+
+## MDX stem measured 2026-12-26
+
+`tools/c11/vocal_stem.py`: UVR-MDX-NET-Voc_FT ONNX (already on
+box, hash-verified, link-depot, credit UVR/Anjok07/aufr33),
+numpy STFT port of `tools/wubuwizard/mdx_onnx_cpu.py`, no
+scipy/torch. Separation once per song cached
+(`~/workspace/stems/<hash>/vocals.wav`); MV-22 174s separated
+in 245s. `--song-stem auto|off|path`, A/B mix/center/mdx by
+FA median word score per scene, disclosed.
+Result MV-22 whole with stem: **PASS 1/22, thirds 1/7, 0/7,
+0/8 -- unchanged.** MDX won A/B in 7 scenes, mix 6, center 4
+(of 17 logged at count time); stem FA scores higher in
+several chorus scenes (S11 0.636 vs mix 0.534) but BAD
+segments persist: take-side timing vs song-side spans still
+out of 25-300% band at phoneme endpoints. Stem is necessary
+infrastructure, not sufficient. Remaining binding causes:
+take pauses/holds vs song gaps, transcript/window errors,
+phoneme endpoint span mismatch both sides. Do not claim
+whole-video sync until thirds move.
