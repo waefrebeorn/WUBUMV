@@ -318,3 +318,21 @@ words, moves = ss.refine_word_onsets(
     [{'word': 'I', 'start': 0.0, 'end': 1.16}], x2, sr)
 assert words[0]['start'] == 0.0, words
 print('desync-fix tests ok')
+
+# --- whole-video fall-apart fixes 2026-12-26 ---
+# phrase borrow: take pause 1.4s vs song gap 0.2s after a 4-word
+# phrase; one-syllable borrow caps out, phrase ramp must bring the
+# gap secant into band without any segment leaving its band
+words = [W('a', 0, 0.9, 10, 10.5), W('b', 0.9, 1.8, 10.5, 11.0),
+         W('c', 1.8, 2.7, 11.0, 11.5), W('d', 2.7, 3.6, 11.5, 12.0),
+         W('e', 4.75, 5.65, 12.2, 12.7)]
+a, g = segs(words, 10, 12.7, dur=6.0)
+gs = gap_segs(g)
+assert gs and 'BAD' not in gs[0]['verdict'], gs
+assert 'phrase-borrow' in gs[0]['policy'], gs
+assert all('BAD' not in x['verdict'] for x in g), g
+# marginal 320% syllable: <=40ms endpoint shift brings it to 300%
+a, g = segs([W('a', 0, 0.64, 10, 10.2), W('b', 0.64, 1.14, 10.2, 10.7)],
+            10, 10.7, dur=2.0)
+assert all('BAD' not in x['verdict'] for x in g), g
+print('whole-video phrase-borrow tests ok')

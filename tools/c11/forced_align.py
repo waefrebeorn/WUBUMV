@@ -112,10 +112,25 @@ def transcript_tokens(words, vocab):
     return toks, dropped
 
 
-def ctc_viterbi(logp, token_ids):
+def ctc_viterbi(logp, token_ids, token_windows=None,
+                window_weight=0.08, blank_penalty=0.0):
     """Forced-align token_ids to emissions. Returns per-token
     (start_frame, end_frame_exclusive, mean_prob). Standard CTC
-    trellis: states = blank, tok0, blank, tok1, ..., blank."""
+    trellis: states = blank, tok0, blank, tok1, ..., blank.
+
+    token_windows: optional per-token (start_frame, end_frame)
+    prior window (the stated word's canonical span, padded by the
+    caller). A token state occupied outside its window pays
+    window_weight per frame of distance. This is the word-for-word
+    constraint (user 2026-12-26): in chorus/full-mix sections the
+    unconstrained trellis collapses a word to 1 frame and drifts
+    the next word seconds late onto a backing-vocal repetition
+    (MV-22 S14: 'i' 20ms, 'love' 760ms late, song FA median
+    p=0.055); the stated word timing is evidence and the trellis
+    must respect it while FA still places every phoneme endpoint
+    inside the window. blank_penalty: per-frame cost of blank
+    states, counters CTC peakiness (held vowel assigned to blank).
+    """
     T = len(logp)
     n = len(token_ids)
     if n == 0 or T == 0:
@@ -127,7 +142,18 @@ def ctc_viterbi(logp, token_ids):
     if T < n:
         raise ValueError(f"ctc_viterbi: {T} frames < {n} tokens")
     NEG = -1e18
-    emit = logp[:, states]                      # T x S
+    emit = logp[:, states].copy()               # T x S
+    if blank_penalty:
+        emit[:, 0::2] -= blank_penalty
+    if token_windows:
+        frames = np.arange(T)[:, None]
+        for k, win in enumerate(token_windows):
+            if win is None:
+                continue
+            lo, hi = win
+            dist = np.maximum(lo - frames[:, 0], 0) \
+                + np.maximum(frames[:, 0] - hi, 0)
+            emit[:, 2 * k + 1] -= window_weight * dist
     alpha = np.full((T, S), NEG)
     back = np.zeros((T, S), dtype=np.int8)      # 0 stay 1 prev 2 skip
     alpha[0, 0] = emit[0, 0]
@@ -169,12 +195,17 @@ def ctc_viterbi(logp, token_ids):
 
 
 def align_transcript(x, sr, words, split_syllables, model_dir=None,
-                     logp=None):
+                     logp=None, word_windows=None, window_pad=0.35,
+                     window_weight=0.08, blank_penalty=0.0):
     """Force-align known transcript words to audio.
 
     Returns [{word, start, end, score, syllables:[(text,onset,end,
     score)]}] with times in seconds relative to x[0]. Syllable onset
-    = start of its first aligned character span."""
+    = start of its first aligned character span.
+    word_windows: optional [(start_s, end_s)] per word (canonical
+    stated-word spans relative to x[0]); each word's characters are
+    prior-constrained to its window padded by window_pad seconds.
+    """
     vocab = load_vocab(model_dir)
     norm_words = [normalize_word(w) for w in words]
     keep = [i for i, w in enumerate(norm_words) if w]
@@ -183,7 +214,22 @@ def align_transcript(x, sr, words, split_syllables, model_dir=None,
         print(f"  forced-align: dropped out-of-vocab chars {dropped}")
     if logp is None:
         logp = emissions(x, sr, model_dir)
-    spans = ctc_viterbi(logp, [t[0] for t in toks])
+    token_windows = None
+    if word_windows:
+        token_windows = []
+        for _tid, wi, ci in toks:
+            orig = keep[wi]
+            if orig < len(word_windows) and word_windows[orig]:
+                a, b = word_windows[orig]
+                token_windows.append(
+                    (max(0.0, (a - window_pad) / FRAME_S),
+                     (b + window_pad) / FRAME_S))
+            else:
+                token_windows.append(None)
+    spans = ctc_viterbi(logp, [t[0] for t in toks],
+                        token_windows=token_windows,
+                        window_weight=window_weight,
+                        blank_penalty=blank_penalty)
     # char spans per word
     chars = {i: {} for i in keep}
     for (tid, wi, ci), (f0, f1, score) in zip(toks, spans):

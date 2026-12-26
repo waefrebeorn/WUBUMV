@@ -115,7 +115,11 @@ Slopcannon project. Never fire it yourself.
    to the song, INCONCLUSIVE mouth = REJECTED, never substituted:
    [SAUCE/38](SAUCE/38_HARD_RULE_REJECTED.md) + [SAUCE/39 splice map](SAUCE/39_SPLICE_MAP.md)
    + [SAUCE/40 endpoint alignment](SAUCE/40_ENDPOINT_ALIGNMENT.md)
-   (anchor beginning AND end of every phoneme).
+   (anchor beginning AND end of every phoneme)
+   + [SAUCE/41 whole-video fall-apart](SAUCE/41_WHOLE_VIDEO_FALL_APART.md)
+   (beginning/middle/end thirds counts; C11 core
+   `tools/c11/splice_plan.c` -- plan/warp/gate in C, Python glue
+   for ASR/FA inference only, deterministic, tested).
    Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.

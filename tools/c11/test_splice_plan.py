@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Known-answer tests for splice_plan.c (C11 core). Deterministic."""
+import csv, json, subprocess, sys, tempfile
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+BIN = HERE / "splice_plan"
+HDR = ("word_idx,word,phoneme,grapheme,syllable,nucleus,vowel,"
+       "syllable_onset,song_start,song_end,take_start,take_end,"
+       "word_song_start,word_song_end,word_take_start,word_take_end")
+
+def run(rows, start=10.0, end=12.7, dur=6.0, align=1.0):
+    d = Path(tempfile.mkdtemp())
+    (d / "in.csv").write_text(HDR + "\n" + "\n".join(rows) + "\n")
+    r = subprocess.run([str(BIN), str(d / "in.csv"), "--song-start", str(start),
+                        "--song-end", str(end), "--take-dur", str(dur),
+                        "--align-frac", str(align), "--out-dir", str(d)],
+                       capture_output=True, text=True)
+    gate = json.loads((d / "gate.json").read_text()) if (d / "gate.json").exists() else {}
+    segs = list(csv.DictReader(open(d / "segments.csv"))) if (d / "segments.csv").exists() else []
+    return r, gate, segs, d
+
+def W(i, word, ss, se, ts, te):
+    # one phoneme = whole word, nucleus vowel
+    return (f"{i},{word},AA,{word},0,1,1,1,{ss},{se},{ts},{te},"
+            f"{ss},{se},{ts},{te}")
+
+# direct: identical timing -> PASS, zero error, deterministic
+rows = [W(0,"a",10,10.5,0,0.5), W(1,"b",10.5,11,0.5,1.0),
+        W(2,"c",11,11.5,1.0,1.5), W(3,"d",11.5,12,1.5,2.0),
+        W(4,"e",12.2,12.7,2.2,2.7)]
+r, gate, segs, d = run(rows)
+assert r.returncode == 0 and gate["pass"], (r.stdout, gate)
+assert gate["phon_median_ms"] == 0 and gate["bad_syllable"] == 0, gate
+r2, gate2, _, d2 = run(rows)
+assert (d/"anchors.csv").read_text() == (d2/"anchors.csv").read_text()
+assert (d/"framemap.csv").read_text() == (d2/"framemap.csv").read_text()
+
+# long take pause: phrase borrow brings gap into band
+rows = [W(0,"a",10,10.5,0,0.9), W(1,"b",10.5,11,0.9,1.8),
+        W(2,"c",11,11.5,1.8,2.7), W(3,"d",11.5,12,2.7,3.6),
+        W(4,"e",12.2,12.7,5.0,5.9)]
+r, gate, segs, d = run(rows)
+gaps = [s for s in segs if s["type"] == "gap"]
+assert gaps and "BAD" not in gaps[0]["verdict"], segs
+assert "phrase-borrow" in gaps[0]["policy"], gaps
+
+# impossible pause -> REJECTED exit 4, never PASS
+rows = [W(0,"a",10,10.5,0,0.5), W(1,"b",10.5,11,4.5,5.0)]
+r, gate, segs, d = run(rows, end=11.0)
+assert r.returncode == 4 and not gate["pass"], (r.stdout, gate)
+
+# endpoint tiling: phoneme char ends peaky, ends tile to next onset
+rows = [
+ "0,sauce,S,s,0,0,0,1,10.0,10.02,0.0,0.02,10.0,10.5,0.0,0.5",
+ "0,sauce,AO,au,0,1,1,0,10.02,10.04,0.02,0.04,10.0,10.5,0.0,0.5",
+ "0,sauce,S,c,0,0,0,0,10.5,10.52,0.5,0.52,10.0,10.5,0.0,0.5",
+ W(1,"e",10.5,11.0,0.5,1.0)]
+r, gate, segs, d = run(rows, end=11.0, dur=2.0)
+assert not any("BAD" in s["verdict"] for s in segs), segs
+
+# truncation clamp: endpoint past scene end clamps, no backwards crash
+rows = [W(0,"a",10,10.5,0,0.5), W(1,"b",10.5,13.5,0.5,1.0)]
+r, gate, segs, d = run(rows, end=11.0, dur=2.0)
+assert r.returncode in (0, 4), r.stdout + r.stderr
+
+# low alignment rejects
+r, gate, segs, d = run([W(0,"a",10,10.5,0,0.5)], end=10.5, align=0.5)
+assert r.returncode == 4 and not gate["pass"], gate
+print("test_splice_plan OK")

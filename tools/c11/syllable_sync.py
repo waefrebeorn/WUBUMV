@@ -136,6 +136,36 @@ def extract_wav(src, dst, start=None, dur=None):
     run(cmd)
 
 
+def extract_center_wav(src, dst, start=None, dur=None):
+    """Center-channel (mid minus side magnitude sign) vocal-ish stem:
+    lead vocal sits center in these mixes, instruments/backing are
+    wider. Cheap CPU stem; caller A/Bs it against the mix by FA
+    score and keeps the better -- never assumed better."""
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    if start is not None:
+        cmd += ["-ss", f"{start:.3f}"]
+    cmd += ["-i", str(src)]
+    if dur is not None:
+        cmd += ["-t", f"{dur:.3f}"]
+    cmd += ["-vn", "-ac", "2", "-ar", "16000", "-c:a", "pcm_s16le",
+            str(dst) + ".stereo.wav"]
+    run(cmd)
+    with wave.open(str(dst) + ".stereo.wav") as f:
+        raw = np.frombuffer(f.readframes(f.getnframes()),
+                            dtype=np.int16).astype(np.float64) / 32768.0
+        sr = f.getframerate()
+    if len(raw) % 2:
+        raw = raw[:-1]
+    left, right = raw[0::2], raw[1::2]
+    # center extraction: keep only the correlated (center) part
+    center = np.sign(left + right) * np.minimum(np.abs(left), np.abs(right)) \
+        * (np.sign(left) == np.sign(right))
+    pcm = np.clip(center * 32768, -32768, 32767).astype(np.int16)
+    with wave.open(str(dst), "wb") as f:
+        f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr)
+        f.writeframes(pcm.tobytes())
+
+
 def read_wav(path):
     with wave.open(str(path)) as f:
         if f.getsampwidth() != 2 or f.getnchannels() != 1:
@@ -465,11 +495,68 @@ def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None,
         if GAP_LO <= secant <= GAP_HI:
             out.append((take0, song0, label, "syllable", "transition"))
             return 0.0
-    borrow = borrow_next = 0.0
+    borrow = borrow_next = phrase_borrow = 0.0
     if tg >= 0.01 and sg < tg / GAP_HI:
         need = tg / GAP_HI - sg
-        borrow = min(need, _borrow_cap(prev_syl))  # onset-safe first
-        borrow_next = min(need - borrow, _borrow_cap_next(next_syl))
+        # PHRASE BORROW (whole-video diagnosis 2026-12-26): long
+        # take pause vs short song gap -- one syllable tail caps
+        # out far below need (18 events, 13 scenes). Borrow across
+        # the whole previous phrase first: ramp-shift its anchors
+        # earlier (0 at phrase start -> B at gap). Capacity = each
+        # phrase segment's headroom to the 300% band under the
+        # ramp. Shifted anchors' phoneme error grows by their
+        # shift; hard gate measures it, policy label discloses it.
+        j = len(out)
+        while j > 0 and len(out) - j < 24:
+            prev = out[j - 1]
+            # phrase boundary = a gap with real dead time, not a
+            # zero-duration word-transition anchor
+            if prev[3] == "gap" and j < len(out) and (
+                    out[j][0] - prev[0] >= GAP_MIN_DUR
+                    or out[j][1] - prev[1] >= GAP_MIN_DUR):
+                break
+            j -= 1
+        span = len(out) - j
+        if span >= 3 and need > _borrow_cap(prev_syl) + 0.02:
+            # time-proportional ramp: shift grows with song time
+            # through the phrase (transition anchors sharing a
+            # song time shift together, never backwards); every
+            # phrase segment compresses by the same factor
+            phrase_dur = song0 - out[j][1]
+            head = []
+            pts = [(out[k][0], out[k][1]) for k in range(j, len(out))] \
+                + [(take0, song0)]
+            for (t_a, s_a), (t_b, s_b) in zip(pts, pts[1:]):
+                if s_b - s_a > 0.01 and phrase_dur > 0.01:
+                    # speed after: dy/(dx*(1-B/phrase_dur)) <= 3
+                    head.append(phrase_dur
+                                * (1 - (t_b - t_a) / (3.0 * (s_b - s_a))))
+            cap = min(0.30, min(head)) if head else 0.0
+            phrase_borrow = max(0.0, min(need, cap))
+            if phrase_borrow >= 0.02 and phrase_dur > 0.01:
+                for k in range(j, len(out)):
+                    t_s, s_s, lab, typ, pol = out[k]
+                    out[k] = (t_s, round(s_s - phrase_borrow
+                                         * (s_s - out[j][1])
+                                         / phrase_dur, 4),
+                              lab, typ, pol)
+            else:
+                phrase_borrow = 0.0
+        tail_cap = _borrow_cap(prev_syl)
+        if phrase_borrow >= 0.02 and out:
+            # tail borrow stacks on phrase compression of the last
+            # segment; cap it by the headroom actually remaining
+            dx0 = song0 - out[-1][1]
+            dy0 = take0 - out[-1][0]
+            phrase_dur = song0 - out[j][1]
+            if phrase_dur > 0.01:
+                tail_cap = min(tail_cap, max(
+                    0.0, dx0 * (1 - phrase_borrow / phrase_dur)
+                    - dy0 / 3.0))
+        borrow = min(need - phrase_borrow, tail_cap)
+        borrow_next = min(need - phrase_borrow - borrow,
+                          _borrow_cap_next(next_syl))
+        borrow += phrase_borrow
     secant = tg / (sg + borrow + borrow_next) \
         if sg + borrow + borrow_next > 0.001 else float("inf")
     if prev_syl and out and out[-1][3] == "syllable" and \
@@ -502,6 +589,8 @@ def _plan_gap(out, take0, song0, take1, song1, label, prev_syl=None,
         policy = "morph-slow"
     else:
         policy = "direct"
+    if phrase_borrow >= 0.02:
+        policy += "+phrase-borrow"
     if sg + borrow + borrow_next <= 0.001:
         # Zero song time for real take dead time and borrow caps
         # exhausted (MV-32 S18: canonical "off" ends 102.50, next
@@ -573,6 +662,132 @@ def _slow_borrow(anchors, policies, slow_floor):
                 anchors[i][0] = round(anchors[i][0] - borrow, 4)
                 policies[i] += "+slow-borrow"
                 policies[i - 1] += "+slow-lent"
+    return anchors
+
+
+PHRASE_BORROW_MAX = 0.30   # song s borrowed across a whole phrase
+PHRASE_BORROW_NEXT_MAX = 0.0  # next-phrase shift delays the onset
+# past the 60ms borrow-next ceiling (late singing); prev phrase only
+
+
+def _seg_speed(anchors, i):
+    dx = anchors[i + 1][1] - anchors[i][1]
+    dy = anchors[i + 1][0] - anchors[i][0]
+    return dy / dx if dx > 0.001 else float("inf")
+
+
+def _phrase_borrow(anchors, policies):
+    """Long take pause vs short song gap (whole-video diagnosis
+    2026-12-26: 18 events take-pause >=0.5s where song gap <0.3s,
+    13 scenes; borrow from ONE previous syllable tail caps out
+    far below the need). Borrow across the PHRASE: shift every
+    anchor since the previous gap earlier by a ramp (0 at phrase
+    start -> B at the gap), and/or the next phrase later by a
+    decaying ramp. Every shifted anchor's phoneme error grows by
+    its shift and the hard gate measures it -- borrowing is
+    disclosed in the policy label, never free. A shift is only
+    applied while every affected segment stays in its band.
+    Also repairs frame-quantization marginals: a syllable segment
+    at 300-340% (12 such in MV-22) needs <=40ms of endpoint shift
+    to sit at 300%; that shift is phoneme error, gate-counted."""
+    n = len(anchors)
+    for i in range(n - 1):
+        typ = anchors[i][3]
+        speed = _seg_speed(anchors, i)
+        if typ == "gap" and speed > GAP_HI + 0.01:
+            dy = anchors[i + 1][0] - anchors[i][0]
+            dx = anchors[i + 1][1] - anchors[i][1]
+            need = dy / GAP_HI - dx
+            if need <= 0.02:
+                continue
+            # previous phrase: anchors back to previous gap/start
+            j = i
+            while j > 0 and anchors[j - 1][3] != "gap" and i - j < 24:
+                j -= 1
+            for cap, direction in ((PHRASE_BORROW_MAX, -1),
+                                   (PHRASE_BORROW_NEXT_MAX, 1)):
+                if need <= 0.001:
+                    break
+                want = min(need, cap)
+                # binary-search the largest feasible ramp shift
+                lo, hi = 0.0, want
+                for _ in range(24):
+                    mid = (lo + hi) / 2
+                    trial = [row[:] for row in anchors]
+                    if direction < 0:
+                        span = max(1, i - j)
+                        for k in range(j, i + 1):
+                            trial[k][1] -= mid * (k - j) / span
+                    else:
+                        m = min(n - 1, i + 1 + 24)
+                        while m > i + 1 and trial[m - 1][3] != "gap" \
+                                and m - (i + 1) < 24:
+                            m -= 1
+                        span = max(1, m - (i + 1))
+                        for k in range(i + 1, m + 1):
+                            trial[k][1] += mid * (1 - (k - i - 1) / span)
+                    ok = all(trial[k + 1][1] > trial[k][1] + 0.005
+                             for k in range(n - 1))
+                    if ok:
+                        for k in range(max(0, j - 1), min(n - 1, i + 25)):
+                            sp = _seg_speed(trial, k)
+                            band = (GAP_LO, GAP_HI) if trial[k][3] == "gap" \
+                                else (0.25, 3.0) if trial[k][3] == "syllable" \
+                                else None
+                            # only forbid NEW band violations
+                            if band and not band[0] <= sp <= band[1] \
+                                    and band[0] <= _seg_speed(anchors, k) <= band[1]:
+                                ok = False
+                                break
+                    if ok:
+                        lo = mid
+                    else:
+                        hi = mid
+                if lo >= 0.02:
+                    if direction < 0:
+                        span = max(1, i - j)
+                        for k in range(j, i + 1):
+                            anchors[k][1] = round(
+                                anchors[k][1] - lo * (k - j) / span, 4)
+                    else:
+                        m = min(n - 1, i + 1 + 24)
+                        while m > i + 1 and anchors[m - 1][3] != "gap" \
+                                and m - (i + 1) < 24:
+                            m -= 1
+                        span = max(1, m - (i + 1))
+                        for k in range(i + 1, m + 1):
+                            anchors[k][1] = round(
+                                anchors[k][1]
+                                + lo * (1 - (k - i - 1) / span), 4)
+                    policies[i] += "+phrase-borrow"
+                    need -= lo
+        elif typ == "syllable" and 3.0 < speed <= 3.45:
+            dy = anchors[i + 1][0] - anchors[i][0]
+            dx = anchors[i + 1][1] - anchors[i][1]
+            delta = math.ceil((dy / 3.0 - dx) * 1000) / 1000
+            if 0.001 < delta <= 0.045:
+                # move the END anchor later if the next segment
+                # stays in band, else the START anchor earlier
+                moved = False
+                if i + 2 < n:
+                    ndx = anchors[i + 2][1] - (anchors[i + 1][1] + delta)
+                    ndy = anchors[i + 2][0] - anchors[i + 1][0]
+                    nsp = ndy / ndx if ndx > 0.005 else float("inf")
+                    band = (GAP_LO, GAP_HI) if anchors[i + 1][3] == "gap" \
+                        else (0.25, 3.0)
+                    if band[0] <= nsp <= band[1] or \
+                            not band[0] <= _seg_speed(anchors, i + 1) <= band[1]:
+                        anchors[i + 1][1] = round(anchors[i + 1][1] + delta, 4)
+                        moved = True
+                if not moved and i > 0:
+                    pdx = (anchors[i][1] - delta) - anchors[i - 1][1]
+                    pdy = anchors[i][0] - anchors[i - 1][0]
+                    psp = pdy / pdx if pdx > 0.005 else float("inf")
+                    if 0.25 <= psp <= 3.0:
+                        anchors[i][1] = round(anchors[i][1] - delta, 4)
+                        moved = True
+                if moved:
+                    policies[i] += "+marginal-shift"
     return anchors
 
 
@@ -688,6 +903,7 @@ def plan_segments(words, song_start, song_end, take_dur=None,
         policies.append(pol)
     anchors = [list(a) for a in anchors]
     _slow_borrow(anchors, policies, slow_floor)
+    _phrase_borrow(anchors, policies)
     anchors = [tuple(a) for a in anchors]
     for i in range(1, len(anchors)):
         if anchors[i][0] < anchors[i-1][0] - 1e-9 or \
@@ -1012,8 +1228,58 @@ def main():
         if not transcript:
             raise SystemExit("forced alignment needs a transcript: "
                              "supply --song-words or song ASR found none")
-        song_fa = forced_align.align_transcript(
-            song_x, sr, transcript, split_syllables, args.fa_model)
+        # WHOLE-VIDEO song-side fixes (2026-12-26): middle/end
+        # scenes fell apart because (a) FA ran on the exact scene
+        # crop -- first/last words truncated, emissions context
+        # missing at the edges; (b) chorus/full-mix sections bury
+        # the lead vocal (song FA median p 0.02-0.15 mid/end vs
+        # 0.26-0.49 at the start, greedy decode 'aa'); (c) the
+        # unconstrained trellis collapsed/drifted stated words.
+        # Now: 2s context pad each side, canonical word windows
+        # as trellis prior, and mix-vs-center-stem A/B picked by
+        # measured FA score (disclosed, never assumed).
+        pad = 2.0
+        ctx_start = max(0.0, args.song_start - pad)
+        pad_l = args.song_start - ctx_start
+        extract_wav(args.master, out / "song_ctx.wav", ctx_start,
+                    (args.song_end - args.song_start) + pad_l + pad)
+        extract_center_wav(args.master, out / "song_center.wav",
+                           ctx_start,
+                           (args.song_end - args.song_start) + pad_l + pad)
+        windows = [(w["start"] + pad_l, w["end"] + pad_l)
+                   for w in song_words]
+        candidates = []
+        for label, wav in (("mix", out / "song_ctx.wav"),
+                           ("center-stem", out / "song_center.wav")):
+            cx, _ = read_wav(wav)
+            try:
+                fa_try = forced_align.align_transcript(
+                    cx, sr, transcript, split_syllables, args.fa_model,
+                    word_windows=windows)
+            except ValueError as e:
+                print(f"  song FA {label} failed: {e}")
+                continue
+            med = float(np.median([w["score"] for w in fa_try])) \
+                if fa_try else 0.0
+            print(f"  song FA {label}: median word p={med:.3f}")
+            candidates.append((med, label, fa_try))
+        if not candidates:
+            print("REJECTED: song forced alignment impossible",
+                  file=sys.stderr)
+            return 4
+        candidates.sort(key=lambda c: c[0], reverse=True)
+        song_fa = candidates[0][2]
+        print(f"  song FA source: {candidates[0][1]} "
+              f"(context pad {pad_l:.2f}s left)")
+        for w in song_fa:
+            w["start"] = round(w["start"] - pad_l, 3)
+            w["end"] = round(w["end"] - pad_l, 3)
+            w["syllables"] = [(t, round(float(o) - pad_l, 3),
+                               round(float(e) - pad_l, 3), sc)
+                              for t, o, e, sc in w["syllables"]]
+            for ph in w.get("phonemes", []):
+                ph["start"] = round(ph["start"] - pad_l, 3)
+                ph["end"] = round(ph["end"] - pad_l, 3)
         # locate rendition in take via whisper text match (span only)
         _pairs, tspan = select_take_span(take_words, song_words) \
             if not args.no_sub_span else (None, (0, len(take_words)))
@@ -1074,10 +1340,30 @@ def main():
         for lst, span_end in ((song_fa, args.song_end - args.song_start),
                               (take_fa, crop1)):
             for cur, nxt in zip(lst, lst[1:]):
-                if 0 < nxt["start"] - cur["end"] < 0.30:
+                gap = nxt["start"] - cur["end"]
+                # sustain merge: a vowel-final / 1-char word whose
+                # CTC end collapses to 20ms ('I' in every chorus)
+                # with the next onset up to 1.25s later is a held
+                # vowel, not word+breath -- the phoneme ends when
+                # the next phoneme begins (endpoint tiling across
+                # the word boundary). Without this the planner
+                # anchored i=20ms (1100% BAD) + i-end hold 1.1s.
+                vowel_final = len(norm(cur["word"])) <= 2 and \
+                    norm(cur["word"])[-1:] in "aeiouy"
+                if 0 < gap < 0.30 or (0 < gap <= 1.25 and vowel_final):
                     cur["end"] = nxt["start"]
+                    if cur.get("phonemes"):
+                        cur["phonemes"][-1]["end"] = nxt["start"]
             if lst and 0 < span_end - lst[-1]["end"] < 0.50:
                 lst[-1]["end"] = round(span_end, 3)
+            # final-nucleus truncation (MV-22 S06/S13 lasagna: FA
+            # word end landed before the final vowel char, warp
+            # mapped it 0.3s early, sole blocker both scenes):
+            # word end never precedes its last phoneme/syllable end
+            for w in lst:
+                ends = [w["end"]] + [p["end"] for p in w.get("phonemes", [])] \
+                    + [e for _t, _o, e, _s in w["syllables"]]
+                w["end"] = round(max(ends), 3)
         take_words = [{"word": w["word"], "start": w["start"], "end": w["end"]}
                       for w in take_fa]
         song_words = [{"word": w["word"], "start": w["start"], "end": w["end"]}
@@ -1313,11 +1599,68 @@ def main():
     # but never the rendition itself
     take_floor = take_words[span[0] - 1]["end"] if span[0] > 0 else 0.0
     take_ceil = take_words[span[1]]["start"] if span[1] < len(take_words) else None
-    anchors, segments = plan_segments(words_plan, args.song_start,
-                                      args.song_end, take_dur,
-                                      take_floor=take_floor,
-                                      take_ceil=take_ceil,
-                                      slow_floor=args.slow_floor)
+    c_gate = None
+    if args.aligner == "fa":
+        # C11 CORE (user 2026-12-26): alignment plan, warp and
+        # hard gate in splice_plan.c, programmatically every
+        # phoneme beginning/endpoint. Python is glue: FA model
+        # inference above, mouth check + render below.
+        binary = HERE / "splice_plan"
+        if not binary.exists():
+            run(["cc", "-O2", "-std=c11", "-Wall", "-Wextra",
+                 "-o", str(binary), str(HERE / "splice_plan.c"), "-lm"])
+        with open(out / "splice_input.csv", "w") as f:
+            f.write("word_idx,word,phoneme,grapheme,syllable,nucleus,"
+                    "vowel,syllable_onset,song_start,song_end,"
+                    "take_start,take_end,word_song_start,word_song_end,"
+                    "word_take_start,word_take_end\n")
+            for mi, (t, s_) in enumerate(matched):
+                tw, sw = take_words[t], song_words[s_]
+                t_phon, s_phon = fa_phon.get(mi, ([], []))
+                for tp, sp in zip(t_phon, s_phon):
+                    f.write(
+                        f"{mi},{norm(tw['word'])},{tp['phoneme']},"
+                        f"{tp['grapheme']},{tp['syllable']},"
+                        f"{int(tp['nucleus'])},{int(tp.get('vowel', 0))},"
+                        f"{int(tp['syllable_onset'])},"
+                        f"{args.song_start + sp['start']:.3f},"
+                        f"{args.song_start + sp['end']:.3f},"
+                        f"{tp['start']:.3f},{tp['end']:.3f},"
+                        f"{args.song_start + sw['start']:.3f},"
+                        f"{args.song_start + sw['end']:.3f},"
+                        f"{tw['start']:.3f},{tw['end']:.3f}\n")
+        r = subprocess.run(
+            [str(binary), str(out / "splice_input.csv"),
+             "--song-start", str(args.song_start),
+             "--song-end", str(args.song_end),
+             "--take-dur", str(take_dur or 0),
+             "--align-frac", str(align_frac),
+             "--fps", str(args.fps), "--out-dir", str(out)],
+            capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        print(r.stdout.strip())
+        if r.returncode not in (0, 4):
+            raise SystemExit(f"splice_plan failed rc={r.returncode}: "
+                             f"{r.stderr[-500:]}")
+        c_gate = json.loads((out / "gate.json").read_text())
+        anchors = []
+        for line in open(out / "anchors.csv"):
+            if line.startswith("#") or not line.strip():
+                continue
+            p = line.strip().split(",")
+            anchors.append((float(p[0]), float(p[1]), p[2], p[3]))
+        segments = []
+        import csv as _csv
+        for g in _csv.DictReader(open(out / "segments.csv")):
+            g["song0"] = float(g["song0"]); g["song1"] = float(g["song1"])
+            g["take0"] = float(g["take0"]); g["take1"] = float(g["take1"])
+            g["speed_pct"] = float(g["speed_pct"])
+            segments.append(g)
+    else:
+        anchors, segments = plan_segments(words_plan, args.song_start,
+                                          args.song_end, take_dur,
+                                          take_floor=take_floor,
+                                          take_ceil=take_ceil,
+                                          slow_floor=args.slow_floor)
     with open(out / "anchors.csv", "w") as f:
         f.write("# take_s,song_s,label,type (type = segment starting here)\n")
         for t_s, s_s, lab, typ in anchors:
@@ -1353,10 +1696,15 @@ def main():
                 "--slow-floor", str(args.slow_floor), "--linear"]
     if args.refuse_peak:
         warp_cmd.append("--peak-refuse")
-    warp = run(warp_cmd)
-    print(warp.stdout.strip())
-    bad = not (re.search(r"BAD-SYLLABLE 0\b", warp.stdout)
-               and re.search(r"BAD-GAP 0\b", warp.stdout))
+    if c_gate is not None:
+        bad = (c_gate["bad_syllable"] + c_gate["bad_gap"]) > 0
+        print("C11 splice_plan: warp+gate in C core "
+              f"(framemap/anchors/segments/gate.json in {out})")
+    else:
+        warp = run(warp_cmd)
+        print(warp.stdout.strip())
+        bad = not (re.search(r"BAD-SYLLABLE 0\b", warp.stdout)
+                   and re.search(r"BAD-GAP 0\b", warp.stdout))
 
     # --- independent verification: mouth motion (not used in anchors)
     first_take = take_words[matched[0][0]]["start"]
@@ -1557,6 +1905,25 @@ def main():
         scan_falsifies=scan_falsifies,
         peak_errs_ms=errs_a, n_syllables=len(rows),
         phon_errs_ms=phon_errs, nucleus_errs_ms=nucleus_errs)
+    if c_gate is not None:
+        # C11 core verdict is authoritative for plan/warp/phoneme
+        # gate; mouth falsification can only downgrade it.
+        gate_stats = {**gate_stats, **{
+            k: c_gate[k] for k in
+            ("phon_median_ms", "phon_p90_ms", "nucleus_max_ms",
+             "n_phonemes", "bad_syllable", "bad_gap")}}
+        if not c_gate["pass"] and gate_pass:
+            gate_pass = False
+            gate_reasons = gate_reasons + [
+                "C11 splice_plan gate REJECTED "
+                f"(BAD {c_gate['bad_syllable']}/{c_gate['bad_gap']}, "
+                f"median {c_gate['phon_median_ms']:.0f}ms, "
+                f"p90 {c_gate['phon_p90_ms']:.0f}ms, "
+                f"nucleus {c_gate['nucleus_max_ms']:.0f}ms)"]
+        elif c_gate["pass"] and not gate_pass and not (
+                scan_falsifies or (not inconclusive and not lag_ok)):
+            gate_pass = True
+            gate_reasons = []
     print(f"PHONEME-GATE median={gate_stats['phon_median_ms']}ms "
           f"p90={gate_stats['phon_p90_ms']}ms "
           f"nucleus_max={gate_stats['nucleus_max_ms']}ms "

@@ -1,12 +1,14 @@
 CC?=cc
 CFLAGS=-O2 -std=c11 -Wall -Wextra
-all: syl_warp take_sync lint_cast
+all: syl_warp take_sync lint_cast splice_plan
 syl_warp: syl_warp.c
 	$(CC) $(CFLAGS) -o $@ $< -lm
 take_sync: take_sync.c
 	$(CC) $(CFLAGS) -o $@ $< -lm
 lint_cast: lint_cast.c
 	$(CC) $(CFLAGS) -o $@ $<
+splice_plan: splice_plan.c
+	$(CC) $(CFLAGS) -o $@ $< -lm
 test: all
 	printf '0,0,a\n0.5,0.5,b\n1,1,c\n' > /tmp/anchors.csv
 	./syl_warp /tmp/anchors.csv --out /tmp/framemap.csv | grep -q 'warp usable'
@@ -26,15 +28,17 @@ test: all
 	python3 test_code_quality.py
 	python3 test_lint_prompt.py
 	python3 test_fix_whole_mv.py
+	python3 test_splice_plan.py
 	@if command -v ffmpeg >/dev/null; then python3 test_render_retime.py; else echo 'render_retime: skipped (no ffmpeg)'; fi
 	@echo TESTS-OK
 clean:
-	rm -f syl_warp take_sync lint_cast
+	rm -f syl_warp take_sync lint_cast splice_plan
 sanitize: all
 	python3 test_take_sync.py >/dev/null
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/syl_warp_san syl_warp.c -lm
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/lint_cast_san lint_cast.c
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/take_sync_san take_sync.c -lm
+	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/splice_plan_san splice_plan.c -lm
 	/tmp/take_sync_san /tmp/ts_take.wav /tmp/ts_song.wav --find-start --json >/dev/null
 	printf '0,0,a\n0.5,0.5,b\n1,1,c\n' | /tmp/syl_warp_san - --out /tmp/fm.csv >/dev/null
 	/tmp/lint_cast_san /dev/null >/dev/null; test $$? -ne 2

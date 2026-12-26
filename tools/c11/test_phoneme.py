@@ -71,3 +71,14 @@ ok, reasons, _ = hard_gate(**{**GOOD,
                               "nucleus_errs_ms": [5, 300]})
 assert not ok, reasons
 print("test_phoneme endpoint OK")
+
+# endpoint tiling: phoneme end = next phoneme onset, never the
+# peaky CTC char end (sauce~AO 3.2%/325% pair, MV-22 S22)
+from phoneme import phoneme_spans
+sp = phoneme_spans("sauce", [(0.0,0.02,0.9),(0.02,0.04,0.9),
+                             (0.04,0.06,0.9),(0.5,0.52,0.9),
+                             (0.52,0.54,0.9)], [(0,5)])
+for cur, nxt in zip(sp, sp[1:]):
+    assert cur["end"] == nxt["start"], sp
+assert sp[-1]["end"] >= 0.54, sp
+print("test_phoneme tiling OK")

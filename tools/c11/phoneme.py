@@ -139,6 +139,23 @@ def phoneme_spans(word, char_spans, syllable_ranges):
             "syllable": syl, "nucleus": nucleus,
             "syllable_onset": not any(u["syllable"] == syl for u in out),
             "vowel": bool(v)})
+    # ENDPOINT TILING (2026-12-26 whole-video diagnosis): CTC char
+    # spans are peaky -- a phoneme's letters occupy 1-3 frames and
+    # the sustain/transition after them is blank. Anchoring the
+    # raw char end created absurd endpoint pairs (MV-22 S22
+    # sauce~AO 3.2% then ~AO~end 325%: word ratio was 186%) and
+    # 1-char words ('I' = 20ms song vs 220ms take = 1100% BAD +
+    # 1.1s hold). A phoneme ENDS when the next phoneme BEGINS:
+    # tile ends to the next phoneme onset inside the word. The
+    # word-final phoneme end is the word end (caller extends word
+    # ends over sustain); it must never precede its own onset.
+    for cur, nxt in zip(out, out[1:]):
+        if nxt["start"] > cur["start"]:
+            cur["end"] = nxt["start"]
+    if out:
+        word_end = max(c[1] for c in char_spans) if char_spans else out[-1]["end"]
+        out[-1]["end"] = round(max(out[-1]["end"], word_end,
+                                   out[-1]["start"] + 0.02), 3)
     return out
 
 

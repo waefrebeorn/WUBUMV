@@ -334,6 +334,19 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True):
                     res2["reason"] = f"alternate take {Path(alt).name}"
                     res = res2
                     break
+                # keep the BEST alternate (fewest BAD) as the named
+                # rejection: middle/end scenes must not keep the
+                # worst take just because it was listed first
+                def bad_n(r):
+                    try:
+                        a, b = r["bad"].split("/")
+                        return int(a) + int(b)
+                    except (ValueError, AttributeError):
+                        return 99
+                if bad_n(res2) < bad_n(res):
+                    res2["reason"] = (f"alternate take {Path(alt).name} "
+                                      f"(best of takes): " + res2["reason"])
+                    res = res2
         rows.append({**base, **res})
         print(f"  -> {res['verdict']} syl={res['syllables']} bad={res['bad']} "
               f"mouth={res['mouth']} {res['reason']}", flush=True)
@@ -360,6 +373,19 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True):
                      f"{r['verdict']} | {r['syllables']} | {r['bad']} | "
                      f"{r['mouth']} | {r.get('phoneme', '-')} | "
                      f"{r['reason']} |")
+    # thirds: beginning/middle/end pass counts -- the fall-apart
+    # detector (user 2026-12-26: beginning good, middle/end not).
+    # A whole-video claim must show all three, not a total that
+    # hides a dead final third.
+    singing = [r for r in rows if r["verdict"] != "INSTRUMENTAL"]
+    thirds = []
+    for ti, name in enumerate(("beginning", "middle", "end")):
+        part = singing[ti * len(singing) // 3:(ti + 1) * len(singing) // 3] \
+            if singing else []
+        thirds.append(f"{name} {sum(1 for r in part if r['verdict'] == 'PASS')}"
+                      f"/{len(part)} PASS")
+    table += ["", "Thirds (singing scenes in order): " + " · ".join(thirds)]
+    print("Thirds: " + " · ".join(thirds), flush=True)
     table += ["", "HARD RULE (SAUCE/38): not synced proper = REJECTED. "
               "REJECTED/NO-MEDIA scenes keep master timing in the "
               "assembly, are NOT fixed, and are never substituted. "
