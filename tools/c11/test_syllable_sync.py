@@ -101,7 +101,9 @@ assert all(x['verdict'].startswith('ok') for x in g), g
 # zero song tail must NOT invent 0.5s dead footage (MV-24 S07 land bug)
 a, g = segs([W('land', 0, 0.6, 10, 10.8)], 10, 10.8, dur=10.0)
 assert not gap_segs(g), g
-assert a[-1][0] == 0.6 and a[-1][1] == 10.8, a
+# final sustain uses real take footage at natural speed (0.8), no
+# invented gap/borrow (MV-22 S09 tail, 2026-12-26)
+assert a[-1][0] == 0.8 and a[-1][1] == 10.8, a
 
 # norm keeps unicode/digits; empty never exact-matches
 assert ss.norm('200') == '200' and ss.norm('caf\u00e9') == 'caf\u00e9'
