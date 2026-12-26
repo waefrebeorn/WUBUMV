@@ -1317,7 +1317,7 @@ def main():
 
     warp_cmd = [str(HERE / "syl_warp"), str(out / "anchors.csv"),
                 "--fps", str(args.fps), "--out", str(out / "framemap.csv"),
-                "--slow-floor", str(args.slow_floor)]
+                "--slow-floor", str(args.slow_floor), "--linear"]
     if args.refuse_peak:
         warp_cmd.append("--peak-refuse")
     warp = run(warp_cmd)

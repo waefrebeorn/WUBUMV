@@ -604,6 +604,7 @@ static int seg_at(const Anchor *a, int n, double t) {
     while (i < n - 2 && a[i + 1].x - a[i].x <= 0) i++; /* skip cuts */
     return i;
 }
+static int g_linear = 0; /* splice map: piecewise-linear syllable segments */
 static double seg_eval(const Anchor *a, const double *d, int n, double t) {
     int i = seg_at(a, n, t);
     double h = a[i+1].x - a[i].x;
@@ -615,7 +616,7 @@ static double seg_eval(const Anchor *a, const double *d, int n, double t) {
         double shape = edge * u + (peak - edge) * gap_bump_int(u);
         return a[i].y + dy * shape / secant;
     }
-    if (a[i].type != SEG_SYLLABLE)
+    if (a[i].type != SEG_SYLLABLE || g_linear)
         return a[i].y + u * (a[i+1].y - a[i].y);
     double u2 = u*u, u3 = u2*u;
     return (2*u3-3*u2+1)*a[i].y + (u3-2*u2+u)*h*d[i]
@@ -631,7 +632,7 @@ static double seg_deriv(const Anchor *a, const double *d, int n, double t) {
         double edge = gap_edge(secant), peak = gap_peak(secant);
         return edge + (peak - edge) * gap_bump(u);
     }
-    if (a[i].type != SEG_SYLLABLE) return (a[i+1].y - a[i].y) / h;
+    if (a[i].type != SEG_SYLLABLE || g_linear) return (a[i+1].y - a[i].y) / h;
     double u2 = u*u;
     return ((6*u2-6*u)*a[i].y + (3*u2-4*u+1)*h*d[i]
           + (-6*u2+6*u)*a[i+1].y + (3*u2-2*u)*h*d[i+1]) / h;
@@ -699,6 +700,9 @@ int main(int argc, char **argv) {
                  "  --out FILE     framemap.csv in anchors mode; anchors.csv with --dtw/--lyrics\n"
                  "  --strict       exit 4 if any BAD-SYLLABLE span is found\n"
                  "  --peak-refuse  easing peak past --max is BAD-SYLLABLE, not warn\n"
+                 "  --linear       piecewise-linear syllable segments (splice map:\n"
+                 "                 dense phoneme anchors, no cubic speed spikes;\n"
+                 "                 gaps keep their time-morph ramp)\n"
                  "  --json         print one JSON summary object and nothing else\n"
                  "  --ffmpeg FILE  write setpts expression, take_s -> song_s (ffmpeg-ready)\n"
                  "  --dtw          propose anchors from openness + envelope series\n"
@@ -719,6 +723,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(arg, "--lyrics")) lyrics = 1;
         else if (!strcmp(arg, "--strict")) strict = 1;
         else if (!strcmp(arg, "--peak-refuse")) peak_refuse = 1;
+        else if (!strcmp(arg, "--linear")) g_linear = 1;
         else if (!strcmp(arg, "--json")) json = 1;
         else if (!strcmp(arg, "--fps") || !strcmp(arg, "--min") || !strcmp(arg, "--max")
                  || !strcmp(arg, "--warn-lo") || !strcmp(arg, "--warn-hi")
@@ -835,11 +840,12 @@ int main(int argc, char **argv) {
         } else {
             /* exact extrema: derivative quadratic in u; ends + vertex */
             lo = 1e9; hi = 0;
+            if (g_linear) { lo = hi = secant; }
             double cand[3] = {0.0, 1.0, -1.0};
             { double sec = secant;
               double A = 6*sec - 3*(d[i]+d[i+1]), B = -6*sec + 4*d[i] + 2*d[i+1];
               if (fabs(A) > 1e-12) { double u = -B/(2*A); if (u > 0 && u < 1) cand[2] = u; } }
-            for (int k = 0; k < 3; k++) { if (cand[k] < 0) continue;
+            for (int k = 0; k < 3; k++) { if (g_linear || cand[k] < 0) continue;
                 double u = cand[k], u2 = u*u;
                 double dv = ((6*u2-6*u)*ys[i] + (3*u2-4*u+1)*dx*d[i]
                            + (-6*u2+6*u)*ys[i+1] + (3*u2-2*u)*dx*d[i+1]) / dx;
