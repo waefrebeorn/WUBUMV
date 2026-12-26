@@ -95,3 +95,5 @@ FA (chorus scores), planner handling for take pauses >> song gaps,
 final-syllable scene-window truncation. Batch other MVs with
 `--all projects`; parser covers MV-22/MV-24/MV-19 cutlist formats,
 others fail loudly for --scenes-csv.
+
+> HARD RULE update (2026-12-25, SAUCE/38): PASS now requires the phoneme+mouth hard gate; INCONCLUSIVE = REJECTED, never substituted. Strict is default in fix_whole_mv.py. PASS counts above predate the gate and do not stand.

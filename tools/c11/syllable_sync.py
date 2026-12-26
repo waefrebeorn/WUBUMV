@@ -61,8 +61,17 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      and render_retime synthesizes SLERM >=8x in-between frames
      there; synthesis fixes repeats, not tempo (SAUCE/32).
      An easing peak past 300% inside an
-     in-band syllable is a warn by default; --refuse-peak makes it
-     BAD-SYLLABLE (refuse + REFUSED render).
+     in-band syllable is BAD-SYLLABLE under the hard gate below
+     (--refuse-peak is now the default behaviour).
+  4b. PHONEME anchors (hard rule 2026-12-25: "you squished footage
+     and did not match its phoneme timing to the song. I SAID PER
+     SYLLABLE"). FA character spans are grouped into phoneme units
+     (phoneme.py: digraphs, vowel teams, r-controlled, silent e)
+     on BOTH sides. Anchors go at every syllable onset AND every
+     syllable nucleus (first vowel phoneme, mouth-open point), so
+     the warp matches phoneme timing inside the syllable instead
+     of squishing the whole syllable by one ratio. Every phoneme
+     onset is then measured after the warp (phonemes.csv).
   5. render_retime.py renders the warped take with master audio.
   6. INDEPENDENT verification: mouth-motion series extracted from the
      take's frames (ROI frame-diff, mouth region given by --mouth-roi
@@ -93,8 +102,8 @@ Usage:
 
 Outputs in --out-dir: take_words.json, song_words.json, syllables.csv,
 anchors.csv, segments.csv, segment_table.md, framemap.csv,
-mouth_series.csv, error_table.md,
-contact.jpg. Exit 4 if any BAD-SYLLABLE or word alignment < 80%.
+mouth_series.csv, phonemes.csv, error_table.md,
+contact.jpg. Exit 4 if REJECTED by the hard gate (default).
 """
 import argparse, difflib, json, math, os, re, subprocess, sys, wave
 from pathlib import Path
@@ -929,9 +938,17 @@ def main():
                          "SLOW-SYLLABLE/GAP and borrows neighbour take "
                          "footage where possible (default 0.40; 0 "
                          "disables flag/borrow, renderer SLERM stays)")
-    ap.add_argument("--refuse-peak", action="store_true",
+    ap.add_argument("--refuse-peak", action="store_true", default=True,
                     help="easing peak past 300%% inside a syllable refuses "
-                         "(default: warn only); passed to syl_warp")
+                         "(hard-gate default; passed to syl_warp)")
+    ap.add_argument("--skip-rejected-render", action="store_true",
+                    help="do not render .REJECTED.mp4 inspection clip "
+                         "(batch runs: REJECTED is named, master span "
+                         "stays, render time saved for PASS scenes)")
+    ap.add_argument("--allow-unverified", action="store_true",
+                    help="LEGACY ESCAPE HATCH: ship PASS on BAD/alignment "
+                         "only, mouth INCONCLUSIVE allowed. Comparison "
+                         "runs only -- never ship an MV from this")
     args = ap.parse_args()
 
     if not (math.isfinite(args.song_start) and math.isfinite(args.song_end)
@@ -967,6 +984,7 @@ def main():
     else:
         song_words = asr_words(out / "song_seg.wav", args.model)
     fa_syl = {}  # mi -> (take [(txt,onset)], song [(txt,onset)])
+    fa_phon = {}  # mi -> (take phonemes, song phonemes) phoneme.py dicts
     if args.aligner == "fa":
         # TRUE forced alignment anchors (2026-12-25). Whisper only
         # supplies transcript text (song side, if no --song-words)
@@ -1004,7 +1022,7 @@ def main():
                 take_fa = forced_align.align_transcript(
                     take_x, sr, transcript, split_syllables, args.fa_model)
             except ValueError as e2:
-                print(f"REFUSE: forced alignment impossible: {e2}",
+                print(f"REJECTED: forced alignment impossible: {e2}",
                       file=sys.stderr)
                 return 4
         for w in take_fa:
@@ -1012,6 +1030,9 @@ def main():
             w["end"] = round(w["end"] + crop0, 3)
             w["syllables"] = [(t, round(float(o) + crop0, 3), round(float(e) + crop0, 3), sc)
                               for t, o, e, sc in w["syllables"]]
+            for ph in w.get("phonemes", []):
+                ph["start"] = round(ph["start"] + crop0, 3)
+                ph["end"] = round(ph["end"] + crop0, 3)
         print(f"forced-align: {len(transcript)} words, take crop "
               f"{crop0:.2f}-{crop1:.2f}s, song word scores "
               f"median {np.median([w['score'] for w in song_fa]):.3f}, "
@@ -1043,6 +1064,7 @@ def main():
         for mi, (tw_, sw_) in enumerate(zip(take_fa, song_fa)):
             fa_syl[mi] = ([(t, o) for t, o, _e, _s in tw_["syllables"]],
                           [(t, o) for t, o, _e, _s in sw_["syllables"]])
+            fa_phon[mi] = (tw_.get("phonemes", []), sw_.get("phonemes", []))
         # alignment quality = words the aligner actually heard on
         # BOTH sides (mean char prob); a word sung wrong/absent
         # scores near zero and must not anchor silently
@@ -1125,7 +1147,7 @@ def main():
                   "song=", song_words[s]["word"] if s is not None else "-")
 
     if not matched:
-        print("REFUSE: no exact-matched words — ASR failed on one side; "
+        print("REJECTED: no exact-matched words — ASR failed on one side; "
               "supply --song-words/--take-words or fix the span",
               file=sys.stderr)
         return 4
@@ -1164,12 +1186,39 @@ def main():
         t_syl, s_syl = fa_syl.get(mi) or (syllable_onsets(tw, take_env, hop),
                                           syllable_onsets(sw, song_env, hop))
         n = min(len(t_syl), len(s_syl))
-        syl = [(txt, t_on, args.song_start + s_on)
-               for si, ((txt, t_on), (_x, s_on))
-               in enumerate(zip(t_syl[:n], s_syl[:n]))
-               if (mi, si) in kept]
+        syl_tagged = [(si, txt, t_on, args.song_start + s_on)
+                      for si, ((txt, t_on), (_x, s_on))
+                      in enumerate(zip(t_syl[:n], s_syl[:n]))
+                      if (mi, si) in kept]
+        syl = [(txt, t_on, s_on) for _si, txt, t_on, s_on in syl_tagged]
+        syl_by_si = {si: (txt, t_on, s_on)
+                     for si, txt, t_on, s_on in syl_tagged}
         if not syl:
             continue
+        # PHONEME nucleus anchors (hard rule): anchor the vowel
+        # onset inside each syllable on both sides, so the warp
+        # matches phoneme timing, not one squish ratio per syllable.
+        # Only when the nucleus is a real interior point (>40ms
+        # from the syllable onset and from the next onset, both
+        # sides); otherwise the syllable anchor already covers it.
+        t_phon, s_phon = fa_phon.get(mi, ([], []))
+        extra = []
+        for tp, sp in zip(t_phon, s_phon):
+            if not tp["nucleus"] or tp["syllable_onset"]:
+                continue
+            si = tp["syllable"]
+            if (mi, si) not in kept or si not in syl_by_si:
+                continue
+            txt0, t0, s0 = syl_by_si[si]
+            later = [(t, ss) for _si2, _x, t, ss in syl_tagged
+                     if _si2 > si]
+            t_next = later[0][0] if later else tw["end"]
+            s_next = later[0][1] if later else args.song_start + sw["end"]
+            t_nuc, s_nuc = tp["start"], args.song_start + sp["start"]
+            if t_nuc - t0 > 0.04 and s_nuc - s0 > 0.04 \
+                    and t_next - t_nuc > 0.04 and s_next - s_nuc > 0.04:
+                extra.append((f"{txt0}~{tp['phoneme']}", t_nuc, s_nuc))
+        syl = sorted(syl + extra, key=lambda x: x[2])
         words_plan.append({
             "word": tw["word"], "take_start": tw["start"],
             "take_end": tw["end"],
@@ -1359,9 +1408,69 @@ def main():
                f"motion, not openness; head/camera motion leaks in. "
                f"Anchors came from forced-alignment syllable onsets, mouth peaks did "
                f"not, so this check is independent but coarse.")
+    # --- PHONEME timing after warp (hard rule): every phoneme onset
+    # on the take, pushed through the framemap, vs the same
+    # phoneme's onset in the song. Anchored nuclei land ~0 by
+    # construction; unanchored coda/onset phonemes show the real
+    # phoneme-timing error the squish used to hide.
+    phon_rows, phon_errs, nucleus_errs = [], [], []
+    for mi, (t, s_) in enumerate(matched):
+        t_phon, s_phon = fa_phon.get(mi, ([], []))
+        for tp, sp in zip(t_phon, s_phon):
+            err_ms = (after_time(tp["start"])
+                      - (args.song_start + sp["start"])) * 1000
+            phon_errs.append(abs(err_ms))
+            if tp["nucleus"]:
+                nucleus_errs.append(abs(err_ms))
+            phon_rows.append(
+                f"| {norm(take_words[t]['word'])} | {tp['grapheme']} "
+                f"| {tp['phoneme']} | {tp['syllable']} "
+                f"| {'nucleus' if tp['nucleus'] else ''} "
+                f"| {sp['start']:.3f} | {tp['start']:.3f} "
+                f"| {err_ms:+.0f} |")
+    with open(out / "phonemes.csv", "w") as f:
+        f.write("word,grapheme,phoneme,syllable,nucleus,"
+                "song_rel_s,take_s,err_after_ms\n")
+        for mi, (t, s_) in enumerate(matched):
+            t_phon, s_phon = fa_phon.get(mi, ([], []))
+            for tp, sp in zip(t_phon, s_phon):
+                err_ms = (after_time(tp["start"])
+                          - (args.song_start + sp["start"])) * 1000
+                f.write(f"{norm(take_words[t]['word'])},{tp['grapheme']},"
+                        f"{tp['phoneme']},{tp['syllable']},"
+                        f"{int(tp['nucleus'])},{sp['start']:.3f},"
+                        f"{tp['start']:.3f},{err_ms:+.0f}\n")
+    phon_table = ("| word | grapheme | phoneme | syllable | | "
+                  "song onset (rel) | take onset | err AFTER (ms) |\n"
+                  "|---|---|---|---|---|---|---|---|\n"
+                  + "\n".join(phon_rows))
+    # --- HARD GATE: not synced proper = REJECTED (default)
+    sys.path.insert(0, str(HERE))
+    import phoneme as _phoneme
+    gate_pass, gate_reasons, gate_stats = _phoneme.hard_gate(
+        bad=bad, align_frac=align_frac,
+        mouth_inconclusive=inconclusive, mouth_lag_ok=lag_ok,
+        scan_falsifies=scan_falsifies,
+        peak_errs_ms=errs_a, n_syllables=len(rows),
+        phon_errs_ms=phon_errs, nucleus_errs_ms=nucleus_errs)
+    print(f"PHONEME-GATE median={gate_stats['phon_median_ms']}ms "
+          f"p90={gate_stats['phon_p90_ms']}ms "
+          f"nucleus_max={gate_stats['nucleus_max_ms']}ms "
+          f"n_phonemes={gate_stats['n_phonemes']} "
+          f"peak_median={gate_stats['peak_median_ms']}ms "
+          f"peak_coverage={gate_stats['peak_coverage']}")
+    if gate_pass:
+        print("HARD-GATE PASS: synced proper, measured "
+              f"({gate_stats})")
+    else:
+        print("HARD-GATE REJECTED: " + "; ".join(gate_reasons))
+    summary += ("\nHARD GATE: " + ("PASS" if gate_pass else
+                "REJECTED -- " + "; ".join(gate_reasons))
+                + f"\nGate stats: {gate_stats}\n")
     print(summary)
     (out / "error_table.md").write_text(
         "# Per-syllable error table\n\n" + "\n".join(table) +
+        "\n\n# Per-phoneme error table (after warp)\n\n" + phon_table +
         "\n\n# Per-segment speed table (syllable vs gap)\n\n" +
         seg_table + "\n\n" + summary + "\n")
 
@@ -1370,16 +1479,19 @@ def main():
          "fps=2,scale=320:180,tile=5x4", "-frames:v", "1",
          str(out / "contact.jpg")])
 
-    refused = bad or align_frac < 0.8
-    if args.render:
-        # a refused run must not leave a deliverable-looking mp4:
-        # render to <name>.REFUSED.mp4 for inspection only
+    refused = (bad or align_frac < 0.8) if args.allow_unverified \
+        else not gate_pass
+    if args.render and not (refused and args.skip_rejected_render):
+        # a REJECTED run must not leave a deliverable-looking mp4:
+        # render to <name>.REJECTED.mp4 for inspection only, and
+        # fix_whole_mv never substitutes it (master span stays)
         render_out = args.render
         if refused:
-            render_out = (args.render[:-4] + ".REFUSED.mp4"
+            render_out = (args.render[:-4] + ".REJECTED.mp4"
                           if args.render.endswith(".mp4")
-                          else args.render + ".REFUSED")
-            print(f"REFUSED render written to {render_out} (inspection only)")
+                          else args.render + ".REJECTED")
+            print(f"REJECTED render written to {render_out} "
+                  "(inspection only, never substituted)")
         render_cmd = [sys.executable, str(HERE / "render_retime.py"),
                       "--framemap", str(out / "framemap.csv"),
                       "--take", str(args.take), "--master", str(args.master),
@@ -1393,8 +1505,11 @@ def main():
              str(render_out) + ".contact.jpg"])
 
     if refused:
-        print("REFUSE: BAD-SYLLABLE/BAD-GAP present or alignment <80% — "
-              "fix before delivering", file=sys.stderr)
+        print("REJECTED: not synced proper (hard gate) -- "
+              + ("; ".join(gate_reasons) if gate_reasons else
+                 "BAD-SYLLABLE/BAD-GAP or alignment <80%")
+              + ". Scene stays at master timing, never substituted.",
+              file=sys.stderr)
         return 4
     return 0
 

@@ -12,10 +12,15 @@ for everybody walking into the repo:
   3. Run syllable_sync.py --aligner fa (true MMS_FA forced alignment,
      per-syllable anchors, time-morph only) on EVERY singing scene.
      Instrumental/wordless scenes are listed, not silently skipped.
-  4. Per-scene verdict table for ALL scenes: PASS / REFUSED (reason) /
-     INSTRUMENTAL / NO-MEDIA. A refused scene keeps its master span in
-     the assembly and is named in the table -- never silently shipped
-     as "fixed", never silently dropped from the count.
+  4. Per-scene verdict table for ALL scenes: PASS / REJECTED (reason) /
+     INSTRUMENTAL / NO-MEDIA. HARD RULE (2026-12-25): if its not
+     synced proper ITS REJECTED -- phoneme timing matched to the
+     song, per syllable means it (SAUCE/38). PASS requires the
+     syllable_sync hard gate (phoneme + mouth measured); mouth
+     INCONCLUSIVE is unproven and REJECTED. A rejected scene keeps
+     its master span in the assembly, is named REJECTED in the
+     table, and is NEVER substituted -- never silently shipped as
+     "fixed", never silently dropped from the count.
   5. Assemble the full MV (assemble_mv.py) substituting only PASS
      clips; master audio unbroken.
   6. Contact sheet per fixed scene (from syllable_sync) + one full-MV
@@ -23,8 +28,9 @@ for everybody walking into the repo:
      this tool prints the paths and the counts, it does not claim
      measured lip-sync (mouth verification is often INCONCLUSIVE).
 
-Exit 0 = every singing scene attempted and table written (refusals
-are data, listed). Exit 4 = --strict and any singing scene refused.
+Exit 4 = any singing scene REJECTED/NO-MEDIA (strict is the
+DEFAULT; --no-strict is the explicit legacy escape hatch and must
+never ship a music video). Exit 0 = every singing scene PASS.
 Exit 1 = could not run (no cutlist scenes / no master).
 
 Usage:
@@ -193,13 +199,15 @@ def run_scene(project, scene, master, take_path, work, song_words):
     prev_log = out_dir / "run.log"
     if clip.exists() and prev_log.exists() and not os.environ.get("WHOLE_NO_CACHE"):
         log = prev_log.read_text()
-        if "syllables anchored" in log and "REFUSE" not in log and \
+        if "HARD-GATE PASS" in log and "REJECTED" not in log and \
                 (take_path.name in log or "take=" not in log):
             syl = re.search(r"syllables anchored: (\d+)", log)
-            return {"verdict": "PASS", "reason": "cached PASS (resume)",
+            return {"verdict": "PASS", "reason": "cached HARD-GATE PASS (resume)",
                     "syllables": int(syl.group(1)) if syl else 0,
                     "bad": "0/0",
                     "mouth": "INCONCLUSIVE" if "INCONCLUSIVE" in log else "usable",
+                    "phoneme": (re.search(r"PHONEME-GATE .*", log).group(0)
+                                if re.search(r"PHONEME-GATE .*", log) else "-"),
                     "clip": str(clip), "contact": str(clip) + ".contact.jpg"}
     clip.parent.mkdir(parents=True, exist_ok=True)
     # syllable_sync needs faster-whisper+onnxruntime: repo venv wins
@@ -211,32 +219,41 @@ def run_scene(project, scene, master, take_path, work, song_words):
            "--take", str(take_path), "--master", str(master),
            "--song-start", str(scene["start"]), "--song-end", str(scene["end"]),
            "--out-dir", str(out_dir), "--render", str(clip),
-           "--aligner", "fa"]
+           "--aligner", "fa", "--skip-rejected-render"]
+    # take ASR text only locates the rendition; cache it per take
+    # so whole-video reruns do not re-Whisper every scene
+    tw_cache = out_dir / f"take_words_{take_path.stem}.json"
+    if tw_cache.exists():
+        cmd += ["--take-words", str(tw_cache)]
     if song_words:
         cmd += ["--song-words", str(song_words)]
     r = subprocess.run(cmd, capture_output=True, text=True,
                        stdin=subprocess.DEVNULL)
     (out_dir / "run.log").write_text(f"take={take_path.name}\n" + r.stdout + "\n" + r.stderr)
+    if (out_dir / "take_words.json").exists() and not tw_cache.exists():
+        tw_cache.write_text((out_dir / "take_words.json").read_text())
     log = r.stdout + r.stderr
     syl = re.search(r"syllables anchored: (\d+)", log)
     bad = re.search(r"BAD-SYLLABLE (\d+).*?BAD-GAP (\d+)", log, re.S)
-    verdict = "PASS" if r.returncode == 0 else "REFUSED"
+    verdict = "PASS" if r.returncode == 0 else "REJECTED"
     reason = ""
-    if verdict == "REFUSED":
-        m = re.search(r"REFUSE:.*", log)
+    if verdict == "REJECTED":
+        m = re.search(r"REJECTED:.*", log)
         reason = (m.group(0)[:160] if m else
                   f"exit {r.returncode}: " + log.strip().splitlines()[-1][:160]
                   if log.strip() else f"exit {r.returncode}")
     mouth = ("INCONCLUSIVE" if "INCONCLUSIVE" in log else
              "usable" if "mouth signal usable" in log else "n/a")
+    pg = re.search(r"PHONEME-GATE .*", log)
     return {"verdict": verdict, "reason": reason,
             "syllables": int(syl.group(1)) if syl else 0,
             "bad": f"{bad.group(1)}/{bad.group(2)}" if bad else "?",
-            "mouth": mouth, "clip": str(clip) if verdict == "PASS" else "",
+            "mouth": mouth, "phoneme": pg.group(0) if pg else "-",
+            "clip": str(clip) if verdict == "PASS" else "",
             "contact": str(clip) + ".contact.jpg"}
 
 
-def fix_project(project, work, out_mp4, scenes_csv=None, strict=False):
+def fix_project(project, work, out_mp4, scenes_csv=None, strict=True):
     project, work = Path(project), Path(work)
     work.mkdir(parents=True, exist_ok=True)
     if scenes_csv:
@@ -264,7 +281,7 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=False):
     for s in scenes:
         base = {"scene": s["scene"], "window": f"{s['start']:.2f}-{s['end']:.2f}",
                 "lines": s["lines"], "syllables": 0, "bad": "-",
-                "mouth": "-", "reason": "", "clip": ""}
+                "mouth": "-", "phoneme": "-", "reason": "", "clip": ""}
         if not s["singing"]:
             rows.append({**base, "verdict": "INSTRUMENTAL"})
             asm.append((s["scene"], s["start"], s["end"], ""))
@@ -286,7 +303,7 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=False):
         print(f"[{project.name} {s['scene']}] {s['start']:.2f}-{s['end']:.2f} "
               f"{Path(take_rel).name}", flush=True)
         res = run_scene(project, s, master, take_path, work, song_words)
-        if res["verdict"] == "REFUSED" and not scenes_csv:
+        if res["verdict"] == "REJECTED" and not scenes_csv:
             # alternate takes on HF are part of the whole-video fix:
             # a refused cutlist take retries every other take of the
             # scene before the scene is left at master timing
@@ -309,8 +326,9 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=False):
         rows.append({**base, **res})
         print(f"  -> {res['verdict']} syl={res['syllables']} bad={res['bad']} "
               f"mouth={res['mouth']} {res['reason']}", flush=True)
-        # assembly CSV tiles the WHOLE timeline: PASS clip substituted,
-        # refused/instrumental = blank clip = master span (assemble_mv
+        # assembly CSV tiles the WHOLE timeline: PASS (hard-gate)
+        # clip substituted ONLY; REJECTED/instrumental = blank clip
+        # = master span, never substituted (assemble_mv
         # refuses gaps, by design -- a partial CSV is partial shipping)
         asm.append((s["scene"], s["start"], s["end"],
                     res["clip"] if res["verdict"] == "PASS" else ""))
@@ -324,15 +342,17 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=False):
              f"{sum(1 for r in rows if r['verdict'] != 'INSTRUMENTAL')}; "
              + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())),
              "",
-             "| Scene | Window | Lines | Verdict | Syllables | BAD syl/gap | Mouth | Reason |",
-             "|---|---|---|---|---|---|---|---|"]
+             "| Scene | Window | Lines | Verdict | Syllables | BAD syl/gap | Mouth | Phoneme gate | Reason |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         table.append(f"| {r['scene']} | {r['window']} | {r['lines']} | "
                      f"{r['verdict']} | {r['syllables']} | {r['bad']} | "
-                     f"{r['mouth']} | {r['reason']} |")
-    table += ["", "REFUSED/NO-MEDIA scenes keep master timing in the "
-              "assembly and are NOT fixed. Mouth INCONCLUSIVE = measured "
-              "lip-sync not claimed; eye/ear on the render decides.",
+                     f"{r['mouth']} | {r.get('phoneme', '-')} | "
+                     f"{r['reason']} |")
+    table += ["", "HARD RULE (SAUCE/38): not synced proper = REJECTED. "
+              "REJECTED/NO-MEDIA scenes keep master timing in the "
+              "assembly, are NOT fixed, and are never substituted. "
+              "Mouth INCONCLUSIVE = unproven = REJECTED.",
               "Contact sheets: clips/*.contact.jpg per scene + full-MV "
               "contact next to the output. View ALL before delivery."]
     (work / "ALL_SCENES_TABLE.md").write_text("\n".join(table) + "\n")
@@ -355,7 +375,7 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=False):
                         "-vf", "fps=1/6,scale=320:180,tile=6x5",
                         "-frames:v", "1", str(out_mp4) + ".contact.jpg"],
                        stdin=subprocess.DEVNULL)
-    refused = counts.get("REFUSED", 0) + counts.get("NO-MEDIA", 0)
+    refused = counts.get("REJECTED", 0) + counts.get("NO-MEDIA", 0)
     return (4 if strict and refused else 0), rows
 
 
@@ -366,8 +386,12 @@ def main():
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", help="full MV output mp4 (single project)")
     ap.add_argument("--scenes-csv")
-    ap.add_argument("--strict", action="store_true",
-                    help="exit 4 if any singing scene refused/no-media")
+    ap.add_argument("--strict", action="store_true", default=True,
+                    help="exit 4 if any singing scene REJECTED/no-media "
+                         "(DEFAULT, hard rule SAUCE/38)")
+    ap.add_argument("--no-strict", dest="strict", action="store_false",
+                    help="legacy escape hatch: exit 0 despite REJECTED "
+                         "scenes. Never ship an MV from this")
     a = ap.parse_args()
     if a.all:
         rc = 0

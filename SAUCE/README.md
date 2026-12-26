@@ -71,13 +71,13 @@ The lyrics are the script: show what the line says when it plays.
 Likeness comes from the reference images, never from describing the
 person in text. Singing and action are separate takes; cutting between
 them fixes weak parts of each. Something happens every 3 seconds.
-Singing sync is per syllable with forced-alignment anchors (25/36), applied to EVERY singing scene in the video with an all-scene verdict table — no partial-scene shipping, no checking only the first scenes (37, tool tools/c11/fix_whole_mv.py); dead time is time-morphed, never
+Singing sync is per syllable AND per phoneme with forced-alignment anchors (25/36/38), applied to EVERY singing scene in the video with an all-scene verdict table — no partial-scene shipping, no checking only the first scenes (37, tool tools/c11/fix_whole_mv.py, strict by default); HARD RULE: not synced proper = REJECTED, mouth INCONCLUSIVE = REJECTED, rejected scenes stay at master timing and are never substituted (38); dead time is time-morphed, never
 jump-cut, faded, ghosted, or frozen (25/26/27/28/29/30), and no take is called
 lip-synced on an envelope number alone (24/25). Rendering motion-
 interpolates between adjacent real frames for smoothness and a full
 MV is assembled whole, not delivered as tiny clips (31) — interpolation
-never repairs a jump cut. Refused renders
-(.REFUSED.mp4) are inspection only, never deliverable (26/27/28/29/30). Finish the whole
+never repairs a jump cut. Rejected renders
+(.REJECTED.mp4) are inspection only, never deliverable (26/27/28/29/30). Finish the whole
 thing, push it, check it landed on the remote, and report plainly. Work that only exists on this machine might as well
 not exist. Exception: a swarm/coordinator assignment that says do
 not push — leave the working tree for the coordinator; that beats

@@ -23,7 +23,7 @@ Link-depot only: download locally, never commit (gitignored *.onnx).
 Override location with --fa-model DIR or $WUBU_MMS_FA_DIR.
 Frame shift 320 samples @16kHz = 20ms (wav2vec2 conv stride).
 """
-import json, math, os, re
+import json, math, os, re, sys
 from pathlib import Path
 
 import numpy as np
@@ -195,17 +195,35 @@ def align_transcript(x, sr, words, split_syllables, model_dir=None,
         cs = [chars[i][ci] for ci in sorted(chars[i])]
         if not cs:
             continue
-        syls, pos = [], 0
+        syls, pos, ranges = [], 0, []
         for syl in split_syllables(words[i]):
             ns = normalize_word(syl)
             seg = cs[pos:pos + len(ns)] or cs[-1:]
             syls.append((syl, round(seg[0][0], 3), round(seg[-1][1], 3),
                          round(float(np.mean([c[2] for c in seg])), 3)))
+            ranges.append((pos, pos + len(ns)))
             pos += len(ns)
+        # phoneme spans: grapheme units over the SAME aligned char
+        # spans (phoneme.py). Hard rule 2026-12-25: phoneme timing
+        # matched to the song, per syllable means it.
+        sys.path.insert(0, str(Path(__file__).resolve().parent)) \
+            if str(Path(__file__).resolve().parent) not in sys.path else None
+        import phoneme as _phoneme
+        # char spans indexed by normalized char position; chars the
+        # vocab dropped get the nearest neighbour span
+        full = []
+        for ci in range(len(nw)):
+            if ci in chars[i]:
+                full.append(chars[i][ci])
+            elif full:
+                full.append(full[-1])
+            else:
+                full.append(cs[0])
+        phons = _phoneme.phoneme_spans(nw, full, ranges)
         out.append({"word": words[i],
                     "start": round(cs[0][0], 3), "end": round(cs[-1][1], 3),
                     "score": round(float(np.mean([c[2] for c in cs])), 3),
-                    "syllables": syls})
+                    "syllables": syls, "phonemes": phons})
     return out
 
 

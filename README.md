@@ -111,6 +111,9 @@ Slopcannon project. Never fire it yourself.
    singing scene FA-checked, all-scene verdict table, no partial
    shipping: [SAUCE/37](SAUCE/37_WHOLE_VIDEO_RULE.md), tool
    `tools/c11/fix_whole_mv.py` (`--all projects` batches every MV).
+   HARD RULE — not synced proper = REJECTED, phoneme timing matched
+   to the song, INCONCLUSIVE mouth = REJECTED, never substituted:
+   [SAUCE/38](SAUCE/38_HARD_RULE_REJECTED.md).
    Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.

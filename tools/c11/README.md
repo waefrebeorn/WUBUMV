@@ -112,8 +112,13 @@ previous tail, then next head capped 120ms; BAD-GAP refuse), render,
 independent mouth-motion verification with per-syllable error table,
 SyncNet-style windowed offset scan (protocol mirror with hand
 features, NOT LSE-C/D -- real SyncNet needs torch/weights/face crops),
-per-segment speed table (segment_table.md) and INCONCLUSIVE gate.
---refuse-peak refuses easing peaks past 300%. Needs
+per-segment speed table (segment_table.md), phoneme nucleus anchors
++ per-phoneme error table (phonemes.csv, phoneme.py), and the HARD
+GATE (SAUCE/38, default ON): PASS only if phoneme timing and mouth
+verification measure synced proper; INCONCLUSIVE mouth = REJECTED
+(exit 4, .REJECTED.mp4 inspection only, never substituted).
+--allow-unverified is the legacy escape hatch, never ship from it.
+Easing peaks past 300% refuse by default. Needs
 faster-whisper + onnxruntime + pillow in a venv (or supplied word JSONs).
 ```sh
 venv/bin/python syllable_sync.py --take take.mp4 --master master.mp4 \
@@ -121,5 +126,6 @@ venv/bin/python syllable_sync.py --take take.mp4 --master master.mp4 \
     --out-dir work/s11 --render out.mp4
 ```
 
-- `fix_whole_mv.py` — WHOLE-video fix (SAUCE/37): parse cutlist, download master+takes from HF, forced-align EVERY singing scene, all-scene verdict table (PASS/REFUSED/INSTRUMENTAL/NO-MEDIA), assemble full MV with PASS clips only. `--all projects` batches every MV. No partial-scene shipping.
+- `fix_whole_mv.py` — WHOLE-video fix (SAUCE/37+38): parse cutlist, download master+takes from HF, forced-align EVERY singing scene, all-scene verdict table (PASS/REJECTED/INSTRUMENTAL/NO-MEDIA) with phoneme-gate numbers, assemble full MV substituting ONLY hard-gate PASS clips; REJECTED stays at master timing, named. Strict exit 4 by default (`--no-strict` legacy escape). `--all projects` batches every MV. No partial-scene shipping.
+- `phoneme.py` — grapheme-to-phoneme grouping over FA char spans + `hard_gate()` REJECTED verdict (SAUCE/38).
 - `lint_prompt.py` — jump-cut/blandness lint for scene plans (SAUCE/33): `python3 lint_prompt.py --strict PLAN.md`

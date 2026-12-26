@@ -97,7 +97,7 @@ def main():
                              f"{a['end']} vs {b['start']} (spans must tile)")
     for s in scenes:
         if s["clip"]:
-            if ".REFUSED." in s["clip"].name or ".FLAWED" in s["clip"].name:
+            if ".REJECTED." in s["clip"].name or ".REFUSED." in s["clip"].name or ".FLAWED" in s["clip"].name:
                 raise SystemExit(f"{s['scene']}: refused/flawed clip must not ship: {s['clip']}")
             if s["clip"].resolve() == out.resolve():
                 raise SystemExit("out must not overwrite a clip")
