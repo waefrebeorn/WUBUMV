@@ -986,6 +986,7 @@ def main():
                       if args.song_start - 0.05 <= w["start"] < args.song_end]
     else:
         song_words = asr_words(out / "song_seg.wav", args.model)
+    (out / "take_asr_words.json").write_text(json.dumps(take_words, indent=1))
     fa_syl = {}  # mi -> (take [(txt,onset)], song [(txt,onset)])
     fa_phon = {}  # mi -> (take phonemes, song phonemes) phoneme.py dicts
     if args.aligner == "fa":
@@ -1004,7 +1005,12 @@ def main():
         # locate rendition in take via whisper text match (span only)
         _pairs, tspan = select_take_span(take_words, song_words) \
             if not args.no_sub_span else (None, (0, len(take_words)))
-        if take_words and tspan[1] > tspan[0]:
+        if take_words and tspan[1] > tspan[0] \
+                and tspan != (0, len(take_words)):
+            # crop only to exclude a discarded rendition. Cropping
+            # a whole-take rendition shifts FA spans by 160-360ms
+            # (emission context at the crop edge; MV-22 S09 splice
+            # run) -- the splice map must align the whole take.
             crop0 = max(0.0, take_words[tspan[0]]["start"] - 0.30)
             crop1 = min(len(take_x) / sr,
                         take_words[tspan[1] - 1]["end"] + 0.30)

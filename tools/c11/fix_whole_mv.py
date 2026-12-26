@@ -238,8 +238,11 @@ def run_scene(project, scene, master, take_path, work, song_words):
     r = subprocess.run(cmd, capture_output=True, text=True,
                        stdin=subprocess.DEVNULL)
     (out_dir / "run.log").write_text(f"take={take_path.name}\n" + r.stdout + "\n" + r.stderr)
-    if (out_dir / "take_words.json").exists() and not tw_cache.exists():
-        tw_cache.write_text((out_dir / "take_words.json").read_text())
+    # cache ASR words only: take_words.json in FA mode holds FA
+    # spans, and feeding those back as ASR poisoned the rendition
+    # crop (MV-22 S09 spans shifted 160-360ms, 2026-12-26)
+    if (out_dir / "take_asr_words.json").exists() and not tw_cache.exists():
+        tw_cache.write_text((out_dir / "take_asr_words.json").read_text())
     log = r.stdout + r.stderr
     syl = re.search(r"syllables anchored: (\d+)", log)
     bad = re.search(r"BAD-SYLLABLE (\d+).*?BAD-GAP (\d+)", log, re.S)
