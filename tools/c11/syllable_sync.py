@@ -660,7 +660,18 @@ def plan_segments(words, song_start, song_end, take_dur=None,
                   prev_syl=_last_syl(last))
         out.append((take1, song_end, "end", "syllable", "end"))
     else:
-        out.append((last["take_end"], song_end, "end", "syllable", "end"))
+        # Final syllable sustain: FA word end is the last character
+        # frame, not the end of the sung sustain. If take footage
+        # exists after it, the end anchor uses that footage at
+        # natural speed from the last syllable onset (MV-22 S09:
+        # yeah onset take 5.14, word end 5.22, song segment 0.68s,
+        # take is 10s -- ending at word end scored 11.8% BAD).
+        end_take = last["take_end"]
+        if avail_end and last["syllables"]:
+            _txt, t_on, s_on = last["syllables"][-1]
+            natural = t_on + (song_end - s_on)
+            end_take = min(avail_end, max(end_take, natural))
+        out.append((end_take, song_end, "end", "syllable", "end"))
     # drop exact duplicates (word-end == next onset etc.), loudly in table
     anchors, policies = [], []
     for t_s, s_s, lab, typ, pol in out:
