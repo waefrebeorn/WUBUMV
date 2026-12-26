@@ -58,3 +58,28 @@ vowels in song vs short in take, take pauses vs no song gap
 (and vice versa), alignment <80% on buried chorus. Those reject
 named at master timing — never substituted, gate never loosened.
 Sync is claimed only on whole-video gate PASS + user verdict.
+
+## Measured whole-video runs 2026-12-26 (solver + sheet)
+
+- MV-22: PASS 7/22 singing (was 1/22 wholefix). Thirds:
+  beginning 2/7, middle 3/7, end 2/8. BAD syl/gap 0/0 in
+  every measured scene. Passing S01,S03,S09,S11,S12,S16,S20.
+  S01 first run OOM exit -9 (parallel stem separation);
+  rerun PASS after stem cache warm. S11 gate PASS first run,
+  render died on partial last framemap frame; fixed in
+  render_retime (drop short final row), rerun PASS.
+  Remaining 15 REJECTED: measured phoneme endpoint errors
+  (nucleus 247-945ms), alignment 70-75% on buried chorus,
+  conclusive mouth disagreement S07/S10. Takes themselves
+  mismatch song phoneme durations beyond 25-300% band +
+  150ms nucleus budget; gate unchanged, master timing kept.
+- MV-24: PASS 3/6 singing. Thirds beginning 2/2, middle
+  0/2, end 1/2. BAD 0/0 all. Rejected S12/S19/S21 on
+  conclusive mouth disagreement / nucleus error.
+- Stem cache key is content-based now (name+size+head/tail
+  hash), not path/mtime: copying media no longer re-separates
+  (245s + OOM under parallel runs). Run whole-MV jobs
+  sequentially; parallel MDX separation OOM-kills scenes.
+- Middle/end no longer fall apart relative to beginning on
+  MV-22 (2/7, 3/7, 2/8 vs 1/7, 0/7, 0/8). Whole-video sync
+  NOT claimed: 15/22 MV-22 scenes still REJECTED measured.
