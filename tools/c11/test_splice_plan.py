@@ -78,3 +78,12 @@ r, gate, segs, d = run(rows, end=11.0, dur=2.0)
 assert not any("BAD" in s["verdict"] for s in segs), segs
 assert gate["solver_max_shift_ms"] <= 60, gate
 print("test_splice_plan solver OK")
+
+# impossibility certificate: nucleus target outside feasible
+# interval (held take vowel, short song, fixed ends) -> measured
+# nucleus_min_possible_ms > 0, gate REJECTED, never PASS
+rows = [W(0,"a",10,10.1,0,1.0), W(1,"b",10.1,10.2,1.0,1.1)]
+r, gate, segs, d = run(rows, end=10.2, dur=1.1)
+assert r.returncode == 4 and not gate["pass"], gate
+assert gate["nucleus_min_possible_ms"] > 150, gate
+print("test_splice_plan certificate OK")

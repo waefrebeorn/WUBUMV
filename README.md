@@ -122,7 +122,11 @@ Slopcannon project. Never fire it yourself.
    for ASR/FA inference only, deterministic, tested)
    + [SAUCE/42 constrained solver + sheet transcript](SAUCE/42_CONSTRAINED_SOLVER_SHEET.md)
    (solver redistributes dead time whole-scene in-band; lyric
-   sheet = FA transcript authority, ASR = timing prior only).
+   sheet = FA transcript authority, ASR = timing prior only)
+   + [SAUCE/43 fix-all nucleus/coverage](SAUCE/43_FIX_ALL_NUCLEUS_COVERAGE.md)
+   (nucleus-weighted minimax solver, mouth falsifies only on
+   strong consistent evidence, impossibility certificate,
+   alternate-take/coverage route; MV-22 9/22, MV-24 5/6).
    Run the singing
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.

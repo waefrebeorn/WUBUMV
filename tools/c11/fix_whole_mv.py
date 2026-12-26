@@ -260,7 +260,19 @@ def run_scene(project, scene, master, take_path, work, song_words):
     mouth = ("INCONCLUSIVE" if "INCONCLUSIVE" in log else
              "usable" if "mouth signal usable" in log else "n/a")
     pg = re.search(r"PHONEME-GATE .*", log)
-    return {"verdict": verdict, "reason": reason,
+    # impossibility certificate from C11 solver: minimum nucleus
+    # error any in-band warp can achieve on this take
+    cert = None
+    try:
+        cert = json.loads((out_dir / "gate.json").read_text()).get(
+            "nucleus_min_possible_ms")
+    except Exception:
+        pass
+    if verdict == "REJECTED" and cert is not None and cert > 150:
+        reason += (f" [TAKE PROVEN IMPOSSIBLE: nucleus_min_possible "
+                   f"{cert:.0f}ms > 150ms in-band; route=alternate "
+                   f"take or coverage]")
+    return {"verdict": verdict, "reason": reason, "cert": cert,
             "syllables": int(syl.group(1)) if syl else 0,
             "bad": f"{bad.group(1)}/{bad.group(2)}" if bad else "?",
             "mouth": mouth, "phoneme": pg.group(0) if pg else "-",
@@ -268,7 +280,8 @@ def run_scene(project, scene, master, take_path, work, song_words):
             "contact": str(clip) + ".contact.jpg"}
 
 
-def fix_project(project, work, out_mp4, scenes_csv=None, strict=True):
+def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
+                coverage=False):
     project, work = Path(project), Path(work)
     work.mkdir(parents=True, exist_ok=True)
     if scenes_csv:
@@ -342,11 +355,18 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True):
                 # rejection: middle/end scenes must not keep the
                 # worst take just because it was listed first
                 def bad_n(r):
+                    # best take = lowest nucleus+p90 gate error,
+                    # not BAD count (solver makes BAD 0/0 while
+                    # nucleus differs by hundreds of ms)
+                    m = re.search(r"p90=(\d+)ms nucleus_max=(\d+)ms",
+                                  r.get("phoneme", ""))
                     try:
                         a, b = r["bad"].split("/")
-                        return int(a) + int(b)
+                        bad = int(a) + int(b)
                     except (ValueError, AttributeError):
-                        return 99
+                        bad = 99
+                    return (bad * 10000 + (int(m.group(1)) + int(m.group(2)))
+                            if m else bad * 10000 + 9999)
                 if bad_n(res2) < bad_n(res):
                     res2["reason"] = (f"alternate take {Path(alt).name} "
                                       f"(best of takes): " + res2["reason"])
@@ -358,8 +378,32 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True):
         # clip substituted ONLY; REJECTED/instrumental = blank clip
         # = master span, never substituted (assemble_mv
         # refuses gaps, by design -- a partial CSV is partial shipping)
-        asm.append((s["scene"], s["start"], s["end"],
-                    res["clip"] if res["verdict"] == "PASS" else ""))
+        clip_use = res["clip"] if res["verdict"] == "PASS" else ""
+        if coverage and res["verdict"] == "REJECTED":
+            # COVERAGE route (never PASS, never claimed synced):
+            # proven-impossible / rejected singing scene is covered
+            # by nearest instrumental master span time-morphed to
+            # scene duration -- no wrong-lyric mouth on screen.
+            inst = [x for x in scenes if not x["singing"]]
+            if inst:
+                src = min(inst, key=lambda x: abs(x["start"] - s["start"]))
+                cov = work / "clips" / f"{project.name}_{s['scene']}_coverage.mp4"
+                cov.parent.mkdir(parents=True, exist_ok=True)
+                dur = s["end"] - s["start"]
+                src_dur = src["end"] - src["start"]
+                r = subprocess.run(
+                    ["ffmpeg", "-y", "-v", "error", "-ss", str(src["start"]),
+                     "-i", str(master), "-t", str(src_dur), "-an",
+                     "-vf", f"setpts={dur/src_dur:.6f}*PTS,fps=48,"
+                            f"scale=1280:720", "-t", str(dur),
+                     str(cov)], capture_output=True, text=True,
+                    stdin=subprocess.DEVNULL)
+                if r.returncode == 0 and cov.exists():
+                    clip_use = str(cov)
+                    res["reason"] += (f" [COVERAGE: instrumental "
+                                      f"{src['scene']} span, not synced, "
+                                      f"not PASS]")
+        asm.append((s["scene"], s["start"], s["end"], clip_use))
     # all-scene table: every scene, no exceptions
     counts = {}
     for r in rows:
@@ -431,6 +475,10 @@ def main():
     ap.add_argument("--strict", action="store_true", default=True,
                     help="exit 4 if any singing scene REJECTED/no-media "
                          "(DEFAULT, hard rule SAUCE/38)")
+    ap.add_argument("--coverage", action="store_true",
+                    help="cover REJECTED singing scenes with nearest "
+                         "instrumental span (labelled COVERAGE, "
+                         "never PASS/synced)")
     ap.add_argument("--no-strict", dest="strict", action="store_false",
                     help="legacy escape hatch: exit 0 despite REJECTED "
                          "scenes. Never ship an MV from this")
@@ -442,13 +490,14 @@ def main():
                 continue
             out = Path(a.work) / f"{p.name}_FULL_whole.mp4"
             r, _ = fix_project(p, Path(a.work) / p.name, out,
-                               strict=a.strict)
+                               strict=a.strict, coverage=a.coverage)
             print(f"== {p.name}: exit {r}", flush=True)
             rc = rc or r
         return rc
     if not a.project:
         ap.error("--project or --all required")
-    r, _ = fix_project(a.project, a.work, a.out, a.scenes_csv, a.strict)
+    r, _ = fix_project(a.project, a.work, a.out, a.scenes_csv, a.strict,
+                       coverage=a.coverage)
     return r
 
 

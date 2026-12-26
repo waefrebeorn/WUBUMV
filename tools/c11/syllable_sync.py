@@ -1409,13 +1409,38 @@ def main():
                 continue
             med = float(np.median([w["score"] for w in fa_try])) \
                 if fa_try else 0.0
-            print(f"  song FA {label}: median word p={med:.3f}")
-            candidates.append((med, label, fa_try))
+            heard = sum(1 for w in fa_try if w["score"] >= 0.02)
+            # collapsed phonemes (1-frame nucleus) = FA span error;
+            # candidate that hears more words with fewer collapses
+            # wins over a higher-median candidate that buries the
+            # chorus (alignment <80% rejections, MV-22 S17/S21/S23)
+            collapsed = sum(1 for w in fa_try
+                            for ph in w.get("phonemes", [])
+                            if ph["nucleus"]
+                            and ph["end"] - ph["start"] <= 0.021)
+            print(f"  song FA {label}: median word p={med:.3f} "
+                  f"heard {heard}/{len(fa_try)} collapsed-nuclei {collapsed}")
+            candidates.append(((heard, collapsed, med), label, fa_try))
         if not candidates:
             print("REJECTED: song forced alignment impossible",
                   file=sys.stderr)
             return 4
-        candidates.sort(key=lambda c: c[0], reverse=True)
+        # align-gate-aware: if any candidate hears >=80% words,
+        # choose among those by median score (collapsed penalty);
+        # heard-count lexicographic picked center-stem p=0.057
+        # over MDX p=0.261 on one collapsed nucleus (MV-24 S11
+        # PASS->REJECTED).  Only when none reach 80% does heard
+        # count lead (alignment gate is then binding).
+        n_words = max(1, len(transcript))
+        viable = [c for c in candidates if c[0][0] / n_words >= 0.80]
+        if viable:
+            candidates = sorted(
+                viable, key=lambda c: c[0][2] - 0.01 * c[0][1],
+                reverse=True)
+        else:
+            candidates = sorted(
+                candidates, key=lambda c: (c[0][0], c[0][2]),
+                reverse=True)
         song_fa = candidates[0][2]
         print(f"  song FA source: {candidates[0][1]} "
               f"(context pad {pad_l:.2f}s left)")
@@ -1442,10 +1467,29 @@ def main():
                         take_words[tspan[1] - 1]["end"] + 0.30)
         else:
             crop0, crop1 = 0.0, len(take_x) / sr
+        # take-side word windows: ASR take words sequence-aligned
+        # to the sheet transcript are the take timing prior, same
+        # law as song side.  Unconstrained take trellis collapsed/
+        # drifted phonemes on held notes (nucleus 240-660ms errs
+        # with song side exact).  Windows relative to crop.
+        take_windows = [None] * len(transcript)
+        sheet_stub = [{"word": w} for w in transcript]
+        for ai, si in align_words(take_words, sheet_stub):
+            if ai is None or si is None:
+                continue
+            if norm(take_words[ai]["word"]) != norm(transcript[si]):
+                continue
+            a = take_words[ai]["start"] - crop0
+            b = take_words[ai]["end"] - crop0
+            if 0 < b - a <= 1.2:
+                take_windows[si] = (a, b)
+        if not any(take_windows):
+            take_windows = None
         try:
             take_fa = forced_align.align_transcript(
                 take_x[int(crop0 * sr):int(crop1 * sr)], sr, transcript,
-                split_syllables, args.fa_model)
+                split_syllables, args.fa_model,
+                word_windows=take_windows)
         except ValueError as e:
             # Whisper span-locate can crop to a fragment (MV-22 S17
             # chant: 15 frames < 81 tokens). Retry the WHOLE take;
@@ -1955,8 +1999,19 @@ def main():
     # (score 0.29, corr 0.15) while the FA splice measured
     # phoneme median 1ms -- a wrong-ROI motion series is not
     # evidence against the take-audio splice (SAUCE/39)
-    scan_falsifies = bool(scan_a and ca[0] >= 0.3
-                          and scan_a["confidence"] >= 0.15
+    # CONCLUSIVE mouth evidence (fix-all 2026-12-26): generic-ROI
+    # motion correlating 0.30-0.45 with the music envelope at the
+    # +-500ms scan boundary, window IQR 375-583ms, is noise, not
+    # falsification -- it rejected phoneme-perfect scenes
+    # (MV-24 S19 median 0/p90 3/nucleus 10ms).  User law: take
+    # audio ASR is the splice; mouth falsifies only when strong
+    # AND consistent: corr>=0.45, lag inside scan range, scan
+    # confidence>=0.25, per-window IQR<=250ms.  A real constant
+    # take A/V offset shows exactly that signature.
+    mouth_strong = bool(ca[0] >= 0.45 and abs(ca[1]) < 0.45
+                        and scan_a and scan_a["confidence"] >= 0.25
+                        and scan_a["win_iqr_s"] <= 0.25)
+    scan_falsifies = bool(mouth_strong
                           and abs(scan_a["offset_s"]) > 2 / args.fps)
     scan_supports = bool(scan_a and scan_a["confidence"] >= 0.2
                          and scan_a["score"] >= 0.3
@@ -1964,7 +2019,7 @@ def main():
     corr_ok = all(math.isfinite(c[0]) for c in (cb, ca))
     # judge the AFTER number: max(before,after) called MV-24 S19
     # "usable" on before=0.30 while after=0.20 (2026-12-24 batch)
-    inconclusive = (not corr_ok) or ca[0] < 0.3
+    inconclusive = (not corr_ok) or not mouth_strong
     lag_ok = corr_ok and abs(ca[1]) <= 2 / 24  # within 2 frames of 0
     summary = (((span_note + "\n") if span_note else "")
                + f"Mouth/envelope corr BEFORE: {cb[0]:.2f} at lag {cb[1]*1000:+.0f}ms; "
