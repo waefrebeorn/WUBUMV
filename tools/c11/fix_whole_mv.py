@@ -44,7 +44,7 @@ Scenes CSV override columns: scene,start_s,end_s,take_file,singing(0/1)
 (take_file relative to --work/media or absolute). Use it when a
 cutlist format does not parse; the parser failing loudly is a feature.
 """
-import argparse, csv, json, os, re, subprocess, sys, time
+import argparse, csv, json, math, os, re, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -77,9 +77,16 @@ def parse_cutlist(text):
         instrumental = bool(re.search(
             r"instrumental|wordless|\bintro\b|\boutro\b", both, re.I)) \
             and not re.search(r"L\d", both)
+        # cover-over-lyric: visual is wordless but song words play;
+        # it is NOT instrumental and must not be labelled as such
+        cover = bool(re.search(r"\bcover\b", both, re.I)) and \
+            "SINGING" not in both
+        kind = ("instrumental" if instrumental else
+                "cover" if cover else "singing")
         scenes.append({"scene": scene, "start": start, "end": end,
                        "take": take_m.group(1) if take_m else "t1",
-                       "lines": lines, "singing": not instrumental})
+                       "lines": lines, "kind": kind,
+                       "singing": kind == "singing"})
     if not scenes:
         # MV-24 slot table: | 1 | S01 | 0-254 | 0.00-10.58 | s01_t1 | cover |
         for line in text.splitlines():
@@ -95,14 +102,18 @@ def parse_cutlist(text):
                 continue
             row = " ".join(cells)
             take_m = re.search(r"s\d+_(t\d+)", row) or re.search(r"\b(t\d+)\b", row)
-            singing = bool(re.search(r"SINGING|lips|L\d", row)) and \
-                not re.fullmatch(r".*\bcover\b.*", row, re.I) or \
-                "SINGING" in row
+            # SINGING wins over "head cover + SINGING"; a plain
+            # cover row (even cover L03 / COVER for L04+L05) is a
+            # wordless visual over lyric, not instrumental.
+            kind = ("singing" if "SINGING" in row else
+                    "cover" if re.search(r"\bcover\b", row, re.I)
+                    else "instrumental")
             scenes.append({"scene": sm, "start": float(tm.group(1)),
                            "end": float(tm.group(2)),
                            "take": take_m.group(1) if take_m else "t1",
                            "lines": cells[-2] if len(cells) > 2 else "",
-                           "singing": bool(singing)})
+                           "kind": kind,
+                           "singing": kind == "singing"})
     if not scenes:
         # MV-19 segment headings + chunk song ranges:
         # ## S01 ... / - c0: take mv19_s01_t1.mp4 src .. -> song 0.00-1.98s
@@ -111,7 +122,8 @@ def parse_cutlist(text):
             hm = re.match(r"##\s+(S\d+)\b", line)
             if hm:
                 cur = {"scene": hm.group(1), "start": None, "end": None,
-                       "take": "t1", "lines": "", "singing": True}
+                       "take": "t1", "lines": "", "kind": "singing",
+                       "singing": True}
                 scenes.append(cur)
                 continue
             if cur is None:
@@ -168,16 +180,176 @@ def pick_master(paths):
     return sorted(masters)[0] if masters else None
 
 
+def take_id(path):
+    """(scene_n, take_n) from a take filename, or None.
+
+    All-projects naming is NOT one scheme: MV-15+ use
+    mvNN_sNN_tN.mp4, but MV-11/12/13/14/33/34 (and parts of
+    MV-18/4/5/7/9) ship media-generation-mvNN-sNN-tN-0-<uuid>.mp4
+    on HF -- 397 of 729 manifest takes matched neither the old
+    pick nor the old alternate regex, so those projects silently
+    had NO alternate route at all (measured 2026-12-26).
+    """
+    name = Path(str(path)).name
+    m = re.search(r"(?:^|[_\-])s0*(\d+)[_\-]t0*(\d+)(?:[_\-.]|$)",
+                  name, re.I)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def alternate_takes(paths, scene, exclude=None):
+    """Every other take of `scene` in `paths` (HF rel paths or
+    local filenames), sorted by take number. Thumbnails and
+    non-take media never qualify: HF candidates must live under
+    /takes/, local candidates are bare filenames already vetted
+    by the caller."""
+    n = int(scene[1:])
+    out = []
+    for p in paths:
+        if p == exclude or "/.thumbnails/" in p:
+            continue
+        if "/" in p and "/takes/" not in p:
+            continue
+        tid = take_id(p)
+        if tid and tid[0] == n:
+            out.append((tid[1], p))
+    # same take number twice (renamed + media-generation copy of
+    # one generation): keep the shortest name, try it once
+    seen, uniq = set(), []
+    for tn, p in sorted(out, key=lambda x: (x[0], len(x[1]))):
+        if tn not in seen:
+            seen.add(tn); uniq.append(p)
+    return uniq
+
+
 def pick_take(paths, scene, take):
     n = int(scene[1:])
-    pats = [re.compile(rf"s0?{n}_{take}\.mp4$", re.I),
-            re.compile(rf"s0?{n}_t1\.mp4$", re.I)]
-    takes = [p for p in paths if "/takes/" in p]
-    for pat in pats:
-        hit = [p for p in takes if pat.search(p)]
+    want = int(take[1:]) if re.fullmatch(r"t\d+", take or "") else 1
+    cands = [(take_id(p)[1], p) for p in paths
+             if "/takes/" in p and take_id(p) and take_id(p)[0] == n]
+    for tn in (want, 1):
+        hit = sorted((p for t, p in cands if t == tn), key=len)
         if hit:
-            return sorted(hit)[0]
+            return hit[0]
     return None
+
+
+def alt_rank(res):
+    """Best-alternate score (lower wins): BAD segments, then
+    p90+nucleus gate error, then impossibility-certificate
+    excess -- a proven-impossible take (cert>150ms) must not
+    outrank a merely-bad one on BAD count alone."""
+    m = re.search(r"p90=(\d+)ms nucleus_max=(\d+)ms",
+                  res.get("phoneme", ""))
+    gate = int(m.group(1)) + int(m.group(2)) if m else 9999
+    try:
+        a, b = res["bad"].split("/"); bad = int(a) + int(b)
+    except (ValueError, AttributeError, KeyError):
+        bad = 99
+    cert = res.get("cert") or 0
+    # BAD weighs 750, not lexicographic: SAUCE/43 best = gate
+    # error, and a 0/0 proven-impossible take must lose to a
+    # 0/1 take with half the nucleus error
+    return bad * 750 + gate + max(0.0, cert - 150) * 2
+
+
+def word_overlap(words, start, end, margin=0.15):
+    """Song words sounding inside (start+margin, end-margin).
+    Margin keeps a lyric onset/offset tail at a span edge from
+    condemning an otherwise wordless span; the render trims
+    inside the span anyway."""
+    if not words:
+        return 0
+    return sum(1 for w in words
+               if w["end"] > start + margin
+               and w["start"] < end - margin)
+
+
+def measure_motion(master, start, end):
+    """Mean frame-difference (0-255 gray) of a master span:
+    fps=6, 128x72, tblend difference, signalstats YAVG.
+    Calibrated 2026-12-26 against TAKE_HISTORY motion values
+    (MV-22 S02 19.1 vs 22.3 take, S18 28.2 vs 32.6, S19 20.1
+    vs 22.7). None when ffmpeg cannot measure -- caller treats
+    unknown motion as neutral, never as zero."""
+    r = subprocess.run(
+        ["ffmpeg", "-v", "info", "-ss", str(start), "-i", str(master),
+         "-t", str(max(0.1, end - start)), "-an", "-vf",
+         "fps=6,scale=128:72,format=gray,tblend=all_mode=difference,"
+         "signalstats,metadata=print:key=lavfi.signalstats.YAVG",
+         "-f", "null", "-"], capture_output=True, text=True,
+        stdin=subprocess.DEVNULL)
+    vals = [float(x) for x in
+            re.findall(r"YAVG=([0-9.]+)", r.stderr)]
+    return sum(vals) / len(vals) if vals else None
+
+
+def choose_coverage(scenes, target, words=None, used=None,
+                    motion=None):
+    """Pick the coverage span for a REJECTED singing scene.
+
+    Quality order (2026-12-26; old logic = nearest non-singing
+    start only, which reused ONE span identically for every
+    rejected scene in a cluster and trusted the cutlist label):
+      tier 0: truly wordless (0 song words in span) -- no mouth
+              can be singing a wrong lyric;
+      tier 1: cutlist cover (wordless visual over lyric, e.g.
+              MV-24 S08/S09) -- no wrong mouth, but not
+              instrumental, so it loses to any tier-0 span;
+      rejected outright: non-singing-labelled span WITH song
+              words and no cover mark = possible misparsed
+              singing scene; covering with it could put a
+              wrong-lyric mouth on screen.
+    Within a tier: morph ratio near 1 (a longer span is cropped
+    at natural speed, ratio 1, instead of time-morphing the
+    whole span), nearest in time, higher measured motion,
+    and a heavy reuse penalty so S21-S25 do not all repeat the
+    same clip. Returns dict(src, tier, words, ratio, offset,
+    window, motion, score) or None when nothing is eligible.
+    """
+    used = used or {}
+    motion = motion or {}
+    dur = target["end"] - target["start"]
+    best = None
+    for x in scenes:
+        if x["scene"] == target["scene"] or x.get("singing"):
+            continue
+        src_dur = x["end"] - x["start"]
+        if src_dur <= 0:
+            continue
+        nw = word_overlap(words, x["start"], x["end"]) \
+            if words else None
+        kind = x.get("kind", "instrumental")
+        if nw == 0:
+            tier = 0
+        elif kind == "cover":
+            tier = 1
+        elif nw is None and kind in ("instrumental", "cover"):
+            tier = 0 if kind == "instrumental" else 1
+        else:
+            continue  # words + no cover mark: wrong-lyric risk
+        # crop a natural-speed window when the span is longer
+        # than the hole; only a shorter span must time-morph
+        window = min(src_dur, dur)
+        ratio = dur / window
+        dist = abs(x["start"] - target["start"])
+        mot = motion.get(x["scene"])
+        # reuse 12/use, distance 0.9/s: enough to alternate near spans, not
+        # enough to send an early scene to a far late span
+        # (lighting/continuity) just to avoid a repeat
+        score = (tier * 1000 + used.get(x["scene"], 0) * 12
+                 + abs(math.log2(ratio)) * 30 + dist * 0.9
+                 - (min(mot, 35.0) * 0.4 if mot is not None else 0))
+        # rotate the crop window on reuse so repeats are not
+        # frame-identical; first use starts at the span head
+        slack = max(0.0, src_dur - window)
+        offset = (used.get(x["scene"], 0) * dur) % slack \
+            if slack > 0.01 else 0.0
+        cand = {"src": x, "tier": tier, "words": nw, "ratio": ratio,
+                "window": window, "offset": offset, "motion": mot,
+                "dist": dist, "score": score}
+        if best is None or score < best["score"]:
+            best = cand
+    return best
 
 
 def download(path, dst):
@@ -289,7 +461,10 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
         for row in csv.DictReader(open(scenes_csv)):
             scenes.append({"scene": row["scene"], "start": float(row["start_s"]),
                            "end": float(row["end_s"]), "take": row.get("take_file", ""),
-                           "lines": "", "singing": row.get("singing", "1") == "1"})
+                           "lines": "",
+                           "kind": ("singing" if row.get("singing", "1") == "1"
+                                    else row.get("kind", "instrumental")),
+                           "singing": row.get("singing", "1") == "1"})
     else:
         cut = project / "CUTLIST.md"
         scenes = parse_cutlist(cut.read_text()) if cut.exists() else []
@@ -305,13 +480,30 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
     master = download(master_rel, work / "media" / Path(master_rel).name)
     song_words = project / "SONG_WORDS.json"
     song_words = song_words if song_words.exists() else None
+    words_data = None
+    if song_words:
+        try:
+            words_data = json.loads(song_words.read_text())
+        except (ValueError, OSError):
+            words_data = None
     rows, asm = [], []
+    coverage_used, motion_cache = {}, {}
+    if coverage:
+        mc = work / "coverage_motion.json"
+        if mc.exists():
+            try:
+                motion_cache = json.loads(mc.read_text())
+            except ValueError:
+                motion_cache = {}
     for s in scenes:
         base = {"scene": s["scene"], "window": f"{s['start']:.2f}-{s['end']:.2f}",
                 "lines": s["lines"], "syllables": 0, "bad": "-",
                 "mouth": "-", "phoneme": "-", "reason": "", "clip": ""}
         if not s["singing"]:
-            rows.append({**base, "verdict": "INSTRUMENTAL"})
+            # COVER (wordless visual over lyric) is not
+            # INSTRUMENTAL; label it what it is
+            rows.append({**base, "verdict":
+                         s.get("kind", "instrumental").upper()})
             asm.append((s["scene"], s["start"], s["end"], ""))
             continue
         if scenes_csv and s["take"]:
@@ -331,17 +523,36 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
         print(f"[{project.name} {s['scene']}] {s['start']:.2f}-{s['end']:.2f} "
               f"{Path(take_rel).name}", flush=True)
         res = run_scene(project, s, master, take_path, work, song_words)
-        if res["verdict"] == "REJECTED" and not scenes_csv:
-            # alternate takes on HF are part of the whole-video fix:
-            # a refused cutlist take retries every other take of the
-            # scene before the scene is left at master timing
-            n = int(s["scene"][1:])
-            alts = sorted({p for p in paths if "/takes/" in p
-                           and re.search(rf"s0?{n}_t\d+\.mp4$", p, re.I)}
-                          - {take_rel})
+        if res["verdict"] == "REJECTED":
+            # Alternate takes are part of the whole-video fix: a
+            # refused cutlist take retries every other take of
+            # the scene -- HF (all naming schemes, take_id) plus
+            # any take already held locally in work/media that
+            # HF does not list -- before the scene is left at
+            # master timing / coverage. Scenes-CSV mode included:
+            # an override parse must not disable the route.
+            local = [f.name for f in (work / "media").glob("*.mp4")] \
+                if (work / "media").exists() else []
+            alts = alternate_takes(paths + local, s["scene"],
+                                   exclude=take_rel)
+            tried = {take_id(take_rel)}
             for alt in alts:
-                print(f"  retry alternate take {Path(alt).name}", flush=True)
-                alt_path = download(alt, work / "media" / Path(alt).name)
+                if take_id(alt) in tried:
+                    continue
+                tried.add(take_id(alt))
+                print(f"  retry alternate take {Path(alt).name}",
+                      flush=True)
+                alt_path = (work / "media" / alt if "/" not in alt
+                            else download(alt, work / "media"
+                                          / Path(alt).name))
+                if not alt_path.exists() \
+                        or alt_path.stat().st_size <= 100_000:
+                    # listed-but-absent alternate = NO-MEDIA for
+                    # that take; never run the aligner on a
+                    # missing file and rank its crash as a result
+                    print(f"  alternate {Path(alt).name} absent/"
+                          f"truncated, skipped", flush=True)
+                    continue
                 # move refused log aside so cache/log do not mix takes
                 (work / s["scene"] / "run.log").rename(
                     work / s["scene"] / f"run-{Path(take_rel).stem}.log")
@@ -351,29 +562,14 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
                     res2["reason"] = f"alternate take {Path(alt).name}"
                     res = res2
                     break
-                # keep the BEST alternate (fewest BAD) as the named
-                # rejection: middle/end scenes must not keep the
-                # worst take just because it was listed first
-                def bad_n(r):
-                    # best take = lowest nucleus+p90 gate error,
-                    # not BAD count (solver makes BAD 0/0 while
-                    # nucleus differs by hundreds of ms)
-                    m = re.search(r"p90=(\d+)ms nucleus_max=(\d+)ms",
-                                  r.get("phoneme", ""))
-                    try:
-                        a, b = r["bad"].split("/")
-                        bad = int(a) + int(b)
-                    except (ValueError, AttributeError):
-                        bad = 99
-                    return (bad * 10000 + (int(m.group(1)) + int(m.group(2)))
-                            if m else bad * 10000 + 9999)
-                if bad_n(res2) < bad_n(res):
+                # keep the BEST alternate as the named rejection:
+                # middle/end scenes must not keep the worst take
+                # just because it was listed first
+                if alt_rank(res2) < alt_rank(res):
                     res2["reason"] = (f"alternate take {Path(alt).name} "
-                                      f"(best of takes): " + res2["reason"])
+                                      f"(best of takes): "
+                                      + res2["reason"])
                     res = res2
-        rows.append({**base, **res})
-        print(f"  -> {res['verdict']} syl={res['syllables']} bad={res['bad']} "
-              f"mouth={res['mouth']} {res['reason']}", flush=True)
         # assembly CSV tiles the WHOLE timeline: PASS (hard-gate)
         # clip substituted ONLY; REJECTED/instrumental = blank clip
         # = master span, never substituted (assemble_mv
@@ -381,28 +577,68 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
         clip_use = res["clip"] if res["verdict"] == "PASS" else ""
         if coverage and res["verdict"] == "REJECTED":
             # COVERAGE route (never PASS, never claimed synced):
-            # proven-impossible / rejected singing scene is covered
-            # by nearest instrumental master span time-morphed to
-            # scene duration -- no wrong-lyric mouth on screen.
-            inst = [x for x in scenes if not x["singing"]]
-            if inst:
-                src = min(inst, key=lambda x: abs(x["start"] - s["start"]))
-                cov = work / "clips" / f"{project.name}_{s['scene']}_coverage.mp4"
+            # choose_coverage tiers wordless > cover, rejects
+            # word-bearing non-cover spans (wrong-lyric mouth
+            # risk), crops natural-speed windows, scores motion
+            # + distance + morph ratio, penalizes reuse.
+            for x in scenes:
+                if not x["singing"] and x["scene"] not in motion_cache:
+                    motion_cache[x["scene"]] = measure_motion(
+                        master, x["start"], x["end"])
+            (work / "coverage_motion.json").write_text(
+                json.dumps(motion_cache))
+            pick = choose_coverage(scenes, s, words_data,
+                                   coverage_used, motion_cache)
+            if pick is None:
+                # never silent: master span (wrong-lyric mouth)
+                # stays, and the table must say so
+                res["reason"] += (" [COVERAGE UNAVAILABLE: no "
+                                  "wordless/cover span eligible; "
+                                  "master span kept]")
+            else:
+                src = pick["src"]
+                coverage_used[src["scene"]] = \
+                    coverage_used.get(src["scene"], 0) + 1
+                cov = work / "clips" / \
+                    f"{project.name}_{s['scene']}_coverage.mp4"
                 cov.parent.mkdir(parents=True, exist_ok=True)
                 dur = s["end"] - s["start"]
-                src_dur = src["end"] - src["start"]
+                # NO fps resample here: setpts stretches frame
+                # timestamps and assemble_mv minterpolates to
+                # 48fps between the ORIGINAL frames. The old
+                # fps=48 duplicated frames first, and assemble's
+                # 48->48 minterpolate cannot invent between
+                # duplicates -- slow coverage stuttered.
+                interp = ""
                 r = subprocess.run(
-                    ["ffmpeg", "-y", "-v", "error", "-ss", str(src["start"]),
-                     "-i", str(master), "-t", str(src_dur), "-an",
-                     "-vf", f"setpts={dur/src_dur:.6f}*PTS,fps=48,"
-                            f"scale=1280:720", "-t", str(dur),
-                     str(cov)], capture_output=True, text=True,
+                    ["ffmpeg", "-y", "-v", "error",
+                     "-ss", f"{src['start'] + pick['offset']:.3f}",
+                     "-i", str(master), "-t", str(pick["window"]),
+                     "-an", "-vf",
+                     f"setpts={pick['ratio']:.6f}*PTS,{interp}"
+                     f"scale=1280:720:force_original_aspect_ratio="
+                     f"decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,"
+                     f"setsar=1", "-t", str(dur), str(cov)],
+                    capture_output=True, text=True,
                     stdin=subprocess.DEVNULL)
                 if r.returncode == 0 and cov.exists():
                     clip_use = str(cov)
-                    res["reason"] += (f" [COVERAGE: instrumental "
-                                      f"{src['scene']} span, not synced, "
-                                      f"not PASS]")
+                    mot = (f"{pick['motion']:.1f}"
+                           if pick["motion"] is not None else "?")
+                    res["reason"] += (
+                        f" [COVERAGE: {src.get('kind', 'instrumental')}"
+                        f" {src['scene']} tier{pick['tier']} "
+                        f"words={pick['words']} motion={mot} "
+                        f"ratio={pick['ratio']:.2f} "
+                        f"offset={pick['offset']:.1f}s, not synced, "
+                        f"not PASS]")
+                else:
+                    res["reason"] += (" [COVERAGE RENDER FAILED "
+                                      f"rc={r.returncode}; master "
+                                      "span kept]")
+        rows.append({**base, **res})
+        print(f"  -> {res['verdict']} syl={res['syllables']} bad={res['bad']} "
+              f"mouth={res['mouth']} {res['reason']}", flush=True)
         asm.append((s["scene"], s["start"], s["end"], clip_use))
     # all-scene table: every scene, no exceptions
     counts = {}
@@ -411,7 +647,7 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
     table = [f"# {project.name} whole-video forced-align table",
              "",
              f"Scenes total {len(rows)}; singing "
-             f"{sum(1 for r in rows if r['verdict'] != 'INSTRUMENTAL')}; "
+             f"{sum(1 for r in rows if r['verdict'] not in ('INSTRUMENTAL', 'COVER'))}; "
              + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())),
              "",
              "| Scene | Window | Lines | Verdict | Syllables | BAD syl/gap | Mouth | Phoneme gate | Reason |",
@@ -425,7 +661,8 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
     # detector (user 2026-12-26: beginning good, middle/end not).
     # A whole-video claim must show all three, not a total that
     # hides a dead final third.
-    singing = [r for r in rows if r["verdict"] != "INSTRUMENTAL"]
+    singing = [r for r in rows
+               if r["verdict"] not in ("INSTRUMENTAL", "COVER")]
     thirds = []
     for ti, name in enumerate(("beginning", "middle", "end")):
         part = singing[ti * len(singing) // 3:(ti + 1) * len(singing) // 3] \
@@ -476,9 +713,10 @@ def main():
                     help="exit 4 if any singing scene REJECTED/no-media "
                          "(DEFAULT, hard rule SAUCE/38)")
     ap.add_argument("--coverage", action="store_true",
-                    help="cover REJECTED singing scenes with nearest "
-                         "instrumental span (labelled COVERAGE, "
-                         "never PASS/synced)")
+                    help="cover REJECTED singing scenes with the "
+                         "best wordless/cover span (tier, motion, "
+                         "morph ratio, reuse scored; labelled "
+                         "COVERAGE, never PASS/synced)")
     ap.add_argument("--no-strict", dest="strict", action="store_false",
                     help="legacy escape hatch: exit 0 despite REJECTED "
                          "scenes. Never ship an MV from this")

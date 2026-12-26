@@ -35,7 +35,11 @@
 #define MAXA 16384
 #define GAP_MIN 0.12
 #define GAP_LO 0.25
-#define GAP_HI 2.4 /* secant; plateau peak = 300% cap */
+#ifndef GAP_HI
+#define GAP_HI 2.7 /* secant; plateau peak = 1+(2.7-1)/(1-0.15)
+    = 300% cap, same peak gate as 2.4 at ramp width 0.3 --
+    narrower ramp, peak unchanged (swept 2026-12-26) */
+#endif
 #define HOLD_MAX 0.5
 #define SLOW_FLOOR 0.40
 #ifndef NUC_W
@@ -45,7 +49,19 @@
 #define UPW 0.05
 #endif
 #ifndef UPW_CAP
-#define UPW_CAP 50.0
+#define UPW_CAP 5.0
+#endif
+#ifndef TRANS_HI
+#define TRANS_HI 0.295 /* inside 0.30 verdict cap */
+#endif
+#ifndef MAND_W
+#define MAND_W 8.0
+#endif
+#ifndef ROUNDS
+#define ROUNDS 14
+#endif
+#ifndef HINGE_P
+#define HINGE_P 2.0
 #endif
 #ifndef RHO_V
 #define RHO_V 60.0
@@ -59,7 +75,8 @@ typedef struct {
 } Phon;
 
 typedef struct {
-    double take, song;
+    double take, song, target; /* target=true phoneme song time;
+        song=initial guess (borrow-shifted); solver aims at target */
     char label[96];
     int type; /* 0 syllable 1 gap 2 hold 3 cut */
     char policy[96];
@@ -82,7 +99,7 @@ static void die(const char *m) { fprintf(stderr, "splice_plan: %s\n", m); exit(2
 static void add_anchor(double take, double song, const char *label,
                        int type, const char *policy, int mandatory) {
     if (NA >= MAXA) die("too many anchors");
-    A[NA].take = take; A[NA].song = song; A[NA].type = type;
+    A[NA].take = take; A[NA].song = song; A[NA].target = song; A[NA].type = type;
     A[NA].mandatory = mandatory; A[NA].nucleus = 0;
     snprintf(A[NA].label, sizeof A[NA].label, "%s", label);
     snprintf(A[NA].policy, sizeof A[NA].policy, "%s", policy);
@@ -173,7 +190,12 @@ static double plan_gap(double take0, double song0, double take1,
     if (prev_syl_song > 0 && NA > 0 && A[NA - 1].type == 0 &&
         (sg > tg ? sg : tg) >= GAP_MIN &&
         (tg < 0.01 || secant < GAP_LO || secant > GAP_HI)) {
-        double merged = (prev_syl_take + tg) / (prev_syl_song + sg);
+        /* merged span must be the segment the solver actually
+         * sees (last anchor -> next onset), not syllable+gap:
+         * syllable check swallowed 1.86s song gaps with no take
+         * footage (MV-22 S25) and left no hold/gap anchor */
+        double merged = ((take1 - A[NA - 1].take) /
+                         (song1 - A[NA - 1].target));
         if (merged >= 0.25 && merged <= 3.0) {
             strncat(A[NA - 1].policy, "+neighbour-stretch",
                     sizeof A[NA - 1].policy - strlen(A[NA - 1].policy) - 1);
@@ -195,6 +217,7 @@ static double plan_gap(double take0, double song0, double take1,
              phrase >= 0.02 ? "+phrase-borrow" : "");
     if (denom <= 0.001) return 0; /* collapse: prev segment stretches */
     add_anchor(take0, song0 - borrow, label, 1, pol, 1);
+    A[NA - 1].target = song0; /* borrow is a guess, not the truth */
     return borrow_next;
 }
 
@@ -215,29 +238,67 @@ static double plan_gap(double take0, double song0, double take1,
  * residual BAD segments -- gate unchanged, never loosened. */
 static double solver_max_shift_ms, solver_residual_ms;
 static double nucleus_min_possible_ms; /* impossibility certificate */
+static double budget_scale_min, nucleus_scale_min; /* min scale on gate budgets
+    (nucleus 150ms, other syllable anchors 120ms) for which an
+    in-band warp exists at all; >1 = proven impossible at gate
+    budgets for the anchor set, <=1 = solver must find it */
+/* exact chain feasibility: x_i in [t_i-B_i*scale, t_i+B_i*scale]
+ * and lo_i <= x_{i+1}-x_i <= hi_i; fills tightened L/U */
+static int box_feasible(const double *t, const double *lo,
+                        const double *hi, int n, const double *B,
+                        double scale, double *L, double *U) {
+    int feas = 1;
+    L[0] = U[0] = t[0];
+    for (int i = 0; i + 1 < n; i++) {
+        L[i + 1] = L[i] + lo[i]; U[i + 1] = U[i] + hi[i];
+        double bl = t[i + 1] - B[i + 1] * scale;
+        double bu = t[i + 1] + B[i + 1] * scale;
+        if (bl > L[i + 1]) L[i + 1] = bl;
+        if (bu < U[i + 1]) U[i + 1] = bu;
+        if (L[i + 1] > U[i + 1] + 1e-12) feas = 0;
+    }
+    for (int i = n - 2; i >= 0; i--) {
+        double nl = L[i + 1] - hi[i], nu = U[i + 1] - lo[i];
+        if (nl > L[i]) L[i] = nl;
+        if (nu < U[i]) U[i] = nu;
+        if (L[i] > U[i] + 1e-12) feas = 0;
+    }
+    return feas;
+}
+static double box_scale(const double *t, const double *lo,
+                        const double *hi, int n, const double *B,
+                        double *L, double *U) {
+    double lo_s = 0, hi_s = 20;
+    for (int it = 0; it < 40; it++) {
+        double mid = (lo_s + hi_s) / 2;
+        if (box_feasible(t, lo, hi, n, B, mid, L, U)) hi_s = mid;
+        else lo_s = mid;
+    }
+    return hi_s;
+}
 static void constrained_warp(void) {
     int n = NA, m = NA - 1;
     if (n < 3) return;
     static double t[MAXA], w[MAXA], x[MAXA], lo[MAXA], hi[MAXA];
     static double z[MAXA], u[MAXA];
     for (int i = 0; i < n; i++) {
-        t[i] = A[i].song; x[i] = t[i];
-        w[i] = A[i].type == 1 ? 0.5 : A[i].nucleus ? NUC_W :
-               A[i].mandatory ? 8.0 : 1.0;
+        t[i] = A[i].target; x[i] = A[i].song;
+        w[i] = (A[i].type == 1 || A[i].type == 2) ? 0.5 : A[i].nucleus ? NUC_W :
+               A[i].mandatory ? MAND_W : 1.0;
     }
     w[0] = w[n - 1] = 1e6; /* scene boundaries fixed */
     for (int i = 0; i < m; i++) {
         double dy = A[i + 1].take - A[i].take;
         if (dy < 0) dy = 0;
         if (A[i].type == 1) { lo[i] = dy / GAP_HI; hi[i] = dy / GAP_LO; }
-        else if (A[i].type == 2) { lo[i] = 0; hi[i] = HOLD_MAX; }
+        else if (A[i].type == 2) { lo[i] = 0; hi[i] = HOLD_MAX - 0.005; }
         else if (A[i].type == 3) { lo[i] = 0; hi[i] = 1e9; }
         else { lo[i] = dy / 3.0; hi[i] = dy / 0.25; }
         /* tiny-take transition (word-final nucleus end -> gap
          * anchor, borrow-shifted): 0-20ms of footage over up to
          * 300ms is a slow transition (SLERM), not a syllable
          * speed -- syllable band made it BAD by construction */
-        if (dy < 0.02 && A[i].type == 0) { lo[i] = 0; hi[i] = 0.30; }
+        if (dy < 0.02 && A[i].type == 0) { lo[i] = 0; hi[i] = TRANS_HI; }
         if (hi[i] < lo[i]) hi[i] = lo[i];
         z[i] = clampd(t[i + 1] - t[i], lo[i], hi[i]);
         u[i] = 0;
@@ -283,10 +344,13 @@ static void constrained_warp(void) {
      * UP-weight anchors by squared shift (p-norm/minimax
      * approximation): error spreads across neighbours within
      * the speed band until no nucleus exceeds budget or the
-     * band proves it impossible (certificate below).  Nucleus anchors carry 20x base weight (swept on cached
-     * MV-22/MV-24 scenes: 20/0.05 lowest nucleus excess;
-     * stronger minimax overshoots and regresses PASS scenes). */
-    for (int round = 0; round < 14; round++) {
+     * band proves it impossible (certificate below).  Nucleus
+     * anchors carry 20x base weight; up-weighting is normalized
+     * by gate budget (nucleus 150ms, other 120ms), cap 5x, and
+     * gap/hold anchors never upweight (their shift is not
+     * phoneme error).  Swept on cached MV-22/MV-24 splice
+     * inputs 2026-12-26: stronger minimax regresses PASS. */
+    for (int round = 0; round < ROUNDS; round++) {
     for (int it = 0; it < 8000; it++) {
         for (int i = 0; i < n; i++) {
             double diag = w[i] + rho * ((i > 0) + (i < m));
@@ -318,11 +382,57 @@ static void constrained_warp(void) {
         if (pres < 1e-9) break;
     }
     for (int i = 1; i + 1 < n; i++) {
+        if (A[i].type == 1 || A[i].type == 2) continue; /* gap/hold
+            anchor shift is not phoneme error; never upweight */
         double sh = fabs(x[i] - t[i]);
-        double mult = 1.0 + UPW * (sh / 0.05) * (sh / 0.05);
+        double budget = A[i].nucleus ? 0.15 : 0.12; /* gate budgets */
+        double r = sh / budget;
+        double mult = 1.0 + UPW * pow(r, HINGE_P);
         if (mult > UPW_CAP) mult = UPW_CAP;
         w[i] = base_w[i] * mult;
     }
+    }
+    /* Budget-box feasibility (certificate v2 + construction):
+     * anchor boxes at gate budgets + segment bounds; interval
+     * propagation on the chain is exact.  The old certificate
+     * only asked if ONE nucleus could be exact ignoring every
+     * other anchor, so it read 0 on scenes no warp can pass.
+     * budget_scale_min: all syllable anchors in budget.
+     * nucleus_scale_min: nucleus anchors only (gate is MAX
+     * nucleus; p90 gives consonant slack) -- >1 proves no
+     * in-band warp meets the nucleus budget on this anchor set.
+     * If the nucleus box is feasible but LSQ violates it,
+     * construct the feasible warp nearest the LSQ solution. */
+    {
+        static double L[MAXA], U[MAXA], B[MAXA], xc[MAXA];
+        for (int i = 0; i < n; i++)
+            B[i] = (i == 0 || i == n - 1) ? 0 :
+                   (A[i].type == 1 || A[i].type == 2) ? 1e9 :
+                   A[i].nucleus ? 0.148 : 0.118;
+        budget_scale_min = box_scale(t, lo, hi, n, B, L, U);
+        for (int i = 0; i < n; i++)
+            if (!A[i].nucleus && i && i + 1 < n) B[i] = 1e9;
+        nucleus_scale_min = box_scale(t, lo, hi, n, B, L, U);
+        if (box_feasible(t, lo, hi, n, B, 1.0, L, U)) {
+            xc[0] = t[0];
+            for (int i = 1; i < n; i++) {
+                double a = L[i] > xc[i-1]+lo[i-1] ? L[i] : xc[i-1]+lo[i-1];
+                double b = U[i] < xc[i-1]+hi[i-1] ? U[i] : xc[i-1]+hi[i-1];
+                xc[i] = clampd(x[i], a, b);
+            }
+            double nuc_old = 0, exc_old = 0, exc_new = 0;
+            for (int i = 1; i + 1 < n; i++) {
+                if (A[i].type == 1 || A[i].type == 2) continue;
+                double bud = A[i].nucleus ? 0.148 : 0.118;
+                double eo = fabs(x[i]-t[i]) - bud;
+                double en = fabs(xc[i]-t[i]) - bud;
+                if (A[i].nucleus && eo > nuc_old) nuc_old = eo;
+                if (eo > 0) exc_old += eo;
+                if (en > 0) exc_new += en;
+            }
+            if (nuc_old > 0 && exc_new <= exc_old)
+                for (int i = 0; i < n; i++) x[i] = xc[i];
+        }
     }
     solver_max_shift_ms = 0; solver_residual_ms = 0;
     for (int i = 0; i < n; i++) {
@@ -363,7 +473,8 @@ static void marginal_shift(void) {
             double lo = A[i + 1].type == 1 ? GAP_LO : 0.25;
             double hi = A[i + 1].type == 1 ? GAP_HI : 3.0;
             double osp = seg_speed(i + 1);
-            if ((nsp >= lo && nsp <= hi) || osp < lo || osp > hi) {
+            int hold_ok = A[i + 1].type != 2 || ndx <= HOLD_MAX - 0.005;
+            if (hold_ok && ((nsp >= lo && nsp <= hi) || osp < lo || osp > hi)) {
                 A[i + 1].song += delta; moved = 1;
             }
         }
@@ -386,7 +497,9 @@ static double smootherstep_int(double t) {
     double t2 = t * t;
     return t2 * t2 * t2 - 3 * t2 * t2 * t + 2.5 * t2 * t2;
 }
-#define GAP_RAMP_W 0.3
+#ifndef GAP_RAMP_W
+#define GAP_RAMP_W 0.15 /* was 0.3; see GAP_HI peak note */
+#endif
 static double gap_bump_int(double u) {
     if (u <= 0) return 0;
     if (u >= 1) return 1 - GAP_RAMP_W;
@@ -426,6 +539,18 @@ static double song_at_take(double take_t) {
     return (lo + hi) / 2;
 }
 
+static double endpoint_err_ms(double take_t, double target) {
+    double lo = 1e18, hi = -1e18;
+    for (int i = 0; i < NA; i++)
+        if (fabs(A[i].take - take_t) < 0.0005) {
+            if (A[i].song < lo) lo = A[i].song;
+            if (A[i].song > hi) hi = A[i].song;
+        }
+    if (hi < lo) lo = hi = song_at_take(take_t);
+    if (target < lo) return (lo - target) * 1000;
+    if (target > hi) return (hi - target) * 1000;
+    return 0;
+}
 static int cmp_double(const void *a, const void *b) {
     double x = *(const double *)a, y = *(const double *)b;
     return (x > y) - (x < y);
@@ -568,7 +693,7 @@ int main(int argc, char **argv) {
         int b = (wi + 1 < NW) ? words[wi + 1] : NP;
         /* syllable onsets + phoneme endpoints, mandatory nucleus /
          * word-final; drop non-mandatory out-of-band endpoints */
-        typedef struct { double take, song; char label[96]; int mand; int nuc; } Pt;
+        typedef struct { double take, song, target; char label[96]; int mand; int nuc; } Pt;
         Pt pts[256]; int npts = 0;
         int last_syl = -1;
         for (int i = a; i < b; i++) {
@@ -577,11 +702,13 @@ int main(int argc, char **argv) {
                 snprintf(pts[npts].label, 96, "%s", P[i].grapheme);
                 pts[npts].take = P[i].ts;
                 pts[npts].song = P[i].ss + (npts == 0 ? shift : 0);
+                pts[npts].target = P[i].ss;
                 pts[npts].mand = 1; pts[npts].nuc = P[i].nucleus; npts++;
             } else {
                 snprintf(pts[npts].label, 96, "%s~%s",
                          P[i].grapheme, P[i].phoneme);
                 pts[npts].take = P[i].ts; pts[npts].song = P[i].ss;
+                pts[npts].target = P[i].ss;
                 pts[npts].mand = P[i].nucleus; pts[npts].nuc = P[i].nucleus; npts++;
             }
             /* Word-final NUCLEUS endpoint anchored too (vowel-
@@ -595,6 +722,7 @@ int main(int argc, char **argv) {
                 snprintf(pts[npts].label, 96, "%s~%s~end",
                          P[i].grapheme, P[i].phoneme);
                 pts[npts].take = P[i].te; pts[npts].song = P[i].se;
+                pts[npts].target = P[i].se;
                 pts[npts].mand = P[i].nucleus;
                 pts[npts].nuc = P[i].nucleus; npts++;
             }
@@ -633,6 +761,7 @@ int main(int argc, char **argv) {
             add_anchor(kept[i].take, kept[i].song, kept[i].label,
                        0, "syllable", kept[i].mand);
             A[NA - 1].nucleus = kept[i].nuc;
+            A[NA - 1].target = kept[i].target;
         }
         shift = 0;
         if (wi + 1 < NW) {
@@ -683,7 +812,18 @@ int main(int argc, char **argv) {
         for (int i = 0; i < NA; i++) {
             if (w && fabs(A[i].take - A[w - 1].take) < 0.001 &&
                 fabs(A[i].song - A[w - 1].song) < 0.001) {
-                if (A[i].type == 0) A[w - 1] = A[i];
+                if (A[i].type == 0) {
+                    /* merge, never drop nucleus/mandatory flag:
+                     * word-final nucleus end coinciding with next
+                     * onset lost its nucleus weight+box (S24) */
+                    int nuc = A[w - 1].nucleus || A[i].nucleus;
+                    int mand = A[w - 1].mandatory || A[i].mandatory;
+                    double tgt = A[w - 1].nucleus && !A[i].nucleus
+                                 ? A[w - 1].target : A[i].target;
+                    A[w - 1] = A[i];
+                    A[w - 1].nucleus = nuc; A[w - 1].mandatory = mand;
+                    A[w - 1].target = tgt;
+                }
                 continue;
             }
             A[w++] = A[i];
@@ -767,8 +907,8 @@ int main(int argc, char **argv) {
     static double errs[MAXP * 2], nuc[MAXP * 2];
     int ne = 0, nn = 0;
     for (int i = 0; i < NP; i++) {
-        double e0 = (song_at_take(P[i].ts) - P[i].ss) * 1000;
-        double e1 = (song_at_take(P[i].te) - P[i].se) * 1000;
+        double e0 = endpoint_err_ms(P[i].ts, P[i].ss);
+        double e1 = endpoint_err_ms(P[i].te, P[i].se);
         errs[ne++] = fabs(e0); errs[ne++] = fabs(e1);
         if (P[i].nucleus) { nuc[nn++] = fabs(e0); nuc[nn++] = fabs(e1); }
         fprintf(fe, "%s,%s,%d,%d,%.3f,%.3f,%.3f,%.3f,%+.0f,%+.0f\n",
@@ -789,11 +929,11 @@ int main(int argc, char **argv) {
                 "\"phon_p90_ms\": %.0f, \"nucleus_max_ms\": %.0f, "
                 "\"n_phonemes\": %d, \"anchors\": %d, "
                 "\"solver_max_shift_ms\": %.0f, \"solver_residual_ms\": %.0f, "
-                "\"nucleus_min_possible_ms\": %.0f}\n",
+                "\"nucleus_min_possible_ms\": %.0f, \"budget_scale_min\": %.3f, \"nucleus_scale_min\": %.3f}\n",
             pass ? "true" : "false", bad_syl, bad_gap, align_frac,
             med, p90, nuc_max, NP, NA,
             solver_max_shift_ms, solver_residual_ms,
-            nucleus_min_possible_ms);
+            nucleus_min_possible_ms, budget_scale_min, nucleus_scale_min);
     fclose(fg);
     printf("splice_plan: phonemes %d anchors %d BAD-SYLLABLE %d "
            "BAD-GAP %d phoneme median %.0fms p90 %.0fms nucleus_max %.0fms\n",

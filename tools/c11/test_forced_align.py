@@ -46,6 +46,36 @@ def main():
     assert out[0]["start"] == 0.02 and out[0]["end"] == 0.12, out
     assert out[0]["syllables"][0][1] == 0.02, out
     assert out[0]["syllables"][1][1] == 0.08, out
+    # intra-word blank penalty: blank run between same-word chars
+    # is charged, so the path cannot idle in blank and let the
+    # next char drift late -- it occupies a character state
+    # through the sustain instead. Inter-word blank (separator
+    # between) stays free.
+    logp = emissions_for([0, a, 0, 0, 0, b, 0])
+    plain = fa.ctc_viterbi(logp, [a, b], token_group_idx=[0, 0])
+    charged = fa.ctc_viterbi(logp, [a, b], token_group_idx=[0, 0],
+                             intra_blank_penalty=10.0)
+    assert plain[0][:2] == (1, 2) and plain[1][:2] == (5, 6), plain
+    assert charged[1][0] < plain[1][0], charged
+    free = fa.ctc_viterbi(logp, [a, fa.WORD_SEP, b],
+                          token_group_idx=[0, -1, 1],
+                          intra_blank_penalty=10.0)
+    assert free[0][:2] == (1, 2), free
+    # posterior centroid onset centres on occupancy mass, later
+    # than the Viterbi first-occupied frame on a smeared emission;
+    # cap clamps it near the Viterbi onset
+    logp = np.full((9, 31), -9.0)
+    logp[:, 0] = -0.7
+    logp[1:6, a] = -0.7
+    logp[7, b] = -0.01
+    logp[0, a] = -9.0
+    vit = fa.ctc_viterbi(logp, [a, b])
+    post = fa.ctc_viterbi(logp, [a, b], span_mode="posterior")
+    capped = fa.ctc_viterbi(logp, [a, b], span_mode="posterior",
+                            posterior_cap_frames=1)
+    assert post[0][0] > vit[0][0], (vit, post)
+    assert capped[0][0] <= vit[0][0] + 1, (vit, capped)
+    assert post[1][0] == vit[1][0] == 7, (vit, post)
     print("test_forced_align OK")
 
 

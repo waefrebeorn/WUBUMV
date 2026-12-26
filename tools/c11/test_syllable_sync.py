@@ -353,3 +353,5 @@ assert [w["word"] for w in _sheet][:5] == \
     ["Penne", "for", "the", "older", "mouths"], _sheet
 assert all(-0.15 <= w["start"] < w["end"] <= 4.47 for w in _sheet), _sheet
 print('sheet transcript tests ok')
+
+assert ss.fa_transcript(["vitamin", "C", "penne"]) == ["vitamin", "see", "penne"]

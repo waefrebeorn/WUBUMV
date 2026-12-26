@@ -87,3 +87,33 @@ r, gate, segs, d = run(rows, end=10.2, dur=1.1)
 assert r.returncode == 4 and not gate["pass"], gate
 assert gate["nucleus_min_possible_ms"] > 150, gate
 print("test_splice_plan certificate OK")
+
+# budget-box certificate v2: sustain pair (song 1.2s, take 0.18s,
+# 25% speed floor) cannot fit nucleus budget in-band ->
+# nucleus_scale_min > 1 proven, gate REJECTED
+rows = [W(0,"i",10,11.2,0,0.18), W(1,"b",11.2,11.7,0.18,0.68)]
+r, gate, segs, d = run(rows, end=11.7, dur=2.0)
+assert r.returncode == 4 and not gate["pass"], gate
+assert gate["nucleus_scale_min"] > 1, gate
+assert gate["budget_scale_min"] >= gate["nucleus_scale_min"], gate
+print("test_splice_plan budget-box certificate OK")
+
+# true-target solver: phrase-borrow shifts are initial guesses,
+# not targets -- this pause is proven impossible (cert>150) and
+# solver shift is measured from true phoneme times
+rows = [W(0,"a",10,10.5,0,0.9), W(1,"b",10.5,11,0.9,1.8),
+        W(2,"c",11,11.5,1.8,2.7), W(3,"d",11.5,12,2.7,3.6),
+        W(4,"e",12.2,12.7,5.0,5.9)]
+r, gate, segs, d = run(rows)
+assert gate["nucleus_min_possible_ms"] > 150, gate
+assert gate["solver_max_shift_ms"] == gate["nucleus_max_ms"], gate
+assert not any("BAD" in s["verdict"] for s in segs), segs
+print("test_splice_plan true-target borrow OK")
+
+# zero-take plateau endpoint: word-final nucleus end coinciding
+# with a hold/transition plateau is measured to the plateau
+# interval, and hold segment never exceeds the 0.5s cap
+rows = [W(0,"a",10,10.5,0,0.5), W(1,"b",11.5,12,0.5,1.0)]
+r, gate, segs, d = run(rows, end=12.0, dur=1.0)
+assert not any("BAD" in s["verdict"] for s in segs), segs
+print("test_splice_plan plateau/hold OK")

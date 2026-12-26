@@ -112,9 +112,131 @@ def transcript_tokens(words, vocab):
     return toks, dropped
 
 
+def _trellis_emit(logp, states, token_windows, window_weight,
+                  blank_penalty, allowed_frames,
+                  intra_blank_penalty=0.0, token_group_idx=None):
+    T = len(logp)
+    emit = logp[:, states].copy()               # T x S
+    if blank_penalty:
+        emit[:, 0::2] -= blank_penalty
+    if intra_blank_penalty and token_group_idx is not None:
+        # Blank BETWEEN two characters of the same word pays per
+        # frame; inter-word blank (breath/gap) stays free. A sung
+        # word's characters are contiguous -- the sustain after a
+        # character belongs to that character, not to a blank run
+        # that lets the next character drift onto a backing-vocal
+        # repetition. Measured 2026-12-26 on the 10 failing
+        # MV-22/MV-24 scenes (cached splice inputs, frozen solver):
+        # 0.07/frame song-side took nucleus sum 2101->1877ms
+        # (S13 171->17, S14 250->172, S05 228->177); >=0.15
+        # over-constrains (S12 148->383). Global blank_penalty
+        # measured NO effect at any value -- selectivity is the
+        # mechanism. token_group_idx: group id per token,
+        # -1 for the word separator.
+        for k in range(len(token_group_idx) - 1):
+            if token_group_idx[k] >= 0 \
+                    and token_group_idx[k] == token_group_idx[k + 1]:
+                emit[:, 2 * k + 2] -= intra_blank_penalty
+    if allowed_frames is not None:
+        # hard scene bounds: context pad is emission context only,
+        # stated words may not land in neighbouring scenes
+        lo_f, hi_f = allowed_frames
+        frames = np.arange(emit.shape[0])
+        outside = (frames < lo_f) | (frames > hi_f)
+        emit[outside, 1::2] -= 1e6
+    if token_windows:
+        frames = np.arange(T)
+        for k, win in enumerate(token_windows):
+            if win is None:
+                continue
+            lo, hi = win
+            dist = np.maximum(lo - frames, 0) \
+                + np.maximum(frames - hi, 0)
+            emit[:, 2 * k + 1] -= window_weight * dist
+    return emit
+
+
+def _allow_skip(states):
+    allow = np.zeros(len(states), dtype=bool)
+    for s in range(2, len(states)):
+        # skip (s-2 -> s) only into a token state whose label
+        # differs from the token two states back (CTC rule)
+        allow[s] = states[s] != BLANK and states[s] != states[s - 2]
+    return allow
+
+
+def _viterbi_path(emit, states):
+    T, S = emit.shape
+    NEG = -1e18
+    allow_skip = _allow_skip(states)
+    alpha = np.full((T, S), NEG)
+    back = np.zeros((T, S), dtype=np.int8)      # 0 stay 1 prev 2 skip
+    alpha[0, 0] = emit[0, 0]
+    if S > 1:
+        alpha[0, 1] = emit[0, 1]
+    for t in range(1, T):
+        prev = alpha[t - 1]
+        cand = np.stack([prev,
+                         np.concatenate([[NEG], prev[:-1]]),
+                         np.concatenate([[NEG, NEG], prev[:-2]])])
+        cand[2, ~allow_skip] = NEG
+        back[t] = np.argmax(cand, axis=0)
+        alpha[t] = cand.max(axis=0) + emit[t]
+    # end in last blank or last token
+    s = S - 1 if alpha[T - 1, S - 1] >= alpha[T - 1, S - 2] else S - 2
+    path = np.empty(T, dtype=int)
+    for t in range(T - 1, -1, -1):
+        path[t] = s
+        s = s - int(back[t, s]) if t else s
+    return path
+
+
+def _posterior(emit, states):
+    """Forward-backward state posteriors (T x S) under the same
+    emission priors as the Viterbi trellis."""
+    T, S = emit.shape
+    NEG = -1e18
+    allow_skip = _allow_skip(states)
+
+    def lse(a, axis=0):
+        m = np.max(a, axis=axis, keepdims=True)
+        m = np.where(np.isfinite(m), m, 0.0)
+        return np.squeeze(
+            m + np.log(np.sum(np.exp(a - m), axis=axis, keepdims=True)),
+            axis=axis)
+
+    alpha = np.full((T, S), NEG)
+    alpha[0, 0] = emit[0, 0]
+    if S > 1:
+        alpha[0, 1] = emit[0, 1]
+    for t in range(1, T):
+        prev = alpha[t - 1]
+        cand = np.stack([prev,
+                         np.concatenate([[NEG], prev[:-1]]),
+                         np.concatenate([[NEG, NEG], prev[:-2]])])
+        cand[2, ~allow_skip] = NEG
+        alpha[t] = lse(cand) + emit[t]
+    beta = np.full((T, S), NEG)
+    beta[T - 1, S - 1] = 0.0
+    beta[T - 1, S - 2] = 0.0
+    skip_ok = np.concatenate([allow_skip[2:], [False, False]])
+    for t in range(T - 2, -1, -1):
+        nxt = beta[t + 1] + emit[t + 1]
+        cand = np.stack([nxt,
+                         np.concatenate([nxt[1:], [NEG]]),
+                         np.concatenate([nxt[2:], [NEG, NEG]])])
+        cand[2, ~skip_ok] = NEG
+        beta[t] = lse(cand)
+    logpost = alpha + beta
+    logpost -= lse(logpost, axis=1)[:, None]
+    return np.exp(logpost)
+
+
 def ctc_viterbi(logp, token_ids, token_windows=None,
                 window_weight=0.08, blank_penalty=0.0,
-                allowed_frames=None):
+                allowed_frames=None, intra_blank_penalty=0.0,
+                token_group_idx=None, span_mode="viterbi",
+                posterior_cap_frames=None):
     """Forced-align token_ids to emissions. Returns per-token
     (start_frame, end_frame_exclusive, mean_prob). Standard CTC
     trellis: states = blank, tok0, blank, tok1, ..., blank.
@@ -131,6 +253,28 @@ def ctc_viterbi(logp, token_ids, token_windows=None,
     must respect it while FA still places every phoneme endpoint
     inside the window. blank_penalty: per-frame cost of blank
     states, counters CTC peakiness (held vowel assigned to blank).
+    intra_blank_penalty/token_group_idx: see _trellis_emit.
+
+    span_mode="posterior": token onset = posterior-weighted
+    centroid frame (forward-backward occupancy) instead of the
+    Viterbi path's first occupied frame. CTC Viterbi spans are
+    peaky -- the path jumps to a character at its emission peak,
+    systematically late/early vs the sung onset the posterior
+    mass centres on. posterior_cap_frames clamps the centroid to
+    within that many frames of the Viterbi onset: on the song
+    side, bimodal posterior mass (lead + backing repetition,
+    outro stretch) drags an uncapped centroid between the two
+    (MV-22 S25 nucleus 324->640ms uncapped); cap=8 (160ms)
+    keeps the correction and rejects the drag. Measured
+    2026-12-26, 10 failing scenes, frozen solver: baseline
+    nucleus sum 2101ms / 2 pass; intra-blank 0.07 song +
+    posterior cap8 song + posterior centroid take = 1598ms /
+    7 pass (S25 outro worsens 324->588: stretched 'so good'
+    repeat, posterior mass drag; S07 219->215, S24 240->160
+    still fail). Passing-scene regression check (14 scenes):
+    13->12 pass, MV-22 S17 chant nucleus 148->275 from the
+    intra-word penalty. Take side is clean single-voice audio:
+    uncapped centroid measured best there.
     """
     T = len(logp)
     n = len(token_ids)
@@ -139,53 +283,13 @@ def ctc_viterbi(logp, token_ids, token_windows=None,
     states = [BLANK]
     for t in token_ids:
         states += [t, BLANK]
-    S = len(states)
     if T < n:
         raise ValueError(f"ctc_viterbi: {T} frames < {n} tokens")
-    NEG = -1e18
-    emit = logp[:, states].copy()               # T x S
-    if blank_penalty:
-        emit[:, 0::2] -= blank_penalty
-    if allowed_frames is not None:
-        # hard scene bounds: context pad is emission context only,
-        # stated words may not land in neighbouring scenes
-        lo_f, hi_f = allowed_frames
-        frames = np.arange(emit.shape[0])
-        outside = (frames < lo_f) | (frames > hi_f)
-        emit[outside, 1::2] -= 1e6
-    if token_windows:
-        frames = np.arange(T)[:, None]
-        for k, win in enumerate(token_windows):
-            if win is None:
-                continue
-            lo, hi = win
-            dist = np.maximum(lo - frames[:, 0], 0) \
-                + np.maximum(frames[:, 0] - hi, 0)
-            emit[:, 2 * k + 1] -= window_weight * dist
-    alpha = np.full((T, S), NEG)
-    back = np.zeros((T, S), dtype=np.int8)      # 0 stay 1 prev 2 skip
-    alpha[0, 0] = emit[0, 0]
-    if S > 1:
-        alpha[0, 1] = emit[0, 1]
-    for t in range(1, T):
-        prev = alpha[t - 1]
-        cand = np.stack([prev,
-                         np.concatenate([[NEG], prev[:-1]]),
-                         np.concatenate([[NEG, NEG], prev[:-2]])])
-        # skip (s-2 -> s) only into a token state whose label differs
-        # from the token two states back (CTC rule)
-        allow_skip = np.zeros(S, dtype=bool)
-        for s in range(2, S):
-            allow_skip[s] = states[s] != BLANK and states[s] != states[s - 2]
-        cand[2, ~allow_skip] = NEG
-        back[t] = np.argmax(cand, axis=0)
-        alpha[t] = cand.max(axis=0) + emit[t]
-    # end in last blank or last token
-    s = S - 1 if alpha[T - 1, S - 1] >= alpha[T - 1, S - 2] else S - 2
-    path = np.empty(T, dtype=int)
-    for t in range(T - 1, -1, -1):
-        path[t] = s
-        s = s - int(back[t, s]) if t else s
+    emit = _trellis_emit(logp, states, token_windows, window_weight,
+                         blank_penalty, allowed_frames,
+                         intra_blank_penalty, token_group_idx)
+    path = _viterbi_path(emit, states)
+    post = _posterior(emit, states) if span_mode == "posterior" else None
     out = []
     for k in range(n):
         frames = np.flatnonzero(path == 2 * k + 1)
@@ -194,18 +298,38 @@ def ctc_viterbi(logp, token_ids, token_windows=None,
             # repeated char collapses): place at boundary frame
             f = int(np.searchsorted(path, 2 * k + 1))
             f = min(max(f, 0), T - 1)
-            out.append((f, f + 1, float(np.exp(logp[f, token_ids[k]]))))
+            vit = (f, f + 1)
         else:
-            probs = np.exp(logp[frames, token_ids[k]])
-            out.append((int(frames[0]), int(frames[-1]) + 1,
-                        float(probs.mean())))
+            vit = (int(frames[0]), int(frames[-1]) + 1)
+        if post is None:
+            probs = np.exp(logp[vit[0]:vit[1], token_ids[k]])
+            out.append((vit[0], vit[1], float(probs.mean())))
+            continue
+        p = post[:, 2 * k + 1]
+        mass = p.sum()
+        if mass < 1e-6:
+            out.append((vit[0], vit[1],
+                        float(np.exp(logp[vit[0], token_ids[k]]))))
+            continue
+        centroid = float(np.sum(p * np.arange(T)) / mass)
+        if posterior_cap_frames is not None:
+            centroid = min(max(centroid, vit[0] - posterior_cap_frames),
+                           vit[0] + posterior_cap_frames)
+        f0 = min(max(int(round(centroid)), 0), T - 1)
+        # score stays the Viterbi-span mean prob (peak evidence the
+        # aligner heard the token): posterior-weighted prob is
+        # systematically lower and broke the heard/alignment gate
+        # on clean scenes (MV-22 S03 align 1.00->0.71, nucleus 0)
+        score = float(np.exp(logp[vit[0]:vit[1], token_ids[k]]).mean())
+        out.append((f0, f0 + 1, score))
     return out
 
 
 def align_transcript(x, sr, words, split_syllables, model_dir=None,
                      logp=None, word_windows=None, window_pad=0.35,
                      window_weight=0.08, blank_penalty=0.0,
-                     allowed_range=None):
+                     allowed_range=None, intra_blank_penalty=0.0,
+                     span_mode="viterbi", posterior_cap_frames=None):
     """Force-align known transcript words to audio.
 
     Returns [{word, start, end, score, syllables:[(text,onset,end,
@@ -239,11 +363,22 @@ def align_transcript(x, sr, words, split_syllables, model_dir=None,
     if allowed_range is not None:
         allowed = (max(0.0, allowed_range[0] / FRAME_S),
                    allowed_range[1] / FRAME_S)
-    spans = ctc_viterbi(logp, [t[0] for t in toks],
-                        token_windows=token_windows,
-                        window_weight=window_weight,
-                        blank_penalty=blank_penalty,
-                        allowed_frames=allowed)
+    # intra-blank groups = whole words (syllable grouping measured
+    # worse: MV-22 S08/S15 lost their pass, S17 chant still
+    # regressed 148->275ms either way -- one known regression
+    # against seven failing-scene gains, 2026-12-26).
+    # Separator tokens get -1 (free blank).
+    token_group_idx = [wi if ci >= 0 else -1 for _tid, wi, ci in toks]
+    spans = ctc_viterbi(
+        logp, [t[0] for t in toks],
+        token_windows=token_windows,
+        window_weight=window_weight,
+        blank_penalty=blank_penalty,
+        allowed_frames=allowed,
+        intra_blank_penalty=intra_blank_penalty,
+        token_group_idx=token_group_idx,
+        span_mode=span_mode,
+        posterior_cap_frames=posterior_cap_frames)
     # char spans per word
     chars = {i: {} for i in keep}
     for (tid, wi, ci), (f0, f1, score) in zip(toks, spans):

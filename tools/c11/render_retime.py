@@ -282,7 +282,7 @@ def main():
     # splice_plan appends exact scene end: last interval may be a
     # partial frame (S11 PASS died in render, 2026-12-26).  Drop a
     # short final row; clip is <1 frame short, assembly pads.
-    if len(rows) > 2 and rows[-1][0] - rows[-2][0] < 0.9 / fps:
+    if len(rows) > 2 and rows[-1][0] - rows[-2][0] < 0.98 / fps:
         rows = rows[:-1]
         fps = args.fps if args.fps else infer_fps(rows)
     deltas = [rows[i][0] - rows[i - 1][0] for i in range(1, len(rows))]

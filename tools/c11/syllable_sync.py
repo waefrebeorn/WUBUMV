@@ -116,6 +116,20 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 
+# Pronunciation spellings for FA transcript only (both audios get
+# the same spelling, so phoneme units stay matched). A lone letter
+# is sung as its letter NAME: 'C' forced as the character c aligns
+# at p=0.01 on both sides (MV-22 S05 "vitamin C"); spelled 'see'
+# it aligns as sung and alignment fraction rose 0.83->0.92 with
+# identical timing (measured 2026-12-26). Other respellings
+# measured worse or neutral (penne->pennay S04 nucleus 131->273;
+# lasagna->lazanya neutral) -- do not add unmeasured ones.
+FA_PRONUNCIATION = {"c": "see"}
+
+
+def fa_transcript(words):
+    return [FA_PRONUNCIATION.get(norm(w), w) for w in words]
+
 
 def run(cmd, **kw):
     r = subprocess.run(cmd, capture_output=True, text=True,
@@ -1349,7 +1363,7 @@ def main():
         # comes from MMS_FA character spans on both audios.
         sys.path.insert(0, str(HERE))
         import forced_align
-        transcript = [w["word"] for w in song_words]
+        transcript = fa_transcript([w["word"] for w in song_words])
         if not transcript:
             raise SystemExit("forced alignment needs a transcript: "
                              "supply --song-words or song ASR found none")
@@ -1398,12 +1412,18 @@ def main():
         for label, wav in cand_wavs:
             cx, _ = read_wav(wav)
             try:
+                # intra-word blank penalty + posterior-centroid
+                # onsets clamped to the Viterbi onset (forced_align
+                # docstring: measured nucleus sum 2101->1614ms and
+                # 2->7 pass on the 10 failing MV-22/MV-24 scenes)
                 fa_try = forced_align.align_transcript(
                     cx, sr, transcript, split_syllables, args.fa_model,
                     word_windows=windows,
                     allowed_range=(pad_l - 0.15,
                                    pad_l + (args.song_end
-                                            - args.song_start) + 0.15))
+                                            - args.song_start) + 0.15),
+                    intra_blank_penalty=0.07,
+                    span_mode="posterior", posterior_cap_frames=8)
             except ValueError as e:
                 print(f"  song FA {label} failed: {e}")
                 continue
@@ -1486,10 +1506,13 @@ def main():
         if not any(take_windows):
             take_windows = None
         try:
+            # take side: clean single voice, posterior centroid
+            # uncapped measured best (forced_align docstring);
+            # intra-word blank penalty measured no take-side effect
             take_fa = forced_align.align_transcript(
                 take_x[int(crop0 * sr):int(crop1 * sr)], sr, transcript,
                 split_syllables, args.fa_model,
-                word_windows=take_windows)
+                word_windows=take_windows, span_mode="posterior")
         except ValueError as e:
             # Whisper span-locate can crop to a fragment (MV-22 S17
             # chant: 15 frames < 81 tokens). Retry the WHOLE take;
@@ -1499,7 +1522,8 @@ def main():
             crop0, crop1 = 0.0, len(take_x) / sr
             try:
                 take_fa = forced_align.align_transcript(
-                    take_x, sr, transcript, split_syllables, args.fa_model)
+                    take_x, sr, transcript, split_syllables, args.fa_model,
+                    span_mode="posterior")
             except ValueError as e2:
                 print(f"REJECTED: forced alignment impossible: {e2}",
                       file=sys.stderr)
