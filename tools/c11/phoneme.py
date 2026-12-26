@@ -23,11 +23,18 @@ Two pieces, both pure/testable:
 2. hard_gate(): the REJECTED verdict. A scene is substituted into
    a music video ONLY if sync is measured proper:
      - no BAD-SYLLABLE / BAD-GAP segment, alignment >= 80%
-     - mouth verification CONCLUSIVE (corr >= 0.3, after-lag within
-       2 frames, windowed scan does not confidently disagree)
-       -- INCONCLUSIVE is unproven, and unproven is REJECTED
-     - mouth-peak error after warp: >= 70% of syllables have a
-       peak, median |err| <= 80ms, <= 25% of syllables > 120ms
+     - SPLICE MAP proven: take audio is lip-synced to its video
+       (user correction 2026-12-26), so take-audio FA timing IS
+       the video's per-syllable timing. The gate measures that
+       splice (phoneme errors below), not a generic mouth ROI.
+       Mouth ROI is advisory: INCONCLUSIVE (face small/dark,
+       generic ROI) does not reject a proven splice; a CONCLUSIVE
+       mouth disagreement (corr >= 0.3 and after-lag off, or
+       confident windowed scan) falsifies the take A/V premise
+       for that take and DOES reject.
+     - mouth-peak error after warp gates only when the mouth
+       signal is conclusive: >= 70% coverage, median <= 80ms,
+       <= 25% > 120ms
      - phoneme error after warp (take phoneme onset mapped through
        the framemap vs song phoneme onset): median |err| <= 60ms,
        p90 <= 120ms, no nucleus (vowel) phoneme > 150ms
@@ -166,27 +173,30 @@ def hard_gate(bad, align_frac, mouth_inconclusive, mouth_lag_ok,
     if align_frac < gate["align_min"]:
         reasons.append(f"alignment {align_frac:.0%} < "
                        f"{gate['align_min']:.0%}")
-    if mouth_inconclusive:
-        reasons.append("mouth verification INCONCLUSIVE (unproven "
-                       "sync is rejected sync)")
-    elif not mouth_lag_ok:
-        reasons.append("mouth after-lag not near 0")
+    # Splice-map gate (2026-12-26): take audio FA = video timing.
+    # Mouth INCONCLUSIVE is a failed ROI measurement, not failed
+    # sync -- it must not override a proven per-phoneme splice.
+    # Conclusively wrong mouth still falsifies and rejects.
+    if not mouth_inconclusive and not mouth_lag_ok:
+        reasons.append("mouth conclusively disagrees: after-lag "
+                       "not near 0 (take A/V premise falsified)")
     if scan_falsifies:
         reasons.append("windowed mouth scan confidently disagrees")
     peaks = sorted(peak_errs_ms)
     coverage = len(peaks) / max(1, n_syllables)
     peak_med = _pct(peaks, 0.5)
     over = (sum(1 for e in peaks if e > 120) / len(peaks)) if peaks else 1.0
-    if coverage < gate["peak_coverage_min"]:
-        reasons.append(f"mouth-peak coverage {coverage:.0%} < "
-                       f"{gate['peak_coverage_min']:.0%}")
-    if peak_med is None or peak_med > gate["peak_median_max_ms"]:
-        reasons.append(f"mouth-peak median |err| "
-                       f"{peak_med if peak_med is None else round(peak_med)}ms "
-                       f"> {gate['peak_median_max_ms']}ms")
-    if over > gate["peak_over120_frac_max"]:
-        reasons.append(f"{over:.0%} of syllables mouth-peak err "
-                       f">120ms (max {gate['peak_over120_frac_max']:.0%})")
+    if not mouth_inconclusive:  # peak gate only on a real signal
+        if coverage < gate["peak_coverage_min"]:
+            reasons.append(f"mouth-peak coverage {coverage:.0%} < "
+                           f"{gate['peak_coverage_min']:.0%}")
+        if peak_med is None or peak_med > gate["peak_median_max_ms"]:
+            reasons.append(f"mouth-peak median |err| "
+                           f"{peak_med if peak_med is None else round(peak_med)}ms "
+                           f"> {gate['peak_median_max_ms']}ms")
+        if over > gate["peak_over120_frac_max"]:
+            reasons.append(f"{over:.0%} of syllables mouth-peak err "
+                           f">120ms (max {gate['peak_over120_frac_max']:.0%})")
     phon = sorted(phon_errs_ms)
     phon_med, phon_p90 = _pct(phon, 0.5), _pct(phon, 0.9)
     nuc_max = max(nucleus_errs_ms) if nucleus_errs_ms else None

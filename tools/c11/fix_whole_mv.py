@@ -16,8 +16,9 @@ for everybody walking into the repo:
      INSTRUMENTAL / NO-MEDIA. HARD RULE (2026-12-25): if its not
      synced proper ITS REJECTED -- phoneme timing matched to the
      song, per syllable means it (SAUCE/38). PASS requires the
-     syllable_sync hard gate (phoneme + mouth measured); mouth
-     INCONCLUSIVE is unproven and REJECTED. A rejected scene keeps
+     syllable_sync hard gate on the SPLICE MAP (take-audio FA
+     per-phoneme timing matched to song FA, SAUCE/39); mouth ROI
+     is advisory unless it conclusively falsifies. A rejected scene keeps
      its master span in the assembly, is named REJECTED in the
      table, and is NEVER substituted -- never silently shipped as
      "fixed", never silently dropped from the count.
@@ -352,7 +353,8 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True):
     table += ["", "HARD RULE (SAUCE/38): not synced proper = REJECTED. "
               "REJECTED/NO-MEDIA scenes keep master timing in the "
               "assembly, are NOT fixed, and are never substituted. "
-              "Mouth INCONCLUSIVE = unproven = REJECTED.",
+              "Gate = splice map (SAUCE/39): per-phoneme FA error "
+              "measured; mouth ROI advisory unless conclusive.",
               "Contact sheets: clips/*.contact.jpg per scene + full-MV "
               "contact next to the output. View ALL before delivery."]
     (work / "ALL_SCENES_TABLE.md").write_text("\n".join(table) + "\n")

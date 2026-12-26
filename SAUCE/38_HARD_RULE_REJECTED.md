@@ -86,3 +86,8 @@ run 20-313ms and mouth-peak medians 48-320ms with coverage
 phoneme numbers: `MV-22_ALL_SCENES_TABLE_hard-rule.md` next to
 the render. Next work is better takes / face-crop mouth signal /
 vocal-stem FA — never loosening this gate to make scenes pass.
+
+
+## Update 2026-12-26 (SAUCE/39)
+
+Gate evidence corrected: take audio is lip-synced to its video, so the take-audio FA splice map is the sync measurement. Mouth ROI inconclusive no longer rejects a proven per-phoneme splice; conclusive mouth disagreement still rejects. Thresholds unchanged. See [39_SPLICE_MAP.md](39_SPLICE_MAP.md).

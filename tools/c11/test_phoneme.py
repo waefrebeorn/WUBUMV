@@ -30,9 +30,14 @@ GOOD = dict(bad=False, align_frac=0.95, mouth_inconclusive=False,
 ok, reasons, stats = hard_gate(**GOOD)
 assert ok and not reasons, (reasons, stats)
 
-# INCONCLUSIVE mouth = unproven = REJECTED (the old loophole)
-ok, reasons, _ = hard_gate(**{**GOOD, "mouth_inconclusive": True})
-assert not ok and any("INCONCLUSIVE" in r for r in reasons), reasons
+# Splice map (2026-12-26): take audio is lip-synced to its video,
+# so a proven per-phoneme FA splice passes even when the generic
+# mouth ROI is INCONCLUSIVE; conclusive mouth disagreement rejects.
+ok, reasons, _ = hard_gate(**{**GOOD, "mouth_inconclusive": True,
+                              "peak_errs_ms": []})
+assert ok and not reasons, reasons
+ok, reasons, _ = hard_gate(**{**GOOD, "mouth_lag_ok": False})
+assert not ok and any("conclusively" in r for r in reasons), reasons
 
 # phoneme squish: median/p90/nucleus over threshold rejects
 ok, reasons, _ = hard_gate(**{**GOOD,

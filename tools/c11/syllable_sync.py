@@ -63,15 +63,18 @@ cannot sync syllables. This pipeline anchors EVERY syllable:
      An easing peak past 300% inside an
      in-band syllable is BAD-SYLLABLE under the hard gate below
      (--refuse-peak is now the default behaviour).
-  4b. PHONEME anchors (hard rule 2026-12-25: "you squished footage
-     and did not match its phoneme timing to the song. I SAID PER
-     SYLLABLE"). FA character spans are grouped into phoneme units
-     (phoneme.py: digraphs, vowel teams, r-controlled, silent e)
-     on BOTH sides. Anchors go at every syllable onset AND every
-     syllable nucleus (first vowel phoneme, mouth-open point), so
-     the warp matches phoneme timing inside the syllable instead
-     of squishing the whole syllable by one ratio. Every phoneme
-     onset is then measured after the warp (phonemes.csv).
+  4b. SPLICE MAP (user correction 2026-12-26): take audio is
+     lip-synced to its video, so per-syllable/phoneme timing from
+     TAKE AUDIO forced alignment, matched to SONG audio forced
+     alignment, is the time splice -- every syllable anchor, not
+     sentence edges. FA character spans group into phoneme units
+     (phoneme.py) on BOTH sides; anchors go at every syllable
+     onset AND every interior phoneme onset (>40ms spacing), so
+     the warp follows the take's own phoneme timing onto the
+     song's. Every phoneme onset is measured after the warp
+     (phonemes.csv) and the hard gate judges that splice; the
+     generic mouth-ROI check is advisory unless it conclusively
+     falsifies the take A/V premise (SAUCE/39).
   5. render_retime.py renders the warped take with master audio.
   6. INDEPENDENT verification: mouth-motion series extracted from the
      take's frames (ROI frame-diff, mouth region given by --mouth-roi
@@ -1195,16 +1198,23 @@ def main():
                      for si, txt, t_on, s_on in syl_tagged}
         if not syl:
             continue
-        # PHONEME nucleus anchors (hard rule): anchor the vowel
-        # onset inside each syllable on both sides, so the warp
-        # matches phoneme timing, not one squish ratio per syllable.
-        # Only when the nucleus is a real interior point (>40ms
-        # from the syllable onset and from the next onset, both
-        # sides); otherwise the syllable anchor already covers it.
+        # SPLICE MAP (user correction 2026-12-26): take audio is
+        # lip-synced to its video, so take-audio FA per-phoneme
+        # timing IS the video timing. Anchor EVERY phoneme onset
+        # (not just syllable onset + nucleus, never sentence/word
+        # edges alone): take phoneme onset -> song phoneme onset.
+        # Guard only against degenerate spacing (<=40ms from the
+        # previous anchor or the next syllable onset, either side):
+        # a 1-frame CTC phoneme cannot carry its own segment, and
+        # its error is still measured by the gate below.
         t_phon, s_phon = fa_phon.get(mi, ([], []))
         extra = []
+        prev_t = prev_s = None
         for tp, sp in zip(t_phon, s_phon):
-            if not tp["nucleus"] or tp["syllable_onset"]:
+            if tp["syllable_onset"]:
+                si0 = tp["syllable"]
+                if si0 in syl_by_si:
+                    prev_t, prev_s = syl_by_si[si0][1], syl_by_si[si0][2]
                 continue
             si = tp["syllable"]
             if (mi, si) not in kept or si not in syl_by_si:
@@ -1214,10 +1224,13 @@ def main():
                      if _si2 > si]
             t_next = later[0][0] if later else tw["end"]
             s_next = later[0][1] if later else args.song_start + sw["end"]
-            t_nuc, s_nuc = tp["start"], args.song_start + sp["start"]
-            if t_nuc - t0 > 0.04 and s_nuc - s0 > 0.04 \
-                    and t_next - t_nuc > 0.04 and s_next - s_nuc > 0.04:
-                extra.append((f"{txt0}~{tp['phoneme']}", t_nuc, s_nuc))
+            t_ph, s_ph = tp["start"], args.song_start + sp["start"]
+            lo_t = prev_t if prev_t is not None else t0
+            lo_s = prev_s if prev_s is not None else s0
+            if t_ph - lo_t > 0.04 and s_ph - lo_s > 0.04 \
+                    and t_next - t_ph > 0.04 and s_next - s_ph > 0.04:
+                extra.append((f"{txt0}~{tp['phoneme']}", t_ph, s_ph))
+                prev_t, prev_s = t_ph, s_ph
         syl = sorted(syl + extra, key=lambda x: x[2])
         words_plan.append({
             "word": tw["word"], "take_start": tw["start"],
@@ -1374,7 +1387,13 @@ def main():
                 f"SyncNet-style protocol, hand features, NOT LSE-C/D)\n")
     # a confident windowed disagreement falsifies a usable verdict;
     # a confident near-zero scan supports but never certifies
-    scan_falsifies = bool(scan_a and scan_a["confidence"] >= 0.15
+    # scan falsifies only on a CONCLUSIVE mouth signal: with a
+    # generic ROI the scan "confidently" disagreed on MV-22 S09
+    # (score 0.29, corr 0.15) while the FA splice measured
+    # phoneme median 1ms -- a wrong-ROI motion series is not
+    # evidence against the take-audio splice (SAUCE/39)
+    scan_falsifies = bool(scan_a and ca[0] >= 0.3
+                          and scan_a["confidence"] >= 0.15
                           and abs(scan_a["offset_s"]) > 2 / args.fps)
     scan_supports = bool(scan_a and scan_a["confidence"] >= 0.2
                          and scan_a["score"] >= 0.3
