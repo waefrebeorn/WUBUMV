@@ -117,3 +117,21 @@ rows = [W(0,"a",10,10.5,0,0.5), W(1,"b",11.5,12,0.5,1.0)]
 r, gate, segs, d = run(rows, end=12.0, dur=1.0)
 assert not any("BAD" in s["verdict"] for s in segs), segs
 print("test_splice_plan plateau/hold OK")
+
+# smoothness warp (2026-12-26 jitter verdict): hold segment
+# time-morph excursion -- framemap take_s moves (no freeze
+# plateau), endpoints exact, speed peak capped ~315%
+rows = [W(0,"a",10,10.5,0,0.5), W(1,"b",11.5,12,0.5,1.0)]
+r, gate, segs, d = run(rows, end=12.0, dur=1.0)
+fm = [x for x in csv.reader(open(d / "framemap.csv"))
+      if x and not x[0].startswith("#")]
+sp = [float(x[2]) for x in fm]
+tk = [float(x[1]) for x in fm]
+assert max(sp) <= 316, max(sp)
+# hold window song 10.5-11.0 (solver caps hold 0.495): take moves
+hold_tk = [t for (s_, t, _v) in
+           [(float(x[0]), float(x[1]), x[2]) for x in fm]
+           if 10.55 < s_ < 10.95]
+assert hold_tk and max(hold_tk) - min(hold_tk) > 0.02, hold_tk
+assert abs(tk[0]) < 0.01 and tk[-1] <= 1.0 - 0.02, (tk[0], tk[-1])
+print("test_splice_plan smoothness warp OK")

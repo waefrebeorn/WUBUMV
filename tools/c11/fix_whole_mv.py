@@ -376,7 +376,13 @@ def run_scene(project, scene, master, take_path, work, song_words):
     # resume: a prior PASS for this scene+take is reused, so rerunning
     # the whole video after fixing refusals does not redo every scene
     prev_log = out_dir / "run.log"
-    if clip.exists() and prev_log.exists() and not os.environ.get("WHOLE_NO_CACHE"):
+    # cache invalidates when planner/render code changes: a
+    # smoothness fix must re-render, not resume frozen clips
+    code_mtime = max((HERE / f).stat().st_mtime for f in
+                     ("splice_plan.c", "render_retime.py",
+                      "stutter_metrics.py", "syllable_sync.py"))
+    if clip.exists() and prev_log.exists() and not os.environ.get("WHOLE_NO_CACHE") \
+            and clip.stat().st_mtime >= code_mtime:
         log = prev_log.read_text()
         if "HARD-GATE PASS" in log and "REJECTED" not in log and \
                 (take_path.name in log or "take=" not in log):
@@ -389,6 +395,87 @@ def run_scene(project, scene, master, take_path, work, song_words):
                                 if re.search(r"PHONEME-GATE .*", log) else "-"),
                     "clip": str(clip), "contact": str(clip) + ".contact.jpg"}
     clip.parent.mkdir(parents=True, exist_ok=True)
+    # RENDER REFRESH: prior PASS + cached FA splice_input, but
+    # planner/render code changed -- replan in C11 (gate
+    # re-measured) + rerender, without redoing Whisper/FA.
+    # Sync evidence is the same FA; warp/gate/render are new.
+    if prev_log.exists() and not os.environ.get("WHOLE_NO_CACHE") \
+            and (out_dir / "splice_input.csv").exists() \
+            and (out_dir / "gate.json").exists():
+        log = prev_log.read_text()
+        if "HARD-GATE PASS" in log and "REJECTED" not in log and \
+                take_path.name in log:
+            try:
+                align = json.loads((out_dir / "gate.json")
+                                   .read_text())["align_frac"]
+                probe = subprocess.run(
+                    ["ffprobe", "-v", "error", "-show_entries",
+                     "format=duration", "-of", "csv=p=0",
+                     str(take_path)], capture_output=True, text=True,
+                    stdin=subprocess.DEVNULL)
+                take_dur = float(probe.stdout.strip())
+                binary = HERE / "splice_plan"
+                if not binary.exists() or binary.stat().st_mtime < \
+                        (HERE / "splice_plan.c").stat().st_mtime:
+                    subprocess.run(
+                        ["cc", "-O2", "-std=c11", "-Wall", "-Wextra",
+                         "-o", str(binary), str(HERE / "splice_plan.c"),
+                         "-lm"], check=True, stdin=subprocess.DEVNULL)
+                r = subprocess.run(
+                    [str(binary), str(out_dir / "splice_input.csv"),
+                     "--song-start", str(scene["start"]),
+                     "--song-end", str(scene["end"]),
+                     "--take-dur", str(take_dur),
+                     "--align-frac", str(align), "--fps", "48",
+                     "--out-dir", str(out_dir)],
+                    capture_output=True, text=True,
+                    stdin=subprocess.DEVNULL)
+                gate = json.loads((out_dir / "gate.json").read_text())
+                if r.returncode == 0 and gate["pass"]:
+                    rr = subprocess.run(
+                        [sys.executable, str(HERE / "render_retime.py"),
+                         "--framemap", str(out_dir / "framemap.csv"),
+                         "--take", str(take_path),
+                         "--master", str(master), "--out", str(clip)],
+                        capture_output=True, text=True,
+                        stdin=subprocess.DEVNULL)
+                    if rr.returncode == 0 and clip.exists():
+                        subprocess.run(
+                            ["ffmpeg", "-y", "-v", "error", "-i",
+                             str(clip), "-vf",
+                             "fps=2,scale=320:180,tile=4x4",
+                             "-frames:v", "1",
+                             str(clip) + ".contact.jpg"],
+                            stdin=subprocess.DEVNULL)
+                        syl = re.search(r"syllables anchored: (\d+)",
+                                        log)
+                        pg = (f"PHONEME-GATE median="
+                              f"{gate['phon_median_ms']:.0f}ms p90="
+                              f"{gate['phon_p90_ms']:.0f}ms nucleus_max="
+                              f"{gate['nucleus_max_ms']:.0f}ms "
+                              f"n_phonemes={gate['n_phonemes']}")
+                        prev_log.write_text(
+                            f"take={take_path.name}\n"
+                            f"syllables anchored: "
+                            f"{syl.group(1) if syl else 0}\n"
+                            f"{pg}\nHARD-GATE PASS\n"
+                            f"render-refresh from cached FA; "
+                            f"mouth INCONCLUSIVE (prior run)\n"
+                            + rr.stdout + rr.stderr)
+                        return {"verdict": "PASS",
+                                "reason": "render-refresh cached FA, "
+                                          "C gate re-measured PASS",
+                                "syllables": int(syl.group(1))
+                                if syl else 0,
+                                "bad": "0/0", "mouth": "INCONCLUSIVE",
+                                "phoneme": pg, "clip": str(clip),
+                                "contact": str(clip) + ".contact.jpg"}
+                    print(f"  render-refresh render failed "
+                          f"{scene['scene']}: {rr.stderr[-300:]}",
+                          flush=True)
+            except Exception as e:
+                print(f"  render-refresh skipped {scene['scene']}: {e}",
+                      flush=True)
     # syllable_sync needs faster-whisper+onnxruntime: repo venv wins
     py = os.environ.get("WUBU_PYTHON") or next(
         (str(c) for c in (HERE / "../../venv/bin/python",
@@ -581,6 +668,38 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
                                       f"(best of takes): "
                                       + res2["reason"])
                     res = res2
+        # SMOOTHNESS GATE REQUIRED (2026-12-26: jittery/popping/
+        # stuttering rejected): sync PASS + smoothness FAIL does
+        # not substitute; scene is REJECTED and takes the
+        # coverage route, named with its metrics.
+        if res["verdict"] == "PASS" and res.get("clip"):
+            sys.path.insert(0, str(HERE))
+            import stutter_metrics as _sm2
+            try:
+                speeds = None
+                fm_path = work / s["scene"] / "framemap.csv"
+                if fm_path.exists():
+                    speeds = []
+                    for line in fm_path.read_text().splitlines():
+                        parts = line.split(",")
+                        try:
+                            speeds.append(float(parts[2]))
+                        except (ValueError, IndexError):
+                            pass
+                m2 = _sm2.metrics(res["clip"], speeds=speeds)
+                verdict2 = _sm2.smoothness_verdict(m2)
+                res["smooth"] = (f"rep {m2['repeat_frac']:.3f} pop "
+                                 f"{m2['pop_frac']:.3f} cv "
+                                 f"{m2['diff_cv_all']:.2f} run "
+                                 f"{m2['longest_repeat_run']} [{verdict2}]")
+                if "FAIL" in verdict2:
+                    res["verdict"] = "REJECTED"
+                    res["reason"] = (res.get("reason", "") +
+                                     f" [SMOOTHNESS-FAIL {verdict2}; "
+                                     f"sync PASS not substituted]").strip()
+                    res["clip"] = ""
+            except SystemExit as e:
+                res["smooth"] = f"unmeasured: {e}"
         # assembly CSV tiles the WHOLE timeline: PASS (hard-gate)
         # clip substituted ONLY; REJECTED/instrumental = blank clip
         # = master span, never substituted (assemble_mv
@@ -658,6 +777,8 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
     sys.path.insert(0, str(HERE))
     import stutter_metrics as _sm
     for r in rows:
+        if r.get("smooth") and r["smooth"] != "-":
+            continue
         r["smooth"] = "-"
         if r.get("clip_use"):
             try:
@@ -726,7 +847,6 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
         if r.returncode != 0:
             return 1, rows
         try:
-            m = _sm.metrics(out_mp4)
             d = _sm.frame_diffs(out_mp4)
             fps_out = 48.0
             bounds = []
@@ -734,6 +854,12 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
                 bi = round((sc[1] - asm[0][1]) * fps_out) - 1
                 if 0 <= bi < len(d):
                     bounds.append((sc[0], round(d[bi], 2)))
+            # scene cuts are cuts, not pops: exclude boundary
+            # diffs from assembled smoothness verdict
+            m = _sm.metrics_from_diffs(
+                d, fps_out,
+                exclude=[round((sc[1] - asm[0][1]) * fps_out) - 1
+                         for sc in asm[1:]])
             line = (f"Assembled smoothness: rep {m['repeat_frac']:.3f} "
                     f"pop {m['pop_frac']:.3f} ({m['pop_count']}) cv "
                     f"{m['diff_cv_all']:.2f} freeze-run "

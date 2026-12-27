@@ -65,41 +65,78 @@ def probe_fps(path):
         return 24.0
 
 
-def metrics(path, repeat_eps=None, jump_k=2.5):
+def pop_indices(d):
+    """Isolated cut-sized spikes only (2026-12-26): diff > 8
+    gray AND > 6x LOCAL median (+-24 frames) AND > 2.5x both
+    neighbours. Sustained fast motion (MV-22 S06 early diff
+    ~9 vs global median 0.95 from its slow tail) is motion,
+    not a pop; a global-median detector flagged 35 false
+    pops there and hid the real in-take cuts (S03 diff 56)."""
+    out = []
+    for i, x in enumerate(d):
+        if x <= 8.0:
+            continue
+        lo, hi = max(0, i - 24), min(len(d), i + 25)
+        window = [d[j] for j in range(lo, hi) if j != i]
+        local = statistics.median(window) if window else 0.0
+        neigh = max(d[i - 1] if i > 0 else 0.0,
+                    d[i + 1] if i + 1 < len(d) else 0.0)
+        if x > 6 * local and x > 2.5 * neigh:
+            out.append(i)
+    return out
+
+
+def metrics_from_diffs(d, fps, repeat_eps=None, jump_k=2.5,
+                       exclude=(), speeds=None):
+    if repeat_eps is None:
+        repeat_eps = 0.35 * 24.0 / fps if fps > 0 else 0.35
+    excl = set(exclude)
+    # per-frame repeat eps scales with planned speed: a 27%
+    # sustain legitimately steps ~0.14x the natural diff --
+    # counting it as repeat flags slow motion as stutter
+    # (MV-22 S06 tail). Stutter is repeats ABOVE speed-expected.
+    def eps_i(i):
+        if speeds and i < len(speeds):
+            return repeat_eps * min(1.0, max(0.15, abs(speeds[i]) / 100.0))
+        return repeat_eps
+    dd = [x for i, x in enumerate(d) if i not in excl]
+    nz = [x for i, x in enumerate(d)
+          if i not in excl and x >= eps_i(i)]
+    med = statistics.median(nz) if nz else 0.0
+    run = longest = 0
+    for i, x in enumerate(d):
+        if i in excl:
+            run = 0
+            continue
+        run = run + 1 if x < eps_i(i) else 0
+        longest = max(longest, run)
+    pops = [i for i in pop_indices(d) if i not in excl]
+    return {
+        "frames": len(d) + 1, "fps": round(fps, 2),
+        "repeat_frac": round(sum(1 for i, x in enumerate(d) if i not in excl and x < eps_i(i)) / len(dd), 4) if dd else 0.0,
+        "jump_frac": round(sum(x > jump_k * med for x in dd) / len(dd), 4) if med else 0.0,
+        "diff_cv": round(statistics.pstdev(nz) / statistics.mean(nz), 4) if len(nz) > 1 else 0.0,
+        "diff_cv_all": round(statistics.pstdev(dd) / statistics.mean(dd), 4) if dd and statistics.mean(dd) else 0.0,
+        "mean_diff": round(statistics.mean(dd), 3) if dd else 0.0,
+        "median_nonzero_diff": round(med, 3),
+        "longest_repeat_run": longest,
+        "pop_frac": round(len(pops) / len(dd), 4) if dd else 0.0,
+        "pop_count": len(pops),
+        "pop_at_s": [round(i / fps, 2) for i in pops] if fps else [],
+        "max_diff_ratio": round(max(dd) / med, 2) if med and dd else 0.0,
+    }
+
+
+def metrics(path, repeat_eps=None, jump_k=2.5, speeds=None):
     # repeat_eps calibrated at 24fps; adjacent-frame diff scales
     # ~1/fps, so scale eps or 48fps renders false-fail on
     # near-identical (not repeated) interpolated frames
     # (MV-22 S24: rep 0.152 @eps0.35, exact-repeat 0.004).
     fps = probe_fps(path)
-    if repeat_eps is None:
-        repeat_eps = 0.35 * 24.0 / fps if fps > 0 else 0.35
     d = frame_diffs(path)
-    nz = [x for x in d if x >= repeat_eps]
-    med = statistics.median(nz) if nz else 0.0
-    run = longest = 0
-    for x in d:
-        run = run + 1 if x < repeat_eps else 0
-        longest = max(longest, run)
-    return {
-        "file": str(path), "frames": len(d) + 1, "fps": round(fps, 2),
-        "repeat_frac": round(sum(x < repeat_eps for x in d) / len(d), 4),
-        "jump_frac": round(sum(x > jump_k * med for x in d) / len(d), 4) if med else 0.0,
-        "diff_cv": round(statistics.pstdev(nz) / statistics.mean(nz), 4) if len(nz) > 1 else 0.0,
-        # CV over ALL diffs incl. repeats: the headline smoothness
-        # number (nonzero-only CV rises when repeats become small
-        # real steps, which is the fix working, not failing)
-        "diff_cv_all": round(statistics.pstdev(d) / statistics.mean(d), 4) if statistics.mean(d) else 0.0,
-        "mean_diff": round(statistics.mean(d), 3),
-        "median_nonzero_diff": round(med, 3),
-        "longest_repeat_run": longest,
-        # pop: cut-sized spike inside a scene (diff > 6x median
-        # nonzero AND > 8 gray levels): jump-pop detector. Real
-        # scene cuts inside a take count too -- named, not hidden.
-        "pop_frac": round(sum(x > 6 * med and x > 8.0 for x in d)
-                          / len(d), 4) if med else 0.0,
-        "pop_count": sum(x > 6 * med and x > 8.0 for x in d) if med else 0,
-        "max_diff_ratio": round(max(d) / med, 2) if med else 0.0,
-    }
+    m = metrics_from_diffs(d, fps, repeat_eps, jump_k, speeds=speeds)
+    m["file"] = str(path)
+    return m
 
 
 def smoothness_verdict(m):

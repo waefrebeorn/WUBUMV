@@ -508,6 +508,80 @@ static double gap_bump_int(double u) {
         return (1 - GAP_RAMP_W) - GAP_RAMP_W * smootherstep_int((1 - u) / GAP_RAMP_W);
     return GAP_RAMP_W * 0.5 + (u - GAP_RAMP_W);
 }
+/* Monotone cubic (Fritsch-Carlson) warp, 2026-12-26 jitter
+ * verdict: piecewise-linear warp jumps velocity at EVERY
+ * phoneme anchor (50%->300%->50% in adjacent segments) --
+ * that velocity discontinuity IS the jitter, even with
+ * unique interpolated frames. Cubic Hermite through the
+ * same anchors (endpoints exact, sync unchanged) with
+ * FC-limited node slopes: speed is continuous, warp stays
+ * monotone (secants >= 0), gap segments keep their plateau
+ * ramp shape blended to the cubic node slopes at the edges
+ * via the same Hermite basis on the gap secant. Hold /
+ * near-zero-secant segments (song gap, no take footage)
+ * freeze by construction -- replaced with a time-morph
+ * excursion: sin^2 bump into adjacent sustain footage and
+ * back, derivative zero at both anchors, peak speed
+ * pi*A/h <= ~50%, continuous position AND velocity, no
+ * freeze, no jump, no fade, endpoints exact. */
+static double node_slope[MAXA];
+static double seg_alpha[MAXA]; /* cubic blend cap: peak speed */
+static void compute_slopes(void) {
+    static double d[MAXA];
+    for (int i = 0; i + 1 < NA; i++) {
+        double h = A[i + 1].song - A[i].song;
+        d[i] = h > 1e-9 ? (A[i + 1].take - A[i].take) / h : 0;
+        if (d[i] < 0) d[i] = 0;
+    }
+    node_slope[0] = NA > 1 ? d[0] : 0;
+    node_slope[NA - 1] = NA > 1 ? d[NA - 2] : 0;
+    for (int i = 1; i + 1 < NA; i++) {
+        if (d[i - 1] <= 0 || d[i] <= 0) { node_slope[i] = 0; continue; }
+        double h0 = A[i].song - A[i - 1].song;
+        double h1 = A[i + 1].song - A[i].song;
+        double w1 = 2 * h1 + h0, w2 = h1 + 2 * h0;
+        node_slope[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+    }
+    for (int i = 0; i < NA; i++)
+        if (node_slope[i] > 3.0) node_slope[i] = 3.0;
+    /* FC limiter: alpha,beta <= 3 keeps monotonicity */
+    for (int i = 0; i + 1 < NA; i++) {
+        if (d[i] <= 0) { node_slope[i] = 0; node_slope[i + 1] = 0; continue; }
+        double a = node_slope[i] / d[i], b = node_slope[i + 1] / d[i];
+        double q = a * a + b * b;
+        if (q > 9) {
+            double tau = 3 / sqrt(q);
+            node_slope[i] *= tau; node_slope[i + 1] *= tau;
+        }
+    }
+    /* Blend cubic toward linear per segment so instantaneous
+     * speed never exceeds 315% (cubic overshoot on a 300%
+     * secant with low node slopes peaks ~450%: frame-drop
+     * pop) and never troughs under 55% of secant. Endpoints
+     * exact at any alpha. */
+    for (int i = 0; i + 1 < NA; i++) {
+        double qmax = 0, qmin = 1e18;
+        for (int k = 0; k <= 16; k++) {
+            double u = k / 16.0;
+            double q = 6 * u * (1 - u) * d[i]
+                     + (3 * u * u - 4 * u + 1) * node_slope[i]
+                     + (3 * u * u - 2 * u) * node_slope[i + 1];
+            if (q > qmax) qmax = q;
+            if (q < qmin) qmin = q;
+        }
+        double alpha = 1;
+        if (qmax > 3.15 && qmax > d[i]) {
+            double a2 = (3.15 - d[i]) / (qmax - d[i]);
+            if (a2 < alpha) alpha = a2;
+        }
+        double floor_q = 0.55 * d[i];
+        if (qmin < floor_q && d[i] > qmin) {
+            double a2 = (d[i] - floor_q) / (d[i] - qmin);
+            if (a2 < alpha) alpha = a2;
+        }
+        seg_alpha[i] = alpha < 0 ? 0 : alpha;
+    }
+}
 static double warp_take_at(double song_t) {
     int i = 0;
     while (i + 2 < NA && A[i + 1].song <= song_t) i++;
@@ -515,15 +589,36 @@ static double warp_take_at(double song_t) {
     double h = A[i + 1].song - A[i].song;
     if (h <= 0) return A[i + 1].take;
     double u = clampd((song_t - A[i].song) / h, 0, 1);
-    if (A[i].type == 1) {
-        double dy = A[i + 1].take - A[i].take, secant = dy / h;
+    double dy = A[i + 1].take - A[i].take;
+    double secant = dy / h;
+    if (A[i].type == 1 && secant > 0.10) {
         double edge = secant >= 1.0 ? 1.0 :
                       (1.6 * secant < 1.0 ? 1.6 * secant : 1.0);
         double peak = edge + (secant - edge) / (1 - GAP_RAMP_W);
         double shape = edge * u + (peak - edge) * gap_bump_int(u);
         return A[i].take + dy * shape / secant;
     }
-    return A[i].take + u * (A[i + 1].take - A[i].take);
+    double u2 = u * u, u3 = u2 * u;
+    double cubic = (2 * u3 - 3 * u2 + 1) * A[i].take
+                + (u3 - 2 * u2 + u) * h * node_slope[i]
+                + (-2 * u3 + 3 * u2) * A[i + 1].take
+                + (u3 - u2) * h * node_slope[i + 1];
+    double take = seg_alpha[i] * cubic
+                + (1 - seg_alpha[i]) * (A[i].take + u * dy);
+    if ((A[i].type == 2 || secant < 0.10) && h > 0.12) {
+        /* hold excursion into sustain footage, back by anchor */
+        double amp = 0.16 * h;
+        if (amp > 0.09) amp = 0.09;
+        double back = A[i].take, fwd = take_dur - A[i + 1].take;
+        double dir = back >= amp ? -1 : (fwd >= amp ? 1 : 0);
+        if (dir) {
+            double sn = sin(3.141592653589793 * u);
+            take += dir * amp * sn * sn;
+        }
+    }
+    if (take < 0) take = 0;
+    if (take > take_dur - 0.021) take = take_dur - 0.021;
+    return take;
 }
 /* inverse: song time at which a take event appears (piecewise
  * linear over anchors; gap ramp inverted by bisection) */
@@ -836,6 +931,11 @@ int main(int argc, char **argv) {
     }
     constrained_warp();
     marginal_shift();
+    /* last real take frame sits at take_dur-1/fps: anchors at
+     * take_dur clamp-freeze the render tail (MV-22 S06 run 12) */
+    for (int i = 0; i < NA; i++)
+        if (A[i].take > take_dur - 0.021) A[i].take = take_dur - 0.021;
+    compute_slopes();
     /* ---- segments + verdicts ---- */
     char path[1024];
     snprintf(path, sizeof path, "%s/anchors.csv", outdir);

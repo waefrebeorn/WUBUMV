@@ -21,3 +21,12 @@ static = {"mean_diff": 0.2, "repeat_frac": 0.9,
           "longest_repeat_run": 3, "pop_frac": 0.0, "pop_count": 0}
 assert sm.smoothness_verdict(static) == "smooth"
 print("test_stutter_metrics OK")
+
+# local isolated pop detector: sustained fast motion is not a
+# pop; isolated cut spike is (MV-22 S06 false pops vs S03 cut)
+assert sm.pop_indices([9.0] * 100) == []
+assert sm.pop_indices([2.0] * 50 + [56.0] + [2.0] * 50) == [50]
+m = sm.metrics_from_diffs([2.0] * 50 + [56.0] + [2.0] * 50, 48,
+                          exclude=[50])
+assert m["pop_count"] == 0, m
+print("test_stutter_metrics local pop OK")

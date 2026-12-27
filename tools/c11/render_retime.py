@@ -121,7 +121,7 @@ def load_framemap(path):
             raise SystemExit(f"framemap row {lineno} is not numeric: {line!r}")
         if not all(math.isfinite(x) for x in (song_s, take_s, speed)):
             raise SystemExit(f"framemap row {lineno}: non-finite value: {line!r}")
-        if song_s < 0 or take_s < 0 or speed < 0:
+        if song_s < 0 or take_s < 0:  # speed may be negative: hold excursion
             raise SystemExit(f"framemap row {lineno}: negative value: {line!r}")
         rows.append((song_s, take_s, speed))
     if len(rows) < 2:
@@ -171,15 +171,19 @@ def slow_spans(rows, slow_pct=SLOW_PCT):
     Returns [{i0, i1 (inclusive), song0, song1, min_speed}]."""
     spans, start = [], None
     for i, (song_s, _take_s, speed) in enumerate(rows):
-        slow = 0 < speed < slow_pct
+        slow = 0 < abs(speed) < slow_pct
         if slow and start is None:
             start = i
         if start is not None and (not slow or i == len(rows) - 1):
             end = i if slow and i == len(rows) - 1 else i - 1
+            # min_speed = 25th percentile, not trough: excursion/
+            # cubic troughs touch ~0 at anchors and would demand
+            # x125 synthesis for a span whose body needs x8
+            vals = sorted(abs(rows[k][2]) for k in range(start, end + 1))
             spans.append({
                 "i0": start, "i1": end,
                 "song0": rows[start][0], "song1": rows[end][0],
-                "min_speed": min(rows[k][2] for k in range(start, end + 1)),
+                "min_speed": vals[len(vals) // 4],
             })
             start = None
     return spans
@@ -214,15 +218,15 @@ def plan_interp(rows, take_fps, out_fps, max_factor=None,
     for sp in merged:
         for k in range(sp["i0"], sp["i1"] + 1):
             in_slow[k] = True
-    base_speeds = [v for k, (_s, _t, v) in enumerate(rows)
-                   if v > 0 and not in_slow[k]]
+    base_speeds = [abs(v) for k, (_s, _t, v) in enumerate(rows)
+                   if v != 0 and not in_slow[k]]
     base_min = min(base_speeds) if base_speeds else 100.0
     base_cap = max_factor if max_factor is not None else 8
     base_need = required_interp_factor(base_min, take_fps, out_fps)
     if out_fps > take_fps:
         base_need = max(base_need, 2)
     base_factor = max(1, min(base_cap, base_need))
-    speeds = [v for _s, _t, v in rows if v > 0]
+    speeds = [abs(v) for _s, _t, v in rows if v != 0]
     return {"factor": base_factor, "base_factor": base_factor,
             "base_min_speed": base_min, "base_need": base_need,
             "base_starved": base_factor < base_need,
@@ -320,7 +324,7 @@ def main():
         out_dir = scratch / "out"
         out_dir.mkdir()
 
-        speeds = [v for _s, _t, v in rows if v > 0]
+        speeds = [abs(v) for _s, _t, v in rows if v != 0]
         min_speed = min(speeds) if speeds else 100.0
         plan = plan_interp(rows, take_info["fps"], fps,
                            args.interp_max_factor, args.slow_pct) \
@@ -346,7 +350,7 @@ def main():
                   f"{plan['base_min_speed']:g}%); repeats may remain",
                   file=sys.stderr)
 
-        def extract_pool(name, row_lo, row_hi, factor):
+        def extract_pool(name, row_lo, row_hi, factor, scd=True):
             """Upsampled frames for rows[row_lo..row_hi] at factor.
 
             Trim aligned to the take frame grid so extracted frame 0
@@ -372,8 +376,13 @@ def main():
                        "-t", f"{take_hi - take_lo + 1.0 / take_info['fps']:.6f}",
                        "-i", str(take)]
             if factor > 1:
-                extract += ["-vf", f"minterpolate=fps={src_fps:.6f}:mi_mode=mci:"
-                                   "mc_mode=aobmc:vsbmc=1:scd=fdiff:scd_threshold=10"]
+                scd_opt = "scd=fdiff:scd_threshold=10" if scd else "scd=none"
+                # tpad clone 2 frames: minterpolate drops tail
+                # frames needing a next frame; pool then clamps
+                # and freezes the render tail (MV-22 S06 run 11)
+                extract += ["-vf", "tpad=stop_mode=clone:stop_duration=0.1,"
+                                   f"minterpolate=fps={src_fps:.6f}:mi_mode=mci:"
+                                   f"mc_mode=aobmc:vsbmc=1:{scd_opt}"]
             extract += ["-fps_mode", "passthrough", "-q:v", "1",
                         str(pool_dir / "f_%06d.jpg")]
             run(extract, f"extract take frames ({name})")
@@ -435,6 +444,78 @@ def main():
             except OSError:
                 os.symlink(pool["frames"][idx], dst)
             mapped.append((id(pool), idx))
+        # POP REPAIR (2026-12-26: jump pop cuts rejected): an
+        # in-take cut (generated take jumps framing mid-scene,
+        # MV-22 S03 take 1.79s diff 56) crosses in one output
+        # frame = pop. Detect isolated cut-sized spikes in the
+        # mapped sequence, then time-morph through the cut:
+        # re-extract the window with minterpolate scd=none
+        # (motion-compensated morph frames across the cut, no
+        # fade/blend) and remap window take_s with a smooth
+        # slow-through-cut warp (identity at window edges,
+        # 20% speed at the cut) so morph frames spread over
+        # ~9 output frames instead of one jump.
+        if args.interp == "auto" and len(rows) > 24:
+            try:
+                import statistics as _st
+                r = subprocess.run(
+                    ["ffmpeg", "-v", "error", "-framerate", f"{fps:.6f}",
+                     "-i", str(out_dir / "m_%06d.jpg"),
+                     "-vf", "scale=160:90,format=gray",
+                     "-f", "rawvideo", "-"],
+                    capture_output=True, stdin=subprocess.DEVNULL)
+                npx = 160 * 90
+                nf = len(r.stdout) // npx
+                diffs = []
+                if nf >= 2:
+                    try:
+                        import numpy as _np
+                        a = _np.frombuffer(r.stdout[:nf * npx],
+                                           dtype=_np.uint8)
+                        a = a.reshape(nf, npx).astype(_np.int16)
+                        diffs = [float(x) for x in
+                                 _np.abs(_np.diff(a, axis=0)).mean(axis=1)]
+                    except ImportError:
+                        diffs = []
+                pops = []
+                for i, x in enumerate(diffs):
+                    if x <= 20.0:
+                        continue
+                    lo_i, hi_i = max(0, i - 24), min(len(diffs), i + 25)
+                    window = [diffs[j] for j in range(lo_i, hi_i)
+                              if j != i]
+                    local = _st.median(window) if window else 0.0
+                    neigh = max(diffs[i - 1] if i > 0 else 0.0,
+                                diffs[i + 1] if i + 1 < len(diffs) else 0.0)
+                    if x > 6 * local and x > 2.5 * neigh:
+                        pops.append(i)
+                for pi, i in enumerate(pops):
+                    half = max(4, round(0.09 * fps))
+                    lo_r = max(0, i - half)
+                    hi_r = min(len(rows) - 1, i + 1 + half)
+                    if hi_r - lo_r < 4:
+                        continue
+                    pool = extract_pool(f"pop{pi}", lo_r, hi_r, 16,
+                                        scd=False)
+                    tc = (rows[i][1] + rows[i + 1][1]) / 2
+                    t0, t1 = rows[lo_r][0], rows[hi_r][0]
+                    for k in range(lo_r, hi_r + 1):
+                        u = (rows[k][0] - t0) / (t1 - t0) if t1 > t0 else 0
+                        sn = math.sin(math.pi * u)
+                        take_s = rows[k][1] - 0.8 * (rows[k][1] - tc) * sn * sn
+                        idx = pool_idx(pool, take_s)
+                        dst = out_dir / f"m_{k:06d}.jpg"
+                        dst.unlink(missing_ok=True)
+                        try:
+                            os.link(pool["frames"][idx], dst)
+                        except OSError:
+                            os.symlink(pool["frames"][idx], dst)
+                        mapped[k] = (id(pool), idx)
+                    print(f"pop repair: cut at song {rows[i][0]:.2f}s "
+                          f"diff {diffs[i]:.0f} time-morphed over "
+                          f"{hi_r - lo_r + 1} frames", file=sys.stderr)
+            except Exception as e:  # repair must not kill render
+                print(f"WARNING pop repair skipped: {e}", file=sys.stderr)
         if clamped:
             print(f"WARNING {clamped} framemap row(s) map past the take's "
                   f"last frame and will freeze on it", file=sys.stderr)
