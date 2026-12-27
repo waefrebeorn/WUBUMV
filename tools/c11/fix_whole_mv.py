@@ -283,72 +283,255 @@ def measure_motion(master, start, end):
     return sum(vals) / len(vals) if vals else None
 
 
-def choose_coverage(scenes, target, words=None, used=None,
-                    motion=None):
-    """Pick the coverage span for a REJECTED singing scene.
+def free_intervals(blocks, lo=0.0, hi=10.0, min_len=1.2):
+    """[lo,hi] minus blocked intervals, pieces >= min_len."""
+    cur, out = lo, []
+    for a, b in sorted(blocks):
+        if a > cur:
+            out.append((cur, min(a, hi)))
+        cur = max(cur, b)
+        if cur >= hi:
+            break
+    if cur < hi:
+        out.append((cur, hi))
+    return [(a, b) for a, b in out if b - a >= min_len]
 
-    Quality order (2026-12-26; old logic = nearest non-singing
-    start only, which reused ONE span identically for every
-    rejected scene in a cluster and trusted the cutlist label):
-      tier 0: truly wordless (0 song words in span) -- no mouth
-              can be singing a wrong lyric;
-      tier 1: cutlist cover (wordless visual over lyric, e.g.
-              MV-24 S08/S09) -- no wrong mouth, but not
-              instrumental, so it loses to any tier-0 span;
-      rejected outright: non-singing-labelled span WITH song
-              words and no cover mark = possible misparsed
-              singing scene; covering with it could put a
-              wrong-lyric mouth on screen.
-    Within a tier: morph ratio near 1 (a longer span is cropped
-    at natural speed, ratio 1, instead of time-morphing the
-    whole span), nearest in time, higher measured motion.
-    UNIQUE FOOTAGE ONLY (user verdict 2026-12-26: scene reuse
-    REJECTED): a source scene already used for coverage is
-    ineligible, offset-reuse included; when unique wordless
-    footage runs out this returns None and the caller reports
-    the measured shortage instead of reusing. Returns
-    dict(src, tier, words, ratio, offset, window, motion,
-    score) or None when nothing eligible remains.
+
+def coverage_inventory(work, rows):
+    """Unique wordless footage NOT anywhere in the assembly.
+
+    User verdict 2026-12-27: "spaghetti has bad scene reuse".
+    The old coverage picked master instrumental spans -- each
+    used once as coverage, but every one already appears in the
+    assembly at its own position, so the viewer sees the scene
+    twice (duplicate_audit.py measured all three MV-22 replays).
+    Master spans are therefore NEVER coverage again.
+
+    The only eligible footage is take material the assembly does
+    not show, with ASR evidence it is wordless (no wrong-lyric
+    mouth):
+      - PASS scene take: outside the framemap interval the
+        assembly actually shows, and outside take-ASR words
+        (+0.3s margin);
+      - alternate take never substituted: outside its ASR words.
+      - REJECTED / instrumental scene takes: blocked whole --
+        the master span's offset inside the take is unmeasured,
+        so no part of it is provably unseen.
+    Returns segment dicts {take, scene, start, end, motion}
+    sorted by motion; motion measured on the take span.
     """
-    used = used or {}
-    motion = motion or {}
-    dur = target["end"] - target["start"]
-    best = None
-    for x in scenes:
-        if x["scene"] == target["scene"] or x.get("singing"):
+    work = Path(work)
+    verdict = {r["scene"]: r["verdict"] for r in rows}
+    cache_path = work / "coverage_motion.json"
+    motion_cache = {}
+    if cache_path.exists():
+        try:
+            motion_cache = json.loads(cache_path.read_text())
+        except ValueError:
+            motion_cache = {}
+    segments = []
+    for scene_dir in sorted(work.glob("S[0-9]*")):
+        if not scene_dir.is_dir():
             continue
-        if used.get(x["scene"], 0) > 0:
-            continue  # unique footage only, never reuse
-        src_dur = x["end"] - x["start"]
-        if src_dur <= 0:
+        scene = scene_dir.name
+        log = scene_dir / "run.log"
+        used_take = None
+        if log.exists():
+            m = re.search(r"^take=(\S+)", log.read_text(), re.M)
+            used_take = m.group(1) if m else None
+        for words_path in sorted(
+                scene_dir.glob("take_words_*.json")):
+            take_name = words_path.name[len("take_words_"):-5] \
+                + ".mp4"
+            take = work / "media" / take_name
+            if not take.exists():
+                continue
+            is_used = (take_name == used_take)
+            if is_used and verdict.get(scene) != "PASS":
+                continue  # master offset unmeasured: blocked
+            try:
+                data = json.loads(words_path.read_text())
+            except ValueError:
+                continue
+            words = data if isinstance(data, list) \
+                else data.get("words", [])
+            blocks = [(w["start"] - 0.3, w["end"] + 0.3)
+                      for w in words
+                      if "start" in w and "end" in w]
+            if is_used:
+                fm = scene_dir / "framemap.csv"
+                if not fm.exists():
+                    continue
+                vals = []
+                for line in fm.read_text().splitlines()[1:]:
+                    parts = line.split(",")
+                    try:
+                        vals.append(float(parts[1]))
+                    except (ValueError, IndexError):
+                        pass
+                if not vals:
+                    continue
+                blocks.append((min(vals), max(vals)))
+            probe = subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries",
+                 "format=duration", "-of", "csv=p=0", str(take)],
+                capture_output=True, text=True,
+                stdin=subprocess.DEVNULL)
+            try:
+                take_dur = float(probe.stdout.strip())
+            except ValueError:
+                continue
+            for a, b in free_intervals(blocks, 0.0, take_dur):
+                key = f"{take_name}:{a:.2f}-{b:.2f}"
+                if key not in motion_cache:
+                    motion_cache[key] = measure_motion(take, a, b)
+                segments.append({
+                    "take": str(take), "scene": scene,
+                    "start": round(a, 3), "end": round(b, 3),
+                    "motion": motion_cache[key]})
+    cache_path.write_text(json.dumps(motion_cache))
+    segments.sort(key=lambda s: -(s["motion"] or 0))
+    return segments
+
+
+def plan_coverage(segments, dur, used=None, exclude_scenes=()):
+    """Montage plan filling a REJECTED hole with unique footage.
+
+    Pieces are wordless unused segments (coverage_inventory),
+    each allocated once ever (used = {(take, start, end)} of
+    prior allocations, sub-intervals tracked by the caller via
+    the returned pieces), adjacent pieces from different source
+    scenes (varied framing, no jump pop), neighbour assembly
+    scenes excluded, per-piece time-morph ratio 0.85-1.18
+    (near-natural speed; a longer hole is a montage of unique
+    pieces, never one span stretched or replayed). Returns
+    [(segment, src_start, src_len, out_len)] or None when
+    unique footage is exhausted -- caller keeps master timing
+    and labels it, never reuses.
+    """
+    used = used or []
+    avail = []
+    for s in segments:
+        if s["scene"] in exclude_scenes:
             continue
-        nw = word_overlap(words, x["start"], x["end"]) \
-            if words else None
-        kind = x.get("kind", "instrumental")
-        if nw == 0:
-            tier = 0
-        elif kind == "cover":
-            tier = 1
-        elif nw is None and kind in ("instrumental", "cover"):
-            tier = 0 if kind == "instrumental" else 1
-        else:
-            continue  # words + no cover mark: wrong-lyric risk
-        # crop a natural-speed window when the span is longer
-        # than the hole; only a shorter span must time-morph
-        window = min(src_dur, dur)
-        ratio = dur / window
-        dist = abs(x["start"] - target["start"])
-        mot = motion.get(x["scene"])
-        score = (tier * 1000
-                 + abs(math.log2(ratio)) * 30 + dist * 0.9
-                 - (min(mot, 35.0) * 0.4 if mot is not None else 0))
-        offset = 0.0  # unique scene, crop from its head
-        cand = {"src": x, "tier": tier, "words": nw, "ratio": ratio,
-                "window": window, "offset": offset, "motion": mot,
-                "dist": dist, "score": score}
-        if best is None or score < best["score"]:
-            best = cand
-    return best
+        blocks = [(a, b) for (t, a, b) in used
+                  if t == s["take"]]
+        for a, b in free_intervals(blocks, s["start"], s["end"],
+                                   min_len=1.2):
+            avail.append({**s, "start": a, "end": b,
+                          "seg_start": a, "seg_end": b})
+    if sum((s["end"] - s["start"]) for s in avail) * 1.18 < dur:
+        return None
+    pieces, remaining, prev_scene = [], dur, None
+    while remaining > 0.01:
+        cands = [s for s in avail
+                 if s["scene"] != prev_scene
+                 and s["end"] - s["start"] >= 1.0]
+        if not cands:
+            return None
+        # highest motion first, but prefer a piece that can
+        # finish the hole without leaving a <1.4s stub
+        cands.sort(key=lambda s: -(s["motion"] or 0))
+        pick = None
+        for s in cands:
+            seg_len = s["end"] - s["start"]
+            if seg_len * 1.18 >= remaining:
+                out_len = remaining  # this piece can finish
+            else:
+                out_len = seg_len * 1.05
+                stub = remaining - out_len
+                if 0 < stub < 1.4:
+                    # shorten this piece to leave a usable
+                    # final piece instead of a stub (greedy
+                    # full-length pieces stranded MV-22 S25
+                    # with 18.9s inventory for an 11.86s hole)
+                    out_len = remaining - 1.4
+                if out_len < 1.2:
+                    continue
+            take_len = min(seg_len, max(out_len / 1.18,
+                                        min(out_len / 1.05,
+                                            out_len / 0.85)))
+            if 0.85 <= out_len / take_len <= 1.18:
+                pick = (s, take_len, out_len)
+                break
+        if pick is None:
+            return None
+        s, take_len, out_len = pick
+        pieces.append((s, s["start"], round(take_len, 3),
+                       round(out_len, 3)))
+        # consume from avail
+        for x in avail:
+            if x is s:
+                x["start"] = round(x["start"] + take_len, 3)
+        prev_scene = s["scene"]
+        remaining = round(remaining - out_len, 3)
+    return pieces
+
+
+def render_coverage(pieces, out, scratch):
+    """Render a coverage montage at 48fps in ONE ffmpeg graph:
+    each piece trimmed, mild setpts morph, minterpolate (never
+    fps dup, no fade, no blend), cuts only between different
+    source scenes, concat exact duration. Per-piece files +
+    concat demuxer lost 0.36s to frame rounding on MV-22 S25
+    (11.50s rendered vs 11.86s hole, assembly guard refused).
+    Returns (ok, boundary_seconds) for smoothness exclusion."""
+    Path(scratch).mkdir(parents=True, exist_ok=True)
+    inputs, filters, labels = [], [], []
+    boundaries, t = [], 0.0
+    for i, (s, src_start, src_len, out_len) in enumerate(pieces):
+        inputs += ["-i", s["take"]]
+        ratio = out_len / src_len
+        # pad source by 0.12s each side (inside the wordless
+        # segment) so minterpolate has context frames at piece
+        # edges; without it each piece renders ~0.08s short and
+        # the montage fails the assembly duration guard, while
+        # an fps=48 dup filter to pad it fails smoothness;
+        # tpad clone after setpts gives minterpolate frames
+        # past the last source frame (it never extrapolates)
+        pad = 0.12
+        a = max(s.get("seg_start", s["start"]), src_start - pad)
+        b = min(s.get("seg_end", s["end"]), src_start + src_len + pad)
+        offset = (src_start - a) * ratio
+        filters.append(
+            f"[{i}:v]trim=start={a:.3f}:end={b:.3f},"
+            f"setpts={ratio:.6f}*(PTS-STARTPTS),"
+            f"tpad=stop_mode=clone:stop_duration=0.25,"
+            f"minterpolate=fps=48:mi_mode=mci:mc_mode=aobmc:"
+            f"vsbmc=1:scd=fdiff:scd_threshold=10,"
+            f"scale=1280:720:force_original_aspect_ratio="
+            f"decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,"
+            f"setsar=1,trim=start={offset:.3f}:"
+            f"duration={out_len:.3f},"
+            f"setpts=PTS-STARTPTS[v{i}]")
+        labels.append(f"[v{i}]")
+        t += out_len
+        boundaries.append(t)
+    total = sum(p[3] for p in pieces)
+    graph = ";".join(filters) + ";" + "".join(labels) + \
+        f"concat=n={len(pieces)}:v=1:a=0[out]"
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", *inputs,
+         "-filter_complex", graph, "-map", "[out]", "-an",
+         "-t", f"{total:.3f}", str(out)],
+        capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if r.returncode != 0:
+        print(f"  coverage render failed: {r.stderr[-300:]}",
+              flush=True)
+        return False, boundaries[:-1]
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries",
+         "format=duration", "-of", "csv=p=0", str(out)],
+        capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    try:
+        rendered = float(probe.stdout.strip())
+    except ValueError:
+        rendered = 0.0
+    if abs(rendered - total) > 0.12:
+        print(f"  coverage render duration {rendered:.2f}s vs "
+              f"hole {total:.2f}s: refused", flush=True)
+        return False, boundaries[:-1]
+    return True, boundaries[:-1]
 
 
 def download(path, dst):
@@ -595,14 +778,6 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
         except (ValueError, OSError):
             words_data = None
     rows, asm = [], []
-    coverage_used, motion_cache = {}, {}
-    if coverage:
-        mc = work / "coverage_motion.json"
-        if mc.exists():
-            try:
-                motion_cache = json.loads(mc.read_text())
-            except ValueError:
-                motion_cache = {}
     for s in scenes:
         base = {"scene": s["scene"], "window": f"{s['start']:.2f}-{s['end']:.2f}",
                 "lines": s["lines"], "syllables": 0, "bad": "-",
@@ -715,72 +890,91 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
         # = master span, never substituted (assemble_mv
         # refuses gaps, by design -- a partial CSV is partial shipping)
         clip_use = res["clip"] if res["verdict"] == "PASS" else ""
-        if coverage and res["verdict"] == "REJECTED":
-            # COVERAGE route (never PASS, never claimed synced):
-            # choose_coverage tiers wordless > cover, rejects
-            # word-bearing non-cover spans (wrong-lyric mouth
-            # risk), crops natural-speed windows, scores motion
-            # + distance + morph ratio, penalizes reuse.
-            for x in scenes:
-                if not x["singing"] and x["scene"] not in motion_cache:
-                    motion_cache[x["scene"]] = measure_motion(
-                        master, x["start"], x["end"])
-            (work / "coverage_motion.json").write_text(
-                json.dumps(motion_cache))
-            pick = choose_coverage(scenes, s, words_data,
-                                   coverage_used, motion_cache)
-            if pick is None:
-                # never silent: master span (wrong-lyric mouth)
-                # stays, and the table must say so
-                res["reason"] += (" [COVERAGE UNAVAILABLE: unique "
-                                  "wordless/cover footage exhausted "
-                                  f"(used: {sorted(coverage_used)}); "
-                                  "reuse refused, master span kept]")
-            else:
-                src = pick["src"]
-                coverage_used[src["scene"]] = \
-                    coverage_used.get(src["scene"], 0) + 1
-                cov = work / "clips" / \
-                    f"{project.name}_{s['scene']}_coverage.mp4"
-                cov.parent.mkdir(parents=True, exist_ok=True)
-                dur = s["end"] - s["start"]
-                # Render coverage at assembly rate here: setpts
-                # stretches timestamps, minterpolate invents
-                # between ORIGINAL frames (never fps=48 dup),
-                # assemble passes 48fps clips through untouched.
-                interp = ("minterpolate=fps=48:mi_mode=mci:"
-                          "mc_mode=aobmc:vsbmc=1:scd=fdiff:"
-                          "scd_threshold=10,")
-                r = subprocess.run(
-                    ["ffmpeg", "-y", "-v", "error",
-                     "-ss", f"{src['start'] + pick['offset']:.3f}",
-                     "-i", str(master), "-t", str(pick["window"]),
-                     "-an", "-vf",
-                     f"setpts={pick['ratio']:.6f}*PTS,{interp}"
-                     f"scale=1280:720:force_original_aspect_ratio="
-                     f"decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,"
-                     f"setsar=1", "-t", str(dur), str(cov)],
-                    capture_output=True, text=True,
-                    stdin=subprocess.DEVNULL)
-                if r.returncode == 0 and cov.exists():
-                    clip_use = str(cov)
-                    mot = (f"{pick['motion']:.1f}"
-                           if pick["motion"] is not None else "?")
-                    res["reason"] += (
-                        f" [COVERAGE: {src.get('kind', 'instrumental')}"
-                        f" {src['scene']} tier{pick['tier']} "
-                        f"words={pick['words']} motion={mot} "
-                        f"ratio={pick['ratio']:.2f} "
-                        f"offset={pick['offset']:.1f}s, not synced, "
-                        f"not PASS]")
-                else:
-                    res["reason"] += (" [COVERAGE RENDER FAILED "
-                                      f"rc={r.returncode}; master "
-                                      "span kept]")
         rows.append({**base, **res, "clip_use": clip_use})
         print(f"  -> {res['verdict']} syl={res['syllables']} bad={res['bad']} "
               f"mouth={res['mouth']} {res['reason']}", flush=True)
         asm.append((s["scene"], s["start"], s["end"], clip_use))
+    # COVERAGE route, deferred until every scene verdict is
+    # known (2026-12-27 scene-reuse fix): inventory needs PASS
+    # framemaps of ALL scenes to know what footage the assembly
+    # already shows. Coverage = montage of unique wordless take
+    # segments the assembly does NOT show (coverage_inventory);
+    # master spans are reuse by definition and never eligible.
+    # Exhaustion keeps master timing, labelled, never reuse.
+    # Coverage is never PASS, never claimed synced.
+    if coverage:
+        sys.path.insert(0, str(HERE))
+        import stutter_metrics as _smc
+        segments = coverage_inventory(work, rows)
+        total_unique = sum(s["end"] - s["start"] for s in segments)
+        print(f"coverage inventory: {len(segments)} unique "
+              f"wordless segments, {total_unique:.1f}s", flush=True)
+        for s in segments:
+            print(f"  {Path(s['take']).name} {s['scene']} "
+                  f"{s['start']:.2f}-{s['end']:.2f} "
+                  f"motion={s['motion']}", flush=True)
+        used_intervals = []
+        scene_order = [a[0] for a in asm]
+        for idx, r in enumerate(rows):
+            if r["verdict"] != "REJECTED":
+                continue
+            dur = asm[idx][2] - asm[idx][1]
+            neighbours = {scene_order[idx - 1]} if idx > 0 else set()
+            if idx + 1 < len(scene_order):
+                neighbours.add(scene_order[idx + 1])
+            neighbours.add(r["scene"])
+            pieces = plan_coverage(segments, dur, used_intervals,
+                                   neighbours)
+            if pieces is None:
+                r["reason"] += (
+                    " [COVERAGE UNAVAILABLE: unique wordless "
+                    "unused footage exhausted "
+                    f"({total_unique:.1f}s inventory); reuse "
+                    "refused, master timing kept, labelled "
+                    "REJECTED not synced]")
+                continue
+            cov = work / "clips" / \
+                f"{project.name}_{r['scene']}_coverage.mp4"
+            cov.parent.mkdir(parents=True, exist_ok=True)
+            ok, boundaries = render_coverage(
+                pieces, cov, work / "cov-scratch" / r["scene"])
+            if not ok:
+                r["reason"] += (" [COVERAGE RENDER FAILED; "
+                                "master timing kept]")
+                continue
+            # smoothness gate on coverage too, piece cuts
+            # excluded (different framing, not pops)
+            try:
+                d = _smc.frame_diffs(cov)
+                excl = [round(b * 48) - 1 for b in boundaries]
+                m = _smc.metrics_from_diffs(d, 48.0, exclude=excl)
+                verdict = _smc.smoothness_verdict(m)
+                r["smooth"] = (f"rep {m['repeat_frac']:.3f} pop "
+                               f"{m['pop_frac']:.3f} cv "
+                               f"{m['diff_cv_all']:.2f} run "
+                               f"{m['longest_repeat_run']} "
+                               f"[{verdict}]")
+            except SystemExit as e:
+                verdict = f"unmeasured: {e}"
+            if "FAIL" in verdict:
+                r["reason"] += (f" [COVERAGE SMOOTHNESS-FAIL "
+                                f"{verdict}; master timing kept]")
+                continue
+            for seg, src_start, src_len, out_len in pieces:
+                used_intervals.append(
+                    (seg["take"], src_start, src_start + src_len))
+            desc = "+".join(
+                f"{seg['scene']}/{Path(seg['take']).stem}"
+                f"@{src_start:.1f}s+{src_len:.1f}s"
+                f"x{out_len / src_len:.2f}"
+                for seg, src_start, src_len, out_len in pieces)
+            r["reason"] += (f" [COVERAGE unique-unused montage: "
+                            f"{desc}, wordless, not in assembly "
+                            f"elsewhere, not synced, not PASS]")
+            r["clip_use"] = str(cov)
+            asm[idx] = (asm[idx][0], asm[idx][1], asm[idx][2],
+                        str(cov))
+            print(f"  {r['scene']} coverage: {desc}", flush=True)
     # smoothness gate per substituted clip (2026-12-26 verdict:
     # jittery/popping/stuttering does not ship as PASS-quality;
     # measured and named in the table, never hidden)
@@ -881,6 +1075,26 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
                 f.write("\n" + line + "\n")
         except SystemExit as e:
             print(f"assembled smoothness unmeasured: {e}", flush=True)
+        # duplicate-span audit on the ASSEMBLED video: reuse is
+        # measured on what the viewer sees, not on bookkeeping
+        # (2026-12-27 "bad scene reuse": coverage replayed
+        # master instrumental spans already in the assembly)
+        sys.path.insert(0, str(HERE))
+        import duplicate_audit as _da
+        try:
+            spans = _da.duplicate_spans(_da.frame_hashes(out_mp4))
+            if spans:
+                line = "Duplicate audit: REUSE " + "; ".join(
+                    f"{a:.1f}-{b:.1f}s replayed at {c:.1f}-{d:.1f}s"
+                    for a, b, c, d, _ in spans)
+            else:
+                line = ("Duplicate audit: CLEAN, no duplicate "
+                        "span >= 1.5s (dhash threshold 6/64)")
+            print(line, flush=True)
+            with open(work / "ALL_SCENES_TABLE.md", "a") as f:
+                f.write(line + "\n")
+        except Exception as e:
+            print(f"duplicate audit unmeasured: {e}", flush=True)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out_mp4),
                         "-vf", "fps=1/6,scale=320:180,tile=6x5",
                         "-frames:v", "1", str(out_mp4) + ".contact.jpg"],
@@ -900,10 +1114,12 @@ def main():
                     help="exit 4 if any singing scene REJECTED/no-media "
                          "(DEFAULT, hard rule SAUCE/38)")
     ap.add_argument("--coverage", action="store_true",
-                    help="cover REJECTED singing scenes with the "
-                         "best wordless/cover span (tier, motion, "
-                         "morph ratio, reuse scored; labelled "
-                         "COVERAGE, never PASS/synced)")
+                    help="cover REJECTED singing scenes with a "
+                         "montage of unique wordless take "
+                         "segments the assembly does not show "
+                         "(master spans are reuse, never "
+                         "eligible; exhaustion keeps master "
+                         "timing labelled; never PASS/synced)")
     ap.add_argument("--no-strict", dest="strict", action="store_false",
                     help="legacy escape hatch: exit 0 despite REJECTED "
                          "scenes. Never ship an MV from this")
