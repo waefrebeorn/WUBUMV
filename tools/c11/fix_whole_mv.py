@@ -381,7 +381,17 @@ def run_scene(project, scene, master, take_path, work, song_words):
     code_mtime = max((HERE / f).stat().st_mtime for f in
                      ("splice_plan.c", "render_retime.py",
                       "stutter_metrics.py", "syllable_sync.py"))
-    if clip.exists() and prev_log.exists() and not os.environ.get("WHOLE_NO_CACHE") \
+    clip_ok = False
+    if clip.exists() and clip.stat().st_size > 100_000:
+        pr = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries",
+             "format=duration", "-of", "csv=p=0", str(clip)],
+            capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        try:
+            clip_ok = float(pr.stdout.strip()) > 0.5
+        except ValueError:
+            clip_ok = False  # partial clip from a killed render
+    if clip_ok and prev_log.exists() and not os.environ.get("WHOLE_NO_CACHE") \
             and clip.stat().st_mtime >= code_mtime:
         log = prev_log.read_text()
         if "HARD-GATE PASS" in log and "REJECTED" not in log and \

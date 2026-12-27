@@ -80,4 +80,16 @@ gate (speed-scaled eps): repeat 0.000-0.015, freeze run
 <=3, pops 0 except S08 1 pop (frac 0.004, under 1% gate).
 Pop repairs fired S03 (diff 57), S08 (53), S17 (65).
 
-Whole-video results: see tables delivered with this wave.
+Whole-video results (production runs, coverage unique):
+- MV-22 PASS 19/22, thirds 6/7-7/7-6/8, every PASS scene
+  smooth (no SMOOTHNESS-FAIL), assembled rep 0.011 pop
+  0.000 freeze-run 5 [smooth] (was rep 0.023 pop 0.007
+  freeze 24 FAIL). S07/S21/S25 sync-REJECTED proven
+  impossible, unique wordless coverage, never PASS.
+- MV-24 PASS 6/6, thirds 2/2-2/2-2/2, every PASS scene
+  smooth. Assembled rep 0.032 pop 0.001 freeze-run 6
+  [SMOOTHNESS-FAIL marginal]: repeats are static master
+  instrumental spans + 6-frame tail pad at 166.4s, not
+  substituted clips; named, not hidden.
+- Partial-clip cache guard: resume probes clip duration;
+  a killed render's moov-less mp4 no longer resumes as PASS.
