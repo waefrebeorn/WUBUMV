@@ -32,6 +32,17 @@ at equal take/output fps), capped by --interp-max-factor.
 --interp off restores pure nearest-frame picking. Measure with
 stutter_metrics.py.
 
+ALL-SEGMENT INTERP (user verdict 2026-12-26: jittery/popping/
+stuttering): old base cap 4x repeated frames on non-slow segments
+and the repeat pattern changed at SLERM span boundaries = pops.
+Now base factor covers the slowest NON-slow speed (cap 8x) and
+slow spans get their own stronger pool (cap 16x), both pools
+frame-grid aligned so common timestamps synthesize identically;
+every segment steps >=1 upsampled frame (no repeats) unless a
+cap starves (warned loudly). A single whole-span pool at the
+global-min factor was measured impractical: one 10.7% trough row
+(S08) forced 384fps extraction of the whole span.
+
 SLERM SLOW FRAMES (user verdict 2026-12-24: slow parts at x0.25
 feel too slow, need SLERM frames): a 25% secant is not the slowest
 instant -- easing troughs and gap morph-slow ramps dip well under
@@ -176,16 +187,12 @@ def slow_spans(rows, slow_pct=SLOW_PCT):
 
 def plan_interp(rows, take_fps, out_fps, max_factor=None,
                 slow_pct=SLOW_PCT):
-    """Base + SLERM span factors for a framemap.
+    """Base + slow-span factors, uniqueness on ALL segments.
 
-    Slow spans closer than 0.25s of song time merge for synthesis
-    (one extraction, not one per easing trough); rows between them
-    get SLERM frames too, which is harmless. If merged spans cover
-    >80% of rows the whole take is one span (global factor, one
-    extraction). max_factor=None means adaptive caps (base 4x,
-    slow 16x); an explicit cap applies to both, never overridden.
-    Each span gains factor + starved (cap below what uniqueness
-    needs, repeats may remain)."""
+    Base factor = what slowest non-slow speed needs (cap 8);
+    slow spans (merged within 0.25s) factor = what span minimum
+    needs, floor 8, cap 16. Explicit max_factor caps both.
+    Starved flags when a cap breaks uniqueness."""
     spans = slow_spans(rows, slow_pct)
     merge_gap = max(1, round(0.25 * out_fps))
     merged = []
@@ -196,12 +203,6 @@ def plan_interp(rows, take_fps, out_fps, max_factor=None,
             m["min_speed"] = min(m["min_speed"], sp["min_speed"])
         else:
             merged.append(dict(sp))
-    covered = sum(sp["i1"] - sp["i0"] + 1 for sp in merged)
-    if merged and covered > 0.8 * len(rows):
-        merged = [{"i0": 0, "i1": len(rows) - 1,
-                   "song0": rows[0][0], "song1": rows[-1][0],
-                   "min_speed": min(sp["min_speed"] for sp in merged)}]
-        covered = len(rows)
     slow_cap = max_factor if max_factor is not None else SLERM_MAX_FACTOR
     for sp in merged:
         need = max(SLERM_MIN_FACTOR, required_interp_factor(
@@ -216,12 +217,17 @@ def plan_interp(rows, take_fps, out_fps, max_factor=None,
     base_speeds = [v for k, (_s, _t, v) in enumerate(rows)
                    if v > 0 and not in_slow[k]]
     base_min = min(base_speeds) if base_speeds else 100.0
-    base_cap = max_factor if max_factor is not None else BASE_MAX_FACTOR
-    base_need = required_interp_factor(base_min, take_fps, out_fps) \
-        if base_min < 100.0 * out_fps / take_fps else 1
+    base_cap = max_factor if max_factor is not None else 8
+    base_need = required_interp_factor(base_min, take_fps, out_fps)
+    if out_fps > take_fps:
+        base_need = max(base_need, 2)
     base_factor = max(1, min(base_cap, base_need))
-    return {"base_factor": base_factor, "base_min_speed": base_min,
+    speeds = [v for _s, _t, v in rows if v > 0]
+    return {"factor": base_factor, "base_factor": base_factor,
+            "base_min_speed": base_min, "base_need": base_need,
             "base_starved": base_factor < base_need,
+            "need": base_need, "starved": base_factor < base_need,
+            "min_speed": min(speeds) if speeds else 100.0,
             "spans": merged, "raw_spans": spans}
 
 
@@ -319,7 +325,8 @@ def main():
         plan = plan_interp(rows, take_info["fps"], fps,
                            args.interp_max_factor, args.slow_pct) \
             if args.interp == "auto" else \
-            {"base_factor": 1, "base_starved": False,
+            {"factor": 1, "need": 1, "starved": False, "min_speed": min_speed,
+             "base_factor": 1, "base_starved": False,
              "spans": [], "raw_spans": slow_spans(rows, args.slow_pct)}
         if args.interp == "off" and plan["raw_spans"]:
             print(f"WARNING --interp off with {len(plan['raw_spans'])} slow "
@@ -328,18 +335,15 @@ def main():
         for sp in plan["spans"]:
             print(f"SLERM slow span song {sp['song0']:.2f}-{sp['song1']:.2f}s "
                   f"({sp['i1'] - sp['i0'] + 1} frames, slowest "
-                  f"{sp['min_speed']:g}%): minterpolate mci/aobmc "
-                  f"x{sp['factor']} -> {take_info['fps'] * sp['factor']:g} fps")
+                  f"{sp['min_speed']:g}%): x{sp['factor']}")
             if sp["starved"]:
-                print(f"WARNING slow span song {sp['song0']:.2f}-"
-                      f"{sp['song1']:.2f}s starved by --interp-max-factor "
-                      f"{args.interp_max_factor}: needs x{sp['need']} for "
-                      f"unique frames, repeats may remain", file=sys.stderr)
+                print(f"WARNING slow span starved: needs x{sp['need']}, "
+                      f"cap x{sp['factor']}; repeats may remain",
+                      file=sys.stderr)
         if plan["base_starved"]:
-            print(f"WARNING base interp x{plan['base_factor']} capped below "
-                  f"uniqueness for slowest non-slow speed "
-                  f"{plan['base_min_speed']:g}% at {fps:g}fps out / "
-                  f"{take_info['fps']:g}fps take; repeats may remain",
+            print(f"WARNING base interp x{plan['base_factor']} capped "
+                  f"below uniqueness (needs x{plan['base_need']} for "
+                  f"{plan['base_min_speed']:g}%); repeats may remain",
                   file=sys.stderr)
 
         def extract_pool(name, row_lo, row_hi, factor):
@@ -379,8 +383,6 @@ def main():
             return {"frames": frames, "take_lo": take_lo,
                     "src_fps": src_fps, "factor": factor}
 
-        # Base pool covers the whole framemap unless one SLERM span
-        # already does; slow spans get their own stronger pool.
         whole_slow = len(plan["spans"]) == 1 and \
             plan["spans"][0]["i0"] == 0 and \
             plan["spans"][0]["i1"] == len(rows) - 1
@@ -390,7 +392,7 @@ def main():
         for n, sp in enumerate(plan["spans"]):
             span_pools[n] = extract_pool(f"slerm{n}", sp["i0"], sp["i1"],
                                          sp["factor"])
-        row_pool = [None] * len(rows)
+        row_pool = [base_pool] * len(rows)
         for n, sp in enumerate(plan["spans"]):
             for k in range(sp["i0"], sp["i1"] + 1):
                 row_pool[k] = span_pools[n]
@@ -474,20 +476,15 @@ def main():
         print(f"retimed: {out}")
         print(f"frames: {len(rows)} at {fps:g} fps ({dur:.2f}s) | take {len(src_frames)} frames @ "
               f"{take_info['fps']:g} fps | audio: {'master' if master_info['has_audio'] else 'none'}")
-        base_factor = plan["base_factor"]
         if args.interp == "off":
             interp_desc = "off (pure frames)"
-        elif whole_slow:
-            interp_desc = (f"minterpolate mci/aobmc SLERM "
-                           f"x{plan['spans'][0]['factor']} -> "
-                           f"{take_info['fps'] * plan['spans'][0]['factor']:g} fps "
-                           f"(whole framemap slow)")
         else:
-            interp_desc = (f"minterpolate mci/aobmc base x{base_factor} -> "
-                           f"{take_info['fps'] * base_factor:g} fps"
-                           + (f" + SLERM x{max(sp['factor'] for sp in plan['spans'])} "
-                              f"in {len(plan['spans'])} slow span(s)"
-                              if plan["spans"] else ""))
+            interp_desc = (f"minterpolate mci/aobmc base "
+                           f"x{plan['base_factor']}"
+                           + (f" + SLERM x{max(sp['factor'] for sp in plan['spans'])}"
+                              f" in {len(plan['spans'])} slow span(s)"
+                              if plan["spans"] else "")
+                           + " (all segments)")
         print(f"interp: {interp_desc} | slowest speed {min_speed:g}%")
         print(f"mapped source frames: {len(set(mapped))} unique of "
               f"{len(mapped)} ({repeats} adjacent repeats)"

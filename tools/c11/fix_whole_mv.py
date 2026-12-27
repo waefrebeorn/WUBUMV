@@ -301,10 +301,14 @@ def choose_coverage(scenes, target, words=None, used=None,
               wrong-lyric mouth on screen.
     Within a tier: morph ratio near 1 (a longer span is cropped
     at natural speed, ratio 1, instead of time-morphing the
-    whole span), nearest in time, higher measured motion,
-    and a heavy reuse penalty so S21-S25 do not all repeat the
-    same clip. Returns dict(src, tier, words, ratio, offset,
-    window, motion, score) or None when nothing is eligible.
+    whole span), nearest in time, higher measured motion.
+    UNIQUE FOOTAGE ONLY (user verdict 2026-12-26: scene reuse
+    REJECTED): a source scene already used for coverage is
+    ineligible, offset-reuse included; when unique wordless
+    footage runs out this returns None and the caller reports
+    the measured shortage instead of reusing. Returns
+    dict(src, tier, words, ratio, offset, window, motion,
+    score) or None when nothing eligible remains.
     """
     used = used or {}
     motion = motion or {}
@@ -313,6 +317,8 @@ def choose_coverage(scenes, target, words=None, used=None,
     for x in scenes:
         if x["scene"] == target["scene"] or x.get("singing"):
             continue
+        if used.get(x["scene"], 0) > 0:
+            continue  # unique footage only, never reuse
         src_dur = x["end"] - x["start"]
         if src_dur <= 0:
             continue
@@ -333,17 +339,10 @@ def choose_coverage(scenes, target, words=None, used=None,
         ratio = dur / window
         dist = abs(x["start"] - target["start"])
         mot = motion.get(x["scene"])
-        # reuse 12/use, distance 0.9/s: enough to alternate near spans, not
-        # enough to send an early scene to a far late span
-        # (lighting/continuity) just to avoid a repeat
-        score = (tier * 1000 + used.get(x["scene"], 0) * 12
+        score = (tier * 1000
                  + abs(math.log2(ratio)) * 30 + dist * 0.9
                  - (min(mot, 35.0) * 0.4 if mot is not None else 0))
-        # rotate the crop window on reuse so repeats are not
-        # frame-identical; first use starts at the span head
-        slack = max(0.0, src_dur - window)
-        offset = (used.get(x["scene"], 0) * dur) % slack \
-            if slack > 0.01 else 0.0
+        offset = 0.0  # unique scene, crop from its head
         cand = {"src": x, "tier": tier, "words": nw, "ratio": ratio,
                 "window": window, "offset": offset, "motion": mot,
                 "dist": dist, "score": score}
@@ -432,18 +431,30 @@ def run_scene(project, scene, master, take_path, work, song_words):
     mouth = ("INCONCLUSIVE" if "INCONCLUSIVE" in log else
              "usable" if "mouth signal usable" in log else "n/a")
     pg = re.search(r"PHONEME-GATE .*", log)
-    # impossibility certificate from C11 solver: minimum nucleus
-    # error any in-band warp can achieve on this take
+    # impossibility certificates from C11 solver: minimum nucleus
+    # error any in-band warp can achieve on this take, and the
+    # exact budget-box scale (nucleus_scale_min > 1 proves NO
+    # in-band warp meets the 150ms nucleus budget on this anchor
+    # set, even when each nucleus individually could be exact --
+    # the single-anchor certificate read 0 on such scenes and
+    # the table understated the proof, MV-22 S07/S25)
     cert = None
+    nscale = None
     try:
-        cert = json.loads((out_dir / "gate.json").read_text()).get(
-            "nucleus_min_possible_ms")
+        gate = json.loads((out_dir / "gate.json").read_text())
+        cert = gate.get("nucleus_min_possible_ms")
+        nscale = gate.get("nucleus_scale_min")
     except Exception:
         pass
     if verdict == "REJECTED" and cert is not None and cert > 150:
         reason += (f" [TAKE PROVEN IMPOSSIBLE: nucleus_min_possible "
                    f"{cert:.0f}ms > 150ms in-band; route=alternate "
                    f"take or coverage]")
+    elif verdict == "REJECTED" and nscale is not None and nscale > 1:
+        reason += (f" [PROVEN IMPOSSIBLE ON ANCHOR SET: "
+                   f"nucleus_scale_min {nscale:.3f} > 1 -- no in-band "
+                   f"warp meets the 150ms nucleus budget; route="
+                   f"alternate take or coverage]")
     return {"verdict": verdict, "reason": reason, "cert": cert,
             "syllables": int(syl.group(1)) if syl else 0,
             "bad": f"{bad.group(1)}/{bad.group(2)}" if bad else "?",
@@ -592,9 +603,10 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
             if pick is None:
                 # never silent: master span (wrong-lyric mouth)
                 # stays, and the table must say so
-                res["reason"] += (" [COVERAGE UNAVAILABLE: no "
-                                  "wordless/cover span eligible; "
-                                  "master span kept]")
+                res["reason"] += (" [COVERAGE UNAVAILABLE: unique "
+                                  "wordless/cover footage exhausted "
+                                  f"(used: {sorted(coverage_used)}); "
+                                  "reuse refused, master span kept]")
             else:
                 src = pick["src"]
                 coverage_used[src["scene"]] = \
@@ -603,13 +615,13 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
                     f"{project.name}_{s['scene']}_coverage.mp4"
                 cov.parent.mkdir(parents=True, exist_ok=True)
                 dur = s["end"] - s["start"]
-                # NO fps resample here: setpts stretches frame
-                # timestamps and assemble_mv minterpolates to
-                # 48fps between the ORIGINAL frames. The old
-                # fps=48 duplicated frames first, and assemble's
-                # 48->48 minterpolate cannot invent between
-                # duplicates -- slow coverage stuttered.
-                interp = ""
+                # Render coverage at assembly rate here: setpts
+                # stretches timestamps, minterpolate invents
+                # between ORIGINAL frames (never fps=48 dup),
+                # assemble passes 48fps clips through untouched.
+                interp = ("minterpolate=fps=48:mi_mode=mci:"
+                          "mc_mode=aobmc:vsbmc=1:scd=fdiff:"
+                          "scd_threshold=10,")
                 r = subprocess.run(
                     ["ffmpeg", "-y", "-v", "error",
                      "-ss", f"{src['start'] + pick['offset']:.3f}",
@@ -636,10 +648,29 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
                     res["reason"] += (" [COVERAGE RENDER FAILED "
                                       f"rc={r.returncode}; master "
                                       "span kept]")
-        rows.append({**base, **res})
+        rows.append({**base, **res, "clip_use": clip_use})
         print(f"  -> {res['verdict']} syl={res['syllables']} bad={res['bad']} "
               f"mouth={res['mouth']} {res['reason']}", flush=True)
         asm.append((s["scene"], s["start"], s["end"], clip_use))
+    # smoothness gate per substituted clip (2026-12-26 verdict:
+    # jittery/popping/stuttering does not ship as PASS-quality;
+    # measured and named in the table, never hidden)
+    sys.path.insert(0, str(HERE))
+    import stutter_metrics as _sm
+    for r in rows:
+        r["smooth"] = "-"
+        if r.get("clip_use"):
+            try:
+                m = _sm.metrics(r["clip_use"])
+                r["smooth"] = (f"rep {m['repeat_frac']:.3f} pop "
+                               f"{m['pop_frac']:.3f} cv "
+                               f"{m['diff_cv_all']:.2f} run "
+                               f"{m['longest_repeat_run']} "
+                               f"[{_sm.smoothness_verdict(m)}]")
+                if "FAIL" in r["smooth"]:
+                    print(f"  {r['scene']} {r['smooth']}", flush=True)
+            except SystemExit as e:
+                r["smooth"] = f"unmeasured: {e}"
     # all-scene table: every scene, no exceptions
     counts = {}
     for r in rows:
@@ -650,13 +681,13 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
              f"{sum(1 for r in rows if r['verdict'] not in ('INSTRUMENTAL', 'COVER'))}; "
              + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())),
              "",
-             "| Scene | Window | Lines | Verdict | Syllables | BAD syl/gap | Mouth | Phoneme gate | Reason |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "| Scene | Window | Lines | Verdict | Syllables | BAD syl/gap | Mouth | Phoneme gate | Smoothness | Reason |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         table.append(f"| {r['scene']} | {r['window']} | {r['lines']} | "
                      f"{r['verdict']} | {r['syllables']} | {r['bad']} | "
                      f"{r['mouth']} | {r.get('phoneme', '-')} | "
-                     f"{r['reason']} |")
+                     f"{r.get('smooth', '-')} | {r['reason']} |")
     # thirds: beginning/middle/end pass counts -- the fall-apart
     # detector (user 2026-12-26: beginning good, middle/end not).
     # A whole-video claim must show all three, not a total that
@@ -694,6 +725,26 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
         print(r.stdout[-2000:], r.stderr[-2000:], flush=True)
         if r.returncode != 0:
             return 1, rows
+        try:
+            m = _sm.metrics(out_mp4)
+            d = _sm.frame_diffs(out_mp4)
+            fps_out = 48.0
+            bounds = []
+            for sc in asm[1:]:
+                bi = round((sc[1] - asm[0][1]) * fps_out) - 1
+                if 0 <= bi < len(d):
+                    bounds.append((sc[0], round(d[bi], 2)))
+            line = (f"Assembled smoothness: rep {m['repeat_frac']:.3f} "
+                    f"pop {m['pop_frac']:.3f} ({m['pop_count']}) cv "
+                    f"{m['diff_cv_all']:.2f} freeze-run "
+                    f"{m['longest_repeat_run']} "
+                    f"[{_sm.smoothness_verdict(m)}]; scene-boundary "
+                    f"diffs: " + " ".join(f"{a}={b}" for a, b in bounds))
+            print(line, flush=True)
+            with open(work / "ALL_SCENES_TABLE.md", "a") as f:
+                f.write("\n" + line + "\n")
+        except SystemExit as e:
+            print(f"assembled smoothness unmeasured: {e}", flush=True)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out_mp4),
                         "-vf", "fps=1/6,scale=320:180,tile=6x5",
                         "-frames:v", "1", str(out_mp4) + ".contact.jpg"],

@@ -18,21 +18,26 @@ rows = [(i / 24, i / 24, v) for i, v in
 sp = rr.slow_spans(rows)
 assert len(sp) == 1 and sp[0]['i0'] == 2 and sp[0]['i1'] == 4, sp
 assert sp[0]['min_speed'] == 25, sp
-# slow span gets >=8x even though x4 would be unique at equal fps;
-# base keeps cheap factor; explicit cap starves loudly, never overridden
+# all-segment uniqueness (2026-12-26): base covers slowest
+# non-slow speed (cap 8), slow spans stronger (cap 16)
 plan = rr.plan_interp(rows, 24, 24)
-assert plan['spans'][0]['factor'] == 8 and not plan['spans'][0]['starved'], plan
-assert plan['base_factor'] == 2, plan  # slowest non-slow 60% -> x2
+assert plan['base_factor'] == 2 and not plan['base_starved'], plan
+assert plan['spans'][0]['factor'] == 8, plan  # SLERM floor
 plan = rr.plan_interp(rows, 24, 24, max_factor=4)
 assert plan['spans'][0]['factor'] == 4 and plan['spans'][0]['starved'], plan
-# trough at 10% needs x10 (>8 floor); output fps doubling needs x16 at 12.5%
 rows10 = [(i / 24, i / 240, 10.0) for i in range(24)]
 assert rr.plan_interp(rows10, 24, 24)['spans'][0]['factor'] == 10
 rows125 = [(i / 48, i / 384, 12.5) for i in range(48)]
 assert rr.plan_interp(rows125, 24, 48)['spans'][0]['factor'] == 16
-# no slow rows: base factor still accounts for output/take fps ratio
 rows60 = [(i / 48, i / 80, 60.0) for i in range(48)]
 assert rr.plan_interp(rows60, 24, 48)['base_factor'] == 4
+rows100 = [(i / 48, i / 48, 100.0) for i in range(48)]
+assert rr.plan_interp(rows100, 24, 48)['base_factor'] == 2
+# one trough row must not force whole-span factor: base stays low
+rows_trough = [(i / 48, i / 48, 100.0) for i in range(96)]
+rows_trough[50] = (50 / 48, 50 / 48, 10.7)
+plan = rr.plan_interp(rows_trough, 24, 48)
+assert plan['base_factor'] == 2 and plan['spans'][0]['factor'] == 16, plan
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = Path(__file__).resolve().parent / "render_retime.py"

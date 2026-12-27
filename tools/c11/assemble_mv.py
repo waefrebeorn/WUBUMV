@@ -133,9 +133,18 @@ def main():
             i, s = i_s
             seg = scratch / f"seg_{i:03d}.mp4"
             src = s["clip"] or master
+            # Clips rendered at fps_out pass through untouched:
+            # re-minterpolating them restarted interpolation at
+            # every segment boundary and duplicated/froze frames
+            # there (full-MV repeat_frac 3.4%, freeze run 32 frames,
+            # measured 2026-12-26). Only master spans (24fps)
+            # interpolate up.
+            clip_fps = probe(s["clip"])["fps"] if s["clip"] else 0.0
+            interp = "" if s["clip"] and abs(clip_fps - args.fps_out) < 0.01 \
+                else f"minterpolate=fps={args.fps_out:g}:{INTERP},"
             vf = (f"scale={minfo['width']}:{minfo['height']}:force_original_aspect_ratio=decrease,"
                   f"pad={minfo['width']}:{minfo['height']}:(ow-iw)/2:(oh-ih)/2,"
-                  f"minterpolate=fps={args.fps_out:g}:{INTERP},")
+                  f"{interp}")
             cmd = ["ffmpeg", "-v", "error", "-y"]
             if not s["clip"]:
                 # Input-seek to the master frame BOUNDARY at/before

@@ -355,3 +355,16 @@ assert all(-0.15 <= w["start"] < w["end"] <= 4.47 for w in _sheet), _sheet
 print('sheet transcript tests ok')
 
 assert ss.fa_transcript(["vitamin", "C", "penne"]) == ["vitamin", "see", "penne"]
+
+# sheet window cap (SAUCE/45): proportional prior over a long line
+# span must not exceed 1.2s per word -- a wider window is no prior
+# and FA drifts onto backing repeats (MV-22 S22 meatballs).
+import tempfile, os
+with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as f:
+    f.write("| L01 | Chorus | 10.00 | 20.00 | confirmed | With the sauce and meatballs |\n")
+    _lyr = f.name
+_sheet = ss.sheet_song_words(_lyr, "L01", 10.0, 20.0, [])
+os.unlink(_lyr)
+assert _sheet and all(w["end"] - w["start"] <= 1.2 + 1e-9 for w in _sheet), _sheet
+assert [w["word"] for w in _sheet] == ["With", "the", "sauce", "and", "meatballs"]
+print("test_syllable_sync window-cap OK")

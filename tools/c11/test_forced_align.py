@@ -76,6 +76,28 @@ def main():
     assert post[0][0] > vit[0][0], (vit, post)
     assert capped[0][0] <= vit[0][0] + 1, (vit, capped)
     assert post[1][0] == vit[1][0] == 7, (vit, post)
+    # repeat-penalty exemption: intra-word blank penalty charged
+    # only for non-exempt groups (chant repeats exempt, SAUCE/45)
+    logp = emissions_for([0, a, 0, 0, 0, b, 0])
+    exempt = fa.ctc_viterbi(logp, [a, b], token_group_idx=[0, 0],
+                            intra_blank_penalty=10.0,
+                            penalty_exempt_groups={0})
+    assert exempt[0][:2] == plain[0][:2] and exempt[1][:2] == plain[1][:2], exempt
+    # single-char onset_std: held-vowel posterior mass centroid is
+    # sustain centre; onset = centroid - 1 sigma moves it earlier,
+    # multi-char group tokens are untouched
+    logp = np.full((12, 31), -9.0)
+    logp[:, 0] = -0.7
+    logp[2:9, a] = -0.7
+    logp[10, b] = -0.01
+    single = fa.ctc_viterbi(logp, [a, fa.WORD_SEP, b],
+                            token_group_idx=[0, -1, 1],
+                            span_mode="posterior")
+    shifted = fa.ctc_viterbi(logp, [a, fa.WORD_SEP, b],
+                             token_group_idx=[0, -1, 1],
+                             span_mode="posterior", onset_std_single=1.0)
+    assert shifted[0][0] < single[0][0], (single, shifted)
+    assert shifted[2][0] == single[2][0] == 10, (single, shifted)
     print("test_forced_align OK")
 
 

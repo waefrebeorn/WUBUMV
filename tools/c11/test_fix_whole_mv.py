@@ -106,5 +106,8 @@ pa = choose_coverage(inst + [small], small, [], {},
 assert pa["src"]["scene"] == "S02" and pa["ratio"] == 1.0, pa
 pb = choose_coverage(inst + [small], small, [], {"S02": 1},
                      {"S02": 19.1, "S18": 28.2, "S19": 20.1})
-assert pb["src"]["scene"] == "S02" and pb["offset"] > 0, pb
+# unique footage only (2026-12-26): used S02 ineligible, no offset reuse
+assert pb["src"]["scene"] != "S02" and pb["offset"] == 0, pb
+assert choose_coverage(inst + [small], small, [],
+                       {"S02": 1, "S18": 1, "S19": 1}, {}) is None
 print("test_fix_whole_mv coverage/alternate OK")

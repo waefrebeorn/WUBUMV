@@ -114,7 +114,8 @@ def transcript_tokens(words, vocab):
 
 def _trellis_emit(logp, states, token_windows, window_weight,
                   blank_penalty, allowed_frames,
-                  intra_blank_penalty=0.0, token_group_idx=None):
+                  intra_blank_penalty=0.0, token_group_idx=None,
+                  penalty_exempt_groups=None):
     T = len(logp)
     emit = logp[:, states].copy()               # T x S
     if blank_penalty:
@@ -135,7 +136,10 @@ def _trellis_emit(logp, states, token_windows, window_weight,
         # -1 for the word separator.
         for k in range(len(token_group_idx) - 1):
             if token_group_idx[k] >= 0 \
-                    and token_group_idx[k] == token_group_idx[k + 1]:
+                    and token_group_idx[k] == token_group_idx[k + 1] \
+                    and not (penalty_exempt_groups
+                             and token_group_idx[k]
+                             in penalty_exempt_groups):
                 emit[:, 2 * k + 2] -= intra_blank_penalty
     if allowed_frames is not None:
         # hard scene bounds: context pad is emission context only,
@@ -236,7 +240,8 @@ def ctc_viterbi(logp, token_ids, token_windows=None,
                 window_weight=0.08, blank_penalty=0.0,
                 allowed_frames=None, intra_blank_penalty=0.0,
                 token_group_idx=None, span_mode="viterbi",
-                posterior_cap_frames=None):
+                posterior_cap_frames=None, onset_std_single=0.0,
+                penalty_exempt_groups=None):
     """Forced-align token_ids to emissions. Returns per-token
     (start_frame, end_frame_exclusive, mean_prob). Standard CTC
     trellis: states = blank, tok0, blank, tok1, ..., blank.
@@ -287,7 +292,8 @@ def ctc_viterbi(logp, token_ids, token_windows=None,
         raise ValueError(f"ctc_viterbi: {T} frames < {n} tokens")
     emit = _trellis_emit(logp, states, token_windows, window_weight,
                          blank_penalty, allowed_frames,
-                         intra_blank_penalty, token_group_idx)
+                         intra_blank_penalty, token_group_idx,
+                         penalty_exempt_groups)
     path = _viterbi_path(emit, states)
     post = _posterior(emit, states) if span_mode == "posterior" else None
     out = []
@@ -312,6 +318,28 @@ def ctc_viterbi(logp, token_ids, token_windows=None,
                         float(np.exp(logp[vit[0], token_ids[k]]))))
             continue
         centroid = float(np.sum(p * np.arange(T)) / mass)
+        if onset_std_single and token_group_idx is not None \
+                and token_group_idx[k] >= 0 \
+                and token_group_idx.count(token_group_idx[k]) == 1:
+            # Single-character word ('I'): the posterior mass is
+            # the whole held vowel, so its centroid is the sustain
+            # CENTRE, not the onset -- segment duration ratios
+            # built on it are distorted by how long each side
+            # holds (MV-22 S24: song 'I' held 1.2s vs take 0.22s,
+            # centroid onsets made the segment 18% speed, nucleus
+            # 160ms proven impossible on that anchor set; onset =
+            # centroid - 1 sigma of the occupancy mass estimates
+            # where the mass starts). Multi-char words: the onset
+            # character's mass is already onset-localized, and
+            # shifting it regressed passing scenes (measured
+            # 2026-12-26, all 28 MV-22/MV-24 singing scenes:
+            # take-side single-char only MV-22 17->18/22 with the
+            # window cap, MV-24 6/6, no regression; all-token
+            # shift flipped marginal S15, song-side shift lost
+            # S08/S14/S15).
+            std = float(np.sqrt(
+                np.sum(p * (np.arange(T) - centroid) ** 2) / mass))
+            centroid -= onset_std_single * std
         if posterior_cap_frames is not None:
             centroid = min(max(centroid, vit[0] - posterior_cap_frames),
                            vit[0] + posterior_cap_frames)
@@ -329,7 +357,9 @@ def align_transcript(x, sr, words, split_syllables, model_dir=None,
                      logp=None, word_windows=None, window_pad=0.35,
                      window_weight=0.08, blank_penalty=0.0,
                      allowed_range=None, intra_blank_penalty=0.0,
-                     span_mode="viterbi", posterior_cap_frames=None):
+                     span_mode="viterbi", posterior_cap_frames=None,
+                     onset_std_single=0.0,
+                     repeat_penalty_exempt=False):
     """Force-align known transcript words to audio.
 
     Returns [{word, start, end, score, syllables:[(text,onset,end,
@@ -369,6 +399,27 @@ def align_transcript(x, sr, words, split_syllables, model_dir=None,
     # against seven failing-scene gains, 2026-12-26).
     # Separator tokens get -1 (free blank).
     token_group_idx = [wi if ci >= 0 else -1 for _tid, wi, ci in toks]
+    # Adjacent repeated words (chant: 'spaghetti spaghetti',
+    # 'pasta pasta'): the intra-word blank penalty exists to
+    # stop drift onto backing repeats, but inside a stated
+    # repeat it collapses the second rendition's characters
+    # into its first frames and dumps the sustain into the
+    # free inter-word blank (MV-22 S17: spaghetti2 chars
+    # 1.72-2.02, nucleus end err 275ms; penalty off: 76ms).
+    # Exempt repeated-word groups from the penalty; the word
+    # windows still bound each rendition. Long words only
+    # (>=5 chars): short repeat words ('yeah yeah yeah', S23)
+    # sprawled across renditions when exempt (yeah2 span 1.24s,
+    # nucleus err 240ms); their sustain IS the word and the
+    # penalty keeps chars compact.
+    exempt = None
+    if repeat_penalty_exempt:
+        kept_words = [normalize_word(words[i]) for i in keep]
+        exempt = {wi for wi in range(len(kept_words))
+                  if len(kept_words[wi]) >= 5
+                  and ((wi and kept_words[wi] == kept_words[wi - 1])
+                       or (wi + 1 < len(kept_words)
+                           and kept_words[wi] == kept_words[wi + 1]))}
     spans = ctc_viterbi(
         logp, [t[0] for t in toks],
         token_windows=token_windows,
@@ -378,7 +429,9 @@ def align_transcript(x, sr, words, split_syllables, model_dir=None,
         intra_blank_penalty=intra_blank_penalty,
         token_group_idx=token_group_idx,
         span_mode=span_mode,
-        posterior_cap_frames=posterior_cap_frames)
+        posterior_cap_frames=posterior_cap_frames,
+        onset_std_single=onset_std_single,
+        penalty_exempt_groups=exempt)
     # char spans per word
     chars = {i: {} for i in keep}
     for (tid, wi, ci), (f0, f1, score) in zip(toks, spans):

@@ -38,16 +38,41 @@ def frame_diffs(path):
     if r.returncode != 0:
         raise SystemExit(f"ffmpeg failed on {path}: {r.stderr.decode()[-400:]}")
     n = W * H
-    frames = [r.stdout[i:i + n] for i in range(0, len(r.stdout) - n + 1, n)]
-    if len(frames) < 2:
+    nframes = len(r.stdout) // n
+    if nframes < 2:
         raise SystemExit(f"{path}: fewer than 2 frames")
-    diffs = []
-    for a, b in zip(frames, frames[1:]):
-        diffs.append(sum(abs(x - y) for x, y in zip(a, b)) / n)
-    return diffs
+    try:
+        import numpy as np
+        a = np.frombuffer(r.stdout[:nframes * n], dtype=np.uint8)
+        a = a.reshape(nframes, n).astype(np.int16)
+        return [float(x) for x in np.abs(np.diff(a, axis=0)).mean(axis=1)]
+    except ImportError:
+        frames = [r.stdout[i:i + n] for i in range(0, nframes * n, n)]
+        return [sum(abs(x - y) for x, y in zip(a, b)) / n
+                for a, b in zip(frames, frames[1:])]
 
 
-def metrics(path, repeat_eps=0.35, jump_k=2.5):
+def probe_fps(path):
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0",
+         str(path)], capture_output=True, text=True,
+        stdin=subprocess.DEVNULL)
+    try:
+        num, den = r.stdout.strip().split("/")
+        return float(num) / float(den) if float(den) else 24.0
+    except (ValueError, ZeroDivisionError):
+        return 24.0
+
+
+def metrics(path, repeat_eps=None, jump_k=2.5):
+    # repeat_eps calibrated at 24fps; adjacent-frame diff scales
+    # ~1/fps, so scale eps or 48fps renders false-fail on
+    # near-identical (not repeated) interpolated frames
+    # (MV-22 S24: rep 0.152 @eps0.35, exact-repeat 0.004).
+    fps = probe_fps(path)
+    if repeat_eps is None:
+        repeat_eps = 0.35 * 24.0 / fps if fps > 0 else 0.35
     d = frame_diffs(path)
     nz = [x for x in d if x >= repeat_eps]
     med = statistics.median(nz) if nz else 0.0
@@ -56,7 +81,7 @@ def metrics(path, repeat_eps=0.35, jump_k=2.5):
         run = run + 1 if x < repeat_eps else 0
         longest = max(longest, run)
     return {
-        "file": str(path), "frames": len(d) + 1,
+        "file": str(path), "frames": len(d) + 1, "fps": round(fps, 2),
         "repeat_frac": round(sum(x < repeat_eps for x in d) / len(d), 4),
         "jump_frac": round(sum(x > jump_k * med for x in d) / len(d), 4) if med else 0.0,
         "diff_cv": round(statistics.pstdev(nz) / statistics.mean(nz), 4) if len(nz) > 1 else 0.0,
@@ -67,7 +92,34 @@ def metrics(path, repeat_eps=0.35, jump_k=2.5):
         "mean_diff": round(statistics.mean(d), 3),
         "median_nonzero_diff": round(med, 3),
         "longest_repeat_run": longest,
+        # pop: cut-sized spike inside a scene (diff > 6x median
+        # nonzero AND > 8 gray levels): jump-pop detector. Real
+        # scene cuts inside a take count too -- named, not hidden.
+        "pop_frac": round(sum(x > 6 * med and x > 8.0 for x in d)
+                          / len(d), 4) if med else 0.0,
+        "pop_count": sum(x > 6 * med and x > 8.0 for x in d) if med else 0,
+        "max_diff_ratio": round(max(d) / med, 2) if med else 0.0,
     }
+
+
+def smoothness_verdict(m):
+    """Render smoothness gate (user verdict 2026-12-26: jittery/
+    popping/stuttering does not ship as PASS-quality). Thresholds
+    from measured 2026-12-26 renders: good scene clips repeat
+    <=1.6%, longest run <=2; the bad full assembly repeat 3.4%,
+    freeze run 32. Gate: repeat_frac > 3% OR longest run >= 6
+    frames (freeze) OR pop_frac > 1% => SMOOTHNESS-FAIL.
+    Static scenes: mean_diff < 0.5 exempts repeat (nothing moves;
+    repeats are the content, not stutter)."""
+    fails = []
+    if m["mean_diff"] >= 0.5 and m["repeat_frac"] > 0.03:
+        fails.append(f"repeat_frac {m['repeat_frac']:.3f} > 0.03")
+    if m["longest_repeat_run"] >= 6:
+        fails.append(f"freeze run {m['longest_repeat_run']} frames >= 6")
+    if m["pop_frac"] > 0.01:
+        fails.append(f"pop_frac {m['pop_frac']:.3f} > 0.01 "
+                     f"({m['pop_count']} pops)")
+    return ("SMOOTHNESS-FAIL: " + "; ".join(fails)) if fails else "smooth"
 
 
 def framemap_steps(path, take_fps):
@@ -109,12 +161,13 @@ def main():
     if args.json:
         print(json.dumps({"videos": out, "framemap": fm}, indent=1))
         return
-    cols = ["frames", "repeat_frac", "jump_frac", "diff_cv_all", "mean_diff",
-            "longest_repeat_run"]
+    cols = ["frames", "repeat_frac", "jump_frac", "pop_frac",
+            "diff_cv_all", "mean_diff", "longest_repeat_run"]
     print(f"{'file':<44}" + "".join(f"{c:>14}" for c in cols))
     for m in out:
         print(f"{Path(m['file']).name[:43]:<44}"
-              + "".join(f"{m[c]:>14}" for c in cols))
+              + "".join(f"{m[c]:>14}" for c in cols)
+              + f"  {smoothness_verdict(m)}")
     if fm:
         print("framemap:", " ".join(f"{k}={v}" for k, v in fm.items()
                                     if k != "framemap"))

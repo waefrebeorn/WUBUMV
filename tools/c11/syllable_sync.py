@@ -407,15 +407,29 @@ def sheet_song_words(lyrics_path, lines_spec, scene_start, scene_end,
         ws = max(a, min(aw["start"] + scene_start, b))
         we = max(ws, min(aw["end"] + scene_start, b))
         if we - ws > 1.2 or we <= ws:
-            continue  # untrusted blob: keep proportional prior
+            # untrusted blob: keep proportional prior. Trusting
+            # the blob START instead was measured worse
+            # (2026-12-26: MV-22 S25 nucleus 588->1049ms -- ASR
+            # blob starts are bleed too, not onsets).
+            continue
         sw["start"] = round(ws - scene_start, 3)
         sw["end"] = round(we - scene_start, 3)
-    # monotonic, inside scene
+    # monotonic, inside scene; window duration capped at 1.2s:
+    # a proportional prior over a long line span is a blob too
+    # (MV-22 S22 'meatballs' window 5.49-7.22 let FA drift onto
+    # a backing repeat 1.3s late, nucleus 213ms proven
+    # impossible on that anchor set; capped at 1.2s the same
+    # take PASSes). No sung word's characters occupy >1.2s, so
+    # a wider window is no prior at all. Measured 2026-12-26,
+    # all 28 MV-22/MV-24 singing scenes, cached emissions,
+    # frozen solver/gate: MV-22 16->17/22, MV-24 6/6, no
+    # passing scene regressed.
     prev = 0.0
     for w in sheet:
         w["start"] = round(min(max(w["start"], prev, -0.15),
                                scene_end - scene_start), 3)
         w["end"] = round(min(max(w["end"], w["start"] + 0.02),
+                             w["start"] + 1.2,
                              scene_end - scene_start + 0.15), 3)
         prev = w["start"]
         del w["line"]
@@ -1286,6 +1300,8 @@ def main():
                          "by FA score (SAUCE/41)")
     ap.add_argument("--mouth-roi-end", help="ROI at take end if camera moves")
     ap.add_argument("--fps", type=int, default=24)
+    ap.add_argument("--render-fps", type=int, default=48,
+                    help="framemap/render fps (assembly fps; analysis stays --fps)")
     ap.add_argument("--no-sub-span", action="store_true",
                     help="align the whole take (default: best contiguous "
                          "rendition, for takes that sing the line twice)")
@@ -1312,6 +1328,8 @@ def main():
         raise SystemExit(f"bad song span {args.song_start}..{args.song_end}")
     if not (1 <= args.fps <= 240):
         raise SystemExit(f"bad --fps {args.fps} (want 1..240)")
+    if not (1 <= args.render_fps <= 240):
+        raise SystemExit(f"bad --render-fps {args.render_fps} (want 1..240)")
     if not (math.isfinite(args.slow_floor) and 0 <= args.slow_floor < 1):
         raise SystemExit(f"bad --slow-floor {args.slow_floor} (want 0<=..<1)")
     out = Path(args.out_dir); out.mkdir(parents=True, exist_ok=True)
@@ -1423,7 +1441,8 @@ def main():
                                    pad_l + (args.song_end
                                             - args.song_start) + 0.15),
                     intra_blank_penalty=0.07,
-                    span_mode="posterior", posterior_cap_frames=8)
+                    span_mode="posterior", posterior_cap_frames=8,
+                    repeat_penalty_exempt=True)
             except ValueError as e:
                 print(f"  song FA {label} failed: {e}")
                 continue
@@ -1508,11 +1527,15 @@ def main():
         try:
             # take side: clean single voice, posterior centroid
             # uncapped measured best (forced_align docstring);
-            # intra-word blank penalty measured no take-side effect
+            # intra-word blank penalty measured no take-side
+            # effect. Single-char words ('I') get onset =
+            # centroid - 1 sigma: their posterior mass is the
+            # whole held vowel, centroid is sustain centre.
             take_fa = forced_align.align_transcript(
                 take_x[int(crop0 * sr):int(crop1 * sr)], sr, transcript,
                 split_syllables, args.fa_model,
-                word_windows=take_windows, span_mode="posterior")
+                word_windows=take_windows, span_mode="posterior",
+                onset_std_single=1.0)
         except ValueError as e:
             # Whisper span-locate can crop to a fragment (MV-22 S17
             # chant: 15 frames < 81 tokens). Retry the WHOLE take;
@@ -1523,7 +1546,7 @@ def main():
             try:
                 take_fa = forced_align.align_transcript(
                     take_x, sr, transcript, split_syllables, args.fa_model,
-                    span_mode="posterior")
+                    span_mode="posterior", onset_std_single=1.0)
             except ValueError as e2:
                 print(f"REJECTED: forced alignment impossible: {e2}",
                       file=sys.stderr)
@@ -1851,7 +1874,7 @@ def main():
              "--song-end", str(args.song_end),
              "--take-dur", str(take_dur or 0),
              "--align-frac", str(align_frac),
-             "--fps", str(args.fps), "--out-dir", str(out)],
+             "--fps", str(args.render_fps), "--out-dir", str(out)],
             capture_output=True, text=True, stdin=subprocess.DEVNULL)
         print(r.stdout.strip())
         if r.returncode not in (0, 4):
@@ -1908,7 +1931,7 @@ def main():
           f"{sum(1 for g in segments if g['type'] != 'syllable')} gap/hold/cut segments)")
 
     warp_cmd = [str(HERE / "syl_warp"), str(out / "anchors.csv"),
-                "--fps", str(args.fps), "--out", str(out / "framemap.csv"),
+                "--fps", str(args.render_fps), "--out", str(out / "framemap.csv"),
                 "--slow-floor", str(args.slow_floor), "--linear"]
     if args.refuse_peak:
         warp_cmd.append("--peak-refuse")
@@ -2139,14 +2162,37 @@ def main():
             k: c_gate[k] for k in
             ("phon_median_ms", "phon_p90_ms", "nucleus_max_ms",
              "n_phonemes", "bad_syllable", "bad_gap")}}
-        if not c_gate["pass"] and gate_pass:
+        if not c_gate["pass"]:
+            # Reasons must carry the C numbers that actually
+            # decided: the Python framemap-interp errors above
+            # measure plateau/hold endpoints differently and
+            # overstated rejections (MV-22 S17 reason said
+            # nucleus 563ms, C gate measured 275ms; S25 said
+            # 883ms vs 588ms). Mouth falsification reasons stay.
             gate_pass = False
-            gate_reasons = gate_reasons + [
-                "C11 splice_plan gate REJECTED "
-                f"(BAD {c_gate['bad_syllable']}/{c_gate['bad_gap']}, "
-                f"median {c_gate['phon_median_ms']:.0f}ms, "
-                f"p90 {c_gate['phon_p90_ms']:.0f}ms, "
-                f"nucleus {c_gate['nucleus_max_ms']:.0f}ms)"]
+            mouth_reasons = [r for r in gate_reasons
+                             if r.startswith("mouth")
+                             or r.startswith("windowed")]
+            c_reasons = []
+            if c_gate["bad_syllable"] + c_gate["bad_gap"]:
+                c_reasons.append(
+                    f"BAD-SYLLABLE {c_gate['bad_syllable']}/"
+                    f"BAD-GAP {c_gate['bad_gap']}")
+            if align_frac < 0.80:
+                c_reasons.append(f"alignment {align_frac:.0%} < 80%")
+            if c_gate["phon_median_ms"] > 60:
+                c_reasons.append(
+                    f"phoneme median |err| "
+                    f"{c_gate['phon_median_ms']:.0f}ms > 60ms")
+            if c_gate["phon_p90_ms"] > 120:
+                c_reasons.append(
+                    f"phoneme p90 |err| "
+                    f"{c_gate['phon_p90_ms']:.0f}ms > 120ms")
+            if c_gate["nucleus_max_ms"] > 150:
+                c_reasons.append(
+                    f"worst nucleus phoneme |err| "
+                    f"{c_gate['nucleus_max_ms']:.0f}ms > 150ms")
+            gate_reasons = c_reasons + mouth_reasons
         elif c_gate["pass"] and not gate_pass and not (
                 scan_falsifies or (not inconclusive and not lag_ok)):
             gate_pass = True
