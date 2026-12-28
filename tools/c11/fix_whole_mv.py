@@ -149,7 +149,12 @@ def parse_cutlist(text):
 def hf_tree(project_name, cache=None):
     if cache and Path(cache).exists():
         return json.loads(Path(cache).read_text())
-    url = (f"{HF}/tree/main/musicvideo/{project_name}?recursive=true"
+    # tree API lives under /api/datasets; {HF}/tree/... is the web
+    # UI and returns HTML (only cached MV-22/24 trees ever worked,
+    # every uncached project failed -- measured 2026-12-27)
+    url = ("https://huggingface.co/api/datasets/"
+           "WaefreBeorn/wubutv-network-media"
+           f"/tree/main/musicvideo/{project_name}?recursive=true"
            f"&cb={int(time.time())}")  # proxy caches an HTML error page
     # curl, not urllib: urllib breaks through this shard's proxy
     for attempt in range(10):  # proxy intermittently returns HTML/empty
@@ -175,9 +180,12 @@ def hf_tree(project_name, cache=None):
 
 
 def pick_master(paths):
-    masters = [p for p in paths if "/masters/" in p
-               and "subs" not in p and "chat" not in p]
-    return sorted(masters)[0] if masters else None
+    masters = [p for p in paths if "/masters/" in p]
+    clean = [p for p in masters if "subs" not in p and "chat" not in p]
+    # MV-19's only master is *_chat.mp4: prefer clean, never refuse
+    # a project whose sole master carries a chat/subs suffix
+    pick = clean or masters
+    return sorted(pick)[0] if pick else None
 
 
 def take_id(path):
