@@ -751,10 +751,32 @@ def run_scene(project, scene, master, take_path, work, song_words):
             "contact": str(clip) + ".contact.jpg"}
 
 
+def _code_mtime():
+    return max((HERE / f).stat().st_mtime for f in
+               ("splice_plan.c", "render_retime.py", "stutter_metrics.py",
+                "syllable_sync.py", "phoneme.py", "forced_align.py",
+                "vocal_stem.py", "fix_whole_mv.py"))
+
+
 def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
                 coverage=False):
     project, work = Path(project), Path(work)
     work.mkdir(parents=True, exist_ok=True)
+    # verdict resume cache: REJECTED scenes (incl. alternate-take
+    # outcome + smoothness gate) cache like PASS, keyed by scene
+    # window + primary take, invalidated by any planner/render/
+    # gate code change. Without it a cell restart redoes every
+    # rejected scene (MV-2 killed in assembly 6x, 2026-12-28).
+    # exit -9 (OOM) verdicts never cache: not a measurement.
+    vcache_path = work / "verdict_cache.json"
+    vcache = {}
+    if vcache_path.exists() and not os.environ.get("WHOLE_NO_CACHE"):
+        try:
+            vcache = json.loads(vcache_path.read_text())
+        except (ValueError, OSError):
+            vcache = {}
+    if vcache.get("_code_mtime") != _code_mtime():
+        vcache = {"_code_mtime": _code_mtime()}
     if scenes_csv:
         scenes = []
         for row in csv.DictReader(open(scenes_csv)):
@@ -813,6 +835,18 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
             continue
         print(f"[{project.name} {s['scene']}] {s['start']:.2f}-{s['end']:.2f} "
               f"{Path(take_rel).name}", flush=True)
+        vkey = f"{s['scene']}|{s['start']:.2f}-{s['end']:.2f}|{take_rel}"
+        cached = vcache.get(vkey)
+        if cached and (cached["verdict"] != "PASS"
+                       or (cached.get("clip")
+                           and Path(cached["clip"]).exists())):
+            res = dict(cached)
+            print(f"  cached verdict {res['verdict']} (resume)",
+                  flush=True)
+            clip_use = res["clip"] if res["verdict"] == "PASS" else ""
+            rows.append({**base, **res, "clip_use": clip_use})
+            asm.append((s["scene"], s["start"], s["end"], clip_use))
+            continue
         res = run_scene(project, s, master, take_path, work, song_words)
         if res["verdict"] == "REJECTED":
             # Alternate takes are part of the whole-video fix: a
@@ -893,6 +927,12 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
                     res["clip"] = ""
             except SystemExit as e:
                 res["smooth"] = f"unmeasured: {e}"
+        if "exit -9" not in res.get("reason", ""):
+            vcache[vkey] = {k: res.get(k) for k in
+                            ("verdict", "reason", "cert", "syllables",
+                             "bad", "mouth", "phoneme", "clip",
+                             "contact", "smooth")}
+            vcache_path.write_text(json.dumps(vcache))
         # assembly CSV tiles the WHOLE timeline: PASS (hard-gate)
         # clip substituted ONLY; REJECTED/instrumental = blank clip
         # = master span, never substituted (assemble_mv
@@ -944,8 +984,24 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
             cov = work / "clips" / \
                 f"{project.name}_{r['scene']}_coverage.mp4"
             cov.parent.mkdir(parents=True, exist_ok=True)
-            ok, boundaries = render_coverage(
-                pieces, cov, work / "cov-scratch" / r["scene"])
+            # coverage resume: identical plan (deterministic) +
+            # existing clip newer than code = reuse, boundaries
+            # recomputed from pieces (render is the expensive part;
+            # MV-2 coverage phase ~65min lost to restarts)
+            boundaries = []
+            _acc = 0.0
+            for _seg, _ss, _sl, _ol in pieces[:-1]:
+                _acc += _ol
+                boundaries.append(_acc)
+            if cov.exists() and cov.stat().st_size > 100_000 \
+                    and cov.stat().st_mtime >= _code_mtime() \
+                    and not os.environ.get("WHOLE_NO_CACHE"):
+                ok = True
+                print(f"  {r['scene']} coverage cached (resume)",
+                      flush=True)
+            else:
+                ok, boundaries = render_coverage(
+                    pieces, cov, work / "cov-scratch" / r["scene"])
             if not ok:
                 r["reason"] += (" [COVERAGE RENDER FAILED; "
                                 "master timing kept]")
