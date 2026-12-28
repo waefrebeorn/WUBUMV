@@ -55,6 +55,9 @@ MV-35/36 were made on the workstation
 Slopcannon project. Never fire it yourself.
 
 ## Tools
+- **Lipsync toolset: [tools/c11/TOOLSET.md](tools/c11/TOOLSET.md)**
+  — install (`sh tools/c11/setup.sh`), one-command whole-video
+  fix, every scene measured, thirds + smoothness + duplicate audit.
 - `tools/` — C11 tools (lint_cast, take_sync, syl_warp) plus
   `tools/c11/syllable_sync.py` (per-syllable sync, time-morph gaps),
   `singing_gate.py`, `render_retime.py` (motion-interpolated retime),
