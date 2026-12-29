@@ -609,7 +609,11 @@ def run_scene(project, scene, master, take_path, work, song_words):
              "format=duration", "-of", "csv=p=0", str(clip)],
             capture_output=True, text=True, stdin=subprocess.DEVNULL)
         try:
-            clip_ok = float(pr.stdout.strip()) > 0.5
+            # duration must match THIS scene window: a cached clip
+            # from an older cutlist parse (MV-4 S08 10.62s vs new
+            # 8.84s span) must not resume into assembly
+            clip_ok = abs(float(pr.stdout.strip())
+                          - (scene["end"] - scene["start"])) <= 0.12
         except ValueError:
             clip_ok = False  # partial clip from a killed render
     if clip_ok and prev_log.exists() and not os.environ.get("WHOLE_NO_CACHE") \
@@ -1023,9 +1027,20 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
             for _seg, _ss, _sl, _ol in pieces[:-1]:
                 _acc += _ol
                 boundaries.append(_acc)
+            cov_ok = False
             if cov.exists() and cov.stat().st_size > 100_000 \
                     and cov.stat().st_mtime >= _code_mtime() \
                     and not os.environ.get("WHOLE_NO_CACHE"):
+                pr = subprocess.run(
+                    ["ffprobe", "-v", "error", "-show_entries",
+                     "format=duration", "-of", "csv=p=0", str(cov)],
+                    capture_output=True, text=True,
+                    stdin=subprocess.DEVNULL)
+                try:  # partial clip (moov missing) never resumes
+                    cov_ok = abs(float(pr.stdout.strip()) - dur) <= 0.12
+                except ValueError:
+                    cov_ok = False
+            if cov_ok:
                 ok = True
                 print(f"  {r['scene']} coverage cached (resume)",
                       flush=True)
