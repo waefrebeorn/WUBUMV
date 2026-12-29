@@ -52,7 +52,7 @@ HF = "https://huggingface.co/datasets/WaefreBeorn/wubutv-network-media"
 CDN = HF + "/resolve/main/"
 
 SCENE_RE = re.compile(
-    r"^\|\s*(S\d+)\s*\|\s*([\d.]+)\s*[–—-]\s*([\d.]+)\s*\|\s*([^|]*)\|\s*([^|]*)\|",
+    r"^\|\s*(S\d+[a-z]?)\s*\|\s*([\d.]+)\s*[–—-]\s*([\d.]+)\s*\|\s*([^|]*)\|\s*([^|]*)\|",
     re.M)
 
 
@@ -138,6 +138,36 @@ def parse_cutlist(text):
                 cur["end"] = b if cur["end"] is None else max(cur["end"], b)
         scenes = [s for s in scenes if s["start"] is not None
                   and s["end"] > s["start"]]
+    # generic table fallback: MV-4 rows put song span in a later
+    # column (| S01 | take | warp | trim | mode | 0.00-7.70 |..);
+    # SCENE_RE matched only a secondary table (6 of 26 scenes,
+    # assembly tiling refused). Use generic rows when they find
+    # more scenes than the primary parse.
+    generic = []
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 3 or not re.fullmatch(r"S\d+[a-z]?", cells[0]):
+            continue
+        tm = next((re.fullmatch(r"([\d.]+)\s*[–—-]\s*([\d.]+)", c)
+                   for c in cells[1:]
+                   if re.fullmatch(r"[\d.]+\s*[–—-]\s*[\d.]+", c)
+                   and "." in c), None)
+        if not tm:
+            continue
+        row = " ".join(cells)
+        take_m = re.search(r"s\d+_(t\d+)", row) or \
+            re.search(r"\b(t\d+)\b", row)
+        kind = ("cover" if re.search(r"\bcover\b", row, re.I)
+                and "SINGING" not in row else "singing")
+        generic.append({"scene": cells[0],
+                        "start": float(tm.group(1)),
+                        "end": float(tm.group(2)),
+                        "take": take_m.group(1) if take_m else "t1",
+                        "lines": "", "kind": kind,
+                        "singing": kind == "singing"})
+    if len({g["scene"] for g in generic}) > \
+            len({s["scene"] for s in scenes}):
+        scenes = generic
     # de-dupe repeated tables, keep first, sort by start
     seen, out = set(), []
     for s in sorted(scenes, key=lambda x: x["start"]):
@@ -210,7 +240,7 @@ def alternate_takes(paths, scene, exclude=None):
     non-take media never qualify: HF candidates must live under
     /takes/, local candidates are bare filenames already vetted
     by the caller."""
-    n = int(scene[1:])
+    n = int(re.match(r"S(\d+)", scene).group(1))
     out = []
     for p in paths:
         if p == exclude or "/.thumbnails/" in p:
@@ -230,7 +260,7 @@ def alternate_takes(paths, scene, exclude=None):
 
 
 def pick_take(paths, scene, take):
-    n = int(scene[1:])
+    n = int(re.match(r"S(\d+)", scene).group(1))
     want = int(take[1:]) if re.fullmatch(r"t\d+", take or "") else 1
     cands = [(take_id(p)[1], p) for p in paths
              if "/takes/" in p and take_id(p) and take_id(p)[0] == n]
@@ -1039,6 +1069,20 @@ def fix_project(project, work, out_mp4, scenes_csv=None, strict=True,
             asm[idx] = (asm[idx][0], asm[idx][1], asm[idx][2],
                         str(cov))
             print(f"  {r['scene']} coverage: {desc}", flush=True)
+    # tiling: cutlist song spans can leave real gaps (MV-4 segment
+    # boundaries = next first-word; montages/cutaways unlisted).
+    # Fill with master-span GAP rows so assembly tiles the whole
+    # timeline; gaps are master timing, never substituted.
+    asm.sort(key=lambda a: a[1])
+    tiled = []
+    for a in asm:
+        if tiled and a[1] > tiled[-1][2] + 0.01:
+            tiled.append((f"GAP-{tiled[-1][0]}-{a[0]}",
+                          tiled[-1][2], a[1], ""))
+            print(f"tiling gap {tiled[-1][1]:.2f}-{a[1]:.2f} "
+                  f"master span", flush=True)
+        tiled.append(a)
+    asm = tiled
     # smoothness gate per substituted clip (2026-12-26 verdict:
     # jittery/popping/stuttering does not ship as PASS-quality;
     # measured and named in the table, never hidden)
