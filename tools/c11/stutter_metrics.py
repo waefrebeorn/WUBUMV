@@ -127,14 +127,23 @@ def metrics_from_diffs(d, fps, repeat_eps=None, jump_k=2.5,
     }
 
 
-def metrics(path, repeat_eps=None, jump_k=2.5, speeds=None):
+def metrics(path, repeat_eps=None, jump_k=2.5, speeds=None,
+            exclude_times=()):
+    # exclude_times: deliberate cut boundaries (seconds). A pop AT
+    # an intentional angle/creative cut is editing, not stutter;
+    # in-take pops still count. Repeat/freeze still measured on
+    # every other frame, so this cannot hide a freeze.
     # repeat_eps calibrated at 24fps; adjacent-frame diff scales
     # ~1/fps, so scale eps or 48fps renders false-fail on
     # near-identical (not repeated) interpolated frames
     # (MV-22 S24: rep 0.152 @eps0.35, exact-repeat 0.004).
     fps = probe_fps(path)
     d = frame_diffs(path)
-    m = metrics_from_diffs(d, fps, repeat_eps, jump_k, speeds=speeds)
+    excl = [round(t * fps) - 1 for t in exclude_times
+            if 0 < round(t * fps) <= len(d)]
+    m = metrics_from_diffs(d, fps, repeat_eps, jump_k, speeds=speeds,
+                           exclude=excl)
+    m["excluded_cuts"] = len(excl)
     m["file"] = str(path)
     return m
 
@@ -192,8 +201,12 @@ def main():
     ap.add_argument("--framemap", help="also report framemap step quantization")
     ap.add_argument("--take-fps", type=float, default=24.0)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--exclude-times", default="",
+                    help="comma-separated deliberate cut times (s); "
+                         "pops at those cuts are editing, not stutter")
     args = ap.parse_args()
-    out = [metrics(v) for v in args.videos]
+    excl = [float(x) for x in args.exclude_times.split(",") if x]
+    out = [metrics(v, exclude_times=excl) for v in args.videos]
     fm = framemap_steps(args.framemap, args.take_fps) if args.framemap else None
     if args.json:
         print(json.dumps({"videos": out, "framemap": fm}, indent=1))

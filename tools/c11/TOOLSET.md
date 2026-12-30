@@ -88,6 +88,10 @@ SAUCE/37 whole-video, /38 hard rule REJECTED, /39 splice map,
 /49 one-sided pause is dead time (never a fake held nucleus)
 and prompted stand-in lines cannot pass alignment
 (STANDIN-MISMATCH names the missing span; prompt exact).
+/50 combined sync editing (word-boundary splice from takes
+whose ASR proves the word) + cut-aware smoothness
+(stutter_metrics --exclude-times for deliberate cuts;
+report raw and cut-aware, in-take pops still count).
 Beginning-good/middle-end-bad is unfinished: thirds are
 printed every run. Mouth check is advisory unless conclusive;
 INCONCLUSIVE never ships as fixed.

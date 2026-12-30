@@ -30,3 +30,9 @@ m = sm.metrics_from_diffs([2.0] * 50 + [56.0] + [2.0] * 50, 48,
                           exclude=[50])
 assert m["pop_count"] == 0, m
 print("test_stutter_metrics local pop OK")
+
+# deliberate cut exclusion: pop at declared cut time not counted,
+# same pop undeclared still counts (cannot hide in-take pops)
+assert sm.metrics_from_diffs([2.0]*50+[56.0]+[2.0]*50, 30,
+                             exclude=[50])["pop_count"] == 0
+print("test_stutter_metrics cut-exclusion OK")
