@@ -320,6 +320,80 @@ def select_take_span(take, song):
 
 
 
+def merge_sustain_ends(song_fa, take_fa, song_span_end, take_span_end):
+    """Extend word ends into inter-word gaps, SYMMETRICALLY.
+
+    Short gap (<0.30s) either side: sustain/transition, merge.
+    Long gap (0.30-1.25s) after a vowel-final short word: merge
+    ONLY when BOTH sides pause long at the same boundary (held
+    vowel both sides, MV-22 chorus 'I').  One-sided long pause
+    is dead time, not a held vowel: merging it stretched the
+    take nucleus across the pause (slopswap 2a 'No. First...':
+    take gap 1.02s merged, song gap 1.32s not, fake 1.04s take
+    vowel vs 0.08s song vowel, nucleus err 489ms on every
+    reroll -- solver wall, no warp can fix a fake phoneme).
+    Unmerged pause stays a gap anchor: dead time to dead time.
+    Mutates word/phoneme ends in place.  Same rule in
+    splice_plan.c sustain merge -- keep the two in sync."""
+    # gaps precomputed: merging one side must not erase the
+    # other side's evidence that both sides paused long
+    gaps = {id(song_fa): [n["start"] - c["end"] for c, n in
+                          zip(song_fa, song_fa[1:])],
+            id(take_fa): [n["start"] - c["end"] for c, n in
+                          zip(take_fa, take_fa[1:])]}
+    for lst, other, span_end in ((song_fa, take_fa, song_span_end),
+                                 (take_fa, song_fa, take_span_end)):
+        for i, (cur, nxt) in enumerate(zip(lst, lst[1:])):
+            gap = gaps[id(lst)][i]
+            vowel_final = len(norm(cur["word"])) <= 2 and \
+                norm(cur["word"])[-1:] in "aeiouy"
+            other_gap = (gaps[id(other)][i]
+                         if i < len(gaps[id(other)]) else 0.0)
+            long_both = (0.30 <= gap <= 1.25 and vowel_final
+                         and 0.30 <= other_gap <= 1.25)
+            if 0 < gap < 0.30 or long_both:
+                cur["end"] = nxt["start"]
+                if cur.get("phonemes"):
+                    cur["phonemes"][-1]["end"] = nxt["start"]
+        if lst and 0 < span_end - lst[-1]["end"] < 0.50:
+            lst[-1]["end"] = round(span_end, 3)
+        # final-nucleus truncation: word end never precedes its
+        # last phoneme/syllable end (MV-22 S06/S13)
+        for w in lst:
+            ends = [w["end"]] + [p["end"] for p in w.get("phonemes", [])] \
+                + [e for _t, _o, e, _s in w["syllables"]]
+            w["end"] = round(max(ends), 3)
+
+
+def standin_mismatch(transcript, take_asr_words):
+    """Detect a prompted stand-in/shortened line before FA.
+
+    Moderation stand-ins ('look different' for the true line,
+    dropped clause in 5a) make take audio say different words;
+    force-aligning the song transcript onto it scores near zero
+    on the stand-in span and the scene rejects as generic
+    'alignment <80%' on every reroll of the same prompt -- the
+    prompt is the defect, not the take.  Compare take ASR text
+    to the transcript: matched fraction + missing song spans.
+    Advisory diagnosis only; gate unchanged.  Returns None when
+    ASR covers >=80% of transcript words in order."""
+    song = [norm(w) for w in transcript if norm(w)]
+    take = [norm(w["word"]) for w in take_asr_words if norm(w["word"])]
+    if not song or not take:
+        return None
+    sm = difflib.SequenceMatcher(None, song, take, autojunk=False)
+    matched = sum(b.size for b in sm.get_matching_blocks())
+    frac = matched / len(song)
+    if frac >= 0.80:
+        return None
+    missing = []
+    for tag, i1, i2, _j1, _j2 in sm.get_opcodes():
+        if tag in ("delete", "replace") and i2 > i1:
+            missing.append(" ".join(transcript[i1:i2]))
+    return {"matched_frac": round(frac, 3), "missing_song_spans": missing,
+            "take_asr": " ".join(w["word"] for w in take_asr_words)}
+
+
 def sheet_song_words(lyrics_path, lines_spec, scene_start, scene_end,
                      asr_words):
     """Lyric sheet = transcript authority, ASR = timing prior only.
@@ -1372,6 +1446,7 @@ def main():
         if sheet:
             song_words = sheet
     (out / "take_asr_words.json").write_text(json.dumps(take_words, indent=1))
+    standin = None
     fa_syl = {}  # mi -> (take [(txt,onset)], song [(txt,onset)])
     fa_phon = {}  # mi -> (take phonemes, song phonemes) phoneme.py dicts
     if args.aligner == "fa":
@@ -1385,6 +1460,19 @@ def main():
         if not transcript:
             raise SystemExit("forced alignment needs a transcript: "
                              "supply --song-words or song ASR found none")
+        standin = standin_mismatch(transcript, take_words)
+        if standin:
+            print(f"STANDIN-MISMATCH: take ASR covers "
+                  f"{standin['matched_frac']:.0%} of transcript; "
+                  f"missing song span(s): "
+                  f"{standin['missing_song_spans']}; take ASR: "
+                  f"{standin['take_asr']!r}. Prompted stand-in/"
+                  f"shortened line cannot pass alignment -- prompt "
+                  f"the exact line, or split the stand-in span into "
+                  f"its own sub-beat/coverage. Rerolls of the same "
+                  f"prompt cannot fix this.")
+            (out / "standin.json").write_text(
+                json.dumps(standin, indent=1))
         # WHOLE-VIDEO song-side fixes (2026-12-26): middle/end
         # scenes fell apart because (a) FA ran on the exact scene
         # crop -- first/last words truncated, emissions context
@@ -1576,33 +1664,11 @@ def main():
         # word ends into short inter-word gaps (<0.30s: sustain/
         # transition, not breath) and the final word toward the
         # span end; real breath gaps keep the FA end.
-        for lst, span_end in ((song_fa, args.song_end - args.song_start),
-                              (take_fa, crop1)):
-            for cur, nxt in zip(lst, lst[1:]):
-                gap = nxt["start"] - cur["end"]
-                # sustain merge: a vowel-final / 1-char word whose
-                # CTC end collapses to 20ms ('I' in every chorus)
-                # with the next onset up to 1.25s later is a held
-                # vowel, not word+breath -- the phoneme ends when
-                # the next phoneme begins (endpoint tiling across
-                # the word boundary). Without this the planner
-                # anchored i=20ms (1100% BAD) + i-end hold 1.1s.
-                vowel_final = len(norm(cur["word"])) <= 2 and \
-                    norm(cur["word"])[-1:] in "aeiouy"
-                if 0 < gap < 0.30 or (0 < gap <= 1.25 and vowel_final):
-                    cur["end"] = nxt["start"]
-                    if cur.get("phonemes"):
-                        cur["phonemes"][-1]["end"] = nxt["start"]
-            if lst and 0 < span_end - lst[-1]["end"] < 0.50:
-                lst[-1]["end"] = round(span_end, 3)
-            # final-nucleus truncation (MV-22 S06/S13 lasagna: FA
-            # word end landed before the final vowel char, warp
-            # mapped it 0.3s early, sole blocker both scenes):
-            # word end never precedes its last phoneme/syllable end
-            for w in lst:
-                ends = [w["end"]] + [p["end"] for p in w.get("phonemes", [])] \
-                    + [e for _t, _o, e, _s in w["syllables"]]
-                w["end"] = round(max(ends), 3)
+        # symmetric sustain merge (see merge_sustain_ends):
+        # one-sided long pause is dead time, never a fake held
+        # nucleus (slopswap 2a nucleus 489ms solver wall)
+        merge_sustain_ends(song_fa, take_fa,
+                           args.song_end - args.song_start, crop1)
         take_words = [{"word": w["word"], "start": w["start"], "end": w["end"]}
                       for w in take_fa]
         song_words = [{"word": w["word"], "start": w["start"], "end": w["end"]}
@@ -2180,6 +2246,12 @@ def main():
                     f"BAD-GAP {c_gate['bad_gap']}")
             if align_frac < 0.80:
                 c_reasons.append(f"alignment {align_frac:.0%} < 80%")
+                if standin:
+                    c_reasons.append(
+                        "STANDIN-MISMATCH missing "
+                        f"{standin['missing_song_spans']} "
+                        "(prompt exact line or split stand-in span; "
+                        "same-prompt rerolls cannot pass)")
             if c_gate["phon_median_ms"] > 60:
                 c_reasons.append(
                     f"phoneme median |err| "

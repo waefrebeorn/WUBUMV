@@ -135,3 +135,18 @@ hold_tk = [t for (s_, t, _v) in
 assert hold_tk and max(hold_tk) - min(hold_tk) > 0.02, hold_tk
 assert abs(tk[0]) < 0.01 and tk[-1] <= 1.0 - 0.02, (tk[0], tk[-1])
 print("test_splice_plan smoothness warp OK")
+
+# symmetric sustain merge (slopswap 2a 'No. First'): take pause
+# 1.02s, song pause 1.32s after vowel-final 'no' -- one-sided
+# long pause is dead time; nucleus end must not stretch across
+# it (was nucleus 489ms solver wall on every reroll)
+rows = [
+ "0,no,N,n,0,0,0,1,10.40,10.46,0.36,0.46,10.40,10.48,0.36,0.48",
+ "0,no,AA,o,0,1,1,0,10.46,10.48,0.46,0.48,10.40,10.48,0.36,0.48",
+ "1,first,F,f,0,0,0,1,11.80,11.86,1.50,1.58,11.80,12.02,1.50,1.90",
+ "1,first,ER,ir,0,1,1,0,11.86,11.98,1.58,1.80,11.80,12.02,1.50,1.90",
+ "1,first,S,s,0,0,0,0,11.98,12.00,1.80,1.88,11.80,12.02,1.50,1.90",
+ "1,first,T,t,0,0,0,0,12.00,12.02,1.88,1.90,11.80,12.02,1.50,1.90"]
+r, gate, segs, d = run(rows, start=10.0, end=12.02, dur=5.28)
+assert gate["nucleus_max_ms"] <= 150, gate
+print("test_splice_plan symmetric sustain OK")

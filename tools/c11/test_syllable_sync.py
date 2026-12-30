@@ -368,3 +368,29 @@ os.unlink(_lyr)
 assert _sheet and all(w["end"] - w["start"] <= 1.2 + 1e-9 for w in _sheet), _sheet
 assert [w["word"] for w in _sheet] == ["With", "the", "sauce", "and", "meatballs"]
 print("test_syllable_sync window-cap OK")
+
+# symmetric sustain merge (slopswap 2a): one-sided long pause is
+# dead time, nucleus end must NOT stretch across it
+def _fa(word, s, e):
+    return {"word": word, "start": s, "end": e,
+            "syllables": [(word, s, e, 1.0)],
+            "phonemes": [{"start": s, "end": e}]}
+_song = [_fa("no", 0.40, 0.48), _fa("first", 1.80, 2.02)]
+_take = [_fa("no", 0.36, 0.48), _fa("first", 1.50, 1.90)]
+ss.merge_sustain_ends(_song, _take, 3.78, 5.28)
+assert _take[0]["end"] == 0.48 and _song[0]["end"] == 0.48, (_song, _take)
+# held vowel BOTH sides (chorus 'I'): long merge still applies
+_song = [_fa("i", 0.0, 0.02), _fa("love", 1.0, 1.4)]
+_take = [_fa("i", 0.0, 0.02), _fa("love", 1.1, 1.5)]
+ss.merge_sustain_ends(_song, _take, 1.4, 1.5)
+assert _song[0]["end"] == 1.0 and _take[0]["end"] == 1.1, (_song, _take)
+print("test_syllable_sync symmetric sustain OK")
+
+# stand-in mismatch (slopswap 5a/13a): shortened prompt detected
+_m = ss.standin_mismatch(
+    "billboards that say she wont have sex with you unless youve got lemons".split(),
+    [{"word": w} for w in "Billboards love lemons unless got lemons".split()])
+assert _m and _m["matched_frac"] < 0.8 and _m["missing_song_spans"], _m
+assert ss.standin_mismatch("no first you roll out".split(),
+                           [{"word": w} for w in "No first you roll out".split()]) is None
+print("test_syllable_sync standin OK")

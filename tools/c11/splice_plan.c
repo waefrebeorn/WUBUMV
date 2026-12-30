@@ -750,13 +750,21 @@ int main(int argc, char **argv) {
             double tgap = P[nxt].wts - P[a].wte;
             int vowel_final = strlen(P[a].word) <= 2 &&
                 P[b - 1].vowel;
-            if ((sgap > 0 && sgap < 0.30) ||
-                (sgap > 0 && sgap <= 1.25 && vowel_final)) {
+            /* symmetric sustain merge (keep in sync with
+             * syllable_sync.merge_sustain_ends): long-gap merge
+             * only when BOTH sides pause long at this boundary
+             * (held vowel both sides).  One-sided long pause is
+             * dead time; merging it faked a 1.04s take nucleus
+             * vs 0.08s song nucleus (slopswap 2a 'No. First',
+             * nucleus 489ms every reroll, solver wall). */
+            int long_both = vowel_final &&
+                sgap >= 0.30 && sgap <= 1.25 &&
+                tgap >= 0.30 && tgap <= 1.25;
+            if ((sgap > 0 && sgap < 0.30) || long_both) {
                 P[a].wse = P[nxt].wss;
                 P[b - 1].se = P[nxt].wss;
             }
-            if ((tgap > 0 && tgap < 0.30) ||
-                (tgap > 0 && tgap <= 1.25 && vowel_final)) {
+            if ((tgap > 0 && tgap < 0.30) || long_both) {
                 P[a].wte = P[nxt].wts;
                 P[b - 1].te = P[nxt].wts;
             }

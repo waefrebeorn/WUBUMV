@@ -84,7 +84,10 @@ make sanitize                # ASAN/UBSAN
 ## Rules (why results look strict)
 
 SAUCE/37 whole-video, /38 hard rule REJECTED, /39 splice map,
-/40 endpoint alignment, /41–47 solver, smoothness, no reuse.
+/40 endpoint alignment, /41–47 solver, smoothness, no reuse,
+/49 one-sided pause is dead time (never a fake held nucleus)
+and prompted stand-in lines cannot pass alignment
+(STANDIN-MISMATCH names the missing span; prompt exact).
 Beginning-good/middle-end-bad is unfinished: thirds are
 printed every run. Mouth check is advisory unless conclusive;
 INCONCLUSIVE never ships as fixed.
