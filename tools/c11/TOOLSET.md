@@ -61,6 +61,7 @@ MMS_FA dir env in `forced_align.py --help`.
 | `take_sync.c` | Take-vs-song lag/drift measurement |
 | `duplicate_audit.py` | Assembled-video reuse audit (dhash spans) |
 | `stutter_metrics.py` | Repeat/pop/freeze smoothness measurement |
+| `overlap_matrix.py` | Syllable overlap matrix across all takes incl rejects; director spans (SAUCE/51) |
 | `singing_gate.py` | Singing-section evidence gate |
 | `lint_cast.c`, `lint_prompt.py` | Plan/prompt linters |
 
@@ -92,6 +93,8 @@ and prompted stand-in lines cannot pass alignment
 whose ASR proves the word) + cut-aware smoothness
 (stutter_metrics --exclude-times for deliberate cuts;
 report raw and cut-aware, in-take pops still count).
+/51 syllable overlap matrix: green parts of reject takes,
+director cuts at syllable boundaries, unsaid = coverage.
 Beginning-good/middle-end-bad is unfinished: thirds are
 printed every run. Mouth check is advisory unless conclusive;
 INCONCLUSIVE never ships as fixed.
