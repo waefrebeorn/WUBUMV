@@ -20,3 +20,8 @@ Test: Birdman input video -> Deadpool behind Ryan Reynolds slopswap.
   Fix multi-stage: (1) stage still from scene frame, replace characters in
   image; (2) video prompt = action/camera only, no meta words
   (likeness/reference/image/prompt), add no speech/dialogue/text.
+- Stage1 free still-edit unavailable (maintenance/credits) -> stage clean via
+  H3 frozen static shot matching composition, grab frame in-site, use as
+  start frame. Image-to-video from original frame keeps winged figure/text:
+  rejected. Action-only prompt: no wings/text visible; faint speech fragment
+  possible -> source audio master replaces generated audio in assembly anyway.
