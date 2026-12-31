@@ -1,6 +1,6 @@
 CC?=cc
 CFLAGS=-O2 -std=c11 -Wall -Wextra
-all: syl_warp take_sync lint_cast splice_plan
+all: syl_warp take_sync lint_cast splice_plan duplicate_audit overlap_matrix kinetic_ass scene_inventory
 syl_warp: syl_warp.c
 	$(CC) $(CFLAGS) -o $@ $< -lm
 take_sync: take_sync.c
@@ -34,7 +34,7 @@ test: all
 	@if command -v ffmpeg >/dev/null; then python3 test_render_retime.py; else echo 'render_retime: skipped (no ffmpeg)'; fi
 	@echo TESTS-OK
 clean:
-	rm -f syl_warp take_sync lint_cast splice_plan
+	rm -f syl_warp take_sync lint_cast splice_plan duplicate_audit overlap_matrix kinetic_ass scene_inventory
 sanitize: all
 	python3 test_take_sync.py >/dev/null
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/syl_warp_san syl_warp.c -lm
@@ -63,3 +63,12 @@ bench: syl_warp
 	@python3 -c "import pathlib, subprocess, time; t=time.perf_counter(); o=subprocess.run(['./syl_warp','/tmp/big.csv','--out','/tmp/bigmap.csv'], capture_output=True, text=True, check=True).stdout; pathlib.Path('/tmp/big.out').write_text(o); print('bench %d ms' % ((time.perf_counter()-t)*1000))"
 	tail -2 /tmp/big.out
 .PHONY: all test clean sanitize bench
+
+duplicate_audit: duplicate_audit.c
+	$(CC) $(CFLAGS) -o $@ $<
+overlap_matrix: overlap_matrix.c
+	$(CC) $(CFLAGS) -o $@ $<
+kinetic_ass: kinetic_ass.c
+	$(CC) $(CFLAGS) -o $@ $<
+scene_inventory: scene_inventory.c
+	$(CC) $(CFLAGS) -o $@ $<

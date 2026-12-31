@@ -98,3 +98,6 @@ director cuts at syllable boundaries, unsaid = coverage.
 Beginning-good/middle-end-bad is unfinished: thirds are
 printed every run. Mouth check is advisory unless conclusive;
 INCONCLUSIVE never ships as fixed.
+
+## C11 tools (all core tools C11, python = model glue only)
+syl_warp, take_sync, lint_cast, splice_plan, duplicate_audit (dhash reuse spans), overlap_matrix (green/red syllables), kinetic_ass (word-timed kinetic lyrics), scene_inventory (clips+durations, each once). `make -C tools/c11` builds all.
