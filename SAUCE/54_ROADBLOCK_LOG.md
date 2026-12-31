@@ -8,3 +8,7 @@ Test: Birdman input video -> Deadpool behind Ryan Reynolds slopswap.
   cover, never claim PASS.
 - Long talking holds in plan -> taste_gate flags sing >3s; chunk at phrase
   boundaries, action intercut.
+- ROADBLOCK: script/plan inferred from upload thumbnails, NOT measured.
+  Fix (WUBU): ASR transcript of input audio + timeline frames read cold,
+  lyric/line timing from forced alignment, plan filled from evidence only.
+  Never invent script from thumbnails. Agent must see frames + hear transcript.
