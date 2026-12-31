@@ -10,6 +10,24 @@ Free-route character-swap / music-video repair. Proven: MV-6 lemons slopswap APP
 - Likeness 101: identity in bound reference ONLY. Never describe person/face in prompt text. Open prompt: "Use the likeness in image exactly, same person, same face and same costume as reference images, likeness 101, do not redesign, do not beautify, do not change age." Rest = action/camera/set/light. Each reference one named job (face only / composition only, text ignored...).
 - Real reference sheets from site user points at; never generated substitutes; credit travels.
 
+## Input assumptions (99% case — CeleryMan method)
+User gives: (1) reference image SET, (2) a VIDEO. Nothing else assumed.
+- Extract timeline input frames from the video at each beat/line boundary
+  (ffmpeg fps/scene frames + contact sheet). Those frames are the staging,
+  camera, set and timing truth — do not invent a storyboard over them.
+- Generate likeness101 frames FROM those timeline frames: bind single-figure
+  reference images (face close-up + full-body, FACE LOCK, BACKGROUND LOCK to
+  people-free location plate) + timeline frame as composition-only ref
+  (text in it ignored). Identity in images only, never described in text.
+  One individual per ref, never grid/lineup sheet, <=9 refs/scene, print
+  per-scene ref table before firing.
+- Sound locked first: source audio unbroken master, take-audio phoneme
+  endpoints are the splice map. Re-chunk at phrase/silence boundaries,
+  never mid-line. Test ONE riskiest scene, review, then batch.
+- CAST LIMIT every scene; silent beats = local stills/push-zoom, not generations.
+- Free-fix before reroll: composite over plate, closed-mouth reverse,
+  splice correct character from another take.
+
 ## Boards / plates
 - Character board: single-figure scene-matched reference (NEVER grid sheet), FACE LOCK. Pull real sheets (slop.cc/wiki) or user assets; verify image bytes.
 - Clean plate: empty set matching scene, for composite/coverage.
