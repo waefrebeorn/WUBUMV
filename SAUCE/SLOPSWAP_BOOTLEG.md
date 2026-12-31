@@ -1,0 +1,47 @@
+# Slopswap Bootleg — Director Process (agent start here)
+
+Free-route character-swap / music-video repair. Proven: MV-6 lemons slopswap APPROVED 2026-12-30 (29/32), MV-6 Sell the Lemons fix-all v1-v10 lessons.
+
+## Route law
+- FREE only where ordered: Loremotion (loremotion.com/generate) MiniMax H3 480p, ads fine, credits/premium NEVER. LTX = mushy, rejected.
+- Cloud browser only for long runs (device browser pauses when user apps away).
+- Native aspect, DO NOT crop into garbage. Source audio is master, unshifted. Subtitles/kinetic local in code, never generated, never double-burn over baked-in lyrics (MV's own special kinetic stays; rebuilt layer fills montage windows only).
+- REAL HUMAN HANDS REJECTED. Blocky Roblox hands, no fingers, no realistic skin, in every prompt. Regenerate human-handed clips.
+- Likeness 101: identity in bound reference ONLY. Never describe person/face in prompt text. Open prompt: "Use the likeness in image exactly, same person, same face and same costume as reference images, likeness 101, do not redesign, do not beautify, do not change age." Rest = action/camera/set/light. Each reference one named job (face only / composition only, text ignored...).
+- Real reference sheets from site user points at; never generated substitutes; credit travels.
+
+## Boards / plates
+- Character board: single-figure scene-matched reference (NEVER grid sheet), FACE LOCK. Pull real sheets (slop.cc/wiki) or user assets; verify image bytes.
+- Clean plate: empty set matching scene, for composite/coverage.
+- Stick plate per action scene: background set + staging as simple figures; submit with likeness refs, state no stick figure appears in take.
+- Storyboard from lyrics: measure song (duration/tempo/peaks from audio), map every line to visible event that second, lyrics = script. No invented plot. Devil's advocate: cold viewer retells in one sentence? Gag density: hook+gag+likeness first 3s, event ~every 3s, 1.5-2.5 events/scene. Count scenes/cuts/events before generating.
+- Opening law (MV-6): 3s musical interlude, then character sings to viewer/kids first 4s. First lyric ("Bacon head on the stand") before hook ("sell the lemons") — never ignore it, never montage over it.
+
+## Director tasks / take types
+- Singing takes lip-sync, action takes act. NEVER mix in one generation. Cut singing->action->singing.
+- Singing: medium shot (not mushy closeup), exact line quoted, articulation, lips close at line end, business outside vocal window.
+- Action: wordless, mouth closed, varied angle (profile/over-shoulder/wide/top-down/low), end facing camera. No talking footage as gap filler. No stills over MV gaps (stills only ordered joke/swap).
+- No talking face >1 line / 3s: make more action frames to replace long talking stretches.
+- Montage ONLY over worst/cover/echo/chant/outro. NEVER over best lipsync/energy. Jetpack-class clips belong in echo, not over variety lipsync.
+- Every clip used ONCE in whole video. Inventory all action/montage/visual scenes first; chorus2 != chorus1 clips. Same-type frame back-to-back = reuse. Duplicate audit before delivery, name remaining spans.
+- Shot floor >0.25s, 0.5-1s fine, tasteful-fast for happy song, no subliminal/seizure cuts.
+- Lyric-matched: name lyric word each coverage shot illustrates; coverage that fits any line is filler.
+
+## H3 rendering
+- Loremotion free H3: 5s when queue high, serial ~5-7min/clip incl ad, 480p landscape (720p rare first render). Character-swap/restyle = plan-only; free video-to-video = Extend only. Rebuild from refs + local composite.
+- Prompt: likeness opener (if ref bound) + blocky-Roblox-hands line + one visible event, plain words, camera angle + reason, set, light, wordless/mouth closed for action, exact quoted line for singing.
+- Policy may block exact lines (profanity etc): label REJECTED, cover with varied unseen cut, never claim PASS.
+- Download every MP4, thumbnail-check blocky/no real hands/likeness cold vs boards; kill drifted face/hair/costume/age/build.
+
+## Lipsync / assembly (WUBUMV tools/c11)
+- True forced alignment: lyric-sheet timing + take-audio ASR is the splice (not mouth tracking), syllable-to-syllable, phoneme beginning AND endpoint. Whisper-split != per-syllable.
+- Time morphing ONLY: no jump cuts, no fades. Natural interpolation/SLERM, not choppy repeats; but NO blanket minterpolate/unsharp over whole video = underwater mush. Native frames default.
+- Syllable overlap matrix over ALL takes incl rejects; green spans only, cut mid-take at syllable boundaries, combined cuts; re-measure joined cut whole.
+- Hard gate: not synced proper = REJECTED labelled, never substituted, gate never loosened. Whole-video thirds (beginning/middle/end), smoothness gate (jitter/pop/stutter/freeze), duplicate audit every assembly. Mouth inconclusive = say so.
+- Mushy/smeared/staring direct-to-camera mouth loses slot even if timing passes. Beginning mouth pauses/uncomfortable staring = reject.
+- Kinetic lyrics in code from lyric timeline (ASS/libass), word-timed; fill only windows montage covers; never double-burn.
+
+## Delivery
+- One visible in-session pipeline, no invisible token-burning workers. Report compact plain language, honest counts/failures.
+- Finished playable file in ~/workspace/your_files/, attached, never bare link/tmp. Push repo text immediately, verify remote. GitHub text only, media local/HF.
+- User fires Slopcannon / spends credits only on explicit order. Setup by terminal, individual.
