@@ -10,6 +10,6 @@ snprintf(cmd,sizeof cmd,"mkdir -p '%s' && ffmpeg -v error -i '%s' -vf fps=%f '%s
 if(system(cmd))return 2;
 snprintf(cmd,sizeof cmd,"ls '%s'/frame_*.jpg | wc -l",argv[2]);FILE*p=popen(cmd,"r");int n=0;if(p){if(fscanf(p,"%d",&n)!=1)n=0;pclose(p);}
 char path[2048];snprintf(path,sizeof path,"%s/plan.csv",argv[2]);FILE*f=fopen(path,"w");if(!f)return 2;
-fprintf(f,"start,end,type,event,frame\n");
+fprintf(f,"start,end,type,event,frame\n"); /* type/event are TODO: agent reads frame, sets sing|action + lyric event, taste_gate must pass */
 for(int i=0;i<n;i++)fprintf(f,"%.2f,%.2f,action,recreate frame %d,%s/frame_%05d.jpg\n",i/fps,(i+1)/fps,i+1,argv[2],i+1);
 fclose(f);printf("%d timeline frames -> %s/plan.csv (bind refs, likeness101, taste_gate plan)\n",n,argv[2]);return 0;}

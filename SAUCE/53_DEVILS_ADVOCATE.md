@@ -23,3 +23,8 @@ Weakness -> tool assumption -> fix:
 - Strengths to keep: forced alignment splice, time-morph only, thirds,
   every clip once, lyric-as-script, likeness in ref only, free H3 route,
   one visible pipeline, honest counts, push+verify remote.
+- timeline_frames: fixed-fps frames miss beat boundaries -> extract at phrase/
+  silence boundaries from ASR/lyric timeline, fps only first pass; plan.csv
+  type/event are TODO placeholders, agent must read each frame and fill
+  sing|action + named event before taste_gate/generation. Tool is workflow
+  scaffold, not understanding by itself.
