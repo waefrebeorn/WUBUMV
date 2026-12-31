@@ -16,3 +16,7 @@ Test: Birdman input video -> Deadpool behind Ryan Reynolds slopswap.
   generated figure added dark wings not in prompt (source-frame bleed).
   Fix: negative prompt "no wings, no feathers" + composition ref job named
   staging-only, costume from character ref only.
+- ROADBLOCK: prompt words ("likeness101") spoken in generated audio.
+  Fix multi-stage: (1) stage still from scene frame, replace characters in
+  image; (2) video prompt = action/camera only, no meta words
+  (likeness/reference/image/prompt), add no speech/dialogue/text.
