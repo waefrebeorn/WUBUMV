@@ -33,7 +33,7 @@ order inside step 2, not a rival entry order.
 [15 Plates & Storyboards](15_PLATES_AND_STORYBOARDS.md) →
 [51 Syllable Overlap Matrix](51_SYLLABLE_OVERLAP_MATRIX.md) →
 [47 No Scene Reuse](47_NO_SCENE_REUSE_COVERAGE.md) →
-[38 Hard Rule Rejected](38_HARD_RULE_REJECTED.md) → [52 Taste Gate](52_TASTE_GATE.md)
+[38 Hard Rule Rejected](38_HARD_RULE_REJECTED.md) → [52 Taste Gate](52_TASTE_GATE.md) → [53 Devil Advocate](53_DEVILS_ADVOCATE.md)
 
 **Fixing a bad take or a face that drifted:**
 [12 Decision Trees](12_DECISION_TREES.md) → [11 Before/After](11_BEFORE_AFTER.md)
