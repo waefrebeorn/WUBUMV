@@ -134,3 +134,6 @@ Slopcannon project. Never fire it yourself.
    gate ([SAUCE/24](SAUCE/24_SINGING_GATE.md)) before delivery.
 5. Make the whole video. Do not stop halfway for approval. Check it cold.
    Push, verify on the remote, report.
+
+
+Repair/slopswap bootleg work: read [SAUCE/SLOPSWAP_BOOTLEG.md](SAUCE/SLOPSWAP_BOOTLEG.md) via SAUCE/README path "Slopswap bootleg / repairing an existing MV".

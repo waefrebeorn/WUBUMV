@@ -11,6 +11,7 @@ SAUCE/README — one order, not three):
    `research/prompt-craft/PROMPT_CRAFT.md`.
 5. Come back here and work the steps below.
 Repo map: [README.md](README.md).
+Repairing an existing MV / slopswap bootleg (free H3): SAUCE/README path "Slopswap bootleg" → [SAUCE/SLOPSWAP_BOOTLEG.md](SAUCE/SLOPSWAP_BOOTLEG.md) first.
 
 **Minimum reading** (small job, paper lane, or first pass — the floor,
 not the ceiling): this file + SAUCE/README path for your task +

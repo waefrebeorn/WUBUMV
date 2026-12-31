@@ -28,6 +28,13 @@ order inside step 2, not a rival entry order.
 [31 Smooth Interp + Full MV](31_SMOOTH_INTERP_FULL_MV.md) →
 [10 Worked Examples](10_WORKED_EXAMPLES.md)
 
+**Slopswap bootleg / repairing an existing MV (free H3 route):**
+[SLOPSWAP_BOOTLEG](SLOPSWAP_BOOTLEG.md) (route law, boards/plates, director tasks, H3 rendering, montage-over-worst, every clip once, kinetic no-double-burn) →
+[15 Plates & Storyboards](15_PLATES_AND_STORYBOARDS.md) →
+[51 Syllable Overlap Matrix](51_SYLLABLE_OVERLAP_MATRIX.md) →
+[47 No Scene Reuse](47_NO_SCENE_REUSE_COVERAGE.md) →
+[38 Hard Rule Rejected](38_HARD_RULE_REJECTED.md)
+
 **Fixing a bad take or a face that drifted:**
 [12 Decision Trees](12_DECISION_TREES.md) → [11 Before/After](11_BEFORE_AFTER.md)
 → [04 Autopsies](04_AUTOPSIES.md) → [03 QC](03_QC.md) →

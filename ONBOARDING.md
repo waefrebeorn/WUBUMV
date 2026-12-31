@@ -164,3 +164,6 @@ plan and run the bland check on it in writing — where it
 passes, where it would fail today, and the three changes
 that would most improve it. That teaches both how this house
 judges and how it makes.
+
+
+Repair/slopswap bootleg work: read [SAUCE/SLOPSWAP_BOOTLEG.md](SAUCE/SLOPSWAP_BOOTLEG.md) via SAUCE/README path "Slopswap bootleg / repairing an existing MV".
