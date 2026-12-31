@@ -12,3 +12,7 @@ Test: Birdman input video -> Deadpool behind Ryan Reynolds slopswap.
   Fix (WUBU): ASR transcript of input audio + timeline frames read cold,
   lyric/line timing from forced alignment, plan filled from evidence only.
   Never invent script from thumbnails. Agent must see frames + hear transcript.
+- Test scene landed free H3, no policy block, ref frame bound. Roadblock:
+  generated figure added dark wings not in prompt (source-frame bleed).
+  Fix: negative prompt "no wings, no feathers" + composition ref job named
+  staging-only, costume from character ref only.
