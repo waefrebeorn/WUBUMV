@@ -11,5 +11,5 @@ while(fread(fr,1,72,p)==72){uint64_t x=0;for(int r=0;r<8;r++)for(int c=0;c<8;c++
 if(!first&&__builtin_popcountll(x^prev)<=2){freeze++;run++;if(run>maxrun)maxrun=run;}else run=0;prev=x;first=0;n++;}
 pclose(p);double frac=n?(double)freeze/n:0;
 printf("frames %ld freeze_frac %.3f longest_hold %.1fs %s\n",n,frac,maxrun/10.0,(frac<0.05&&maxrun<=30)?"PASS":"FAIL");
-if(maxrun>30)
-printf("talking-hold >3s: replace with action frame\n");return (frac<0.05&&maxrun<=30)?0:4;}
+if(maxrun>30)printf("talking-hold >3s: replace with action frame\n");
+return (frac<0.05&&maxrun<=30)?0:4;}
