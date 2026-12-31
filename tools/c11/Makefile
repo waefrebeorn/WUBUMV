@@ -1,6 +1,6 @@
 CC?=cc
 CFLAGS=-O2 -std=c11 -Wall -Wextra
-all: syl_warp take_sync lint_cast splice_plan duplicate_audit overlap_matrix kinetic_ass scene_inventory smoothness_gate smoothness_gate
+all: syl_warp take_sync lint_cast splice_plan duplicate_audit overlap_matrix kinetic_ass scene_inventory smoothness_gate taste_gate smoothness_gate taste_gate
 syl_warp: syl_warp.c
 	$(CC) $(CFLAGS) -o $@ $< -lm
 take_sync: take_sync.c
@@ -34,7 +34,7 @@ test: all
 	@if command -v ffmpeg >/dev/null; then python3 test_render_retime.py; else echo 'render_retime: skipped (no ffmpeg)'; fi
 	@echo TESTS-OK
 clean:
-	rm -f syl_warp take_sync lint_cast splice_plan duplicate_audit overlap_matrix kinetic_ass scene_inventory smoothness_gate
+	rm -f syl_warp take_sync lint_cast splice_plan duplicate_audit overlap_matrix kinetic_ass scene_inventory smoothness_gate taste_gate
 sanitize: all
 	python3 test_take_sync.py >/dev/null
 	$(CC) -O1 -g -std=c11 -Wall -Wextra -fsanitize=address,undefined -o /tmp/syl_warp_san syl_warp.c -lm
@@ -74,4 +74,7 @@ scene_inventory: scene_inventory.c
 	$(CC) $(CFLAGS) -o $@ $<
 
 smoothness_gate: smoothness_gate.c
+	$(CC) $(CFLAGS) -o $@ $<
+
+taste_gate: taste_gate.c
 	$(CC) $(CFLAGS) -o $@ $<
