@@ -101,3 +101,18 @@ INCONCLUSIVE never ships as fixed.
 
 ## C11 tools (all core tools C11, python = model glue only)
 syl_warp, take_sync, lint_cast, splice_plan, duplicate_audit (dhash reuse spans), overlap_matrix (green/red syllables), kinetic_ass (word-timed kinetic lyrics), scene_inventory (clips+durations, each once). `make -C tools/c11` builds all.
+
+## Agent tools that make bangers (only good ones)
+Build: `make -C tools/c11` (10 C11 tools, zero warnings, `make test` green).
+- taste_gate plan.csv — anti-bland/staring-talky/dance-machine, BEFORE generating
+- duplicate_audit VIDEO — reuse spans; + contact sheet eye check
+- smoothness_gate VIDEO — freeze + talking-hold >3s
+- scene_inventory CLIP... — inventory, each clip once
+- kinetic_ass < lines.csv — word-timed kinetic lyrics, montage windows only
+- overlap_matrix < rows.csv — green/red syllables, cut green spans
+- syl_warp / splice_plan / take_sync — phoneme splice, time-morph only
+- lint_cast — cast discipline in plans
+External (free, proven): Loremotion H3 (ads, no credits), ffmpeg (native
+frames, no blanket minterpolate), Keenable search, FxTwitter for X links,
+Agentastic swarm. Rejected: LTX mush, real human hands, stills in MV gaps,
+talking gap filler, double-burned lyrics, generated substitute refs.
