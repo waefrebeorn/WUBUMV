@@ -77,3 +77,11 @@ Never describe person. Examples (MV-6 proven):
 - celebrate | dancing around lemon fountain, confetti | wide | plaza | sunset
 Montage only over worst/cover/echo/chant/outro, each once, >0.25s shots,
 no talking mouth, end facing camera where character present.
+
+## Recreating scenes by understanding the input video
+1. `tools/c11/timeline_frames VIDEO OUTDIR [fps]` -> beat frames + plan.csv.
+2. Read frames: staging, camera size/angle/move, set, light, who, event, mouth state.
+3. Per beat script description + bound refs (likeness101, timeline frame
+   composition-only) -> generate H3 scene recreating that beat, wordless action
+   or exact-line singing, never both.
+4. taste_gate plan, overlap_matrix syllables, duplicate/smoothness on assembly.
