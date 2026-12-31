@@ -63,3 +63,17 @@ User gives: (1) reference image SET, (2) a VIDEO. Nothing else assumed.
 - One visible in-session pipeline, no invisible token-burning workers. Report compact plain language, honest counts/failures.
 - Finished playable file in ~/workspace/your_files/, attached, never bare link/tmp. Push repo text immediately, verify remote. GitHub text only, media local/HF.
 - User fires Slopcannon / spends credits only on explicit order. Setup by terminal, individual.
+
+## Action montage scenes from script descriptions (reference-bound)
+Write script description first, then bind reference, then prompt:
+Script: [lyric word] | [visible event verb] | [angle] | [set] | [light] | wordless
+Prompt = likeness101 opener + blocky Roblox hands + script event/camera/set/light.
+Never describe person. Examples (MV-6 proven):
+- sell | stacking lemon crates, customers arriving | wide | market stall | morning
+- climb | counting gold coins into chest | over-shoulder | vault | warm lamp
+- upgrade | pressing big green button, factory lights on | over-shoulder | factory | neon
+- empire | building lemon castle tower with crane | wide | castle | sunset
+- deliver | riding lemon scooter with boxes | profile | town street | noon
+- celebrate | dancing around lemon fountain, confetti | wide | plaza | sunset
+Montage only over worst/cover/echo/chant/outro, each once, >0.25s shots,
+no talking mouth, end facing camera where character present.
